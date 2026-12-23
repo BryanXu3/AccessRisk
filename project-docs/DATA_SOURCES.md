@@ -13,7 +13,7 @@
 
 | 数据与署名 | 本机相对路径 | 用途与输出 |
 | --- | --- | --- |
-| [Amazon Employee Access，OpenML 4135 v1](https://www.openml.org/api/v1/json/data/4135)，源自 [Amazon Employee Access Challenge](https://www.kaggle.com/c/amazon-employee-access-challenge/data) | `data/openml-4135/Amazon_employee_access.arff` | 对 32,769 条历史申请做按行、主管、资源三种切分。只输出各预算的队列命中数、同分边界和覆盖计数。[固定实验方案](APPROVAL_PROTOCOL.md) |
+| [Amazon Employee Access，OpenML 4135 v1](https://www.openml.org/api/v1/json/data/4135)，源自 [Amazon Employee Access Challenge](https://www.kaggle.com/c/amazon-employee-access-challenge/data) | `data/openml-4135/Amazon_employee_access.arff` | 对 32,769 条历史申请做按行、主管、资源三种切分。另对经理与资源同时留出，固定测试格与训练量，比较[复核队列](../research/review_transfer/)和[统一排队](../research/review_transfer/pooling/)。只输出各预算的队列命中数、同分边界和覆盖计数。[固定实验方案](APPROVAL_PROTOCOL.md) |
 | Ken Montanez，2011，[Amazon Access Samples，UCI 216](https://doi.org/10.24432/C5JW2K)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `data/amazon-access-uci/amazon-access-216.zip` | 在 36,063 行权限快照上排除本人并按组投票，比较预测组与历史组。只保留聚合计数和置换对照。[方法](PUBLIC_ENTITLEMENTS.md) |
 | V. J. Mayor Gallego、R. M. Estepa Alonso、A. J. Estepa Alonso、J. E. Diaz-Verdejo，2026，[IAM-UEBA v1](https://zenodo.org/records/22871318)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `data/iam-ueba-v1/events.csv` | 在 2,184,272 条事件中提取直接授权变更，在变更附近插入假想读取，输出时点判定与缺证统计。无真实查询结果，不尝试识别个人。[方法](IAM_REPLAY.md) |
 | Los Alamos National Laboratory，[User-Computer Authentication Associations in Time](https://csr.lanl.gov/data/auth/)，[DOI](https://doi.org/10.11578/1160076) | `data/lanl-auth/lanl-auth-dataset-1-00.bz2` | 使用第一个分片的 67,054,840 条成功认证事件，对比固定和滚动七天基线。发布每日与分段汇总，不输出用户、主机或关系名单。[方法](LANL_REVIEW_STABILITY.md) |

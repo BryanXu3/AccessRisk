@@ -4,9 +4,11 @@ LAB_PYTHON ?= .venv/bin/python
 
 verify: verify-studies
 	"$(LAB_PYTHON)" -m pytest -q -rs
-	"$(LAB_PYTHON)" -m ruff check src scripts tests
+	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer
 
 verify-studies:
+	"$(LAB_PYTHON)" -I -S -B research/review_transfer/verify.py
+	"$(LAB_PYTHON)" -I -S -B research/review_transfer/pooling/verify.py
 	@set -e; for study in inspect_enterprise_catalog study_governance study_catalog_changes \
 		study_least_privilege study_governance_batch rehearse_access build_intake_view \
 		study_field_trials study_row_trials study_case_pairing study_catalog_influence \

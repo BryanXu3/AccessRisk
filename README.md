@@ -4,6 +4,25 @@ An access review workbench for testing least-privilege decisions. It expands a r
 
 [Open the workbench](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [中文](README.zh-CN.md) · [Reproduce the studies](project-docs/REPRODUCE.md) · [Data sources](project-docs/DATA_SOURCES.md)
 
+## Which requests get a second look?
+
+With 3,276 review slots for [32,769 historical requests](project-docs/APPROVAL_QUEUE.md), which ranking puts more of the 1,897 non-approvals in front of a reviewer? Hold the test cases, training size and slots fixed. Change whose history the model can see.
+
+| Training condition | Logistic regression | Boosted trees | Difference |
+| --- | ---: | ---: | ---: |
+| Size-matched control | 1,092 | **1,141** | +49 |
+| Both manager and resource held out | **535.75** | 474.42 | −61.33 |
+
+These are expected hits under random tie-breaking in one split. **The ranking reversed on all ten partitions** at 5%, 10% and 20% capacity, both with per-cell quotas and a pooled cutoff. The partitions reuse the same OpenML 4135 records. Historical non-approval is a label for evaluating the queue. It cannot establish misuse or justify automatic denial.
+
+[Change the budget](https://bryanxu3.github.io/BryanXu3/?lang=en#transfer) · [Protocol and results](research/review_transfer/) · [Compare your own ranked CSV](research/review_transfer/pooling/)
+
+```sh
+# Check the published aggregates with Python 3.12. No data download needed.
+python3 -I -S -B research/review_transfer/verify.py
+python3 -I -S -B research/review_transfer/pooling/verify.py
+```
+
 ## Would you approve this request?
 
 A support analyst needs 30 days of read access for local returns. The request asks for 180 days of order management across four regions. Six of nine peers can export local orders. None can export across all four regions.

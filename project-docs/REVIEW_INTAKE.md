@@ -17,7 +17,7 @@ cp -R examples/access-review/csv "$work/input"
 printf '%s\n' "$work"
 ```
 
-直接打开[自定义演练](../web/governance.html#intake)，选择刚生成的 `before.json`。命令行只显示总量、判断分布和文件摘要。每次导出都需要新的 `.json` 文件名，已有文件不会被覆盖。单独使用 `--check` 会核对内置样本的逐字节结果，结合 `--input` 时只校验并复算指定清单，两种检查均不创建或改写报告。
+用浏览器打开本机的 `web/governance.html`，进入“自定义演练”，点击“导入本机报告”并选择刚生成的 `before.json`。也可以先看[在线预置样本](https://bryanxu3.github.io/AccessRisk/governance.html#intake)。命令行只显示总量、判断分布和文件摘要。每次导出都需要新的 `.json` 文件名，已有文件不会被覆盖。单独使用 `--check` 会核对内置样本的逐字节结果，结合 `--input` 时只校验并复算指定清单，两种检查均不创建或改写报告。
 
 ### 修改一条操作后比较
 
@@ -109,7 +109,7 @@ P004,denied,oms,order_export,east,5
 
 ## 练习分期与交接
 
-打开[第二份样本](../web/governance.html#intake/handover)，或在第一份预置清单上点“练习分期与交接”。这份报告另有 6 名合成员工、10 张复核单。ID 和统计不与第一份合并。每对问题及预期数字见[分期与交接说明](GOVERNANCE.md#存量盘点与交接顺序)。
+打开[第二份样本](https://bryanxu3.github.io/AccessRisk/governance.html#intake/handover)，或在第一份预置清单上点“练习分期与交接”。这份报告另有 6 名合成员工、10 张复核单。ID 和统计不与第一份合并。每对问题及预期数字见[分期与交接说明](GOVERNANCE.md#存量盘点与交接顺序)。
 
 ```sh
 work="$(mktemp -d)"
@@ -124,7 +124,7 @@ printf '%s\n' "$work"
 
 ## 角色与期限
 
-[第三组样本](../web/governance.html#intake/boundary)单独编号，共 3 人、8 单。首屏打开本组的 R005。切换样本时注意同一编号对应不同输入。
+[第三组样本](https://bryanxu3.github.io/AccessRisk/governance.html#intake/boundary)单独编号，共 3 人、8 单。首屏打开本组的 R005。切换样本时注意同一编号对应不同输入。
 
 | 单号 | 如何判断 |
 | --- | --- |

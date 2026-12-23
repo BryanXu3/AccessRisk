@@ -2,13 +2,13 @@
 
 ## 从一个手机号追到具体的人
 
-打开[客户主档手机号](../web/governance.html#map/customer.phone)，先看派生路径与掩码，再按功能和数据区域过滤。页面分别显示潜在可见、关联角色和成功操作。对同一名员工，站在不同字段、功能或区域上，看到的来源和调用记录都可能不同。
+打开[客户主档手机号](https://bryanxu3.github.io/AccessRisk/governance.html#map/customer.phone)，先看派生路径与掩码，再按功能和数据区域过滤。页面分别显示潜在可见、关联角色和成功操作。对同一名员工，站在不同字段、功能或区域上，看到的来源和调用记录都可能不同。
 
 | 观察位置 | 快照中的事实 | 还需追查 |
 |---|---|---|
 | 源字段，所有功能与区域 | 12 人潜在可见，10 人有下载路径。后者含 8 名在职且功能已核验、1 名在职待核验、1 名离职残留 | 权限定义、在职状态与下游实际可读范围 |
 | 源字段，成功导出 | 4 名员工，4 次成功操作 | 交付渠道和接收回执 |
-| [订单下载清单的手机号](../web/governance.html#map/order_export_file.phone) | 8 人有路径，其中 3 人有导出成功记录 | 结合当时的工单、区域与审批核验用途 |
+| [订单下载清单的手机号](https://bryanxu3.github.io/AccessRisk/governance.html#map/order_export_file.phone) | 8 人有路径，其中 3 人有导出成功记录 | 结合当时的工单、区域与审批核验用途 |
 | E107 的记录 | 脱敏查单成功，订单导出被拒。切至原文路径后，脱敏成功记录不再计入 | 拒绝原因和是否还有其他可用入口 |
 
 角色、区域、字段和记录必须能落在同一个功能与对应来源上。路径指向的是当前目录推导的潜力，历史操作需要结合当时有效的授权。查看[跨区筛选](PEER_SCOPES.md#怎么找到那条跨区授权)、[没有复制到结果却能影响行数的字段](INFLUENCE.md)和[共享角色影响](SHARED_REVIEW.md)。
@@ -45,7 +45,7 @@
 
 ## 字段没显示，结果会变吗？
 
-[选一个付款关联键](../web/governance.html#influence/payment.order_id~cash_reconcile)，对比取值路径与查询结果。22 个基表字段对 11 个功能的 242 组对照中，有 12 组在没有取值路径时改变了输出。另有一组声明了来源但样本计数没有变化。参见[实验与独立复算](INFLUENCE.md)，两者分别提示关联或聚合语义需要复核。
+[选一个付款关联键](https://bryanxu3.github.io/AccessRisk/governance.html#influence/payment.order_id~cash_reconcile)，对比取值路径与查询结果。22 个基表字段对 11 个功能的 242 组对照中，有 12 组在没有取值路径时改变了输出。另有一组声明了来源但样本计数没有变化。参见[实验与独立复算](INFLUENCE.md)，两者分别提示关联或聚合语义需要复核。
 
 ## 使用约定
 
@@ -65,6 +65,6 @@
 
 [检查脚本](../scripts/inspect_enterprise_catalog.py)同时要求正向核对完成和两个预期的历史缺口存在。此版按键排序、无多余空白、UTF-8 编码且不计末尾换行的 JSON 摘要为 `35d18767713841e43bfc5865f4d486340c71d5fb0acc0ced3b4b874dd5dd58ee`。不同 SQLite 版本返回的表达式列类型可能不同。[专项测试](../tests/test_enterprise_catalog.py)另行替换掩码为原文、调整同值来源、删除样本、引入列漂移和循环，检查错误不会静默转成完整结论。
 
-本轮复算使用 SQLite 3.53.1。从[华东订单明文导出](../web/governance.html#map/customer.phone?mode=download&area=east&action=order_export&filter=plain&tab=roles)分别查看角色、持有人和成功记录。当前快照为 1 个角色、8 名持有人、3 次成功。切换华南后该筛选下没有持有人，不能据此判断其他操作或地区无人接触手机号。从[导出文件的电话列](../web/governance.html#map/order_export_file.phone)可沿上游进入客户电话与订单导出的影响实验。返回原地图保留筛选与视图，返回源字段用于重新查上游。
+本轮复算使用 SQLite 3.53.1。从[华东订单明文导出](https://bryanxu3.github.io/AccessRisk/governance.html#map/customer.phone?mode=download&area=east&action=order_export&filter=plain&tab=roles)分别查看角色、持有人和成功记录。当前快照为 1 个角色、8 名持有人、3 次成功。切换华南后该筛选下没有持有人，不能据此判断其他操作或地区无人接触手机号。从[导出文件的电话列](https://bryanxu3.github.io/AccessRisk/governance.html#map/order_export_file.phone)可沿上游进入客户电话与订单导出的影响实验。返回原地图保留筛选与视图，返回源字段用于重新查上游。
 
 实现参考 [Microsoft Purview 的列级分类](https://learn.microsoft.com/en-us/purview/data-map-classification-apply-manual)和[列血缘视图](https://learn.microsoft.com/en-us/purview/catalog-lineage-user-guide)，以及 [OpenMetadata 的字段映射与上下游查询](https://docs.open-metadata.org/v1.12.x/api-reference/lineage/index)。本项目独立实现离线 SQLite 核验与演示政策，没有调用这些产品。

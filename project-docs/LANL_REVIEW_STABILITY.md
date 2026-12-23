@@ -42,7 +42,7 @@ DuckDB 使用 2 线程、1.5 GB 引擎内存和 512 MB 临时溢写上限。输�
 
 ## 12 月 13 日追加复算 · 改变每日名额，解释单边入选
 
-[交互回放](../web/review.html#lanl) · [五档预算逐日结果](../results/lanl-review-budgets-v1/summary.json)
+[交互回放](https://bryanxu3.github.io/AccessRisk/review.html#lanl) · [五档预算逐日结果](../results/lanl-review-budgets-v1/summary.json)
 
 原来的 K=100 已经看过，以下是同一首段语料上的事后敏感性分析。第 22–28 天的分区沿用原协议，不把五个档位视为五次独立检验。每档都用同一批候选与同一排序，实际入选数等于每日预算与当天候选数中的较小值。
 

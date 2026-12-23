@@ -2,11 +2,11 @@
 
 客服 E103 昨天查过订单，119 天没有导出。复核人想关掉导出，却发现这个功能来自多名员工共用的“订单管理”。只把 E103 退组，会连查单能力一起撤掉。改公共定义则会影响全部持有人。应先列出每个人仍要完成的工作，再决定改哪一条边。
 
-**复现顺序**　打开[现有 8 人](../web/governance.html#shared/base~least)，依次点“全员撤下”“只调个人”“改动最少”“可选最少”。再看[第 9 个人](../web/governance.html#shared/duty~reused)、[可单独授权](../web/governance.html#shared/split~least)和[临时授权到期](../web/governance.html#shared/expiry~reused)。每次用人员明细核对改动，最后在日期条上比较第 3、4 天。
+**复现顺序**　打开[现有 8 人](https://bryanxu3.github.io/AccessRisk/governance.html#shared/base~least)，依次点“全员撤下”“只调个人”“改动最少”“可选最少”。再看[第 9 个人](https://bryanxu3.github.io/AccessRisk/governance.html#shared/duty~reused)、[可单独授权](https://bryanxu3.github.io/AccessRisk/governance.html#shared/split~least)和[临时授权到期](https://bryanxu3.github.io/AccessRisk/governance.html#shared/expiry~reused)。每次用人员明细核对改动，最后在日期条上比较第 3、4 天。
 
 ## 谁受影响
 
-在[员工与角色](../web/governance.html#directory?role=order_admin)按入口和继承查全部持有人。分析时保留每条来源，算实际权限时才按“功能 × 字段 × 区域”去重。固定时点为 2026-12-13，当天算第 1 天，观察到第 30 天结束。
+在[员工与角色](https://bryanxu3.github.io/AccessRisk/governance.html#directory?role=order_admin)按入口和继承查全部持有人。分析时保留每条来源，算实际权限时才按“功能 × 字段 × 区域”去重。固定时点为 2026-12-13，当天算第 1 天，观察到第 30 天结束。
 
 | 当前入口 | 华东必需 | 华东允许 | 固定不改 |
 |---|---|---|---|
@@ -24,7 +24,7 @@
 | 4 | X 导出订单 | 直接功能 | 4 |
 | 8 | P 查手机号原文 | 直接功能 | 2 |
 
-X 包含导出文件的手机号字段，P 表示独立查询客户原文的入口。批准某项功能不会顺带批准另一个入口。四个投影可沿[手机号血缘](../web/governance.html#map/customer.phone)核对。Q 有掩码，能下载的 X 还要单独确认接收人、保护形式和目的。项目只评估已给定的任务边界。真实边界须由业务、数据负责人和安全团队共同核定。
+X 包含导出文件的手机号字段，P 表示独立查询客户原文的入口。批准某项功能不会顺带批准另一个入口。四个投影可沿[手机号血缘](https://bryanxu3.github.io/AccessRisk/governance.html#map/customer.phone)核对。Q 有掩码，能下载的 X 还要单独确认接收人、保护形式和目的。项目只评估已给定的任务边界。真实边界须由业务、数据负责人和安全团队共同核定。
 
 ## 先算是否能用，再谈哪个更好
 

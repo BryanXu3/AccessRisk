@@ -4,7 +4,7 @@
 
 AccessRisk 在合成业务目录中核对一项权限的三个阶段。申请时，角色能覆盖哪些任务、字段和区域？开通后，数据库实际返回什么？撤销角色时，继承关系还留下什么权限，正在执行的任务会不会中断？
 
-下载仓库后，直接用浏览器打开 [web/governance.html](web/governance.html)。保留整个 `web/` 目录，页面会按需加载同目录的脚本、样式和实验快照。离线浏览无需账号、数据库或模型服务。
+下载仓库后，直接用浏览器打开 `web/governance.html`。保留整个 `web/` 目录，页面会按需加载同目录的脚本、样式和实验快照。离线浏览无需账号、数据库或模型服务。
 
 ## 从一张申请开始
 
@@ -42,7 +42,7 @@ make verify
 | 角色组合能否少给权限，同时满足任务？ | [最小授权搜索](project-docs/LEAST_PRIVILEGE.md) · [共享角色调整](project-docs/SHARED_REVIEW.md) | 只在指定角色目录、业务规则和期限内比较候选方案 |
 | 只比返回值，会漏掉哪些错误？ | [字段与记录实验](project-docs/FIELD_TRIALS.md) · [工单联查](project-docs/CASE_PAIRING.md) | SQLite 合成视图。订单与客户关联错误时，客户等级仍可能恰好相同 |
 | 角色移除后哪些任务会中断？ | [批量盘点](project-docs/GOVERNANCE_BATCH.md) · [四表输入](project-docs/REVIEW_INTAKE.md) | 5,000 人的合成组织。按来源逐日模拟失效、调岗和职责互斥 |
-| 授权变化如何影响已发生的读取？ | [证据回放](web/review.html) · [时点实验](web/drift-lab.html) · [授权上下界](web/bounds.html) | 受控 PostgreSQL 与 Keycloak 实验记录，区分事件发生时间和证据可见时间 |
+| 授权变化如何影响已发生的读取？ | [证据回放](https://bryanxu3.github.io/AccessRisk/review.html) · [时点实验](https://bryanxu3.github.io/AccessRisk/drift-lab.html) · [授权上下界](https://bryanxu3.github.io/AccessRisk/bounds.html) | 受控 PostgreSQL 与 Keycloak 实验记录，区分事件发生时间和证据可见时间 |
 | 复核名额不足时怎样比较队列？ | [历史申请排序](project-docs/APPROVAL_QUEUE.md) · [认证队列稳定性](project-docs/LANL_REVIEW_STABILITY.md) | 前者以历史未获批为目标，后者没有事故标签，衡量名单重合程度 |
 | 模型如何在两次查询内选择证据？ | [选源对照](project-docs/ROUTING_COMPARISON.md) · [验证代码](src/accessrisk/v3_investigation.py) | 模型选择查询来源，Python 核验引用并裁决。默认验证使用已记录的选择 |
 

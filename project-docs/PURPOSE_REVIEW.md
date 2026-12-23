@@ -1,6 +1,6 @@
 # 任务证据的自适应询问顺序
 
-[从空工单开始](../web/governance.html#clarify/current~------)　·　[两份可能的验收要求](../web/governance.html#clarify/current~1----1)　·　[订单导出没有合适角色](../web/governance.html#clarify/current~1---1-)
+[从空工单开始](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~------)　·　[两份可能的验收要求](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~1----1)　·　[订单导出没有合适角色](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~1---1-)
 
 林澄是华东的订单客服。昨天查过经营汇总，有效授权 E101-G1 覆盖看板的 3 个字段。人事记录、角色继承、授权范围、每次成功操作都完整。现在收到一张新工单，只有一句“今天支援华东售后”。
 
@@ -15,13 +15,13 @@
 
 ## 动手做一次
 
-1. 打开[还缺验收单](../web/governance.html#clarify/current~1----1)。任务单要求逐笔核单，负责人允许看客户档案。两种任务的共同可行方案是客服综合岗。它净增 10 项，能办成两种任务，却比第一种任务的最小方案多 4 项。
-2. 将验收单设为[暂缺](../web/governance.html#clarify/current~1u---1)。两个候选在其他来源上完全一样。即使把其余问题都问完，也不能保证两张单都最小。向业务负责人索取验收要求，暂缓新增。不可代填“否”。
-3. 改为[必须核实客户](../web/governance.html#clarify/current~11---1)，得到客服综合岗。改成[不要求](../web/governance.html#clarify/current~10---1)，得到订单只读。两者只相差一项证据。
-4. 再看[客户访问是否允许仍未核实](../web/governance.html#clarify/current~10000-)。剩下“核对订单”和“查单可辅查客户”两种任务，都只需订单只读。现在已能提交共同的最小候选，无须为了知道任务的确切名称多查一份材料。
-5. 最后看[只用汇总](../web/governance.html#clarify/current~000000)与[证据互相矛盾](../web/governance.html#clarify/current~111111)。前者得出已足够的结论，后者连可解释这份工单的任务都找不到，必须查错单、漏项或未建模的任务。
+1. 打开[还缺验收单](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~1----1)。任务单要求逐笔核单，负责人允许看客户档案。两种任务的共同可行方案是客服综合岗。它净增 10 项，能办成两种任务，却比第一种任务的最小方案多 4 项。
+2. 将验收单设为[暂缺](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~1u---1)。两个候选在其他来源上完全一样。即使把其余问题都问完，也不能保证两张单都最小。向业务负责人索取验收要求，暂缓新增。不可代填“否”。
+3. 改为[必须核实客户](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~11---1)，得到客服综合岗。改成[不要求](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~10---1)，得到订单只读。两者只相差一项证据。
+4. 再看[客户访问是否允许仍未核实](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~10000-)。剩下“核对订单”和“查单可辅查客户”两种任务，都只需订单只读。现在已能提交共同的最小候选，无须为了知道任务的确切名称多查一份材料。
+5. 最后看[只用汇总](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~000000)与[证据互相矛盾](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~111111)。前者得出已足够的结论，后者连可解释这份工单的任务都找不到，必须查错单、漏项或未建模的任务。
 
-本例与[复制师傅权限的申请](../web/governance.html#request/wide)共用人物和目录。那张申请考查 30 天内的查单职责，本例换成一张独立的当日工单，预设原有看板另有依据继续保留。不能把上一张单的职责预填到新单上。
+本例与[复制师傅权限的申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide)共用人物和目录。那张申请考查 30 天内的查单职责，本例换成一张独立的当日工单，预设原有看板另有依据继续保留。不能把上一张单的职责预填到新单上。
 
 ## 什么材料能改变答案
 
@@ -57,7 +57,7 @@
 | 交付客户明细 | C、Y | C、Y | `011011` | 客户运营 |
 | 交付订单明细 | Q、X | Q、X | `101010` | 无解，订单管理还会带入 P |
 
-对[订单明细交付](../web/governance.html#clarify/current~1---1-)而言，现有订单管理净增 Q、X、P 共 12 项，超出本单 2 项。切到[另有单独导出角色](../web/governance.html#clarify/split~1---1-)，组合 Q 与 X，10 项即可。该目录是假设窄角色已通过单独审核的对照条件，模拟不会创建角色、放行下载或向外传输文件。对 X 的审核还需要接收人、交付渠道、下载文件的保存期限和清理要求。
+对[订单明细交付](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~1---1-)而言，现有订单管理净增 Q、X、P 共 12 项，超出本单 2 项。切到[另有单独导出角色](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/split~1---1-)，组合 Q 与 X，10 项即可。该目录是假设窄角色已通过单独审核的对照条件，模拟不会创建角色、放行下载或向外传输文件。对 X 的审核还需要接收人、交付渠道、下载文件的保存期限和清理要求。
 
 ## 怎样区分共同可行与共同最小
 
@@ -77,16 +77,16 @@
 
 | 已知 | 下一份证据 | 若否 | 若是 |
 |---|---|---|---|
-| [刚收到](../web/governance.html#clarify/current~------) | 0 任务单 | 去看渠道清单 | 去看验收单 |
-| [不查单](../web/governance.html#clarify/current~0-----) | 2 渠道清单 | 去看验收单 | 去看回拨派单 |
-| [不查单且无外部交付](../web/governance.html#clarify/current~0-0---) | 1 验收单 | 无需增加 | 客户核对 |
-| [不查单且有回拨或下载](../web/governance.html#clarify/current~0-1---) | 3 回拨派单 | 客户运营 | 客户回拨 |
-| [需要查单](../web/governance.html#clarify/current~1-----) | 1 验收单 | 去看渠道清单 | 客服综合岗 |
-| [查单且不要求核实客户](../web/governance.html#clarify/current~10----) | 2 渠道清单 | 订单只读 | 改造目录，或在具备独立导出角色的对照目录中选择两角色 |
+| [刚收到](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~------) | 0 任务单 | 去看渠道清单 | 去看验收单 |
+| [不查单](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~0-----) | 2 渠道清单 | 去看验收单 | 去看回拨派单 |
+| [不查单且无外部交付](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~0-0---) | 1 验收单 | 无需增加 | 客户核对 |
+| [不查单且有回拨或下载](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~0-1---) | 3 回拨派单 | 客户运营 | 客户回拨 |
+| [需要查单](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~1-----) | 1 验收单 | 去看渠道清单 | 客服综合岗 |
+| [查单且不要求核实客户](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~10----) | 2 渠道清单 | 订单只读 | 改造目录，或在具备独立导出角色的对照目录中选择两角色 |
 
 - **自适应下界**　8 种任务有 7 个不同终局。两道是非题至多有 4 个答案分支，因此最坏至少三题。上表构造了一棵深度为 3 的树，所以下界可达。
 - **固定问卷下界**　“只看汇总”和“核对订单”仅第 0 题不同。“查单可辅查客户”和“核对订单与客户”仅第 1 题不同。因此必须包含 0 和 1。再看核对客户、客户回拨、交付客户明细，三对分别需要从 {2,3}、{2,4}、{3,4} 里至少问一个，单靠一题不能全部区分。最短固定问卷恰有三套，分别为 0123、0124 和 0134。
-- **证据暂缺**　[没有渠道清单](../web/governance.html#clarify/current~--u---)时仍可保证确定结果，但最坏需要四项。[没有任务单](../web/governance.html#clarify/current~u-----)时，汇总和查单至少有一对无法区分。此时没有有限的保证，不能展示成还需零题。
+- **证据暂缺**　[没有渠道清单](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~--u---)时仍可保证确定结果，但最坏需要四项。[没有任务单](https://bryanxu3.github.io/AccessRisk/governance.html#clarify/current~u-----)时，汇总和查单至少有一对无法区分。此时没有有限的保证，不能展示成还需零题。
 
 ## 复核与接入边界
 

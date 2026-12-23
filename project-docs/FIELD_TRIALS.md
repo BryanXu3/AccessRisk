@@ -1,6 +1,6 @@
 # 字段和记录的必要性检验
 
-[日常对账练习](../web/governance.html#fields/daily-east-normal-63) · [两笔金额回算](../web/governance.html#fields/daily-east-normal-13) · [月末多读一笔](../web/governance.html#fields/month-east-normal-49-rows-normal) · [笔数不变的错单](../web/governance.html#fields/month-east-normal-49-rows-swap)
+[日常对账练习](https://bryanxu3.github.io/AccessRisk/governance.html#fields/daily-east-normal-63) · [两笔金额回算](https://bryanxu3.github.io/AccessRisk/governance.html#fields/daily-east-normal-13) · [月末多读一笔](https://bryanxu3.github.io/AccessRisk/governance.html#fields/month-east-normal-49-rows-normal) · [笔数不变的错单](https://bryanxu3.github.io/AccessRisk/governance.html#fields/month-east-normal-49-rows-swap)
 
 **这个问题发生在审批规则写好以前。** 假设有完整的人事、角色、功能、字段、区域和操作记录。它们足以帮助你还原某位同事在什么条件下能打开哪个接口，接口当时返回了什么。若系统每次对账都自动带出六列，员工只需要两列和员工确实需要六列，两种情况可能留下完全相同的接口记录。继续统计登录次数无法分开这两种情况。
 
@@ -8,7 +8,7 @@
 
 ## 跟着一笔对账任务走
 
-1. 从[数据地图的待核差额](../web/governance.html#map/reconciliation.delta_minor)追到应付、实付两条上游。进入“字段必要性实验”。现有 `cash_reconcile` 功能对本区返回订单号、区域、应付、实付、差额和账号尾号。模拟里的 `settle` 角色仍指向原功能。
+1. 从[数据地图的待核差额](https://bryanxu3.github.io/AccessRisk/governance.html#map/reconciliation.delta_minor)追到应付、实付两条上游。进入“字段必要性实验”。现有 `cash_reconcile` 功能对本区返回订单号、区域、应付、实付、差额和账号尾号。模拟里的 `settle` 角色仍指向原功能。
 2. 保持日常核对、华东、正常投影。选“全部六列”。4 笔都能对上账，区域、应付、实付、尾号这 4 列超出了本次拟定的交付上限。
 3. 选“仅取差额”。实际还保留订单号作为逐笔核对的标识，2 列完成工作。再选“用两笔金额算”。订单号加应付、实付也能完成工作，但多接触两列金额。与本次允许清单比较，超出的列有 2 个，不能用“比两列方案多一列”代替这次上界检查。
 4. 退回“仅取差额”，切到月末。现在要求追查非零订单，缺少账号尾号。选“差额与尾号”。交付结果符合 3 列的要求，业务代码却先拿到了本区全部 4 笔。结清订单的尾号也进入了处理过程。

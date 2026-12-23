@@ -29,7 +29,7 @@
 
 ## 2026-12-13 原生单连接追加验证
 
-[共享连接回放](../web/review.html#shared) · [原生汇总](../results/shared-session-v1/summary.json) · [验证脚本](../scripts/verify_shared_session.py)
+[共享连接回放](https://bryanxu3.github.io/AccessRisk/review.html#shared) · [原生汇总](../results/shared-session-v1/summary.json) · [验证脚本](../scripts/verify_shared_session.py)
 
 在本机无网络的临时容器内，用 PostgreSQL 17.12 和 pgAudit 17.2 执行 6 次成功读取。程序指定 A、B 两个合成业务身份，交替复用一个数据库角色、一个 psql 进程和同一个数据库后端。数据库端只识别共享角色，业务身份由请求发布者声明。验证程序在批次开始时从管理连接采样一次表权限，受控期间不改变授权。
 

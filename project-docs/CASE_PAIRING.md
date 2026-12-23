@@ -1,6 +1,6 @@
 # 脱敏视图联查与工单关联
 
-[原申请](../web/governance.html#request/bundle) · [换号后唯一却错人](../web/governance.html#pairing/stale) · [错人但等级相同](../web/governance.html#pairing/stale_equal) · [按工单联查](../web/governance.html#pairing/stale-b) · [同步重读](../web/governance.html#pairing/synced)
+[原申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/bundle) · [换号后唯一却错人](https://bryanxu3.github.io/AccessRisk/governance.html#pairing/stale) · [错人但等级相同](https://bryanxu3.github.io/AccessRisk/governance.html#pairing/stale_equal) · [按工单联查](https://bryanxu3.github.io/AccessRisk/governance.html#pairing/stale-b) · [同步重读](https://bryanxu3.github.io/AccessRisk/governance.html#pairing/synced)
 
 客服要交付这张工单对应的**订单状态和客户等级**。假设订单属于甲。客服先看到订单快照，甲随后换号，再看客户资料时，原尾号在本区只对应乙。即使客服从不在多人之间猜选，这次也会选中乙。如果两人等级相同，核对两个返回值甚至看不出错误。
 
@@ -26,7 +26,7 @@
 
 ### 为什么要区分取数时点
 
-[数据地图](../web/governance.html#map/customer.phone)可见两条尾号都源自同一客户表。原目录在同一时点查询时，客户换号也会更新订单视图。只改底表、再同时读两个视图，无法复现上述错人。
+[数据地图](https://bryanxu3.github.io/AccessRisk/governance.html#map/customer.phone)可见两条尾号都源自同一客户表。原目录在同一时点查询时，客户换号也会更新订单视图。只改底表、再同时读两个视图，无法复现上述错人。
 
 实验额外假设可以先保留订单视图快照，再读取更新后的 CRM。甲改用新尾号，乙的号码改为与甲原尾号相同，订单归属和状态不变。`stale` 与 `synced` 使用完全相同的更新，后者只把订单读取移到更新后。`stale_equal` 与 `stale` 只相差乙的等级。`unmatched` 中只有甲换号。其他条件均在同一时点比较。
 

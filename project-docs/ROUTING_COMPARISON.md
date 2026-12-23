@@ -1,6 +1,6 @@
 # 两次查询预算下的证据选择
 
-[离线选源对照](../web/review.html#routing) · [首轮](../results/routing-comparison-v1/run.json) · [反序复测](../results/routing-comparison-v1/reverse.json) · [文件摘要](../results/routing-comparison-v1/SHA256SUMS)
+[选源对照回放](https://bryanxu3.github.io/AccessRisk/review.html#routing) · [首轮](../results/routing-comparison-v1/run.json) · [反序复测](../results/routing-comparison-v1/reverse.json) · [文件摘要](../results/routing-comparison-v1/SHA256SUMS)
 
 ## 从原生退组案例出发
 

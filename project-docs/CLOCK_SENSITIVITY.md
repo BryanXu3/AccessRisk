@@ -8,7 +8,7 @@
 
 ## 结果与复算
 
-从项目根目录执行以下命令。网页直接打开 [时点实验](../web/drift-lab.html#native)，在“边界实验”中查看交叉表。
+从项目根目录执行以下命令。网页直接打开 [时点实验](https://bryanxu3.github.io/AccessRisk/drift-lab.html#native)，在“边界实验”中查看交叉表。
 
 ```sh
 .venv/bin/python scripts/learn_drift.py --grid

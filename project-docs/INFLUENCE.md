@@ -1,6 +1,6 @@
 # 字段依赖与查询结果的扰动实验
 
-从[对账投影](../web/governance.html#influence/payment.order_id~cash_reconcile)开始。对账视图显示的是订单侧的订单号，付款侧也有一个名称相同的字段。系统用后者找到对应的付款，才能算出差额。在临时库把一个付款关联键换成找不到的编号，对应的那行对账结果就消失了。12 次分别改动都改变了行数，即使目录里没有把这个付款字段画成该业务功能的取值来源。
+从[对账投影](https://bryanxu3.github.io/AccessRisk/governance.html#influence/payment.order_id~cash_reconcile)开始。对账视图显示的是订单侧的订单号，付款侧也有一个名称相同的字段。系统用后者找到对应的付款，才能算出差额。在临时库把一个付款关联键换成找不到的编号，对应的那行对账结果就消失了。12 次分别改动都改变了行数，即使目录里没有把这个付款字段画成该业务功能的取值来源。
 
 这带来两个不同的工单。权限审查员要问，员工完成对账需要在页面**看到哪些值**？数据负责人要问，变更哪些列会**改变进入对账结果的记录**？后一个问题值得补充依赖和回归用例，不能据此把付款明细授给操作员。
 
@@ -8,9 +8,9 @@
 
 | 打开场景 | 先猜结果 | 固定样本上观察到的现象 |
 |---|---|---|
-| [不断开关联，只换同区客户](../web/governance.html#influence/relink~order_lookup) | 对账总额和行数一样，还能发现客户关联错了吗？ | 12 次订单查询的行数均未变，12 次返回内容均改变。订单导出和旧版导出也如此。按区域汇总和差额对账均未观察到差异。 |
-| [手机号只改首位](../web/governance.html#influence/phone_prefix~legacy_export) | 都叫“掩码”，保留的信息一样吗？ | 9 个有效样本中，旧版导出 9 次都改变。只保留末四位的客服查询和掩码通讯录均为 0 次。 |
-| [订单编号与笔数](../web/governance.html#influence/orders.order_id~order_summary) | 有值路径就一定观察得到变化吗？ | `count(order_id)` 统计非空值的个数。非空编号换成另一非空编号，12 次均未改变汇总结果。图上的来源仍然有用。 |
+| [不断开关联，只换同区客户](https://bryanxu3.github.io/AccessRisk/governance.html#influence/relink~order_lookup) | 对账总额和行数一样，还能发现客户关联错了吗？ | 12 次订单查询的行数均未变，12 次返回内容均改变。订单导出和旧版导出也如此。按区域汇总和差额对账均未观察到差异。 |
+| [手机号只改首位](https://bryanxu3.github.io/AccessRisk/governance.html#influence/phone_prefix~legacy_export) | 都叫“掩码”，保留的信息一样吗？ | 9 个有效样本中，旧版导出 9 次都改变。只保留末四位的客服查询和掩码通讯录均为 0 次。 |
+| [订单编号与笔数](https://bryanxu3.github.io/AccessRisk/governance.html#influence/orders.order_id~order_summary) | 有值路径就一定观察得到变化吗？ | `count(order_id)` 统计非空值的个数。非空编号换成另一非空编号，12 次均未改变汇总结果。图上的来源仍然有用。 |
 
 建议把第一例与[工单换号实验](CASE_PAIRING.md)连起来讲。记录关联错了，所需列可能一列也没少，返回的笔数也可能正好。验收时还要核对订单属于哪张单、由哪条可信关系选出、应当显示给谁。
 

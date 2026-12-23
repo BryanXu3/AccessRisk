@@ -1,6 +1,6 @@
 # 历史申请的固定预算排序
 
-[按申请行留出](../web/governance.html#queue/row-10-joint) · [主管整组留出](../web/governance.html#queue/manager-10-joint) · [资源整组留出](../web/governance.html#queue/resource-10-joint) · [固定实验方案](APPROVAL_PROTOCOL.md) · [汇总数据](../web/approval-queue-data.js)
+[按申请行留出](https://bryanxu3.github.io/AccessRisk/governance.html#queue/row-10-joint) · [主管整组留出](https://bryanxu3.github.io/AccessRisk/governance.html#queue/manager-10-joint) · [资源整组留出](https://bryanxu3.github.io/AccessRisk/governance.html#queue/resource-10-joint) · [固定实验方案](APPROVAL_PROTOCOL.md) · [汇总数据](../web/approval-queue-data.js)
 
 **同样给 3,276 个复核名额，联合模型按申请行划分时覆盖了 62.1% 的历史未获批单，按主管整组留出时只覆盖 33.9%。** 测试人员所在团队、主管和资源是否已经有记录，会改变这个问题的难度。评估一套复核队列时，先问上线后会经常遇到哪一种情形。
 
@@ -37,7 +37,7 @@
 
 **一个手算例子。** 若只剩 2 个名额，截点同分的 5 条里有 3 条未获批，随机挑 2 条，平均能遇到 2 × 3 / 5 = 1.2 条。最少 0 条，最多 2 条。这与重新划分样本带来的波动分开计算。
 
-**一个可复核的负对照。** 打开[新主管，只参考主管](../web/governance.html#queue/manager-10-manager)。训练集中完全没有这些主管的记录，主管法在每折都只能给出相同分数，入队期望自然与随机复核相同。新资源实验中的[单用资源](../web/governance.html#queue/resource-10-resource)和[同岗同资源](../web/governance.html#queue/resource-10-peer_resource)也会退到随机水平。
+**一个可复核的负对照。** 打开[新主管，只参考主管](https://bryanxu3.github.io/AccessRisk/governance.html#queue/manager-10-manager)。训练集中完全没有这些主管的记录，主管法在每折都只能给出相同分数，入队期望自然与随机复核相同。新资源实验中的[单用资源](https://bryanxu3.github.io/AccessRisk/governance.html#queue/resource-10-resource)和[同岗同资源](https://bryanxu3.github.io/AccessRisk/governance.html#queue/resource-10-peer_resource)也会退到随机水平。
 
 ## 如果只能改一次排班
 
@@ -45,9 +45,9 @@
 
 | 比例 | 复核量 | 入队的未获批单 | 未获批覆盖率 | 队列内未获批占比 |
 |---|---:|---:|---:|---:|
-| [5%](../web/governance.html#queue/row-5-joint) | 1,638 | 831 | 43.8% | 50.7% |
-| [10%](../web/governance.html#queue/row-10-joint) | 3,276 | 1,178 | 62.1% | 36.0% |
-| [20%](../web/governance.html#queue/row-20-joint) | 6,553 | 1,438 | 75.8% | 21.9% |
+| [5%](https://bryanxu3.github.io/AccessRisk/governance.html#queue/row-5-joint) | 1,638 | 831 | 43.8% | 50.7% |
+| [10%](https://bryanxu3.github.io/AccessRisk/governance.html#queue/row-10-joint) | 3,276 | 1,178 | 62.1% | 36.0% |
+| [20%](https://bryanxu3.github.io/AccessRisk/governance.html#queue/row-20-joint) | 6,553 | 1,438 | 75.8% | 21.9% |
 
 从 10% 增加到 20%，多看 3,277 条，多找到 260 条历史未获批申请。新增部分每百条约有 7.9 条未获批。是否划算还要知道复核成本、漏审后果和申请时效，历史文件没有这些信息。文件里没有可靠的申请时间和员工唯一编号，分组留出也不能替代时间外验证或员工隔离验证。
 
@@ -62,7 +62,7 @@
 
 按[固定方案](APPROVAL_PROTOCOL.md)核对 ARFF 文件。原始文件应位于 `data/openml-4135/Amazon_employee_access.arff`。来源说明仅供查验。新环境需自行取得可合法使用的相同版本。脚本只从本地读取，不会发出请求。项目不分发人员或申请明细。
 
-从 [OpenML 4135 v1 元数据](https://www.openml.org/api/v1/json/data/4135)核对 `file_id` 为 `1681098`，按提供方条款取得该版 [ARFF](https://openml.org/data/v1/download/1681098/Amazon_employee_access.arff)，保存到上述路径。检查 `shasum -a 256 data/openml-4135/Amazon_employee_access.arff`，结果应为 `4f33c09f3612b5de1294ca664eec7fd1bb56a94b05d0352219794a37e4acc8cc`。文件不一致时先核对版本。只看页面可直接打开[历史申请队列](../web/governance.html#queue/row-10-joint)。
+从 [OpenML 4135 v1 元数据](https://www.openml.org/api/v1/json/data/4135)核对 `file_id` 为 `1681098`，按提供方条款取得该版 [ARFF](https://openml.org/data/v1/download/1681098/Amazon_employee_access.arff)，保存到上述路径。检查 `shasum -a 256 data/openml-4135/Amazon_employee_access.arff`，结果应为 `4f33c09f3612b5de1294ca664eec7fd1bb56a94b05d0352219794a37e4acc8cc`。文件不一致时先核对版本。只看页面可直接打开[历史申请队列](https://bryanxu3.github.io/AccessRisk/governance.html#queue/row-10-joint)。
 
 ```sh
 uv sync --locked --group browser

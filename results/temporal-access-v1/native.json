@@ -1,0 +1,1056 @@
+{
+  "available": true,
+  "source_note": "本机 Keycloak 产生原生组成员及角色变更。SQLite 执行并记录实际查询，表数据为合成样例。",
+  "keycloak_version": "26.6.4",
+  "sqlite_version": "3.53.1",
+  "inputs": {
+    "edges": [
+      {
+        "id": "7b456c83-58a4-47ef-9426-a63c07c2cd1b",
+        "tenant": "temporal-lab",
+        "event_ms": 1795264987193,
+        "source": "assigned",
+        "src": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+        "dst": "role:1595689c-d706-4f93-9e44-922274d996e0",
+        "operation": "add",
+        "seen_ms": 1795264987228
+      },
+      {
+        "id": "1eecf087-6024-4751-b7e3-b91bcaca358c",
+        "tenant": "temporal-lab",
+        "event_ms": 1795264987198,
+        "source": "membership",
+        "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+        "operation": "add",
+        "seen_ms": 1795264987228
+      },
+      {
+        "id": "08a77413-df7d-4878-9510-1fed4dcff4dd",
+        "tenant": "temporal-lab",
+        "event_ms": 1795264987247,
+        "source": "membership",
+        "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+        "operation": "remove",
+        "seen_ms": 1795264987293
+      },
+      {
+        "id": "2961e9f0-7800-40d7-b407-82a194d52ff9",
+        "tenant": "temporal-lab",
+        "event_ms": 1795264987271,
+        "source": "membership",
+        "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+        "operation": "add",
+        "seen_ms": 1795264987293
+      },
+      {
+        "id": "catalog-finance_totals",
+        "tenant": "temporal-lab",
+        "source": "permits",
+        "src": "role:1595689c-d706-4f93-9e44-922274d996e0",
+        "dst": "asset:finance_totals",
+        "operation": "add",
+        "event_ms": 1795264987186,
+        "seen_ms": 1795264987186
+      },
+      {
+        "id": "catalog-finance_summary",
+        "tenant": "temporal-lab",
+        "source": "permits",
+        "src": "role:1595689c-d706-4f93-9e44-922274d996e0",
+        "dst": "asset:finance_summary",
+        "operation": "add",
+        "event_ms": 1795264987186,
+        "seen_ms": 1795264987186
+      }
+    ],
+    "accesses": [
+      {
+        "id": "sqlite-baseline-1",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987200,
+        "seen_ms": 1795264987200,
+        "outcome": "read",
+        "sensitive": true
+      },
+      {
+        "id": "sqlite-baseline-2",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987204,
+        "seen_ms": 1795264987204,
+        "outcome": "read",
+        "sensitive": true
+      },
+      {
+        "id": "sqlite-baseline-3",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987210,
+        "seen_ms": 1795264987210,
+        "outcome": "read",
+        "sensitive": true
+      },
+      {
+        "id": "sqlite-baseline-4",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987216,
+        "seen_ms": 1795264987216,
+        "outcome": "read",
+        "sensitive": true
+      },
+      {
+        "id": "sqlite-late-revoke",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987257,
+        "seen_ms": 1795264987257,
+        "outcome": "read",
+        "sensitive": true
+      },
+      {
+        "id": "sqlite-novel-read",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_summary",
+        "event_ms": 1795264987281,
+        "seen_ms": 1795264987281,
+        "outcome": "read",
+        "sensitive": true
+      },
+      {
+        "id": "sqlite-blocked-read",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_summary",
+        "event_ms": 1795264987287,
+        "seen_ms": 1795264987287,
+        "outcome": "denied",
+        "sensitive": true
+      }
+    ],
+    "coverage": [
+      {
+        "id": "membership-initial",
+        "tenant": "temporal-lab",
+        "source": "membership",
+        "through_ms": 1795264987222,
+        "seen_ms": 1795264987228
+      },
+      {
+        "id": "assigned-initial",
+        "tenant": "temporal-lab",
+        "source": "assigned",
+        "through_ms": 1795264987222,
+        "seen_ms": 1795264987228
+      },
+      {
+        "id": "permits-initial",
+        "tenant": "temporal-lab",
+        "source": "permits",
+        "through_ms": 1795264987222,
+        "seen_ms": 1795264987228
+      },
+      {
+        "id": "membership-recovered",
+        "tenant": "temporal-lab",
+        "source": "membership",
+        "through_ms": 1795264987287,
+        "seen_ms": 1795264987293
+      },
+      {
+        "id": "assigned-recovered",
+        "tenant": "temporal-lab",
+        "source": "assigned",
+        "through_ms": 1795264987287,
+        "seen_ms": 1795264987293
+      },
+      {
+        "id": "permits-recovered",
+        "tenant": "temporal-lab",
+        "source": "permits",
+        "through_ms": 1795264987287,
+        "seen_ms": 1795264987293
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "sqlite-late-revoke",
+      "title": "撤权晚到，熟悉访问也要查",
+      "description": "授权组成员资格已移除，数据库仍返回数据。后续恢复成员资格发生在这次访问之后。",
+      "access": {
+        "id": "sqlite-late-revoke",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987257,
+        "seen_ms": 1795264987257,
+        "outcome": "read",
+        "sensitive": true
+      },
+      "access_source_ref": "sqlite-late-revoke",
+      "first": {
+        "id": "sqlite-late-revoke",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987257,
+        "outcome": "read",
+        "sensitive": true,
+        "known_ms": 1795264987257,
+        "authorization": "unknown",
+        "behavior": "familiar",
+        "classification": "coverage_gap",
+        "priority": 60,
+        "path": [
+          {
+            "id": "1eecf087-6024-4751-b7e3-b91bcaca358c",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987198,
+            "source": "membership",
+            "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+            "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "7b456c83-58a4-47ef-9426-a63c07c2cd1b",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987193,
+            "source": "assigned",
+            "src": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "dst": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "catalog-finance_totals",
+            "tenant": "temporal-lab",
+            "source": "permits",
+            "src": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "dst": "asset:finance_totals",
+            "operation": "add",
+            "event_ms": 1795264987186,
+            "seen_ms": 1795264987186
+          }
+        ],
+        "withdrawn_edges": [],
+        "coverage_refs": {
+          "assigned": [
+            {
+              "id": "assigned-initial",
+              "tenant": "temporal-lab",
+              "source": "assigned",
+              "through_ms": 1795264987222,
+              "seen_ms": 1795264987228
+            }
+          ],
+          "membership": [
+            {
+              "id": "membership-initial",
+              "tenant": "temporal-lab",
+              "source": "membership",
+              "through_ms": 1795264987222,
+              "seen_ms": 1795264987228
+            }
+          ],
+          "permits": [
+            {
+              "id": "permits-initial",
+              "tenant": "temporal-lab",
+              "source": "permits",
+              "through_ms": 1795264987222,
+              "seen_ms": 1795264987228
+            }
+          ]
+        },
+        "missing_sources": [
+          "assigned",
+          "membership",
+          "permits"
+        ],
+        "conflict_refs": [],
+        "baseline_refs": [
+          "sqlite-baseline-4",
+          "sqlite-baseline-3",
+          "sqlite-baseline-2",
+          "sqlite-baseline-1"
+        ],
+        "baseline": {
+          "subject_reads": 4,
+          "pair_reads": 4,
+          "window_days": 7
+        }
+      },
+      "revised": {
+        "id": "sqlite-late-revoke",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987257,
+        "outcome": "read",
+        "sensitive": true,
+        "known_ms": 1795264987293,
+        "authorization": "no_path",
+        "behavior": "familiar",
+        "classification": "unexplained_access",
+        "priority": 100,
+        "path": [],
+        "withdrawn_edges": [
+          {
+            "id": "08a77413-df7d-4878-9510-1fed4dcff4dd",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987247,
+            "source": "membership",
+            "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+            "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "operation": "remove",
+            "seen_ms": 1795264987293
+          }
+        ],
+        "coverage_refs": {
+          "assigned": [
+            {
+              "id": "assigned-recovered",
+              "tenant": "temporal-lab",
+              "source": "assigned",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "membership": [
+            {
+              "id": "membership-recovered",
+              "tenant": "temporal-lab",
+              "source": "membership",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "permits": [
+            {
+              "id": "permits-recovered",
+              "tenant": "temporal-lab",
+              "source": "permits",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ]
+        },
+        "missing_sources": [],
+        "conflict_refs": [],
+        "baseline_refs": [
+          "sqlite-baseline-4",
+          "sqlite-baseline-3",
+          "sqlite-baseline-2",
+          "sqlite-baseline-1"
+        ],
+        "baseline": {
+          "subject_reads": 4,
+          "pair_reads": 4,
+          "window_days": 7
+        }
+      },
+      "edge_changes": [
+        {
+          "id": "08a77413-df7d-4878-9510-1fed4dcff4dd",
+          "tenant": "temporal-lab",
+          "event_ms": 1795264987247,
+          "source": "membership",
+          "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+          "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+          "operation": "remove",
+          "seen_ms": 1795264987293
+        },
+        {
+          "id": "2961e9f0-7800-40d7-b407-82a194d52ff9",
+          "tenant": "temporal-lab",
+          "event_ms": 1795264987271,
+          "source": "membership",
+          "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+          "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+          "operation": "add",
+          "seen_ms": 1795264987293
+        }
+      ],
+      "latest_state_authorization": "allowed",
+      "latest_state_probe": {
+        "id": "restored-state-probe",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987287,
+        "seen_ms": 1795264987293,
+        "outcome": "read",
+        "sensitive": true
+      }
+    },
+    {
+      "id": "sqlite-baseline-4",
+      "title": "经组继承的常规读取",
+      "description": "主体经组取得角色，角色映射到财务资产，历史窗口里有同一资产的读取。",
+      "access": {
+        "id": "sqlite-baseline-4",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987216,
+        "seen_ms": 1795264987216,
+        "outcome": "read",
+        "sensitive": true
+      },
+      "access_source_ref": "sqlite-baseline-4",
+      "first": {
+        "id": "sqlite-baseline-4",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987216,
+        "outcome": "read",
+        "sensitive": true,
+        "known_ms": 1795264987228,
+        "authorization": "allowed",
+        "behavior": "familiar",
+        "classification": "expected",
+        "priority": 0,
+        "path": [
+          {
+            "id": "1eecf087-6024-4751-b7e3-b91bcaca358c",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987198,
+            "source": "membership",
+            "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+            "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "7b456c83-58a4-47ef-9426-a63c07c2cd1b",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987193,
+            "source": "assigned",
+            "src": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "dst": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "catalog-finance_totals",
+            "tenant": "temporal-lab",
+            "source": "permits",
+            "src": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "dst": "asset:finance_totals",
+            "operation": "add",
+            "event_ms": 1795264987186,
+            "seen_ms": 1795264987186
+          }
+        ],
+        "withdrawn_edges": [],
+        "coverage_refs": {
+          "assigned": [
+            {
+              "id": "assigned-initial",
+              "tenant": "temporal-lab",
+              "source": "assigned",
+              "through_ms": 1795264987222,
+              "seen_ms": 1795264987228
+            }
+          ],
+          "membership": [
+            {
+              "id": "membership-initial",
+              "tenant": "temporal-lab",
+              "source": "membership",
+              "through_ms": 1795264987222,
+              "seen_ms": 1795264987228
+            }
+          ],
+          "permits": [
+            {
+              "id": "permits-initial",
+              "tenant": "temporal-lab",
+              "source": "permits",
+              "through_ms": 1795264987222,
+              "seen_ms": 1795264987228
+            }
+          ]
+        },
+        "missing_sources": [],
+        "conflict_refs": [],
+        "baseline_refs": [
+          "sqlite-baseline-3",
+          "sqlite-baseline-2",
+          "sqlite-baseline-1"
+        ],
+        "baseline": {
+          "subject_reads": 3,
+          "pair_reads": 3,
+          "window_days": 7
+        }
+      },
+      "revised": {
+        "id": "sqlite-baseline-4",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_totals",
+        "event_ms": 1795264987216,
+        "outcome": "read",
+        "sensitive": true,
+        "known_ms": 1795264987293,
+        "authorization": "allowed",
+        "behavior": "familiar",
+        "classification": "expected",
+        "priority": 0,
+        "path": [
+          {
+            "id": "1eecf087-6024-4751-b7e3-b91bcaca358c",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987198,
+            "source": "membership",
+            "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+            "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "7b456c83-58a4-47ef-9426-a63c07c2cd1b",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987193,
+            "source": "assigned",
+            "src": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "dst": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "catalog-finance_totals",
+            "tenant": "temporal-lab",
+            "source": "permits",
+            "src": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "dst": "asset:finance_totals",
+            "operation": "add",
+            "event_ms": 1795264987186,
+            "seen_ms": 1795264987186
+          }
+        ],
+        "withdrawn_edges": [],
+        "coverage_refs": {
+          "assigned": [
+            {
+              "id": "assigned-recovered",
+              "tenant": "temporal-lab",
+              "source": "assigned",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "membership": [
+            {
+              "id": "membership-recovered",
+              "tenant": "temporal-lab",
+              "source": "membership",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "permits": [
+            {
+              "id": "permits-recovered",
+              "tenant": "temporal-lab",
+              "source": "permits",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ]
+        },
+        "missing_sources": [],
+        "conflict_refs": [],
+        "baseline_refs": [
+          "sqlite-baseline-3",
+          "sqlite-baseline-2",
+          "sqlite-baseline-1"
+        ],
+        "baseline": {
+          "subject_reads": 3,
+          "pair_reads": 3,
+          "window_days": 7
+        }
+      },
+      "edge_changes": [
+        {
+          "id": "08a77413-df7d-4878-9510-1fed4dcff4dd",
+          "tenant": "temporal-lab",
+          "event_ms": 1795264987247,
+          "source": "membership",
+          "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+          "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+          "operation": "remove",
+          "seen_ms": 1795264987293
+        },
+        {
+          "id": "2961e9f0-7800-40d7-b407-82a194d52ff9",
+          "tenant": "temporal-lab",
+          "event_ms": 1795264987271,
+          "source": "membership",
+          "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+          "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+          "operation": "add",
+          "seen_ms": 1795264987293
+        }
+      ]
+    },
+    {
+      "id": "sqlite-novel-read",
+      "title": "合法但首次读取的新资产",
+      "description": "重新入组后取得第二个财务资产的有效授权，行为基线仍记录为首次接触。",
+      "access": {
+        "id": "sqlite-novel-read",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_summary",
+        "event_ms": 1795264987281,
+        "seen_ms": 1795264987281,
+        "outcome": "read",
+        "sensitive": true
+      },
+      "access_source_ref": "sqlite-novel-read",
+      "first": {
+        "id": "sqlite-novel-read",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_summary",
+        "event_ms": 1795264987281,
+        "outcome": "read",
+        "sensitive": true,
+        "known_ms": 1795264987293,
+        "authorization": "allowed",
+        "behavior": "novel",
+        "classification": "novel_authorized",
+        "priority": 40,
+        "path": [
+          {
+            "id": "2961e9f0-7800-40d7-b407-82a194d52ff9",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987271,
+            "source": "membership",
+            "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+            "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "operation": "add",
+            "seen_ms": 1795264987293
+          },
+          {
+            "id": "7b456c83-58a4-47ef-9426-a63c07c2cd1b",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987193,
+            "source": "assigned",
+            "src": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "dst": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "catalog-finance_summary",
+            "tenant": "temporal-lab",
+            "source": "permits",
+            "src": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "dst": "asset:finance_summary",
+            "operation": "add",
+            "event_ms": 1795264987186,
+            "seen_ms": 1795264987186
+          }
+        ],
+        "withdrawn_edges": [],
+        "coverage_refs": {
+          "assigned": [
+            {
+              "id": "assigned-recovered",
+              "tenant": "temporal-lab",
+              "source": "assigned",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "membership": [
+            {
+              "id": "membership-recovered",
+              "tenant": "temporal-lab",
+              "source": "membership",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "permits": [
+            {
+              "id": "permits-recovered",
+              "tenant": "temporal-lab",
+              "source": "permits",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ]
+        },
+        "missing_sources": [],
+        "conflict_refs": [],
+        "baseline_refs": [
+          "sqlite-late-revoke",
+          "sqlite-baseline-4",
+          "sqlite-baseline-3",
+          "sqlite-baseline-2",
+          "sqlite-baseline-1"
+        ],
+        "baseline": {
+          "subject_reads": 5,
+          "pair_reads": 0,
+          "window_days": 7
+        }
+      },
+      "revised": {
+        "id": "sqlite-novel-read",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_summary",
+        "event_ms": 1795264987281,
+        "outcome": "read",
+        "sensitive": true,
+        "known_ms": 1795264987293,
+        "authorization": "allowed",
+        "behavior": "novel",
+        "classification": "novel_authorized",
+        "priority": 40,
+        "path": [
+          {
+            "id": "2961e9f0-7800-40d7-b407-82a194d52ff9",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987271,
+            "source": "membership",
+            "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+            "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "operation": "add",
+            "seen_ms": 1795264987293
+          },
+          {
+            "id": "7b456c83-58a4-47ef-9426-a63c07c2cd1b",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987193,
+            "source": "assigned",
+            "src": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "dst": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "catalog-finance_summary",
+            "tenant": "temporal-lab",
+            "source": "permits",
+            "src": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "dst": "asset:finance_summary",
+            "operation": "add",
+            "event_ms": 1795264987186,
+            "seen_ms": 1795264987186
+          }
+        ],
+        "withdrawn_edges": [],
+        "coverage_refs": {
+          "assigned": [
+            {
+              "id": "assigned-recovered",
+              "tenant": "temporal-lab",
+              "source": "assigned",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "membership": [
+            {
+              "id": "membership-recovered",
+              "tenant": "temporal-lab",
+              "source": "membership",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "permits": [
+            {
+              "id": "permits-recovered",
+              "tenant": "temporal-lab",
+              "source": "permits",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ]
+        },
+        "missing_sources": [],
+        "conflict_refs": [],
+        "baseline_refs": [
+          "sqlite-late-revoke",
+          "sqlite-baseline-4",
+          "sqlite-baseline-3",
+          "sqlite-baseline-2",
+          "sqlite-baseline-1"
+        ],
+        "baseline": {
+          "subject_reads": 5,
+          "pair_reads": 0,
+          "window_days": 7
+        }
+      },
+      "edge_changes": [
+        {
+          "id": "08a77413-df7d-4878-9510-1fed4dcff4dd",
+          "tenant": "temporal-lab",
+          "event_ms": 1795264987247,
+          "source": "membership",
+          "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+          "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+          "operation": "remove",
+          "seen_ms": 1795264987293
+        },
+        {
+          "id": "2961e9f0-7800-40d7-b407-82a194d52ff9",
+          "tenant": "temporal-lab",
+          "event_ms": 1795264987271,
+          "source": "membership",
+          "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+          "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+          "operation": "add",
+          "seen_ms": 1795264987293
+        }
+      ]
+    },
+    {
+      "id": "sqlite-blocked-read",
+      "title": "数据库拒绝的访问",
+      "description": "这个读取在 SQLite 授权回调中被拒绝，源日志保留拒绝结果。",
+      "access": {
+        "id": "sqlite-blocked-read",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_summary",
+        "event_ms": 1795264987287,
+        "seen_ms": 1795264987287,
+        "outcome": "denied",
+        "sensitive": true
+      },
+      "access_source_ref": "sqlite-blocked-read",
+      "first": {
+        "id": "sqlite-blocked-read",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_summary",
+        "event_ms": 1795264987287,
+        "outcome": "denied",
+        "sensitive": true,
+        "known_ms": 1795264987293,
+        "authorization": "allowed",
+        "behavior": "familiar",
+        "classification": "blocked",
+        "priority": 0,
+        "path": [
+          {
+            "id": "2961e9f0-7800-40d7-b407-82a194d52ff9",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987271,
+            "source": "membership",
+            "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+            "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "operation": "add",
+            "seen_ms": 1795264987293
+          },
+          {
+            "id": "7b456c83-58a4-47ef-9426-a63c07c2cd1b",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987193,
+            "source": "assigned",
+            "src": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "dst": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "catalog-finance_summary",
+            "tenant": "temporal-lab",
+            "source": "permits",
+            "src": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "dst": "asset:finance_summary",
+            "operation": "add",
+            "event_ms": 1795264987186,
+            "seen_ms": 1795264987186
+          }
+        ],
+        "withdrawn_edges": [],
+        "coverage_refs": {
+          "assigned": [
+            {
+              "id": "assigned-recovered",
+              "tenant": "temporal-lab",
+              "source": "assigned",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "membership": [
+            {
+              "id": "membership-recovered",
+              "tenant": "temporal-lab",
+              "source": "membership",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "permits": [
+            {
+              "id": "permits-recovered",
+              "tenant": "temporal-lab",
+              "source": "permits",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ]
+        },
+        "missing_sources": [],
+        "conflict_refs": [],
+        "baseline_refs": [
+          "sqlite-novel-read",
+          "sqlite-late-revoke",
+          "sqlite-baseline-4",
+          "sqlite-baseline-3",
+          "sqlite-baseline-2",
+          "sqlite-baseline-1"
+        ],
+        "baseline": {
+          "subject_reads": 6,
+          "pair_reads": 1,
+          "window_days": 7
+        }
+      },
+      "revised": {
+        "id": "sqlite-blocked-read",
+        "tenant": "temporal-lab",
+        "subject": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+        "asset": "asset:finance_summary",
+        "event_ms": 1795264987287,
+        "outcome": "denied",
+        "sensitive": true,
+        "known_ms": 1795264987293,
+        "authorization": "allowed",
+        "behavior": "familiar",
+        "classification": "blocked",
+        "priority": 0,
+        "path": [
+          {
+            "id": "2961e9f0-7800-40d7-b407-82a194d52ff9",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987271,
+            "source": "membership",
+            "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+            "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "operation": "add",
+            "seen_ms": 1795264987293
+          },
+          {
+            "id": "7b456c83-58a4-47ef-9426-a63c07c2cd1b",
+            "tenant": "temporal-lab",
+            "event_ms": 1795264987193,
+            "source": "assigned",
+            "src": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+            "dst": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "operation": "add",
+            "seen_ms": 1795264987228
+          },
+          {
+            "id": "catalog-finance_summary",
+            "tenant": "temporal-lab",
+            "source": "permits",
+            "src": "role:1595689c-d706-4f93-9e44-922274d996e0",
+            "dst": "asset:finance_summary",
+            "operation": "add",
+            "event_ms": 1795264987186,
+            "seen_ms": 1795264987186
+          }
+        ],
+        "withdrawn_edges": [],
+        "coverage_refs": {
+          "assigned": [
+            {
+              "id": "assigned-recovered",
+              "tenant": "temporal-lab",
+              "source": "assigned",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "membership": [
+            {
+              "id": "membership-recovered",
+              "tenant": "temporal-lab",
+              "source": "membership",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ],
+          "permits": [
+            {
+              "id": "permits-recovered",
+              "tenant": "temporal-lab",
+              "source": "permits",
+              "through_ms": 1795264987287,
+              "seen_ms": 1795264987293
+            }
+          ]
+        },
+        "missing_sources": [],
+        "conflict_refs": [],
+        "baseline_refs": [
+          "sqlite-novel-read",
+          "sqlite-late-revoke",
+          "sqlite-baseline-4",
+          "sqlite-baseline-3",
+          "sqlite-baseline-2",
+          "sqlite-baseline-1"
+        ],
+        "baseline": {
+          "subject_reads": 6,
+          "pair_reads": 1,
+          "window_days": 7
+        }
+      },
+      "edge_changes": [
+        {
+          "id": "08a77413-df7d-4878-9510-1fed4dcff4dd",
+          "tenant": "temporal-lab",
+          "event_ms": 1795264987247,
+          "source": "membership",
+          "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+          "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+          "operation": "remove",
+          "seen_ms": 1795264987293
+        },
+        {
+          "id": "2961e9f0-7800-40d7-b407-82a194d52ff9",
+          "tenant": "temporal-lab",
+          "event_ms": 1795264987271,
+          "source": "membership",
+          "src": "user:f4348779-3962-4393-b780-2c5c7644c8d1",
+          "dst": "group:7bc06341-5f92-4a4f-ae19-785d02b0994c",
+          "operation": "add",
+          "seen_ms": 1795264987293
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "native_iam_edges": 4,
+    "database_queries": 7,
+    "displayed_cases": 4
+  }
+}

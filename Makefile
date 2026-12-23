@@ -1,0 +1,36 @@
+# Core checks require only the Python environment and the bundled fixtures.
+LAB_PYTHON ?= .venv/bin/python
+.PHONY: verify verify-studies verify-public verify-browser verify-labs
+
+verify: verify-studies
+	"$(LAB_PYTHON)" -m pytest -q -rs
+	"$(LAB_PYTHON)" -m ruff check src scripts tests
+
+verify-studies:
+	@set -e; for study in inspect_enterprise_catalog study_governance study_catalog_changes \
+		study_least_privilege study_governance_batch rehearse_access build_intake_view \
+		study_field_trials study_row_trials study_case_pairing study_catalog_influence \
+		study_shared_review study_purpose_review; do \
+		echo "Checking $$study"; "$(LAB_PYTHON)" -B "scripts/$$study.py" --check; \
+	done
+	"$(LAB_PYTHON)" -B scripts/verify_peer_scopes.py
+	"$(LAB_PYTHON)" -B scripts/verify_influence_oracle.py
+	"$(LAB_PYTHON)" -B scripts/verify_shared_oracle.py
+	"$(LAB_PYTHON)" -B scripts/verify_purpose_oracle.py
+	"$(LAB_PYTHON)" -B scripts/verify_review_terms.py
+
+verify-public:
+	"$(LAB_PYTHON)" -B scripts/study_approval_queue.py --check
+	"$(LAB_PYTHON)" -B scripts/verify_approval_oracle.py
+	"$(LAB_PYTHON)" -B scripts/study_public_entitlements.py --check
+	"$(LAB_PYTHON)" -B scripts/verify_entitlements_oracle.py --page
+	"$(LAB_PYTHON)" -B scripts/study_iam_replay.py --check
+
+verify-browser:
+	@set -e; for check in static_site governance_web grant_acceptance_web bounds_web review_view drift_lab \
+		enterprise_map directory_web influence_web governance_batch_web public_groups_web changes_web intake_web \
+		field_trials_web case_pairing_web approval_queue_web shared_web purpose_web; do \
+		echo "Checking $$check"; "$(LAB_PYTHON)" -B "scripts/verify_$$check.py"; \
+	done
+
+verify-labs: verify-studies verify-public verify-browser

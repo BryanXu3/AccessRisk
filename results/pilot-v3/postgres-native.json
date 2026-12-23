@@ -1,0 +1,227 @@
+{
+  "postgres_version": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "pgaudit_version": "17.2",
+  "cases": [
+    {
+      "id": "baseline-1",
+      "subject": "user:b537d81c-5392-4766-a602-d64cf1b179ac",
+      "asset": "asset:finance_totals",
+      "request_id": "1ef4be1d1e4844568a3cd179a3151064",
+      "db_role": "accessrisk_reader",
+      "occurred_ms": 1795338490587,
+      "seen_ms": 1795338491978,
+      "db_outcome": "read",
+      "db_permission": "allowed",
+      "audit_ref": "postgres:v3_fixture:6b02b0fa.89:4",
+      "receipt_ref": "app-receipt:1ef4be1d1e4844568a3cd179a3151064",
+      "privilege_ref": "postgres-table-privilege:1ef4be1d1e4844568a3cd179a3151064",
+      "details": {
+        "audit_kind": "relation_select",
+        "relation": "public.customer_records",
+        "receipt_sqlstate": "00000",
+        "receipt_finished_ms": 1795338490589,
+        "privilege_observed_ms": 1795338490548
+      }
+    },
+    {
+      "id": "baseline-2",
+      "subject": "user:b537d81c-5392-4766-a602-d64cf1b179ac",
+      "asset": "asset:finance_totals",
+      "request_id": "c179d049db624b459b8d48eec1d92ad4",
+      "db_role": "accessrisk_reader",
+      "occurred_ms": 1795338492108,
+      "seen_ms": 1795338497749,
+      "db_outcome": "read",
+      "db_permission": "allowed",
+      "audit_ref": "postgres:v3_fixture:6b02b0fc.d1:4",
+      "receipt_ref": "app-receipt:c179d049db624b459b8d48eec1d92ad4",
+      "privilege_ref": "postgres-table-privilege:c179d049db624b459b8d48eec1d92ad4",
+      "details": {
+        "audit_kind": "relation_select",
+        "relation": "public.customer_records",
+        "receipt_sqlstate": "00000",
+        "receipt_finished_ms": 1795338492109,
+        "privilege_observed_ms": 1795338492070
+      }
+    },
+    {
+      "id": "baseline-3",
+      "subject": "user:b537d81c-5392-4766-a602-d64cf1b179ac",
+      "asset": "asset:finance_totals",
+      "request_id": "698a457931684defa41a9b6e5b6566b7",
+      "db_role": "accessrisk_reader",
+      "occurred_ms": 1795338492235,
+      "seen_ms": 1795338497749,
+      "db_outcome": "read",
+      "db_permission": "allowed",
+      "audit_ref": "postgres:v3_fixture:6b02b0fc.e6:4",
+      "receipt_ref": "app-receipt:698a457931684defa41a9b6e5b6566b7",
+      "privilege_ref": "postgres-table-privilege:698a457931684defa41a9b6e5b6566b7",
+      "details": {
+        "audit_kind": "relation_select",
+        "relation": "public.customer_records",
+        "receipt_sqlstate": "00000",
+        "receipt_finished_ms": 1795338492236,
+        "privilege_observed_ms": 1795338492195
+      }
+    },
+    {
+      "id": "baseline-4",
+      "subject": "user:b537d81c-5392-4766-a602-d64cf1b179ac",
+      "asset": "asset:finance_totals",
+      "request_id": "b703759b9bfe4a3eb730b54c8ee20faf",
+      "db_role": "accessrisk_reader",
+      "occurred_ms": 1795338492354,
+      "seen_ms": 1795338497749,
+      "db_outcome": "read",
+      "db_permission": "allowed",
+      "audit_ref": "postgres:v3_fixture:6b02b0fc.fb:4",
+      "receipt_ref": "app-receipt:b703759b9bfe4a3eb730b54c8ee20faf",
+      "privilege_ref": "postgres-table-privilege:b703759b9bfe4a3eb730b54c8ee20faf",
+      "details": {
+        "audit_kind": "relation_select",
+        "relation": "public.customer_records",
+        "receipt_sqlstate": "00000",
+        "receipt_finished_ms": 1795338492355,
+        "privilege_observed_ms": 1795338492314
+      }
+    },
+    {
+      "id": "finance-drift",
+      "subject": "user:b537d81c-5392-4766-a602-d64cf1b179ac",
+      "asset": "asset:finance_totals",
+      "request_id": "135c3fd75a6d42fa9da7a675348e8aed",
+      "db_role": "accessrisk_reader",
+      "occurred_ms": 1795338495031,
+      "seen_ms": 1795338497749,
+      "db_outcome": "read",
+      "db_permission": "allowed",
+      "audit_ref": "postgres:v3_fixture:6b02b0ff.11e:4",
+      "receipt_ref": "app-receipt:135c3fd75a6d42fa9da7a675348e8aed",
+      "privilege_ref": "postgres-table-privilege:135c3fd75a6d42fa9da7a675348e8aed",
+      "details": {
+        "audit_kind": "relation_select",
+        "relation": "public.customer_records",
+        "receipt_sqlstate": "00000",
+        "receipt_finished_ms": 1795338495033,
+        "privilege_observed_ms": 1795338494990
+      }
+    },
+    {
+      "id": "finance-denied",
+      "subject": "user:b537d81c-5392-4766-a602-d64cf1b179ac",
+      "asset": "asset:finance_totals",
+      "request_id": "4bb4b2b39ad549d2914ef03dd287e0d2",
+      "db_role": "accessrisk_reader",
+      "occurred_ms": 1795338495154,
+      "seen_ms": 1795338497749,
+      "db_outcome": "denied",
+      "db_permission": "denied",
+      "audit_ref": "postgres:v3_fixture:6b02b0ff.134:4",
+      "receipt_ref": "app-receipt:4bb4b2b39ad549d2914ef03dd287e0d2",
+      "privilege_ref": "postgres-table-privilege:4bb4b2b39ad549d2914ef03dd287e0d2",
+      "details": {
+        "audit_kind": "insufficient_privilege",
+        "relation": "public.customer_records",
+        "receipt_sqlstate": "42501",
+        "receipt_finished_ms": 1795338495155,
+        "privilege_observed_ms": 1795338495114
+      }
+    },
+    {
+      "id": "finance-unbound",
+      "subject": "user:b537d81c-5392-4766-a602-d64cf1b179ac",
+      "asset": "asset:finance_totals",
+      "request_id": "b29ef6ba09b745a5af3ffaf6563761fb",
+      "db_role": "accessrisk_reader",
+      "occurred_ms": 1795338495276,
+      "seen_ms": 1795338497749,
+      "db_outcome": "unknown",
+      "db_permission": "allowed",
+      "audit_ref": "postgres:v3_fixture:6b02b0ff.149:4",
+      "receipt_ref": null,
+      "privilege_ref": "postgres-table-privilege:b29ef6ba09b745a5af3ffaf6563761fb",
+      "details": {
+        "audit_kind": "relation_select",
+        "relation": "public.customer_records",
+        "receipt_sqlstate": null,
+        "receipt_finished_ms": null,
+        "privilege_observed_ms": 1795338495237
+      }
+    },
+    {
+      "id": "finance-aligned",
+      "subject": "user:b537d81c-5392-4766-a602-d64cf1b179ac",
+      "asset": "asset:finance_totals",
+      "request_id": "dd28c87dbbf54380a694aa13c7b16074",
+      "db_role": "accessrisk_reader",
+      "occurred_ms": 1795338496243,
+      "seen_ms": 1795338497749,
+      "db_outcome": "read",
+      "db_permission": "allowed",
+      "audit_ref": "postgres:v3_fixture:6b02b100.16c:4",
+      "receipt_ref": "app-receipt:dd28c87dbbf54380a694aa13c7b16074",
+      "privilege_ref": "postgres-table-privilege:dd28c87dbbf54380a694aa13c7b16074",
+      "details": {
+        "audit_kind": "relation_select",
+        "relation": "public.customer_records",
+        "receipt_sqlstate": "00000",
+        "receipt_finished_ms": 1795338496245,
+        "privilege_observed_ms": 1795338496203
+      }
+    }
+  ],
+  "native_log_formats": [
+    "csvlog",
+    "jsonlog"
+  ],
+  "timings_ms": {
+    "requests_measured": 8,
+    "request_median": 122.76,
+    "request_p95": 148.22,
+    "first_ingest": 3.004,
+    "both_format_recovery_cli_including_startup": 39.441
+  },
+  "recovery": {
+    "first_ingest": {
+      "added": 1,
+      "total": 1,
+      "checkpoints": {
+        "postgres-20261122-090809.csv": 4691,
+        "postgres-20261122-090811.csv": 0
+      }
+    },
+    "after_rotation_and_reopen": {
+      "added": 7,
+      "total": 8,
+      "checkpoints": {
+        "postgres-20261122-090809.csv": 4691,
+        "postgres-20261122-090811.csv": 10277,
+        "postgres-20261122-090817.csv": 0
+      }
+    },
+    "json_after_rotation_and_reopen": {
+      "added": 7,
+      "total": 8,
+      "checkpoints": {
+        "postgres-20261122-090809.json": 7372,
+        "postgres-20261122-090811.json": 16458,
+        "postgres-20261122-090817.json": 0
+      }
+    },
+    "json_matches_csv": true,
+    "json_unchanged_replay_added": 0,
+    "unchanged_replay_added": 0,
+    "renamed_duplicate_added": 0,
+    "native_log_missing_outcomes": {
+      "baseline-1": "unknown",
+      "baseline-2": "unknown",
+      "baseline-3": "unknown",
+      "baseline-4": "unknown",
+      "finance-drift": "unknown",
+      "finance-denied": "unknown",
+      "finance-unbound": "unknown",
+      "finance-aligned": "unknown"
+    }
+  }
+}

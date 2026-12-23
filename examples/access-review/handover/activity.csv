@@ -1,0 +1,10 @@
+subject,kind,system,action,region,days
+P101,coverage,oms,,,160
+P101,success,oms,order_lookup,east,3
+P104,coverage,finance,,,270
+P104,success,finance,pay_submit,east,2
+P104,success,finance,cash_reconcile,east,3
+P105,coverage,oms,,,180
+P105,success,oms,order_lookup,east,1
+P106,coverage,oms,,,110
+P106,success,oms,order_lookup,east,2

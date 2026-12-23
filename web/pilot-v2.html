@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>访问风险复核工作台</title>
+  <link rel="stylesheet" href="/assets/pilot-v2.css">
+  <script src="/assets/pilot-v2.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="identity" href="/">
+        <span class="mark" aria-hidden="true"></span>
+        <span><strong>Access Risk</strong><small>复核工作台</small></span>
+      </a>
+      <div id="account" class="account" hidden>
+        <label class="tenant-control">租户 <select id="tenant"></select></label>
+        <span id="user" class="user"></span>
+        <button id="logout" type="button">退出登录</button>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <section id="gate" class="gate" aria-labelledby="gate-title">
+      <h1 id="gate-title">访问风险复核工作台</h1>
+      <p id="gate-message" role="status">正在验证会话…</p>
+      <div class="actions">
+        <a id="sign-in" class="button primary" href="/auth/login" hidden>登录工作台 <span aria-hidden="true">↗</span></a>
+        <button id="session-retry" type="button" hidden>重试</button>
+      </div>
+    </section>
+    <section id="workspace" hidden>
+      <div class="page-heading">
+        <div>
+          <h1>访问风险复核</h1>
+          <p id="context"></p>
+        </div>
+        <button id="refresh" type="button">刷新数据</button>
+      </div>
+      <p id="workspace-message" class="notice" role="status" hidden></p>
+      <div id="overview" class="overview">
+        <section class="panel" aria-labelledby="coverage-heading">
+          <header class="panel-head">
+            <h2 id="coverage-heading">证据覆盖</h2>
+            <p id="checkpoint"></p>
+          </header>
+          <div id="coverage"></div>
+        </section>
+        <section class="panel" aria-labelledby="summary-heading">
+          <header class="panel-head">
+            <h2 id="summary-heading">复核概况</h2>
+            <p>当前租户</p>
+          </header>
+          <div id="summary"></div>
+        </section>
+      </div>
+      <div class="workarea">
+        <section class="panel" aria-labelledby="queue-heading">
+          <header class="panel-head">
+            <h2 id="queue-heading">案件队列</h2>
+            <p id="queue-range"></p>
+          </header>
+          <div class="filters">
+            <label>复核状态<select id="state-filter"></select></label>
+            <label>评估结论<select id="class-filter"></select></label>
+          </div>
+          <div id="queue" aria-live="polite"></div>
+          <div id="pager" class="pager" hidden>
+            <button id="previous" type="button">上一页</button>
+            <span id="page"></span>
+            <button id="next" type="button">下一页</button>
+          </div>
+        </section>
+        <section class="panel detail-panel" aria-labelledby="detail-heading">
+          <header class="panel-head"><h2 id="detail-heading">案件详情</h2></header>
+          <div id="detail"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

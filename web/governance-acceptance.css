@@ -1,0 +1,113 @@
+.gov-acceptance{--gap:20px;--pad:24px}
+.gov-acceptance h2,.gov-acceptance h3,.gov-acceptance p,.gov-acceptance dl,.gov-acceptance dd{margin:0}
+.gov-acceptance .g-page-top p{margin-top:5px}
+.gov-acceptance h2{font-size:18px;font-weight:640;line-height:1.55}
+.gov-acceptance h3{font-size:16px;font-weight:610;line-height:1.55}
+.gov-acceptance p{line-height:1.73;color:var(--g-soft)}
+.gov-acceptance code{font:12px/1.5 var(--g-mono);overflow-wrap:anywhere}
+.gov-acceptance .g-select{width:244px}
+.ga-panel,.ga-overview,.ga-method{padding:var(--pad)}
+.ga-overview,.ga-grid{display:grid;gap:var(--gap);margin-bottom:var(--gap)}
+.ga-overview{grid-template-columns:minmax(0,1fr) minmax(320px,38%);align-items:center;gap:32px}
+.ga-overview h2{font-size:21px;letter-spacing:-.02em;margin:10px 0 6px}
+.ga-overline,.ga-split,.ga-badge,.ga-routes li,.ga-method-links{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.ga-overline,.ga-split{font-size:13px;color:var(--g-soft)}
+.ga-split{justify-content:space-between}
+.ga-split h2,.ga-split h3{color:var(--g-ink)}
+.ga-badge{display:inline-flex;padding:3px 9px;border-radius:6px;background:var(--g-mint);color:#056558;font-size:12px;font-weight:630}
+.ga-badge.fail{background:#fff0e8;color:#a64420}
+.ga-metrics,.ga-details{display:grid;text-align:center;gap:6px;font-variant-numeric:tabular-nums}
+.ga-metrics{grid-template-columns:repeat(5,1fr);background:#f4f7fa;border:1px solid #e7edf2;border-radius:12px;padding:16px 7px}
+.ga-metrics dt,.ga-details dt{color:var(--g-soft);font-size:13px}
+.ga-metrics dd{font:600 24px/1.6 var(--g-mono)}
+.ga-metrics dd.extra{color:var(--g-red)}
+.ga-metrics dd.short{color:var(--g-rust)}
+.ga-grid{grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);align-items:start}
+.ga-matrix{border-collapse:separate;width:calc(100% + 12px);margin:12px -6px;border-spacing:5px}
+.ga-matrix th{font-weight:560;color:var(--g-soft);font-size:13px;line-height:1.5}
+.ga-matrix thead th{padding:3px 0 6px}
+.ga-matrix th:first-child{text-align:left}
+.ga-matrix tbody th{font-size:14px;color:var(--g-ink);width:24%}
+.ga-matrix th code{display:block;color:var(--g-soft);font-size:11px;margin-top:1px;font-weight:400}
+.ga-matrix td{padding:0;width:19%}
+.ga-matrix button{display:block;width:100%;min-height:51px;font-size:13px;font-weight:560;border-radius:7px;border:1px solid transparent;transition:box-shadow .12s}
+.ga-matrix button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px}
+.ga-matrix button:hover{border-color:currentColor}
+.ga-ok{background:#ddf4ec;color:#05685d}
+.ga-empty{background:#f2f5f9;color:#4e647a}
+.ga-deny{background:#e2e9f1;color:#43576a}
+.ga-bad{background:#ffebe8;color:#a1312c}
+.ga-short{background:#fff0d8;color:#914510}
+.gov-acceptance .ga-small{font-size:13px}
+.ga-side{display:grid;gap:var(--gap);min-width:0}
+.ga-side .ga-panel{padding:20px 22px}
+.ga-side .ga-details{grid-template-columns:repeat(3,minmax(0,1fr));text-align:left;margin:17px 0;border-block:1px solid #e7edf2;padding-block:13px}
+.ga-details dd{font-weight:600;font-size:13px;margin-top:4px}
+.ga-code{display:block;color:#314962;padding:10px 12px;background:#f4f7fa;border-radius:7px;margin:10px 0}
+.ga-side p{font-size:13px}
+.ga-routes{display:grid;gap:10px;padding:0;margin:15px 0}
+.ga-routes li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline}
+.ga-routes span{display:inline-block;width:41px;text-align:center;padding:3px 0;border-radius:6px;background:var(--g-mint);color:#05685d;font-size:12px}
+.ga-routes .off span{background:#eef2f7;color:var(--g-soft)}
+.ga-routes .off code{color:var(--g-soft)}
+.ga-side b{margin:0 4px}
+.ga-next{display:grid;gap:10px;justify-items:start}
+.ga-next .ga-split{width:100%;margin-bottom:2px}
+.ga-method summary{font-weight:600;color:#27435b;cursor:pointer}
+.ga-method p,.ga-method-links{margin-top:14px}
+.ga-method .ga-code{margin-top:16px}
+@media(max-width:1200px) {
+  .gov-acceptance{--gap:16px;--pad:20px}
+  .ga-grid{grid-template-columns:minmax(0,1fr) 300px}
+  .ga-side .ga-panel{padding:18px}
+  .ga-matrix{border-spacing:4px}
+}
+@media(max-width:900px) {
+  .ga-overview,.ga-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ga-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ga-next{grid-column:1/-1;display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+  .ga-next .ga-split{width:auto;margin-right:auto}
+  .ga-metrics{padding:10px}
+  .ga-matrix button{min-height:46px}
+}
+@media(max-width:680px) {
+  .gov-acceptance{--gap:13px;--pad:16px}
+  .gov-acceptance .g-select{width:100%}
+  .gov-acceptance .g-page-top{margin-bottom:var(--gap)}
+  .ga-overview h2{font-size:18px}
+  .ga-side{grid-template-columns:minmax(0,1fr)}
+  .ga-matrix{border-spacing:3px;margin:9px -4px;width:calc(100% + 8px)}
+  .ga-matrix tbody th{font-size:12px;width:26%;line-height:1.25}
+  .ga-matrix thead th,.ga-matrix button{font-size:12px}
+  .ga-matrix td{width:18.5%}
+  .ga-matrix button{min-height:40px;border-radius:5px}
+  .ga-matrix th code{display:none}
+  .ga-metrics{gap:1px;padding:8px 3px}
+  .ga-metrics dt,.gov-acceptance .ga-small{font-size:12px}
+  .ga-metrics dd{font-size:20px}
+  .ga-next .ga-split{width:100%}
+  .ga-side .ga-panel{padding:16px}
+  .ga-split h2{font-size:16px}
+}
+@media(max-width:365px) {
+  .ga-data{padding-inline:10px}
+  .ga-overline{font-size:12px;gap:7px}
+  .ga-matrix tbody th{font-size:11px}
+  .ga-matrix button{font-size:11px}
+  .ga-details dt,.ga-details dd{font-size:12px}
+}
+@media print {
+  .ga-overview,.ga-matrix,.ga-side{break-inside:avoid}
+  .ga-matrix button{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#ga-peek{display:none}
+.ga-combo{margin-top:16px;padding:15px 16px;color:var(--g-ink);border:1px solid #e0e8ef;background:#f6f9fc;border-radius:11px}
+.ga-combo h3{font-size:14px}
+.ga-combo p{font-size:13px;margin-top:7px}
+#ga-highlight{border:1px solid #c4dfdb;border-radius:8px;background:#fff;color:#006858;padding:6px 10px;font-size:13px;font-weight:580}
+#ga-highlight[aria-pressed=true]{background:var(--g-teal);color:white}
+.ga-matrix button.ga-marked{background:#962f26;color:white}
+.ga-matrix button.ga-marked[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff,0 0 0 2px #962f26}
+@media(max-width:900px){
+  #ga-peek{display:block;width:100%;margin:12px 0 0;position:sticky;top:0;border-radius:7px;border:1px solid #dae6ea;background:#f0f7f8;color:#195367;font-size:12px;font-weight:560;line-height:1.6;padding:9px 6px}
+}

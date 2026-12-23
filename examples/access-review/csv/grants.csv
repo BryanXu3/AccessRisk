@@ -1,0 +1,10 @@
+subject,grant,via,role,scope,start,end
+P003,G001,direct,orders,home,-150,120
+P003,G020,group,orders,east,-110,90
+P004,G001,group,order_admin,east,-150,120
+P005,G001,group,order_admin,east,-150,120
+P006,G010,direct,maker,home,-100,30
+P007,G002,group,orders,east,-180,30
+P008,G001,group,checker,north,-390,45
+P009,G001,group,order_admin,east,-150,30
+P009,G002,direct,orders,south,-7,60

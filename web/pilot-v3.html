@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>权限偏差分析 · Access Risk</title>
+  <link rel="stylesheet" href="/assets/pilot-v3.css">
+  <script src="/assets/pilot-v3.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/v3">Access Risk</a>
+      <nav aria-label="工作台">
+        <a href="/v3" aria-current="page">权限偏差</a>
+        <a href="/">V2 复核</a>
+      </nav>
+      <div id="account" class="account" hidden>
+        <label id="tenant-control">租户 <select id="tenant"></select></label>
+        <span id="user"></span>
+        <button id="logout" type="button">退出登录</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <section id="gate" class="gate" aria-labelledby="gate-heading">
+      <h1 id="gate-heading">权限偏差分析</h1>
+      <p id="gate-status" role="status">正在验证会话…</p>
+      <a id="login" class="button primary" href="/auth/login?next=v3" hidden>登录工作台</a>
+      <button id="retry" type="button" hidden>重试</button>
+    </section>
+    <section id="workspace" hidden aria-labelledby="workspace-heading">
+      <header class="page-head">
+        <div>
+          <h1 id="workspace-heading">权限偏差分析</h1>
+          <p>对照 IAM 授权、PostgreSQL 权限和实际访问结果。</p>
+        </div>
+        <button id="refresh" type="button">刷新数据</button>
+      </header>
+      <p id="status" class="notice" role="status" hidden></p>
+      <div id="content" hidden>
+        <div class="overview">
+          <section class="panel" aria-labelledby="coverage-heading">
+            <header class="panel-head"><h2 id="coverage-heading">数据源状态</h2></header>
+            <dl id="coverage" class="coverage"></dl>
+          </section>
+          <section class="panel" aria-labelledby="summary-heading">
+            <header class="panel-head"><h2 id="summary-heading">案件概况</h2></header>
+            <dl id="summary" class="metrics"></dl>
+          </section>
+          <section class="panel" aria-labelledby="comparison-heading">
+            <header class="panel-head"><h2 id="comparison-heading">归因方法对照</h2></header>
+            <div id="comparison" class="comparison"></div>
+          </section>
+        </div>
+        <section id="investigation-panel" class="panel investigation" aria-labelledby="investigation-heading" hidden>
+          <header class="panel-head"><h2 id="investigation-heading">AI 研判对照</h2></header>
+          <div id="investigation" class="comparison"></div>
+        </section>
+        <div class="workarea">
+          <section class="panel" aria-labelledby="cases-heading">
+            <header class="panel-head"><h2 id="cases-heading">访问案件</h2><span id="case-count" class="muted" aria-live="polite"></span></header>
+            <div class="filters">
+              <label>结论 <select id="classification"><option value="">全部分类</option></select></label>
+            </div>
+            <ul id="cases" class="cases"></ul>
+            <p id="empty" class="empty" hidden>当前筛选下没有案件。</p>
+          </section>
+          <section class="panel" aria-labelledby="detail-heading">
+            <header class="panel-head"><h2 id="detail-heading">证据时间线</h2></header>
+            <div id="detail" class="detail" aria-busy="false">
+              <p id="detail-status" class="empty" role="status">选择案件查看证据。</p>
+              <div id="detail-content" hidden></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

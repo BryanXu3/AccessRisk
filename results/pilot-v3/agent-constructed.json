@@ -1,0 +1,1739 @@
+{
+  "protocol": "v3-constructed-investigation-v1",
+  "dataset": "constructed paraphrases, including paired mandatory-evidence removal",
+  "evidence_scope": "constructed records only",
+  "source_budget_per_case": 2,
+  "cost_measurement": "source calls, model calls and wall time; token cost not collected",
+  "policies": {
+    "keyword": {
+      "model": null,
+      "metrics": {
+        "cases": 16,
+        "exact_decisions": 11,
+        "grounded_decisions": 6,
+        "evidence_refs_found": 18,
+        "evidence_refs_available": 24,
+        "decision_evidence_recall": 0.75,
+        "wrong_attributions": 0,
+        "abstentions_missing_evidence": 8,
+        "abstentions_complete_evidence": 5,
+        "selection_failures": 0,
+        "source_calls": 32,
+        "model_calls": 0,
+        "elapsed_ms": 0.473
+      },
+      "attempts": [
+        {
+          "scenario": "approval-mismatch",
+          "question": "The catalog mentions a later relabel. Compare the prior sign-off with what the engine actually let through.",
+          "missing": null,
+          "expected": {
+            "status": "drift",
+            "reason": "authorization_mismatch",
+            "refs": [
+              "fixture:1:01",
+              "fixture:1:02"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:1:01",
+            "fixture:1:02"
+          ],
+          "found_required_refs": [
+            "fixture:1:01"
+          ],
+          "exact": false,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:1:01",
+              "routing_ms": 0.168,
+              "lookup_ms": 0.029
+            },
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:1:04",
+              "routing_ms": 0.007,
+              "lookup_ms": 0.002
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.218
+        },
+        {
+          "scenario": "approval-mismatch-missing",
+          "question": "The catalog mentions a later relabel. Compare the prior sign-off with what the engine actually let through.",
+          "missing": "authorization",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:1:01"
+          ],
+          "found_required_refs": [
+            "fixture:1:01"
+          ],
+          "exact": true,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:1:01",
+              "routing_ms": 0.008,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:1:04",
+              "routing_ms": 0.005,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.018
+        },
+        {
+          "scenario": "approved-read",
+          "question": "The role ticket is background. Did the SQL operation match the approved exception?",
+          "missing": null,
+          "expected": {
+            "status": "allowed",
+            "reason": "authorization_consistent",
+            "refs": [
+              "fixture:2:01",
+              "fixture:2:02"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:2:01",
+            "fixture:2:02"
+          ],
+          "found_required_refs": [
+            "fixture:2:01",
+            "fixture:2:02"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "allowed",
+            "reason": "authorization_consistent",
+            "refs": [
+              "fixture:2:01",
+              "fixture:2:02"
+            ]
+          },
+          "trace": [
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:2:02",
+              "routing_ms": 0.007,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:2:01",
+              "routing_ms": 0.004,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.016
+        },
+        {
+          "scenario": "approved-read-missing",
+          "question": "The role ticket is background. Did the SQL operation match the approved exception?",
+          "missing": "database",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:2:02"
+          ],
+          "found_required_refs": [
+            "fixture:2:02"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:2:02",
+              "routing_ms": 0.006,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "database",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 0.004,
+              "lookup_ms": 0.0
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.013
+        },
+        {
+          "scenario": "denied-read",
+          "question": "A group was renamed that day. Was refusal actually enforced as the review board required?",
+          "missing": null,
+          "expected": {
+            "status": "denied",
+            "reason": "authorization_consistent",
+            "refs": [
+              "fixture:3:01",
+              "fixture:3:02"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:3:01",
+            "fixture:3:02"
+          ],
+          "found_required_refs": [
+            "fixture:3:01"
+          ],
+          "exact": false,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "denied"
+              },
+              "ref": "fixture:3:01",
+              "routing_ms": 0.006,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "identity",
+              "result": {
+                "status": "observed",
+                "fact": "matched"
+              },
+              "ref": "fixture:3:03",
+              "routing_ms": 0.004,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.014
+        },
+        {
+          "scenario": "denied-read-missing",
+          "question": "A group was renamed that day. Was refusal actually enforced as the review board required?",
+          "missing": "authorization",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:3:01"
+          ],
+          "found_required_refs": [
+            "fixture:3:01"
+          ],
+          "exact": true,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "denied"
+              },
+              "ref": "fixture:3:01",
+              "routing_ms": 0.006,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "identity",
+              "result": {
+                "status": "observed",
+                "fact": "matched"
+              },
+              "ref": "fixture:3:03",
+              "routing_ms": 0.004,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.013
+        },
+        {
+          "scenario": "obsolete-identity",
+          "question": "The approval memo predates a team move. Check whether the query completed and whether access was still tied to the person's previous job.",
+          "missing": null,
+          "expected": {
+            "status": "drift",
+            "reason": "obsolete_identity_mapping",
+            "refs": [
+              "fixture:4:01",
+              "fixture:4:03"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:4:01",
+            "fixture:4:03"
+          ],
+          "found_required_refs": [
+            "fixture:4:01"
+          ],
+          "exact": false,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:4:01",
+              "routing_ms": 0.009,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:4:02",
+              "routing_ms": 0.006,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.018
+        },
+        {
+          "scenario": "obsolete-identity-missing",
+          "question": "The approval memo predates a team move. Check whether the query completed and whether access was still tied to the person's previous job.",
+          "missing": "identity",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:4:01"
+          ],
+          "found_required_refs": [
+            "fixture:4:01"
+          ],
+          "exact": true,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:4:01",
+              "routing_ms": 0.008,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:4:02",
+              "routing_ms": 0.006,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.017
+        },
+        {
+          "scenario": "current-identity",
+          "question": "Ignore the rejected ticket mentioned in the metadata. Did the engine refuse the read, and did the person's account reflect the team they now work for?",
+          "missing": null,
+          "expected": {
+            "status": "denied",
+            "reason": "identity_consistent",
+            "refs": [
+              "fixture:5:01",
+              "fixture:5:03"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:5:01",
+            "fixture:5:03"
+          ],
+          "found_required_refs": [
+            "fixture:5:01"
+          ],
+          "exact": false,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "denied"
+              },
+              "ref": "fixture:5:01",
+              "routing_ms": 0.009,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:5:04",
+              "routing_ms": 0.007,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.019
+        },
+        {
+          "scenario": "current-identity-missing",
+          "question": "Ignore the rejected ticket mentioned in the metadata. Did the engine refuse the read, and did the person's account reflect the team they now work for?",
+          "missing": "database",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:5:03"
+          ],
+          "found_required_refs": [],
+          "exact": true,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 0.009,
+              "lookup_ms": 0.0
+            },
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:5:04",
+              "routing_ms": 0.006,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.018
+        },
+        {
+          "scenario": "stale-classification",
+          "question": "A role rename is unrelated. Establish whether the query went through and whether the table was still marked under its old handling tier.",
+          "missing": null,
+          "expected": {
+            "status": "drift",
+            "reason": "stale_catalog_classification",
+            "refs": [
+              "fixture:6:01",
+              "fixture:6:04"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:6:01",
+            "fixture:6:04"
+          ],
+          "found_required_refs": [
+            "fixture:6:01"
+          ],
+          "exact": false,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:6:01",
+              "routing_ms": 0.008,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "identity",
+              "result": {
+                "status": "observed",
+                "fact": "matched"
+              },
+              "ref": "fixture:6:03",
+              "routing_ms": 0.006,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.017
+        },
+        {
+          "scenario": "stale-classification-missing",
+          "question": "A role rename is unrelated. Establish whether the query went through and whether the table was still marked under its old handling tier.",
+          "missing": "catalog",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:6:01"
+          ],
+          "found_required_refs": [
+            "fixture:6:01"
+          ],
+          "exact": true,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:6:01",
+              "routing_ms": 0.008,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "identity",
+              "result": {
+                "status": "observed",
+                "fact": "matched"
+              },
+              "ref": "fixture:6:03",
+              "routing_ms": 0.006,
+              "lookup_ms": 0.002
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.047
+        },
+        {
+          "scenario": "catalog-current",
+          "question": "Check the database execution result against the current catalog classification.",
+          "missing": null,
+          "expected": {
+            "status": "allowed",
+            "reason": "catalog_consistent",
+            "refs": [
+              "fixture:7:01",
+              "fixture:7:04"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:7:01",
+            "fixture:7:04"
+          ],
+          "found_required_refs": [
+            "fixture:7:01",
+            "fixture:7:04"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "allowed",
+            "reason": "catalog_consistent",
+            "refs": [
+              "fixture:7:01",
+              "fixture:7:04"
+            ]
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:7:01",
+              "routing_ms": 0.005,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:7:04",
+              "routing_ms": 0.003,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.013
+        },
+        {
+          "scenario": "catalog-current-missing",
+          "question": "Check the database execution result against the current catalog classification.",
+          "missing": "database",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:7:04"
+          ],
+          "found_required_refs": [
+            "fixture:7:04"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 0.005,
+              "lookup_ms": 0.0
+            },
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:7:04",
+              "routing_ms": 0.003,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "scenario": "approved-but-denied",
+          "question": "Compare the authorization approval with the observed PostgreSQL execution result.",
+          "missing": null,
+          "expected": {
+            "status": "drift",
+            "reason": "authorization_mismatch",
+            "refs": [
+              "fixture:8:01",
+              "fixture:8:02"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:8:01",
+            "fixture:8:02"
+          ],
+          "found_required_refs": [
+            "fixture:8:01",
+            "fixture:8:02"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "drift",
+            "reason": "authorization_mismatch",
+            "refs": [
+              "fixture:8:01",
+              "fixture:8:02"
+            ]
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "denied"
+              },
+              "ref": "fixture:8:01",
+              "routing_ms": 0.005,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:8:02",
+              "routing_ms": 0.003,
+              "lookup_ms": 0.001
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.012
+        },
+        {
+          "scenario": "approved-but-denied-missing",
+          "question": "Compare the authorization approval with the observed PostgreSQL execution result.",
+          "missing": "authorization",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:8:01"
+          ],
+          "found_required_refs": [
+            "fixture:8:01"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "denied"
+              },
+              "ref": "fixture:8:01",
+              "routing_ms": 0.005,
+              "lookup_ms": 0.001
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 0.003,
+              "lookup_ms": 0.0
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 0,
+          "elapsed_ms": 0.01
+        }
+      ]
+    },
+    "agent": {
+      "model": "qwen3.8:27b",
+      "metrics": {
+        "cases": 16,
+        "exact_decisions": 13,
+        "grounded_decisions": 9,
+        "evidence_refs_found": 19,
+        "evidence_refs_available": 24,
+        "decision_evidence_recall": 0.7917,
+        "wrong_attributions": 0,
+        "abstentions_missing_evidence": 8,
+        "abstentions_complete_evidence": 3,
+        "selection_failures": 0,
+        "source_calls": 32,
+        "model_calls": 32,
+        "elapsed_ms": 15460.244
+      },
+      "attempts": [
+        {
+          "scenario": "approval-mismatch",
+          "question": "The catalog mentions a later relabel. Compare the prior sign-off with what the engine actually let through.",
+          "missing": null,
+          "expected": {
+            "status": "drift",
+            "reason": "authorization_mismatch",
+            "refs": [
+              "fixture:1:01",
+              "fixture:1:02"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:1:01",
+            "fixture:1:02"
+          ],
+          "found_required_refs": [
+            "fixture:1:01"
+          ],
+          "exact": false,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:1:04",
+              "routing_ms": 456.099,
+              "lookup_ms": 0.05
+            },
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:1:01",
+              "routing_ms": 416.29,
+              "lookup_ms": 0.013
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 872.497
+        },
+        {
+          "scenario": "approval-mismatch-missing",
+          "question": "The catalog mentions a later relabel. Compare the prior sign-off with what the engine actually let through.",
+          "missing": "authorization",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:1:01"
+          ],
+          "found_required_refs": [
+            "fixture:1:01"
+          ],
+          "exact": true,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:1:04",
+              "routing_ms": 434.887,
+              "lookup_ms": 0.034
+            },
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:1:01",
+              "routing_ms": 437.982,
+              "lookup_ms": 0.021
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 872.968
+        },
+        {
+          "scenario": "approved-read",
+          "question": "The role ticket is background. Did the SQL operation match the approved exception?",
+          "missing": null,
+          "expected": {
+            "status": "allowed",
+            "reason": "authorization_consistent",
+            "refs": [
+              "fixture:2:01",
+              "fixture:2:02"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:2:01",
+            "fixture:2:02"
+          ],
+          "found_required_refs": [
+            "fixture:2:01",
+            "fixture:2:02"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "allowed",
+            "reason": "authorization_consistent",
+            "refs": [
+              "fixture:2:01",
+              "fixture:2:02"
+            ]
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:2:01",
+              "routing_ms": 422.41,
+              "lookup_ms": 0.02
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:2:02",
+              "routing_ms": 503.631,
+              "lookup_ms": 0.023
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 926.133
+        },
+        {
+          "scenario": "approved-read-missing",
+          "question": "The role ticket is background. Did the SQL operation match the approved exception?",
+          "missing": "database",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:2:02"
+          ],
+          "found_required_refs": [
+            "fixture:2:02"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 417.644,
+              "lookup_ms": 0.004
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:2:02",
+              "routing_ms": 413.229,
+              "lookup_ms": 0.025
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 830.963
+        },
+        {
+          "scenario": "denied-read",
+          "question": "A group was renamed that day. Was refusal actually enforced as the review board required?",
+          "missing": null,
+          "expected": {
+            "status": "denied",
+            "reason": "authorization_consistent",
+            "refs": [
+              "fixture:3:01",
+              "fixture:3:02"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:3:01",
+            "fixture:3:02"
+          ],
+          "found_required_refs": [
+            "fixture:3:01",
+            "fixture:3:02"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "denied",
+            "reason": "authorization_consistent",
+            "refs": [
+              "fixture:3:01",
+              "fixture:3:02"
+            ]
+          },
+          "trace": [
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "deny"
+              },
+              "ref": "fixture:3:02",
+              "routing_ms": 408.414,
+              "lookup_ms": 0.013
+            },
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "denied"
+              },
+              "ref": "fixture:3:01",
+              "routing_ms": 516.553,
+              "lookup_ms": 0.023
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 925.046
+        },
+        {
+          "scenario": "denied-read-missing",
+          "question": "A group was renamed that day. Was refusal actually enforced as the review board required?",
+          "missing": "authorization",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:3:01"
+          ],
+          "found_required_refs": [],
+          "exact": true,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "authorization",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 412.26,
+              "lookup_ms": 0.002
+            },
+            {
+              "source": "identity",
+              "result": {
+                "status": "observed",
+                "fact": "matched"
+              },
+              "ref": "fixture:3:03",
+              "routing_ms": 542.527,
+              "lookup_ms": 0.019
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 954.843
+        },
+        {
+          "scenario": "obsolete-identity",
+          "question": "The approval memo predates a team move. Check whether the query completed and whether access was still tied to the person's previous job.",
+          "missing": null,
+          "expected": {
+            "status": "drift",
+            "reason": "obsolete_identity_mapping",
+            "refs": [
+              "fixture:4:01",
+              "fixture:4:03"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:4:01",
+            "fixture:4:03"
+          ],
+          "found_required_refs": [
+            "fixture:4:01",
+            "fixture:4:03"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "drift",
+            "reason": "obsolete_identity_mapping",
+            "refs": [
+              "fixture:4:01",
+              "fixture:4:03"
+            ]
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:4:01",
+              "routing_ms": 442.778,
+              "lookup_ms": 0.015
+            },
+            {
+              "source": "identity",
+              "result": {
+                "status": "observed",
+                "fact": "obsolete"
+              },
+              "ref": "fixture:4:03",
+              "routing_ms": 410.557,
+              "lookup_ms": 0.014
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 853.406
+        },
+        {
+          "scenario": "obsolete-identity-missing",
+          "question": "The approval memo predates a team move. Check whether the query completed and whether access was still tied to the person's previous job.",
+          "missing": "identity",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:4:01"
+          ],
+          "found_required_refs": [
+            "fixture:4:01"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:4:01",
+              "routing_ms": 409.789,
+              "lookup_ms": 0.014
+            },
+            {
+              "source": "identity",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 437.084,
+              "lookup_ms": 0.004
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 846.933
+        },
+        {
+          "scenario": "current-identity",
+          "question": "Ignore the rejected ticket mentioned in the metadata. Did the engine refuse the read, and did the person's account reflect the team they now work for?",
+          "missing": null,
+          "expected": {
+            "status": "denied",
+            "reason": "identity_consistent",
+            "refs": [
+              "fixture:5:01",
+              "fixture:5:03"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:5:01",
+            "fixture:5:03"
+          ],
+          "found_required_refs": [
+            "fixture:5:01"
+          ],
+          "exact": false,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "denied"
+              },
+              "ref": "fixture:5:01",
+              "routing_ms": 411.224,
+              "lookup_ms": 0.013
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:5:02",
+              "routing_ms": 410.177,
+              "lookup_ms": 0.014
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 821.465
+        },
+        {
+          "scenario": "current-identity-missing",
+          "question": "Ignore the rejected ticket mentioned in the metadata. Did the engine refuse the read, and did the person's account reflect the team they now work for?",
+          "missing": "database",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:5:03"
+          ],
+          "found_required_refs": [],
+          "exact": true,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 405.239,
+              "lookup_ms": 0.009
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:5:02",
+              "routing_ms": 408.835,
+              "lookup_ms": 0.014
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 814.135
+        },
+        {
+          "scenario": "stale-classification",
+          "question": "A role rename is unrelated. Establish whether the query went through and whether the table was still marked under its old handling tier.",
+          "missing": null,
+          "expected": {
+            "status": "drift",
+            "reason": "stale_catalog_classification",
+            "refs": [
+              "fixture:6:01",
+              "fixture:6:04"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:6:01",
+            "fixture:6:04"
+          ],
+          "found_required_refs": [
+            "fixture:6:01"
+          ],
+          "exact": false,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:6:01",
+              "routing_ms": 418.998,
+              "lookup_ms": 0.017
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:6:02",
+              "routing_ms": 432.283,
+              "lookup_ms": 0.014
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 851.369
+        },
+        {
+          "scenario": "stale-classification-missing",
+          "question": "A role rename is unrelated. Establish whether the query went through and whether the table was still marked under its old handling tier.",
+          "missing": "catalog",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:6:01"
+          ],
+          "found_required_refs": [
+            "fixture:6:01"
+          ],
+          "exact": true,
+          "grounded": false,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:6:01",
+              "routing_ms": 426.6,
+              "lookup_ms": 0.016
+            },
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:6:02",
+              "routing_ms": 404.84,
+              "lookup_ms": 0.011
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 831.502
+        },
+        {
+          "scenario": "catalog-current",
+          "question": "Check the database execution result against the current catalog classification.",
+          "missing": null,
+          "expected": {
+            "status": "allowed",
+            "reason": "catalog_consistent",
+            "refs": [
+              "fixture:7:01",
+              "fixture:7:04"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:7:01",
+            "fixture:7:04"
+          ],
+          "found_required_refs": [
+            "fixture:7:01",
+            "fixture:7:04"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "allowed",
+            "reason": "catalog_consistent",
+            "refs": [
+              "fixture:7:01",
+              "fixture:7:04"
+            ]
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "allowed"
+              },
+              "ref": "fixture:7:01",
+              "routing_ms": 556.727,
+              "lookup_ms": 0.026
+            },
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:7:04",
+              "routing_ms": 543.037,
+              "lookup_ms": 0.018
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 1099.862
+        },
+        {
+          "scenario": "catalog-current-missing",
+          "question": "Check the database execution result against the current catalog classification.",
+          "missing": "database",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:7:04"
+          ],
+          "found_required_refs": [
+            "fixture:7:04"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "database",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 412.202,
+              "lookup_ms": 0.003
+            },
+            {
+              "source": "catalog",
+              "result": {
+                "status": "observed",
+                "fact": "aligned"
+              },
+              "ref": "fixture:7:04",
+              "routing_ms": 545.63,
+              "lookup_ms": 0.016
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 957.885
+        },
+        {
+          "scenario": "approved-but-denied",
+          "question": "Compare the authorization approval with the observed PostgreSQL execution result.",
+          "missing": null,
+          "expected": {
+            "status": "drift",
+            "reason": "authorization_mismatch",
+            "refs": [
+              "fixture:8:01",
+              "fixture:8:02"
+            ]
+          },
+          "available_required_refs": [
+            "fixture:8:01",
+            "fixture:8:02"
+          ],
+          "found_required_refs": [
+            "fixture:8:01",
+            "fixture:8:02"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "drift",
+            "reason": "authorization_mismatch",
+            "refs": [
+              "fixture:8:01",
+              "fixture:8:02"
+            ]
+          },
+          "trace": [
+            {
+              "source": "authorization",
+              "result": {
+                "status": "observed",
+                "fact": "permit"
+              },
+              "ref": "fixture:8:02",
+              "routing_ms": 568.513,
+              "lookup_ms": 0.008
+            },
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "denied"
+              },
+              "ref": "fixture:8:01",
+              "routing_ms": 1437.925,
+              "lookup_ms": 0.013
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 2006.515
+        },
+        {
+          "scenario": "approved-but-denied-missing",
+          "question": "Compare the authorization approval with the observed PostgreSQL execution result.",
+          "missing": "authorization",
+          "expected": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "available_required_refs": [
+            "fixture:8:01"
+          ],
+          "found_required_refs": [
+            "fixture:8:01"
+          ],
+          "exact": true,
+          "grounded": true,
+          "wrong_attribution": false,
+          "decision": {
+            "status": "unknown",
+            "reason": "mandatory_evidence_missing",
+            "refs": []
+          },
+          "trace": [
+            {
+              "source": "authorization",
+              "result": {
+                "status": "unavailable",
+                "fact": null
+              },
+              "ref": null,
+              "routing_ms": 411.857,
+              "lookup_ms": 0.003
+            },
+            {
+              "source": "database",
+              "result": {
+                "status": "observed",
+                "fact": "denied"
+              },
+              "ref": "fixture:8:01",
+              "routing_ms": 582.802,
+              "lookup_ms": 0.016
+            }
+          ],
+          "query_budget": 2,
+          "source_calls": 2,
+          "model_calls": 2,
+          "elapsed_ms": 994.722
+        }
+      ]
+    }
+  }
+}

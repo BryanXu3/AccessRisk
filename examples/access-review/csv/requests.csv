@@ -1,0 +1,12 @@
+case,mode,subject,roles,scope,days,remove
+R001,request,P001,order_admin,all,180,
+R002,request,P001,orders,home,30,
+R003,request,P002,service,home,30,
+R004,request,P002,orders|contacts,home,30,
+R005,inventory,P003,,home,0,G001
+R006,inventory,P004,,home,0,G001
+R007,inventory,P005,,home,0,G001
+R008,request,P006,checker,home,7,
+R009,inventory,P007,,home,0,G002
+R010,inventory,P008,,home,0,G001
+R011,inventory,P009,,home,0,G001

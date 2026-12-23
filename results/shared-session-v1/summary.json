@@ -1,0 +1,56 @@
+{
+  "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "pgaudit": "17.2",
+  "image": "sha256:9783c064aff8f9f220db34226f988bb5480cf88ce36b148da42be67b410a7149",
+  "sessions": 1,
+  "subjects": 2,
+  "actual_successful_reads": 6,
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "ingested": 6,
+  "replay_added": 0,
+  "observations": [
+    {
+      "slot": 1,
+      "subject": "A",
+      "status": "verified_locator",
+      "outcome": "read"
+    },
+    {
+      "slot": 2,
+      "subject": "B",
+      "status": "verified_locator",
+      "outcome": "read"
+    },
+    {
+      "slot": 3,
+      "subject": "A",
+      "status": "duplicate_audit",
+      "outcome": "unknown"
+    },
+    {
+      "slot": 4,
+      "subject": "B",
+      "status": "missing_audit",
+      "outcome": "unknown"
+    },
+    {
+      "slot": 5,
+      "subject": "A",
+      "status": "verified_locator",
+      "outcome": "read"
+    },
+    {
+      "slot": 6,
+      "subject": "B",
+      "status": "verified_locator",
+      "outcome": "read"
+    }
+  ],
+  "rechecked_controls": {
+    "neighbor_locator": "binding_mismatch",
+    "no_receipt": "missing_receipt"
+  }
+}

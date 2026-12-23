@@ -1,0 +1,100 @@
+{
+  "order_lookup": {
+    "system": "oms",
+    "fields": [
+      "order_masked.order_id",
+      "order_masked.region",
+      "order_masked.phone",
+      "order_masked.state",
+      "order_masked.case_status",
+      "order_masked.service"
+    ]
+  },
+  "phone_plain": {
+    "system": "crm",
+    "fields": [
+      "customer.customer_id",
+      "customer.phone"
+    ]
+  },
+  "order_export": {
+    "system": "oms",
+    "fields": [
+      "order_export_file.order_id",
+      "order_export_file.region",
+      "order_export_file.phone",
+      "order_export_file.amount_minor"
+    ]
+  },
+  "order_summary": {
+    "system": "bi",
+    "fields": [
+      "order_summary_board.region",
+      "order_summary_board.order_count",
+      "order_summary_board.gross_minor"
+    ]
+  },
+  "cash_reconcile": {
+    "system": "finance",
+    "fields": [
+      "reconciliation.order_id",
+      "reconciliation.region",
+      "reconciliation.due_minor",
+      "reconciliation.paid_minor",
+      "reconciliation.delta_minor",
+      "reconciliation.account_tail"
+    ]
+  },
+  "pay_submit": {
+    "system": "finance",
+    "fields": [
+      "payment.order_id",
+      "payment.bank_account",
+      "payment.paid_minor"
+    ]
+  },
+  "pay_approve": {
+    "system": "finance",
+    "fields": [
+      "payment.payment_id",
+      "payment.bank_account",
+      "payment.paid_minor",
+      "payment.stage"
+    ]
+  },
+  "contact_masked": {
+    "system": "crm",
+    "fields": [
+      "customer_masked.customer_id",
+      "customer_masked.region",
+      "customer_masked.phone",
+      "customer_masked.tier"
+    ]
+  },
+  "contact_export": {
+    "system": "crm",
+    "fields": [
+      "customer_export_file.customer_id",
+      "customer_export_file.region",
+      "customer_export_file.phone",
+      "customer_export_file.email"
+    ]
+  },
+  "audit_view": {
+    "system": "audit",
+    "fields": [
+      "audit_event.actor_key",
+      "audit_event.action_code",
+      "audit_event.time_bucket",
+      "audit_event.outcome"
+    ]
+  },
+  "legacy_export": {
+    "system": "legacy",
+    "fields": [
+      "legacy_report.order_id",
+      "legacy_report.phone_hint",
+      "legacy_report.old_memo"
+    ]
+  }
+}

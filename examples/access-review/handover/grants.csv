@@ -1,0 +1,12 @@
+subject,grant,via,role,scope,start,end
+P101,G001,group,orders,east,-90,7
+P102,G001,direct,audit,east,-80,7
+P102,G002,group,audit,south,-20,9
+P102,G003,group,audit,west,-35,12
+P103,G001,group,audit,east,-34,7
+P103,G002,direct,audit,south,-30,2
+P103,G003,direct,audit,west,-28,4
+P104,G001,group,maker,home,-150,120
+P105,G001,direct,orders,home,-180,3
+P105,G002,group,orders,home,-180,7
+P106,G001,group,orders,home,-150,3

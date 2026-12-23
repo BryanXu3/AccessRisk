@@ -1,0 +1,47 @@
+# AccessRisk
+
+An access review workbench for testing least-privilege decisions. It expands a role into operations, fields and regions, compares the result with a business task, and checks what remains accessible after a grant changes.
+
+[Open the workbench](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [中文](README.zh-CN.md) · [Reproduce the studies](project-docs/REPRODUCE.md) · [Data sources](project-docs/DATA_SOURCES.md)
+
+## Would you approve this request?
+
+A support analyst needs 30 days of read access for local returns. The request asks for 180 days of order management across four regions. Six of nine peers can export local orders. None can export across all four regions.
+
+[![The review matrix highlights the six required permissions and 51 additional grants outside the task.](docs/images/review.png)](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide)
+
+The requested role covers 60 combinations of operation, field and region. The analyst already holds three. Of the **57 new permissions**, six are required for the task. Choose **试算建议方案** in the [synthetic case](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) to compare a six-permission local role. The task defines the requirement. Peer access provides a comparison.
+
+## Run a review
+
+Open [the static workbench](https://bryanxu3.github.io/AccessRisk/) without an account, or run Python 3.12 and [uv](https://docs.astral.sh/uv/) locally to recompute decisions.
+
+```sh
+uv sync --locked --python 3.12
+.venv/bin/python -m accessrisk.replay_server --port 18860
+```
+
+Visit the [local workbench](http://127.0.0.1:18860/governance.html#request/wide). Change a role, region or expiry and inspect the new decision. The server binds to loopback. No operation changes an external directory.
+
+## Inspect the evidence
+
+| Review question | Method |
+| --- | --- |
+| Is there a smaller grant that still covers the task? | [Search the role catalogue](project-docs/LEAST_PRIVILEGE.md) against task constraints and the user's existing rights. |
+| Whose work would a shared-role edit interrupt? | [Simulate a change](https://bryanxu3.github.io/AccessRisk/governance.html#shared/base~least) and check affected users against [independent rules](project-docs/SHARED_REVIEW.md). |
+| Can a removed permission survive through a group? | [Replay inherited access](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/inherited) and compare effective reads with the expected scope. |
+| How much evidence is enough to decide? | [Vary missing task facts](project-docs/PURPOSE_REVIEW.md) across 4,096 states in an eight-task case. |
+
+## Verify locally
+
+```sh
+.venv/bin/python scripts/rehearse_access.py --check
+.venv/bin/python scripts/synthetic_replay.py
+make verify
+```
+
+The first command checks 11 requests from [four CSV inputs](examples/access-review/csv). The second generates 2,560 account-days in DuckDB and compares four rankings. Its evidence checks distinguish an observed event, an event absent from covered logs and missing coverage. The full external IAM replay requires a separate dataset and local index.
+
+The workbench uses synthetic identities. Public dataset studies report aggregates under their [respective terms](project-docs/DATA_SOURCES.md). Counts in a catalogue measure permission scope. They cannot estimate how often real data would leak.
+
+[MIT license](LICENSE)

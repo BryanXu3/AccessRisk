@@ -1,0 +1,6 @@
+subject,kind,system,action,region,days
+P002,coverage,finance,,,400
+P002,success,finance,cash_reconcile,east,173
+P003,coverage,crm,,,90
+P003,success,crm,phone_plain,east,0
+P003,success,crm,contact_masked,east,0

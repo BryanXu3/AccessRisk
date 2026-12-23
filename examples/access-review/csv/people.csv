@@ -1,0 +1,10 @@
+subject,department,job,region,duty,status,tenure
+P001,D01,J01,east,track,active,180
+P002,D01,J01,east,identity,active,180
+P003,D01,J01,east,track,active,270
+P004,D01,J01,east,track,active,270
+P005,D01,J01,east,track,active,270
+P006,D02,J02,north,verify,active,200
+P007,D01,J01,east,ended,left,210
+P008,D02,J03,north,close,active,450
+P009,D01,J01,south,track,moved,270

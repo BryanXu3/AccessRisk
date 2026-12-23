@@ -1,0 +1,11 @@
+case,mode,subject,roles,scope,days,remove
+R101,request,P101,contacts|orders,home,30,
+R102,request,P102,audit,all,7,
+R103,request,P102,audit,north,7,
+R104,request,P103,audit,all,7,
+R105,inventory,P104,,home,0,G001
+R106,request,P104,checker,home,7,
+R107,inventory,P105,,home,0,G001
+R108,inventory,P105,,home,0,G002
+R109,request,P106,orders,home,27,
+R110,request,P106,orders,home,30,

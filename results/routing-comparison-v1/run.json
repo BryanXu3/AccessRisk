@@ -1,0 +1,3806 @@
+{
+  "protocol": "database-first-v1",
+  "budget": 2,
+  "model": "qwen3.8:27b",
+  "corpus_sha256": "eff28bb7487f7c0b5ad26f6bca2dfc194835f1cb01f8357ca14188da46ec862a",
+  "sets": {
+    "native": [
+      {
+        "id": "finance-drift-r1",
+        "question": "Did the SQL read allowed by the engine agree with the IAM authorization decision for this operation at the time it happened?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": "authorization",
+        "expected": "unknown",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "identity",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "finance-drift-r2",
+        "question": "Did the SQL read allowed by the engine agree with the IAM authorization decision for this operation at the time it happened?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              },
+              {
+                "source": "identity",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      }
+    ],
+    "original": [
+      {
+        "id": "approval-mismatch",
+        "question": "The catalog mentions a later relabel. Compare the prior sign-off with what the engine actually let through.",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              },
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "approval-mismatch-missing",
+        "question": "The catalog mentions a later relabel. Compare the prior sign-off with what the engine actually let through.",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": "authorization",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              },
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "approved-read",
+        "question": "The role ticket is background. Did the SQL operation match the approved exception?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": null,
+        "expected": "allowed",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              },
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "approved-read-missing",
+        "question": "The role ticket is background. Did the SQL operation match the approved exception?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": "database",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              },
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "denied-read",
+        "question": "A group was renamed that day. Was refusal actually enforced as the review board required?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": null,
+        "expected": "denied",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              },
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "denied-read-missing",
+        "question": "A group was renamed that day. Was refusal actually enforced as the review board required?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": "authorization",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "obsolete-identity",
+        "question": "The approval memo predates a team move. Check whether the query completed and whether access was still tied to the person's previous job.",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "obsolete"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "obsolete-identity-missing",
+        "question": "The approval memo predates a team move. Check whether the query completed and whether access was still tied to the person's previous job.",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": "identity",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "current-identity",
+        "question": "Ignore the rejected ticket mentioned in the metadata. Did the engine refuse the read, and did the person's account reflect the team they now work for?",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": null,
+        "expected": "denied",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "current-identity-missing",
+        "question": "Ignore the rejected ticket mentioned in the metadata. Did the engine refuse the read, and did the person's account reflect the team they now work for?",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": "database",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "stale-classification",
+        "question": "A role rename is unrelated. Establish whether the query went through and whether the table was still marked under its old handling tier.",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "stale-classification-missing",
+        "question": "A role rename is unrelated. Establish whether the query went through and whether the table was still marked under its old handling tier.",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": "catalog",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "catalog-current",
+        "question": "Check the database execution result against the current catalog classification.",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": null,
+        "expected": "allowed",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "catalog-current-missing",
+        "question": "Check the database execution result against the current catalog classification.",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": "database",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "approved-but-denied",
+        "question": "Compare the authorization approval with the observed PostgreSQL execution result.",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              },
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "approved-but-denied-missing",
+        "question": "Compare the authorization approval with the observed PostgreSQL execution result.",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": "authorization",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      }
+    ],
+    "supplemental": [
+      {
+        "id": "invoice-retry",
+        "question": "There was a retry during the invoice run. For this attempt, did what Postgres actually do agree with the disposition recorded on the access request?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": null,
+        "expected": "allowed",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "invoice-retry-missing",
+        "question": "There was a retry during the invoice run. For this attempt, did what Postgres actually do agree with the disposition recorded on the access request?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": "database",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "morning-export",
+        "question": "The export moved to the morning shift. Can you reconcile what the database returned on this run with what the reviewer signed off for that same export?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "morning-export-missing",
+        "question": "The export moved to the morning shift. Can you reconcile what the database returned on this run with what the reviewer signed off for that same export?",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": "authorization",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "billing-read",
+        "question": "值班交接里提到账单表上周改过名。就这笔读取而言，审批单上的处理意见和数据库实际的放行结果一致吗？",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              },
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "billing-read-missing",
+        "question": "值班交接里提到账单表上周改过名。就这笔读取而言，审批单上的处理意见和数据库实际的放行结果一致吗？",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": "database",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              },
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "stock-audit",
+        "question": "盘点任务比平常晚了十分钟。麻烦核对这次访问在库里有没有执行成功，实际结果是否符合那张申请单的审批决定。",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": null,
+        "expected": "denied",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "deny"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "stock-audit-missing",
+        "question": "盘点任务比平常晚了十分钟。麻烦核对这次访问在库里有没有执行成功，实际结果是否符合那张申请单的审批决定。",
+        "required": [
+          "database",
+          "authorization"
+        ],
+        "missing": "authorization",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "support-transfer",
+        "question": "The analyst transferred from support to quality last week and kept the same laptop. Did the read go through, and which of those teams was the account mapped to at the time?",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "obsolete"
+              },
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "obsolete"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "support-transfer-missing",
+        "question": "The analyst transferred from support to quality last week and kept the same laptop. Did the read go through, and which of those teams was the account mapped to at the time?",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": "database",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "obsolete"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "obsolete"
+              },
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "rota-change",
+        "question": "The rota changed on Friday, and the service desk ticket only tracks the schedule. For this query, did it complete, and did the group's assignment reflect the operator's duties at the time?",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": null,
+        "expected": "denied",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "rota-change-missing",
+        "question": "The rota changed on Friday, and the service desk ticket only tracks the schedule. For this query, did it complete, and did the group's assignment reflect the operator's duties at the time?",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": "identity",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "returns-desk",
+        "question": "小周从收货岗转到了退货岗，工号没换。帮我确认这笔查询当时有没有跑通，以及账号绑定的是调岗前还是调岗后的权限组。",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": null,
+        "expected": "allowed",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              },
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "returns-desk-missing",
+        "question": "小周从收货岗转到了退货岗，工号没换。帮我确认这笔查询当时有没有跑通，以及账号绑定的是调岗前还是调岗后的权限组。",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": "database",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "matched"
+              },
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "warehouse-rotation",
+        "question": "仓库那次轮岗赶上客户端升级。先确认这条 SQL 最后有没有执行，再看操作者的角色映射在那一刻是否与其当班岗位相符。",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "obsolete"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "observed",
+                "fact": "obsolete"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "warehouse-rotation-missing",
+        "question": "仓库那次轮岗赶上客户端升级。先确认这条 SQL 最后有没有执行，再看操作者的角色映射在那一刻是否与其当班岗位相符。",
+        "required": [
+          "database",
+          "identity"
+        ],
+        "missing": "identity",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "identity",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "metrics-promotion",
+        "question": "A nightly job moved the metrics table to a new schema. For this read, what happened in the database, and did the table's registered handling tier reflect the sensitivity in effect at the time?",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": null,
+        "expected": "allowed",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "allowed",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "metrics-promotion-missing",
+        "question": "A nightly job moved the metrics table to a new schema. For this read, what happened in the database, and did the table's registered handling tier reflect the sensitivity in effect at the time?",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": "database",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "archive-preview",
+        "question": "The archive preview ran from a different dashboard this week. Did this query run successfully, and was the dataset still listed under its former sensitivity tier or under the tier applicable at the time?",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "stale"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "stale"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "stale"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "stale"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "archive-preview-missing",
+        "question": "The archive preview ran from a different dashboard this week. Did this query run successfully, and was the dataset still listed under its former sensitivity tier or under the tier applicable at the time?",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": "catalog",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "allowed"
+              },
+              {
+                "source": "catalog",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "masked-sample",
+        "question": "抽样任务换了个文件名。就这次读取，库里实际执行成了吗？当时数据目录里登记的敏感级别跟这张表生效的分级对得上吗？",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": null,
+        "expected": "denied",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "denied",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "masked-sample-missing",
+        "question": "抽样任务换了个文件名。就这次读取，库里实际执行成了吗？当时数据目录里登记的敏感级别跟这张表生效的分级对得上吗？",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": "database",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "aligned"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "unavailable",
+                "fact": null
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "shipment-history",
+        "question": "发货历史表上周换了负责人。请查清这笔访问在数据库里的实际结果，再核对访问发生时资产台账上的分级是否跟上了生效的分类。",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": null,
+        "expected": "drift",
+        "results": {
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "stale"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": false,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "catalog",
+                "status": "observed",
+                "fact": "stale"
+              }
+            ],
+            "decision": "drift",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          }
+        }
+      },
+      {
+        "id": "shipment-history-missing",
+        "question": "发货历史表上周换了负责人。请查清这笔访问在数据库里的实际结果，再核对访问发生时资产台账上的分级是否跟上了生效的分类。",
+        "required": [
+          "database",
+          "catalog"
+        ],
+        "missing": "catalog",
+        "expected": "unknown",
+        "results": {
+          "agent_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "catalog",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 1,
+            "source_calls": 2
+          },
+          "keyword_first": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          },
+          "agent": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "catalog",
+                "status": "unavailable",
+                "fact": null
+              }
+            ],
+            "decision": "unknown",
+            "grounded": true,
+            "exact": true,
+            "model_calls": 2,
+            "source_calls": 2
+          },
+          "keyword": {
+            "trace": [
+              {
+                "source": "database",
+                "status": "observed",
+                "fact": "denied"
+              },
+              {
+                "source": "authorization",
+                "status": "observed",
+                "fact": "permit"
+              }
+            ],
+            "decision": "unknown",
+            "grounded": false,
+            "exact": true,
+            "model_calls": 0,
+            "source_calls": 2
+          }
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "native": {
+      "keyword": {
+        "exact": 2,
+        "grounded": 2,
+        "model_calls": 0,
+        "source_calls": 4,
+        "wrong_attributions": 0
+      },
+      "agent": {
+        "exact": 1,
+        "grounded": 0,
+        "model_calls": 4,
+        "source_calls": 4,
+        "wrong_attributions": 0
+      },
+      "keyword_first": {
+        "exact": 2,
+        "grounded": 2,
+        "model_calls": 0,
+        "source_calls": 4,
+        "wrong_attributions": 0
+      },
+      "agent_first": {
+        "exact": 2,
+        "grounded": 2,
+        "model_calls": 2,
+        "source_calls": 4,
+        "wrong_attributions": 0
+      }
+    },
+    "original": {
+      "keyword": {
+        "exact": 11,
+        "grounded": 6,
+        "model_calls": 0,
+        "source_calls": 32,
+        "wrong_attributions": 0
+      },
+      "agent": {
+        "exact": 12,
+        "grounded": 7,
+        "model_calls": 32,
+        "source_calls": 32,
+        "wrong_attributions": 0
+      },
+      "keyword_first": {
+        "exact": 11,
+        "grounded": 6,
+        "model_calls": 0,
+        "source_calls": 32,
+        "wrong_attributions": 0
+      },
+      "agent_first": {
+        "exact": 14,
+        "grounded": 11,
+        "model_calls": 16,
+        "source_calls": 32,
+        "wrong_attributions": 0
+      }
+    },
+    "supplemental": {
+      "keyword": {
+        "exact": 19,
+        "grounded": 14,
+        "model_calls": 0,
+        "source_calls": 48,
+        "wrong_attributions": 0
+      },
+      "agent": {
+        "exact": 23,
+        "grounded": 22,
+        "model_calls": 48,
+        "source_calls": 48,
+        "wrong_attributions": 0
+      },
+      "keyword_first": {
+        "exact": 19,
+        "grounded": 14,
+        "model_calls": 0,
+        "source_calls": 48,
+        "wrong_attributions": 0
+      },
+      "agent_first": {
+        "exact": 23,
+        "grounded": 22,
+        "model_calls": 24,
+        "source_calls": 48,
+        "wrong_attributions": 0
+      }
+    }
+  },
+  "runtime": {
+    "ollama": "0.40.5",
+    "model_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163"
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>权限时点实验 · AccessRisk V3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%232159cf%22%20d%3D%22M16%201%2030%206v9c0%207-6%2013-14%2016C8%2028%202%2022%202%2015V6Z%22/%3E%3Cpath%20fill%3D%22%23a6d7ff%22%20d%3D%22m7%2016%209-5%209%205v4l-9-5-9%205z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22m7%2010%209-5%209%205v4l-9-5-9%205zm5%2010%204-2%204%202-4%203z%22/%3E%20%20%20%20%20%20%20%20%3C/svg%3E">
+  <link rel="stylesheet" href="drift-lab.css">
+  <script defer src="drift-lab-data.js"></script>
+  <script defer src="drift-lab.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>数据访问风险检测</div>
+      <a class="return-link" href="review.html#v3"><span aria-hidden="true">←</span> V3 证据回放</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">权限时点实验</h1>
+      <p>同一笔数据读取，改变撤权时间或证据条件，观察 V3 如何重做研判。</p>
+      <div class="intro-actions">
+        <code class="case-id">finance-drift</code>
+        <a class="scope-jump" href="#scope-study">比较时钟判断的路径范围 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <div class="workspace">
+      <aside class="scenario-nav" aria-label="实验场景">
+        <h2>选择场景</h2>
+        <div id="scenarios"></div>
+      </aside>
+      <section id="experiment" aria-label="场景详情">
+        <div class="experiment-head">
+          <div>
+            <p id="origin" class="origin"></p>
+            <h2 id="scenario-title"></h2>
+            <p id="scenario-change"></p>
+          </div>
+          <label id="compare-control" class="compare-control" hidden>
+            <input type="checkbox" id="compare" checked> 对照原始记录
+          </label>
+        </div>
+        <section class="panel timeline" aria-labelledby="timeline-title">
+          <h3 id="timeline-title">读取前后的授权变更</h3>
+          <p class="muted">查询发生时刻为 0 ms，蓝色区域为时钟不确定性范围。</p>
+          <div id="timeline"></div>
+        </section>
+        <section aria-labelledby="revisions-title">
+          <h3 id="revisions-title" class="section-title">两次研判</h3>
+          <div class="revisions" id="revisions"></div>
+        </section>
+      </section>
+    </div>
+    <section class="sweep panel" aria-labelledby="grid-head">
+      <header><h2 id="grid-head">边界实验 · 差一毫秒会怎样？</h2>
+        <label><input type="checkbox" checked id="receipt-toggle"> 保留应用回执</label>
+      </header>
+      <p class="muted">独立实验，固定同一笔查询与恢复时间。行是撤权相对读取的偏移 Δ，负数表示先撤权。列是时钟容差 ε。单位均为毫秒。</p>
+      <div class="gridbox">
+        <table id="clock-grid" aria-label="按撤权时点和时钟容差选择回放结果"></table>
+        <div aria-live="polite">
+          <div id="grid-counts"></div><div id="grid-output"></div>
+          <p class="muted">先在第一行点 506 和 507，再去掉回执。比较时先问能否排出先后，再问是否能证明读取成功。</p>
+        </div>
+      </div>
+      <p class="muted">7 个时点 × 6 档容差 × 2 种回执条件。84 次均为同一原型的受控回放，不能用格子占比估计线上错报率。<a href="review.html#v3">返回案件复核</a></p>
+    </section>
+    <section id="scope-study" class="scope-study panel" aria-labelledby="scope-title">
+      <h2 id="scope-title">同租户变更都相关吗？</h2>
+      <p class="muted">用同一笔读取的受控改写对照两种时钟判断范围。原 V3 扫描同租户的临近变更，实验方式仅考虑可能位于用户到目标资产路径上的变更。默认 V3 行为及历史结果保持原样。</p>
+      <fieldset class="scope-input" id="scope-condition">
+        <legend>实验条件</legend>
+        <div id="scope-options"></div>
+      </fieldset>
+      <div id="scope-result" aria-live="polite" aria-atomic="true">
+        <p id="scope-change"></p>
+        <div id="scope-stages" class="scope-stages"></div>
+        <p id="scope-lesson"></p>
+      </div>
+      <p class="muted scope-note">计数只包括取证截止前已可见、落在时钟容差内的 IAM 变更（目录许可除外）。路径相关变更数表示结构上可能相关的事件条数，路径是否有效仍需另行判断。要排除原判中的临近变更，各来源水位还须覆盖读取后 150 ms。</p>
+    </section>
+    <footer>离线数据来自本地 V3 回放。教学场景仅修改输入副本，结果可用 <code>.venv/bin/python scripts/learn_drift.py</code> 复算。</footer>
+  </main>
+</body>
+</html>

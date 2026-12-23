@@ -1,0 +1,20 @@
+{
+  "scope": "Synthetic, controlled database and authorization evidence",
+  "artifact_sha256": {
+    "results/access-stream-v1/native.json": "bd39192556e00782fe0fbfb80a4cfb23488914945a50addf4e1922792e04174b",
+    "web/pilot-v2.html": "037c1ce9ba396ca08e1f0f58405855f8ddc6c0a4ef0d9faf2147078ae1e9bc57",
+    "web/pilot-v2.css": "e24ca527029700e8eced5609a104c96d51eacd78c9e296785d19b5d3812f8f7b",
+    "web/pilot-v2.js": "b7fcf4ba80e2c14d130578b5b2d3d15d0875dd4df3b2ebefcea628d92a026f9b",
+    "results/pilot-v3/agent-constructed.json": "e4d394bd64cb1668ba73d3287f8d1ef2d9fc5b9fac85b95dbd0b31842878070c",
+    "results/pilot-v3/agent-native.json": "779bcdf0f24b36514d1dad28be89d67c4fff16f03be317604f0a38f336a36918",
+    "results/pilot-v3/alignment.json": "85dc7d8e4c4977945ee5a8fccf8b65f359b47d1b4ebd58fd398d5f0d1f9c0374",
+    "results/pilot-v3/controlled-labels.json": "3d98e0c112f4d67909eb44767fb042f66593e812e89ead3098d95a8bf7fea0f3",
+    "results/pilot-v3/iam-native.json": "c07793c471a4b37b0789001a8fd6bba85bf0c77ee68a4cf67bdc7b0bd2363839",
+    "results/pilot-v3/postgres-native.json": "5039bae586a060fb582a4ae979c8ff6daaa0bd730f970bf3baee1ca0fcfb9633",
+    "web/pilot-v3.html": "60b2c3f48531d879afa73cc656c3f58df4def018d8d86a3bc799854bc4fb106e",
+    "web/pilot-v3.css": "3ebd0ec4b0c442f66569df8b15860471b2ceeced004ffcfc96e54a27af104c10",
+    "web/pilot-v3.js": "7b3e2007eaf2f7af4c93efadd1cea6bc1ca4ff273303cd20d37bf2311871a766",
+    "results/temporal-access-v1/native.json": "096053168158b0403505d6a072673686ddef2ebbb39709ba8b1eea559e0af230",
+    "results/temporal-access-v1/benchmark.json": "6d50cb531023ae374d0150ce4981f9c93439ed0c74ac801f487cc9db0e715584"
+  }
+}

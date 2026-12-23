@@ -1,0 +1,9 @@
+case,mode,subject,roles,scope,days,remove
+R001,request,P001,maker,home,7,
+R002,request,P001,maker|checker,home,7,
+R003,request,P001,checker,home,7,
+R004,inventory,P002,,home,0,G001
+R005,inventory,P003,,home,0,G001
+R006,inventory,P003,,home,0,G002
+R007,request,P003,callback,home,1,
+R008,request,P003,callback,home,365,

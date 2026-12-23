@@ -1,0 +1,100 @@
+/* Keep the employee's office and the row filter separately visible at every width. */
+.gd-search{padding:19px 22px 15px}
+.gov-directory .gd-skip{display:none}
+#g-found{scroll-margin-top:12px}
+.gd-filters{display:grid;grid-template-columns:1.15fr .89fr .85fr 1.1fr;gap:14px 16px}
+.gd-filter{min-width:0;display:grid;gap:6px}
+.gd-filter>span:first-child{font-weight:560;font-size:13px;color:var(--g-soft)}
+.gd-filter select,.gd-find>span+span{
+  width:100%;border:1px solid #d8e0ea;background:#fff;border-radius:9px;padding:0 10px;
+  height:41px;min-width:0;max-width:100%;color:var(--g-ink);text-overflow:ellipsis;
+}
+.gd-find>span+span{display:flex;align-items:center;gap:8px;color:var(--g-soft)}
+.gd-find input{flex:1;width:0;min-width:0;height:37px;color:var(--g-ink);background:transparent;outline:0;border:0}
+.gd-filter select:disabled{color:var(--g-soft);opacity:.74;cursor:default;background:#f3f6f8}
+.gd-filter select:enabled:hover,.gd-find>span+span:hover{border-color:#96b7b9}
+.gd-filter select:focus-visible,.gd-find>span+span:focus-within{outline:2px solid #168e83;outline-offset:2px}
+.gd-filter.gd-applied select{background-color:#f0faf7;border-color:#94cac1;color:#086a62;font-weight:550}
+.gd-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:17px;padding-top:13px;
+  border-top:1px solid #edf0f3;font-size:13px;color:var(--g-soft)}
+.gd-presets a{color:var(--g-teal);font-weight:550;padding-block:6px}
+.gd-presets a:hover,.gd-more a:hover,.gd-presets a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.gd-presets a[aria-current]{color:var(--g-ink);text-decoration:underline;text-underline-offset:4px}
+.gd-presets #g-clear{margin-left:auto}
+#g-found{display:flex;align-items:baseline;gap:8px 22px;flex-wrap:wrap;margin:20px 3px 13px;
+  font-variant-numeric:tabular-nums;color:var(--g-soft);font-size:14px}
+#g-found strong{font-size:25px;color:var(--g-ink);line-height:1.25}
+#g-found strong small{font-size:14px;color:var(--g-soft);font-weight:500}
+#g-found .gd-left{font-weight:550;color:var(--g-rust)}
+#g-found a{margin-inline-start:auto}
+.gd-roster{overflow:hidden}
+.gd-explain,.gd-note{color:var(--g-soft);font-size:13px;line-height:1.7}
+.gd-explain{background:#f9fbfc;padding:14px 23px}
+.gd-roster .g-directory-row{grid-template-columns:minmax(230px,1.35fr) minmax(152px,1fr) minmax(190px,1fr) auto;
+  gap:10px 22px;align-items:center;padding:19px 23px 16px;overflow-wrap:anywhere}
+.gd-roster .g-directory-row:has(details[open]){background:linear-gradient(110deg,#f3fbf9 0,#fff 45%)}
+.gd-person,.gd-matches,.gd-more,.gd-counts{min-width:0;display:flex;gap:7px 14px;flex-wrap:wrap;align-items:center}
+.gd-person{align-items:flex-start;position:relative}
+.gd-person>.g-tag{font-size:12px}
+.gd-matches{align-items:start;gap:6px 9px}
+.gd-bound{font-size:13px;color:var(--g-soft);display:inline-flex;align-items:baseline;gap:7px}
+.gd-bound b{font-size:14px;font-weight:580;color:var(--g-ink)}
+.gd-counts{align-items:flex-start;flex-direction:column;gap:3px}
+.gd-counts b{font-weight:560;font-size:14px}
+.gd-counts small{font-size:13px;color:var(--g-soft)}
+.gd-more{justify-content:end;flex-direction:column;align-items:end;gap:6px}
+.gd-roster [data-dir-evidence]{grid-column:1/-1;min-width:0}
+.gd-roster summary{font-size:13px;color:var(--g-teal);font-weight:560;padding:4px 0;cursor:pointer;width:fit-content}
+.gd-evidence{margin-top:9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:10px}
+.gd-proof{padding:16px 17px;border-radius:11px;border:1px solid var(--g-line);background:#fff;line-height:1.65;color:var(--g-soft)}
+.gd-proof b{color:var(--g-ink);font-weight:610}
+.gd-proof-head,.gd-tracks>div,.gd-columns{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+.gd-proof-head{border-bottom:1px solid #edf1f3;padding-bottom:11px;margin-bottom:12px}
+.gd-proof-head span,.gd-tracks>div,.gd-proof-audit,.gd-columns .g-to-map{font-size:13px}
+.gd-tracks>div+div{margin-top:5px}
+.gd-tracks code,.gd-proof-audit code{font-size:12px;letter-spacing:.005em;font-family:var(--g-mono);color:#375475}
+.gd-proof-audit{margin:10px 0;color:var(--g-ink)}
+.gd-proof-audit span{display:block;color:var(--g-soft);margin-top:2px}
+.gd-columns{gap:4px 14px;justify-content:start}
+.gd-columns span{display:inline-block;max-width:100%}
+.gd-columns .gd-mark{padding-inline:6px;background:var(--g-mint);border-radius:5px}
+.gd-note{margin-top:11px}
+.gd-roster .g-empty{padding:35px 15px}
+.gd-roster .g-empty b{color:var(--g-ink);font-size:16px}
+.gd-roster .g-empty p{margin:6px auto 12px}
+@media(max-width:1160px){
+  .gd-roster .g-directory-row{gap:7px 15px;grid-template-columns:minmax(214px,1.3fr) minmax(145px,1fr) minmax(172px,1fr) auto}
+}
+@media(max-width:860px){
+  .gov-directory .gd-skip{display:inline-flex}
+  .gov-directory .g-page-top{flex-direction:column;align-items:flex-start;gap:12px}
+  .gd-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gd-roster .g-directory-row{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+  .gd-more{grid-area:1/2/2/3}
+  .gd-person{grid-area:1/1/2/2}
+  .gd-matches,.gd-counts{grid-column:1/-1}
+  .gd-counts{gap:4px 14px;flex-direction:row;align-items:baseline}
+}
+@media(max-width:620px){
+  .gd-search{padding:15px}
+  .gd-filters{gap:11px 9px}
+  .gd-find,.gd-filter:has(#g-column){grid-column:1/-1}
+  .gd-filter select{font-size:13px;height:42px;padding:0 6px}
+  .gd-presets{gap:4px 14px;margin-top:14px;padding-top:10px}
+  .gd-presets a{padding-block:7px}
+  .gd-presets #g-clear{margin-left:0}
+  #g-found{gap:7px 15px;font-size:13px}
+  .gd-explain{padding:12px 16px}
+  .gd-roster .g-directory-row{padding:16px;gap:10px}
+  .gd-person{grid-column:1/-1}
+  .gd-more{grid-area:auto;grid-column:1/-1;justify-content:start;gap:10px;flex-direction:row}
+  .gd-proof{padding:13px 12px}
+  .gd-roster summary,.gd-more a{padding:5px 0}
+}
+@media(max-width:372px){
+  .gd-search,.gd-roster .g-directory-row{padding:13px}
+  .gd-filter>span:first-child{font-size:12px}
+}
+@media(max-width:500px){
+  .gd-filter:has(#g-area),.gd-filter:has(#g-action){grid-column:1/-1}
+}

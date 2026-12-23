@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>访问时点授权 · 数据访问风险检测</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%232159cf%22%20d%3D%22M16%201%2030%206v9c0%207-6%2013-14%2016C8%2028%202%2022%202%2015V6Z%22/%3E%3Cpath%20fill%3D%22%23a6d7ff%22%20d%3D%22m7%2016%209-5%209%205v4l-9-5-9%205z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22m7%2010%209-5%209%205v4l-9-5-9%205zm5%2010%204-2%204%202-4%203z%22/%3E%20%20%20%20%20%20%20%20%3C/svg%3E">
+  <link rel="stylesheet" href="bounds.css">
+  <script defer src="bounds-data.js"></script>
+  <script defer src="iam-replay-data.js"></script>
+  <script defer src="bounds.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳至内容</a>
+  <header class="mast">
+    <div class="shell">
+      <a class="brand" href="governance.html">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>
+        数据访问风险检测
+      </a>
+      <nav aria-label="项目导航">
+        <a href="governance.html">治理工作台</a>
+        <a href="review.html#v3-first">首次取证</a>
+        <a href="drift-lab.html">权限时点实验</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content" tabindex="-1">
+    <div class="page-heading">
+      <div><h1>访问时点授权</h1><p id="intro">查询发生时，哪些授权路径一定有效？</p></div>
+      <nav class="views" aria-label="选择视图">
+        <a data-view="case" href="#alternate">路径回放</a>
+        <a data-view="research" href="#research">小图穷举</a>
+        <a data-view="public" href="#public">公开 IAM 验证</a>
+      </nav>
+    </div>
+    <noscript>请启用 JavaScript 读取本地快照。</noscript>
+    <p id="load-error" role="alert" hidden></p>
+    <section id="case-view" class="layout" aria-label="授权路径回放">
+      <aside class="case-list card">
+        <div class="rail-heading"><h2>实验条件</h2><span id="case-count"></span></div>
+        <div id="cases"></div>
+        <label class="mobile-nav">实验条件<select id="case-select"></select></label>
+      </aside>
+      <div class="work-area">
+        <article class="case-card card" aria-labelledby="case-title">
+          <header class="case-header">
+            <div>
+              <div class="eyebrow"><span id="origin"></span> <span class="dot">·</span> <code>finance-drift</code></div>
+              <h2 id="case-title"></h2>
+            </div>
+            <fieldset class="segments" id="stages">
+              <legend class="sr-only">取证时点</legend>
+              <label><input type="radio" name="stage" value="early"><span>首次取证</span></label>
+              <label><input type="radio" name="stage" value="late" checked><span>补证后</span></label>
+            </fieldset>
+          </header>
+          <p id="change" class="muted"></p>
+          <figure class="graph-field">
+            <div class="graph-head">
+              <div><h3>授权关系图</h3><span id="graph-stamp"></span></div>
+              <ul class="legend" id="legend">
+                <li><i class="line must"></i>必然有效</li>
+                <li><i class="line may"></i>可能有效</li>
+                <li><i class="line absent"></i>已失效</li>
+              </ul>
+            </div>
+            <div id="graph"></div>
+            <figcaption>
+              <div id="verdict" class="verdict"></div>
+              <div><p id="reason"></p><p class="path-text" id="witness"></p></div>
+            </figcaption>
+          </figure>
+          <div class="clock-control">
+            <label for="band">时钟容差 <output id="band-value" for="band"></output></label>
+            <div class="slider"><span>0</span><input id="band" type="range" min="0" max="1000" step="1" value="150" aria-describedby="band-tip"><span>1,000 ms</span></div>
+            <button id="reset" class="small-button" type="button">恢复 150 ms</button>
+          </div>
+          <p id="band-tip" class="note" role="status"></p>
+        </article>
+        <section class="card methods" aria-labelledby="comparison">
+          <header class="row"><h2 id="comparison">四种方法如何判断</h2><span class="note" id="known"></span></header>
+          <div id="methods"></div>
+          <p id="lesson" class="explain"></p>
+          <details id="cuts"><summary>核对共同时钟下的先后顺序</summary><div id="slices"></div></details>
+        </section>
+        <section class="card evidence" aria-labelledby="evidence-title">
+          <header class="row"><h2 id="evidence-title">证据覆盖</h2><span class="note">相对读取时刻，单位为毫秒</span></header>
+          <dl id="evidence"></dl>
+          <p class="note" id="coverage-note"></p>
+        </section>
+      </div>
+      <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <section id="research-view" class="stack" aria-label="穷举对照" hidden>
+      <div class="card section">
+        <p class="eyebrow">共同时间轴 · 独立穷举参考</p>
+        <h2 id="oracle-head"></h2><p id="oracle-lead" class="muted"></p>
+        <div id="oracle-viz"></div>
+        <div id="oracle-table"></div>
+        <p class="note">错误确定包括把有歧义的查询判成确定结果，以及将确定方向判反。额外未知指穷举可确定、该方法仍未确定的查询。</p>
+      </div>
+      <div class="card section split-study">
+        <div><p class="eyebrow">改变一个假设</p><h2>如果两类变更不共用时钟</h2><p class="muted" id="split-intro"></p>
+          <div class="links"><a href="#handoff">查看两条路径交接 →</a><a href="#disjoint">查看错开的两段 →</a></div>
+        </div>
+        <div id="split-summary"></div>
+      </div>
+      <section class="card section">
+        <header class="row">
+          <h2>水位还差 1 ms 会怎样？</h2>
+          <fieldset class="segments" id="coverage-controls">
+            <legend class="sr-only">覆盖实验条件</legend>
+            <label><input type="radio" name="coverage-control" value="native" checked><span>无其他变更</span></label>
+            <label><input type="radio" name="coverage-control" value="other-user"><span>旁人入组</span></label>
+          </fieldset>
+        </header>
+        <p class="muted">固定同一笔读取与 ±150 ms。一次只改成员、角色、许可三类水位中的一种，每格为三个条件中得出确定结论的次数。</p>
+        <div id="coverage-table"></div><p class="note" id="sweep-note"></p>
+      </section>
+      <details class="card section"><summary>复算方法与模型边界</summary>
+        <p id="oracle-protocol"></p>
+        <p>只处理成员关系、角色分配与目录许可。撤销只让一条关系失效，不能表达显式拒绝、属性策略或行级权限。目录按数据库时间取值。水位缺失、同刻冲突或初始状态未核实时应保留未知。</p>
+        <p>在项目根目录运行 <code>.venv/bin/python scripts/study_bounds.py</code>。<span data-doc="AUTHORIZATION_BOUNDS"></span></p>
+      </details>
+    </section>
+    <section id="public-view" class="stack" aria-label="公开 IAM 验证" hidden>
+      <section class="card section">
+        <p class="eyebrow">IAM-UEBA v1 · 公开变更日志</p>
+        <h2 id="population-head"></h2><p id="population-intro" class="muted"></p>
+        <div class="population" id="population"></div>
+        <p class="warning" id="concentration"></p>
+      </section>
+      <section class="card section" aria-labelledby="filter-title">
+        <header class="row"><h2 id="filter-title">按回放条件比较</h2><span class="note">本实验的时间单位为秒</span></header>
+        <form id="filters">
+          <fieldset class="filter"><legend>假设路径</legend><div class="segments" id="paths"></div></fieldset>
+          <fieldset class="filter"><legend>时钟容差</legend><div class="segments" id="deltas"></div></fieldset>
+          <fieldset class="filter"><legend>读取相对变更时刻</legend><div class="segments" id="offsets"></div></fieldset>
+          <label class="fixed"><input id="fixed" type="checkbox"> 固定可比较样本</label>
+        </form>
+        <p class="note" id="fixed-note"></p>
+        <div id="cohort" aria-live="polite" aria-atomic="true"></div>
+        <div id="public-table"></div>
+        <p id="cell-lesson" class="explain"></p>
+        <p class="note">过度确定与额外未知按共同时钟穷举参考计算。末次记录只看名义读取时点，窗口检查法遇到临近变更就保留未知。后两行参考分别让变更共用一条时间轴，或允许各条关系独立偏移。</p>
+      </section>
+      <section class="card section">
+        <h2>全部条件中的两类代价</h2>
+        <p id="public-overall" class="muted"></p>
+        <p id="gap-controls"></p>
+        <details><summary>数据来源、分母与复算方法</summary>
+          <p>单路把一条角色或组关系接到假设资产。双路从同一主体选两条不同的关系，分别接到同一假设资产。以首次记录所在秒之后的变更为锚点，在前一秒、同一秒和后一秒放置模拟读取。窗口左端之前缺少任一关系的状态就排除该条件，不能据此推断没有授权。</p>
+          <p>不同容差、偏移和路径会重复使用同一变更，条件之间相关。固定样本取事后仍能覆盖最大容差的同一批条件，便于观察容差变化。它不能用于估计线上分布。</p>
+          <p id="source"></p><p>在项目根目录运行 <code>.venv/bin/python scripts/study_iam_replay.py --check</code>。<span data-doc="IAM_REPLAY"></span></p>
+        </details>
+      </section>
+    </section>
+    <footer>
+      <span>本地证据回放 · V3</span>
+      <a href="review.html#v3-first">返回首次取证</a>
+      <a href="drift-lab.html">时点实验</a>
+      <a href="governance.html">治理工作台</a>
+    </footer>
+  </main>
+</body>
+</html>

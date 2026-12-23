@@ -1,0 +1,814 @@
+{
+  "as_of": "2026-12-13",
+  "cases": [
+    {
+      "fingerprint": "010b793c88d2e25c5027956d855502e53faecc82f5924df0dd6a04ddae9980eb",
+      "key": "base",
+      "plans": {
+        "cheap": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": null,
+              "east_visible": 54,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": null,
+              "east_visible": 54,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": null,
+              "east_visible": 54,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": null,
+              "east_visible": 54,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 540,
+            "outside": 0
+          }
+        },
+        "least": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "local": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "off": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": null,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": null,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": null,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": null,
+              "east_visible": 0,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": 1,
+            "missing": 1080,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "original": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": null,
+              "east_visible": 120,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": null,
+              "east_visible": 120,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": null,
+              "east_visible": 120,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": null,
+              "east_visible": 120,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 540,
+            "outside": 1980
+          }
+        },
+        "reused": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": null,
+              "east_visible": 36,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 0,
+            "outside": 0
+          }
+        }
+      }
+    },
+    {
+      "fingerprint": "60b26ee164190a8df76751183f1dcced811dc48d8d3f4fa5da96a81aad900a24",
+      "key": "duty",
+      "plans": {
+        "cheap": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 49,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 49,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 49,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 49,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 90,
+            "outside": 0
+          }
+        },
+        "least": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "local": null,
+        "off": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": 1,
+            "missing": 1380,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "original": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 630,
+            "outside": 2040
+          }
+        },
+        "reused": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": 1,
+            "missing": 120,
+            "optional": 0,
+            "outside": 0
+          }
+        }
+      }
+    },
+    {
+      "fingerprint": "de3e35334c1b812ad467e4b6e50c9f3f03605a2be664cbeefb967d00da5002de",
+      "key": "split",
+      "plans": {
+        "cheap": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 67,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 67,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 67,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 67,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 630,
+            "outside": 0
+          }
+        },
+        "least": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "local": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "off": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": 1,
+            "missing": 1380,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "original": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 630,
+            "outside": 2040
+          }
+        },
+        "reused": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": 1,
+            "missing": 120,
+            "optional": 0,
+            "outside": 0
+          }
+        }
+      }
+    },
+    {
+      "fingerprint": "f8af08589be460a48e87ef0295ff3ddac3c6d94c603825ef6989fa279372f573",
+      "key": "expiry",
+      "plans": {
+        "cheap": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 49,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 49,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 49,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 49,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 90,
+            "outside": 0
+          }
+        },
+        "least": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "local": null,
+        "off": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 4,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 4,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 0,
+              "east_visible": 0,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": 1,
+            "missing": 1368,
+            "optional": 0,
+            "outside": 0
+          }
+        },
+        "original": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 4,
+              "east_visible": 135,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": null,
+            "missing": 0,
+            "optional": 630,
+            "outside": 2040
+          }
+        },
+        "reused": {
+          "days": [
+            {
+              "day": 1,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 3,
+              "dispatcher_export": 4,
+              "east_visible": 46,
+              "south_visible": 6
+            },
+            {
+              "day": 4,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            },
+            {
+              "day": 30,
+              "dispatcher_export": 0,
+              "east_visible": 42,
+              "south_visible": 6
+            }
+          ],
+          "projected": {
+            "first": 4,
+            "missing": 108,
+            "optional": 0,
+            "outside": 0
+          }
+        }
+      }
+    }
+  ],
+  "days": [
+    1,
+    3,
+    4,
+    30
+  ],
+  "horizon": 30,
+  "postgres": "17.12",
+  "schema": "shared-pg/1",
+  "scope": [
+    "只核验合成角色对华东四个独立投影和华南订单查询投影的列读取。每次用普通账号新建连接。",
+    "第 4 天由脚本显式撤销临时导出角色。数据库没有按日自动撤权。",
+    "实际读取覆盖四个检查日。项天按前 3 天和后 27 天两段不变的配置推算。",
+    "单独持有查询和看板角色的对照账号各测一次。基础原方案另测一次事务回滚。",
+    "结果仅表示实际字段与方案预测一致。未验证业务审批、生产数据、行策略或分布式执行。"
+  ],
+  "study_sha256": "da5118d4d925e3095657086cf7db86c9eae9649dfcd0274bbd6eb04362a7bf91",
+  "synthetic": true,
+  "totals": {
+    "cases": 4,
+    "cells": 17052,
+    "control_cells": 924,
+    "control_denied": 726,
+    "control_logins": 44,
+    "control_visible": 198,
+    "east_cells": 11520,
+    "east_denied": 6856,
+    "east_visible": 4664,
+    "infeasible_local": 2,
+    "person_days": 768,
+    "plans": 22,
+    "south_cells": 4608,
+    "south_denied": 4080,
+    "south_visible": 528
+  }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>权限治理 · Access Risk</title>
+  <link rel="mask-icon" href="access-risk.svg" color="#2159cf">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%232159cf%22%20d%3D%22M16%201%2030%206v9c0%207-6%2013-14%2016C8%2028%202%2022%202%2015V6Z%22/%3E%3Cpath%20fill%3D%22%23a6d7ff%22%20d%3D%22m7%2016%209-5%209%205v4l-9-5-9%205z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22m7%2010%209-5%209%205v4l-9-5-9%205zm5%2010%204-2%204%202-4%203z%22/%3E%20%20%20%20%20%20%20%20%3C/svg%3E">
+  <link rel="stylesheet" href="governance.css">
+  <link rel="stylesheet" href="governance-directory.css">
+  <link rel="stylesheet" href="enterprise-map.css">
+  <script defer src="governance-data.js"></script>
+  <script defer src="least-privilege-data.js"></script>
+  <script defer src="pooled-data.js"></script>
+  <script defer src="enterprise-map.js"></script>
+  <script defer src="governance-directory.js"></script>
+  <script defer src="governance.js"></script>
+</head>
+<body>
+  <a href="#work" class="gov-skip">跳到工作区</a>
+  <div class="gov-shell">
+    <aside id="gov-sidebar" class="gov-sidebar" aria-label="工作台">
+      <a class="gov-logo" href="governance.html">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <path fill="currentColor" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>
+        <span>Access Risk<small>数据安全工作台</small></span>
+      </a>
+      <nav class="gov-nav" aria-label="模块切换">
+        <a href="#intake" class="gov-create" data-page="intake"><i data-icon="plus"></i>自定义演练</a>
+        <span class="gov-nav-label">访问治理</span>
+        <a href="#request/wide" data-page="request"><i data-icon="review"></i>开通前审核</a>
+        <a href="#inventory/unused" data-page="inventory"><i data-icon="history"></i>存量复核</a>
+        <a href="#batch" data-page="batch"><i data-icon="queue"></i>批量盘点</a>
+        <a href="#map/customer.phone" data-page="map"><i data-icon="map"></i>数据地图</a>
+        <a href="#directory" data-page="directory"><i data-icon="staff"></i>员工与角色</a>
+        <a href="#shared/base~least" data-page="shared"><i data-icon="layers"></i>共享角色调整</a>
+        <span class="gov-nav-label gov-second">证据与验证</span>
+        <a href="#acceptance/inherited" data-page="acceptance"><i data-icon="check"></i>授权验收</a>
+        <a href="#research" data-page="research"><i data-icon="research"></i>方法与实验</a>
+        <span class="gov-nav-label">关联工作台</span>
+        <a href="bounds.html#alternate"><i data-icon="time"></i>授权时点<span data-icon="out"></span></a>
+        <a href="review.html#v3"><i data-icon="layers"></i>证据回放<span data-icon="out"></span></a>
+        <a href="drift-lab.html#native"><i data-icon="screen"></i>时点实验<span data-icon="out"></span></a>
+      </nav>
+      <div class="gov-nav-end">
+        <button type="button" data-op="help"><i data-icon="help"></i>演示指南</button>
+        <p><b><i data-icon="lock"></i>合成组织 · 只读模拟</b>不连接企业账号，不会变更权限。</p>
+      </div>
+    </aside>
+    <div class="gov-content">
+      <header class="gov-bar">
+        <div class="gov-bread">
+          <button type="button" id="gov-toggle" aria-label="收起侧栏" aria-controls="gov-sidebar" aria-expanded="true"><i data-icon="sidebar"></i></button>
+          <span class="gov-mobile-brand">Access Risk</span><span id="gov-group">访问治理</span><i data-icon="next"></i><strong id="gov-section">开通前审核</strong></div>
+        <div class="gov-status"><span id="gov-connection">合成快照</span><span id="gov-sample" hidden></span><time id="gov-date" title="快照日期">2026-12-13</time>
+          <button type="button" class="gov-help" aria-label="演示指南" data-op="help"><i data-icon="help"></i></button></div>
+      </header>
+      <main id="work" tabindex="-1"><noscript>请启用 JavaScript 后重新打开本地工作台。</noscript></main>
+    </div>
+  </div>
+  <dialog id="gov-modal" aria-labelledby="gov-title"></dialog>
+  <div class="gov-notice" role="status" id="gov-notice" hidden></div>
+</body>
+</html>

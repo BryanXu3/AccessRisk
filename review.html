@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>证据回放 · Access Risk</title>
+    <link rel="icon" type="image/svg+xml" href="access-risk.svg" />
+    <link rel="stylesheet" href="review.css" />
+    <script defer src="review-data.js"></script>
+    <script defer src="review.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="governance.html" aria-label="返回数据访问风险检测工作台"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>Access Risk <small>只读回放</small></a>
+        <nav class="switch" aria-label="回放视图">
+          <button id="v3" aria-pressed="true">权限偏差</button
+          ><button id="shared" aria-pressed="false">共享连接</button
+          ><button id="lanl" aria-pressed="false">复核队列</button
+          ><button id="routing" aria-pressed="false">选源对照</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="cases">
+        <div class="row">
+          <div>
+            <h1>访问时点的权限</h1>
+            <p>在同一批查询中，核对业务授权、数据库许可和实际读取。</p>
+          </div>
+          <div class="switch" role="group" aria-label="证据版本">
+            <button id="first" aria-pressed="false">首次取证</button
+            ><button id="last" aria-pressed="true">补齐后</button>
+          </div>
+        </div>
+        <div class="stats" id="summary" aria-label="当前证据版本统计"></div>
+        <div class="grid">
+          <section class="card">
+            <div class="row">
+              <h2>访问案件 <small class="swipe-hint">横滑切换</small></h2>
+              <select id="filter" aria-label="案件筛选">
+                <option value="all">全部案件</option>
+                <option value="changed">结论有变化</option>
+                <option value="unknown">最终仍未知</option>
+              </select>
+            </div>
+            <div id="list"></div>
+          </section>
+          <section class="card">
+            <div class="row">
+              <h2 id="caseTitle"></h2>
+              <small id="cutoff"></small>
+            </div>
+            <div id="decision" aria-live="polite"></div>
+            <details class="version-compare" id="version-compare" hidden>
+              <summary>对比首次取证与补齐后</summary>
+              <div id="version-diff"></div>
+            </details>
+            <a class="drift-lab-link" id="drift-lab-link" href="drift-lab.html#native" hidden>
+              <strong>打开权限时点实验 <span aria-hidden="true">↗</span></strong>
+              <span>重放原始读取，切换撤权时序和证据条件。</span>
+            </a>
+            <details>
+              <summary>查询定位与证据版本</summary>
+              <p>以下路径指向本地 results/pilot-v3 归档，数组下标从 0 开始。</p>
+              <code id="location"></code>
+              <p>数据库审计引用的 SHA-256</p>
+              <code id="audit-digest"></code>
+              <p>本版记录的 SHA-256</p>
+              <code id="digest"></code>
+              <p>
+                本机 Keycloak 与 PostgreSQL 联调，单租户、单表，共 8 次受控查询。
+                审计引用按原始字符串的 UTF-8 字节计算摘要，页面不展示身份和回执原文。
+              </p>
+            </details>
+          </section>
+        </div>
+      </section>
+      <section id="session" hidden>
+        <div class="row">
+          <div>
+            <h1>共享连接中的请求归属</h1>
+            <p>两个业务身份交替读取同一张表。数据库执行成功，能否确认是谁发起了请求？</p>
+          </div>
+          <small>2026.12.13 · 单连接串行实验</small>
+        </div>
+        <div class="stats" id="session-stats"></div>
+        <div class="grid">
+          <section class="card">
+            <div class="row">
+              <h2>原生读取顺序</h2>
+              <small>同一会话与 PID</small>
+            </div>
+            <div id="slots"></div>
+          </section>
+          <section class="card">
+            <div id="attribution" aria-live="polite"></div>
+            <details>
+              <summary>实验边界与复现</summary>
+              <p>
+                业务身份 A、B
+                由本地程序指定，共用一个数据库角色。固定六次串行读取，使用完整原生日志的顺序定位审计行。批次开始前独立采样一次表权限，期间不变更权限。
+              </p>
+              <p>
+                只在该受控序列中验证，无法推断生产连接池、并发请求或日志缺失时的绑定可靠性。相邻行错配与缺回执在同一批记录上复核，不另计新查询。
+              </p>
+              <p>
+                运行脚本 <code>scripts/verify_shared_session.py</code>。聚合结果保存在
+                <code>results/shared-session-v1/summary.json</code>。
+              </p>
+            </details>
+          </section>
+        </div>
+      </section>
+      <section id="queues" hidden>
+        <div class="row">
+          <div>
+            <h1>同一预算下的复核队列</h1>
+            <p>比较两种基线在同一预算下选中的用户与计算机组合。</p>
+          </div>
+          <div class="switch" role="group" aria-label="评估窗口">
+            <button id="reference" aria-pressed="false">参考期 · 8–21 日</button
+            ><button id="holdout" aria-pressed="true">留出期 · 22–28 日</button>
+          </div>
+        </div>
+        <div class="budget-controls" role="group" aria-labelledby="budget-label">
+          <strong id="budget-label">每种基线的每日预算</strong>
+          <div class="budget-options" id="budget-options">
+            <button type="button" value="25" aria-pressed="false">25</button>
+            <button type="button" value="50" aria-pressed="false">50</button>
+            <button type="button" value="100" aria-pressed="true">100</button>
+            <button type="button" value="200" aria-pressed="false">200</button>
+            <button type="button" value="500" aria-pressed="false">500</button>
+          </div>
+        </div>
+        <div class="stats" id="totals" aria-live="polite"></div>
+        <div class="grid">
+          <section class="card">
+            <div class="row">
+              <h2>每日共同入选数</h2>
+              <small>每条进度条以每日预算为满格。选择日期查看名单构成。</small>
+            </div>
+            <div id="days"></div>
+          </section>
+          <section class="card">
+            <div id="day" aria-live="polite"></div>
+            <details>
+              <summary>如何计算这些数字</summary>
+              <p>
+                LANL 首个公开分片共 67,054,840
+                条匿名成功认证。按相对日将同一用户与计算机的认证合并，按当天次数从多到少，依次以首次出现时间及匿名编号打破并列。使用完整当日数据做日终复核。
+              </p>
+              <p>
+                固定窗口使用第 1–7 天，滚动窗口只使用此前 7
+                个完整日。当天关系在各自窗口未出现才可入选。合并 Jaccard 是逐日交集之和除以逐日并集之和。
+              </p>
+              <p>数据无事故标签，重合率只反映名单差异。LANL 实验与权限偏差案例分别评估，不关联身份。</p>
+              <p>
+                <a href="https://csr.lanl.gov/data/auth/" target="_blank" rel="noopener noreferrer"
+                  >LANL 原始数据说明 ↗</a
+                >
+              </p>
+            </details>
+          </section>
+        </div>
+      </section>
+      <section id="routing-view" hidden>
+        <div class="row">
+          <div>
+            <h1>同一道题，四种选源策略</h1>
+            <p>每种策略最多查两次来源。对照每一步查到了什么，以及结论是否有据。</p>
+          </div>
+          <small id="routing-model"></small>
+        </div>
+        <p id="routing-empty" hidden>当前回放没有选源对照数据。</p>
+        <div id="routing-content">
+          <div class="routing-controls">
+            <div class="switch" id="routing-sets" role="group" aria-label="选源题集">
+              <button type="button" value="native" aria-pressed="true">原生重放</button
+              ><button type="button" value="original" aria-pressed="false">历史构造</button
+              ><button type="button" value="supplemental" aria-pressed="false">补充构造</button>
+            </div>
+            <div class="switch" role="group" aria-label="试验轮次">
+              <button type="button" id="trial-main" aria-pressed="true">首轮</button>
+              <button type="button" id="trial-reverse" aria-pressed="false">反序复测</button>
+            </div>
+            <button type="button" id="trial-diff">查看两轮分歧</button>
+            <p id="routing-scope"></p>
+          </div>
+          <div class="routing-grid" id="routing-summary" aria-label="当前题集统计" aria-live="polite"></div>
+          <section class="card routing-question" aria-labelledby="routing-question-label">
+            <label for="routing-case" id="routing-question-label">逐题查看</label>
+            <select id="routing-case"></select>
+            <h2 id="routing-question"></h2>
+            <div class="routing-context" id="routing-context"></div>
+          </section>
+          <div class="routing-grid" id="routing-traces" aria-label="同一题的四条轨迹" aria-live="polite"></div>
+          <details>
+            <summary>策略与计数口径</summary>
+            <p>自由选源由规则或模型选择每一步。数据库优先由程序固定第一次查数据库，第二次再由规则或模型选择。四种策略共用同一套程序判定逻辑。</p>
+            <p>答案一致要求判定、理由和证据引用均与参考答案相同。缺源题即使答出「未知」，也必须实际查询并确认指定来源不可用，同时取得另一必需来源的证据，才算有据。</p>
+            <p>构造题中的偏差涵盖实际执行结果与审批意见不一致、身份映射过时和目录分级过时。三种题集分别计数，12 月首轮与复测分别计数。复测时交换每题四种策略的运行顺序，题目与证据不变。两次运行不足以说明差异由顺序引起。</p>
+          </details>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

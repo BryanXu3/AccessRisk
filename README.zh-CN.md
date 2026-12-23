@@ -17,11 +17,14 @@ AccessRisk 在合成业务目录中核对一项权限的三个阶段。申请时
 
 表中为主划分结果。截止处同分时按随机打破平局求期望，所以有小数。十次划分、三档预算、分格和统一排队都观察到反转。这些划分共用同一批数据。历史未获批不代表违规，模型结果只用来研究复核顺序。
 
-[切换预算与划分](https://bryanxu3.github.io/BryanXu3/?lang=zh#transfer) · [实验方法](research/review_transfer/) · [用自己的脱敏评分表对比排队方式](research/review_transfer/pooling/)
+**反转是模型造成的吗？** 原对照同时换了特征和模型。[补充实验](research/representation_check/)固定 10% 名额，保留逻辑回归、改用 32 项历史统计，10 次划分全部反转。固定这 32 项统计、只把逻辑回归换成提升树，仅 2 次反转。但去掉经理和资源历史，固定剩下 20 项岗位统计再换模型，10 次又全部反转。模型表现取决于特征组合。
+
+[切换预算与划分](https://bryanxu3.github.io/BryanXu3/?lang=zh#transfer) · [实验方法](research/review_transfer/) · [用自己的脱敏评分表对比排队方式](research/review_transfer/pooling/) · [打开离线试算工具](https://bryanxu3.github.io/BryanXu3/tools.html?lang=zh#queue)
 
 ```sh
 python3 -I -S -B research/review_transfer/verify.py
 python3 -I -S -B research/review_transfer/pooling/verify.py
+python3 -I -S -B research/representation_check/verify.py
 ```
 
 ## 从一张申请开始

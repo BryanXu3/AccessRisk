@@ -15,12 +15,15 @@ With 3,276 review slots for [32,769 historical requests](project-docs/APPROVAL_Q
 
 These are expected hits under random tie-breaking in one split. **The ranking reversed on all ten partitions** at 5%, 10% and 20% capacity, both with per-cell quotas and a pooled cutoff. The partitions reuse the same OpenML 4135 records. Historical non-approval is a label for evaluating the queue. It cannot establish misuse or justify automatic denial.
 
-[Change the budget](https://bryanxu3.github.io/BryanXu3/?lang=en#transfer) · [Protocol and results](research/review_transfer/) · [Compare your own ranked CSV](research/review_transfer/pooling/)
+**What caused the reversal?** Both the features and the learner changed. In a [follow-up comparison](research/representation_check/), keeping logistic regression and switching to 32 historical statistics reproduced the reversal on 10/10 partitions at 10% capacity. Changing the learner on those statistics did so on 2/10. After dropping entity histories, changing the learner on the remaining 20 statistics did so on 10/10. The answer depends on the feature set.
+
+[Change the budget](https://bryanxu3.github.io/BryanXu3/?lang=en#transfer) · [Protocol and results](research/review_transfer/) · [Compare your own ranked CSV](research/review_transfer/pooling/) · [Try the offline calculator](https://bryanxu3.github.io/BryanXu3/tools.html?lang=en#queue)
 
 ```sh
 # Check the published aggregates with Python 3.12. No data download needed.
 python3 -I -S -B research/review_transfer/verify.py
 python3 -I -S -B research/review_transfer/pooling/verify.py
+python3 -I -S -B research/representation_check/verify.py
 ```
 
 ## Would you approve this request?

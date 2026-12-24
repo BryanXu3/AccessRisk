@@ -1,70 +1,64 @@
 # AccessRisk
 
-[开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md)
+AccessRisk 是一个最小权限审核工作台。开通前，可以查清角色能看哪些字段、能导出哪些地区的数据，找出满足任务的最小授权。复核存量权限时，可以试撤一条授权，查看哪些工作会中断、哪些权限仍然有效。演示使用模拟组织，不会变更真实权限。
 
-AccessRisk 在合成业务目录中核对一项权限的三个阶段。申请时，角色能覆盖哪些任务、字段和区域？开通后，数据库实际返回什么？撤销角色时，继承关系还留下什么权限，正在执行的任务会不会中断？
+[打开演示](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
 
-下载仓库后，直接用浏览器打开 `web/governance.html`。保留整个 `web/` 目录，页面会按需加载同目录的脚本、样式和实验快照。离线浏览无需账号、数据库或模型服务。
+## 核对订单进度，需要导出明细吗？
 
-## 只能复核十分之一的申请，先看哪些？
+客服 E101 只需在 30 天内核对华东的售后工单。申请单却照搬了师傅的「订单管理」角色（`order_admin`），覆盖四个区域，有效期 180 天，还能批量导出订单、查看完整手机号。
 
-用 OpenML 4135 的 32,769 份历史申请，固定 3,276 个复核名额，观察有多少份历史未获批申请进入队列。保持测试申请、训练量、名额不变，只改变训练中能看到的经理和资源。
+图中每个色块代表一项权限，按 **操作 × 字段 × 区域** 计数。原申请覆盖 60 项，其中 3 项与已有的看板权限重合。**净新增的 57 项中，任务只需要 6 项，另外 51 项超出岗位允许范围。**
 
-| 训练条件 | 逻辑回归命中 | 提升树命中 | 提升树减逻辑回归 |
-| --- | ---: | ---: | ---: |
-| 等量训练对照 | 1,092 | **1,141** | +49 |
-| 经理与资源都没出现过 | **535.75** | 474.42 | −61.33 |
+[![E101 的申请矩阵。绿色为任务必需的 6 项，红色为新增超配的 51 项，蓝色为已有的 3 项。](docs/images/review.png)](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide)
 
-表中为主划分结果。截止处同分时按随机打破平局求期望，所以有小数。十次划分、三档预算、分格和统一排队都观察到反转。这些划分共用同一批数据。历史未获批不代表违规，模型结果只用来研究复核顺序。
+点击「**试算建议方案**」，改为华东「订单只读」（`orders`）30 天。新方案只增加查询所需的 6 个字段，包括售后进度和收件手机号后四位。原有的 3 项看板权限仍然保留。
 
-**反转是模型造成的吗？** 原对照同时换了特征和模型。[补充实验](research/representation_check/)固定 10% 名额，保留逻辑回归、改用 32 项历史统计，10 次划分全部反转。固定这 32 项统计、只把逻辑回归换成提升树，仅 2 次反转。但去掉经理和资源历史，固定剩下 20 项岗位统计再换模型，10 次又全部反转。模型表现取决于特征组合。
+## 谁能导出手机号？
 
-[切换预算与划分](https://bryanxu3.github.io/BryanXu3/?lang=zh#transfer) · [实验方法](research/review_transfer/) · [用自己的脱敏评分表对比排队方式](research/review_transfer/pooling/) · [打开离线试算工具](https://bryanxu3.github.io/BryanXu3/tools.html?lang=zh#queue)
+从[数据地图里的订单导出文件](https://bryanxu3.github.io/AccessRisk/governance.html#map/order_export_file.phone)反查手机号字段，能找到 **8 名潜在持有人**。其中 6 人是 E101 在华东的同岗同事，另外两人分别是调岗后还在旧组的 E108、离职后仍有授权记录的 E109。[审计日志](project-docs/PEER_SCOPES.md)记录了这条路径上的 3 次成功导出。仅凭这些日志，无法确定每份文件包含哪些行、最终交给了谁。
 
-```sh
-python3 -I -S -B research/review_transfer/verify.py
-python3 -I -S -B research/review_transfer/pooling/verify.py
-python3 -I -S -B research/representation_check/verify.py
-```
+## 存量复核时，撤掉一条授权会怎样？
 
-## 从一张申请开始
+| 打开案例 | 复核时看什么 |
+| --- | --- |
+| [导出闲置 · E103](https://bryanxu3.github.io/AccessRisk/governance.html#inventory/unused) | 上一次成功导出在 119 天前。若直接移除这个[共享角色](project-docs/SHARED_REVIEW.md)，E103 连昨天还在用的订单查询也会失去。 |
+| [跨区调岗 · E108](https://bryanxu3.github.io/AccessRisk/governance.html#inventory/transfer) | 只退出旧岗位的组，可以撤掉华东的 15 项权限，保留华南工作需要的全部 6 项。 |
+| [备用授权到期 · S00116](https://bryanxu3.github.io/AccessRisk/governance.html#batch/S00116) | 撤掉直接授权，当天仍能看报表。但剩下的组授权只能用 45 天，任务最后 15 天会出现缺口。 |
 
-客服 E101 申请 180 天的四区订单管理权限，任务只要求核对华东售后工单。工作台把一项权限定义为 **操作 × 字段 × 区域** 的一个组合。
-
-1. 在「开通前审核」查看原申请。角色覆盖 60 项，扣除已有的 3 项，净新增 57 项，其中 51 项超出任务允许范围。
-2. 展开同岗对照。9 名同事中有 6 人能在本区导出订单，没有人能同时覆盖四区。
-3. 点击「试算建议方案」，本区订单只读角色新增 6 项。切到「授权验收」，核对直接授权与继承组叠加时实际可见的字段。
-
-工作台只生成模拟结论和回执。上述数字描述合成目录内的覆盖范围，不能换算成泄露概率或生产风险降幅。
+**数据库实际能读到什么？** 一项独立的 [PostgreSQL 验收实验](project-docs/PG_GRANT_ACCEPTANCE.md)用合成订单核对 E101 的华东六列要求。[叠加组授权](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/inherited)后，华东、华南各能读到 7 列。[撤掉直接角色](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/residual)后，两区仍各有 3 列可读。演示页回放的是实测查询结果。
 
 ## 本机复算
 
-使用 Python 3.12 和 uv，以下命令在仓库根目录执行。Python 服务和部分测试使用 POSIX 接口，建议在 macOS 或 Linux 运行。
+保留完整的 `web/` 目录，直接用浏览器打开 `web/governance.html` 即可离线查看预设案例。要自行调整角色、区域或期限，在 macOS 或 Linux 上准备好 Python 3.12 和 [uv](https://docs.astral.sh/uv/)，从仓库根目录运行以下命令。
 
 ```sh
 uv sync --locked --python 3.12
 .venv/bin/python -m accessrisk.replay_server --port 18860
 ```
 
-打开[本机工作台](http://127.0.0.1:18860/governance.html#request/wide)。状态栏显示「本机复算可用」后，可以调整角色、区域和期限，由 Python 重新计算。本机服务只监听回环地址，运行时会在 `runs/` 中创建本地状态。结束时按 Ctrl+C。
+打开[本机工作台](http://127.0.0.1:18860/governance.html#request/wide)，点击「调整申请」。保留「订单管理」，把范围改为华南，期限改为 30 天。华南的 15 项全部超出职责，华东必需的 6 项却仍然缺失。服务只监听本机回环地址，按 Ctrl+C 停止。
+
+## 从四张 CSV 到一份复核报告
+
+1. [四张 CSV 样表](examples/access-review/csv/)分别记录人员与任务、授权来源、活动记录和待审工单。自行修改时只使用合成编号。
+2. 工作台先[展开角色继承关系](src/accessrisk/enterprise_iam.py)，再[核对任务覆盖、有效期和职责冲突](src/accessrisk/governance.py)。[搜索授权组合](src/accessrisk/least_privilege.py)时，先选额外权限最少的方案，再比新增角色数。
+3. 在 [JSON 报告](examples/access-review/report.json)中对照 R003 和 R004。单个综合角色会给出 13 项权限，两个范围更窄的角色组合起来，刚好满足所需的 10 项。报告逐单列出变更前后的权限、任务缺口和审核建议。
 
 ```sh
 .venv/bin/python scripts/rehearse_access.py --check
-.venv/bin/python scripts/synthetic_replay.py
+.venv/bin/python scripts/study_governance.py --check
 make verify
 ```
 
-第一条命令从[四张 CSV](examples/access-review/csv)重新生成 11 张工单的结论并与快照比较。第二条命令从零生成登录和拷贝事件，比较四种排序并核验事件引用。`make verify` 复算合成研究，运行 pytest 和 Ruff。缺少完整 IAM 数据与本地索引时，pytest 会标出一项可选集成测试。
+第一条命令复算 CSV 样本中的 5 张开通申请和 6 张存量复核单，第二条核对另一组独立的 22 个工作台预设。还可以[改动一条操作记录](project-docs/REVIEW_INTAKE.md)，比较同一次导出被拒绝或成功时，复核建议有什么不同。
 
-## 实验与代码
+## 验证结果与适用范围
 
-| 研究问题 | 复核位置 | 结论适用范围 |
-| --- | --- | --- |
-| 角色组合能否少给权限，同时满足任务？ | [最小授权搜索](project-docs/LEAST_PRIVILEGE.md) · [共享角色调整](project-docs/SHARED_REVIEW.md) | 只在指定角色目录、业务规则和期限内比较候选方案 |
-| 只比返回值，会漏掉哪些错误？ | [字段与记录实验](project-docs/FIELD_TRIALS.md) · [工单联查](project-docs/CASE_PAIRING.md) | SQLite 合成视图。订单与客户关联错误时，客户等级仍可能恰好相同 |
-| 角色移除后哪些任务会中断？ | [批量盘点](project-docs/GOVERNANCE_BATCH.md) · [四表输入](project-docs/REVIEW_INTAKE.md) | 5,000 人的合成组织。按来源逐日模拟失效、调岗和职责互斥 |
-| 授权变化如何影响已发生的读取？ | [证据回放](https://bryanxu3.github.io/AccessRisk/review.html) · [时点实验](https://bryanxu3.github.io/AccessRisk/drift-lab.html) · [授权上下界](https://bryanxu3.github.io/AccessRisk/bounds.html) | 受控 PostgreSQL 与 Keycloak 实验记录，区分事件发生时间和证据可见时间 |
-| 复核名额不足时怎样比较队列？ | [历史申请排序](project-docs/APPROVAL_QUEUE.md) · [认证队列稳定性](project-docs/LANL_REVIEW_STABILITY.md) | 前者以历史未获批为目标，后者没有事故标签，衡量名单重合程度 |
-| 模型如何在两次查询内选择证据？ | [选源对照](project-docs/ROUTING_COMPARISON.md) · [验证代码](src/accessrisk/v3_investigation.py) | 模型选择查询来源，Python 核验引用并裁决。默认验证使用已记录的选择 |
+- [最小授权搜索](project-docs/LEAST_PRIVILEGE.md)在 5,000 个合成请求上的结果与独立穷举一致。搜索范围最多为 18 个候选授权、4,096 项不同权限。
+- [批量盘点](project-docs/GOVERNANCE_BATCH.md)逐条试撤了 7,510 条可核对的授权，其中 60 次在当天没有影响，任务中途才出现缺口。这些数字只描述合成样本，不能据此估计真实事故率。
+- [复核队列研究](research/review_transfer/)单独使用 OpenML 4135 的 32,769 条历史申请。固定 3,276 个复核名额，提升树在等量训练对照组中比逻辑回归找到了更多历史未获批申请。训练集同时排除对应经理和资源的历史后，结果反转。[补充实验](research/representation_check/)分别考察了特征和模型的影响。历史未获批不能证明违规，队列排序也不参与工作台的审核判定。
 
-[复现指南](project-docs/REPRODUCE.md)列出输入、命令、预期结果和需要额外环境的步骤。[数据来源](project-docs/DATA_SOURCES.md)说明合成样本、受控测量与第三方汇总的区别。仓库不分发第三方逐条记录。
+`make verify` 核对仓库自带的研究结果，运行 pytest 和 Ruff。可选的 IAM 集成测试另需原始数据与本地索引。重新采集数据库证据或用第三方数据训练模型也需要单独准备环境。
+
+[复现指南](project-docs/REPRODUCE.md) · [数据来源](project-docs/DATA_SOURCES.md) · [MIT 许可](LICENSE)

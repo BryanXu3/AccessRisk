@@ -1,69 +1,64 @@
 # AccessRisk
 
-An access review workbench for testing least-privilege decisions. It expands a role into operations, fields and regions, compares the result with a business task, and checks what remains accessible after a grant changes.
+AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. Use a simulated organization to see what each role lets people read or export, find a smaller grant and test revocations without changing live access.
 
-[Open the workbench](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [中文](README.zh-CN.md) · [Reproduce the studies](project-docs/REPRODUCE.md) · [Data sources](project-docs/DATA_SOURCES.md)
+[Open the demo (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
 
-## Which requests get a second look?
+## Does order tracking require export access?
 
-With 3,276 review slots for [32,769 historical requests](project-docs/APPROVAL_QUEUE.md), which ranking puts more of the 1,897 non-approvals in front of a reviewer? Hold the test cases, training size and slots fixed. Change whose history the model can see.
+Support agent E101 needs 30 days to check order status in East China. The request copies a colleague’s `order_admin` role for 180 days across four regions. It would also allow bulk exports and access to full phone numbers.
 
-| Training condition | Logistic regression | Boosted trees | Difference |
-| --- | ---: | ---: | ---: |
-| Size-matched control | 1,092 | **1,141** | +49 |
-| Both manager and resource held out | **535.75** | 474.42 | −61.33 |
+Each square represents one **operation × field × region**. Of the 60 permissions in the request, three overlap with existing dashboard access. That leaves **57 new permissions**. Six cover the task and 51 exceed policy.
 
-These are expected hits under random tie-breaking in one split. **The ranking reversed on all ten partitions** at 5%, 10% and 20% capacity, both with per-cell quotas and a pooled cutoff. The partitions reuse the same OpenML 4135 records. Historical non-approval is a label for evaluating the queue. It cannot establish misuse or justify automatic denial.
+[![E101’s review matrix shows six required permissions in green, 51 outside policy in red and three already held in blue.](docs/images/review.png)](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide)
 
-**What caused the reversal?** Both the features and the learner changed. In a [follow-up comparison](research/representation_check/), keeping logistic regression and switching to 32 historical statistics reproduced the reversal on 10/10 partitions at 10% capacity. Changing the learner on those statistics did so on 2/10. After dropping entity histories, changing the learner on the remaining 20 statistics did so on 10/10. The answer depends on the feature set.
+Select **试算建议方案** (preview recommendation). The read-only `orders` role adds just the six required fields in East China for 30 days, including case status and the last four digits of the recipient’s phone number. E101 keeps the three dashboard permissions.
 
-[Change the budget](https://bryanxu3.github.io/BryanXu3/?lang=en#transfer) · [Protocol and results](research/review_transfer/) · [Compare your own ranked CSV](research/review_transfer/pooling/) · [Try the offline calculator](https://bryanxu3.github.io/BryanXu3/tools.html?lang=en#queue)
+## Who could export a phone number?
 
-```sh
-# Check the published aggregates with Python 3.12. No data download needed.
-python3 -I -S -B research/review_transfer/verify.py
-python3 -I -S -B research/review_transfer/pooling/verify.py
-python3 -I -S -B research/representation_check/verify.py
-```
+Follow the [phone number in the order export](https://bryanxu3.github.io/AccessRisk/governance.html#map/order_export_file.phone) back to the roles that grant access. The map lists **eight potential holders**. Six are E101’s peers in East China. One transferred to another region and one left the company with a grant still on record. The [audit log](project-docs/PEER_SCOPES.md) shows three successful exports on this branch. It cannot identify the rows in each file or who received it.
 
-## Would you approve this request?
+## What happens when you remove a grant?
 
-A support analyst needs 30 days of read access for local returns. The request asks for 180 days of order management across four regions. Six of nine peers can export local orders. None can export across all four regions.
+| Open a case | What to check |
+| --- | --- |
+| [Unused exports · E103](https://bryanxu3.github.io/AccessRisk/governance.html#inventory/unused) | The last successful export was 119 days ago. Removing the [shared role](project-docs/SHARED_REVIEW.md) from E103 also takes away the order lookup used yesterday. |
+| [Transfer · E108](https://bryanxu3.github.io/AccessRisk/governance.html#inventory/transfer) | Leaving the old group removes 15 permissions in East China and preserves all six required in South China. |
+| [Expiring backup · S00116](https://bryanxu3.github.io/AccessRisk/governance.html#batch/S00116) | Removing the direct grant changes nothing today. But the group grant expires after 45 days, leaving a 15-day gap. |
 
-[![The review matrix highlights the six required permissions and 51 additional grants outside the task.](docs/images/review.png)](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide)
+**What could the user actually read?** A separate [PostgreSQL experiment](project-docs/PG_GRANT_ACCEPTANCE.md) tested E101’s six-field target with synthetic orders. [Adding an inherited group](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/inherited) exposed seven columns in each of two regions. [Removing the direct role](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/residual) left three columns readable in both. The demo replays recorded query results.
 
-The requested role covers 60 combinations of operation, field and region. The analyst already holds three. Of the **57 new permissions**, six are required for the task. Choose **试算建议方案** in the [synthetic case](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) to compare a six-permission local role. The task defines the requirement. Peer access provides a comparison.
+## Run locally
 
-## Run a review
-
-Open [the static workbench](https://bryanxu3.github.io/AccessRisk/) without an account, or run Python 3.12 and [uv](https://docs.astral.sh/uv/) locally to recompute decisions.
+Open `web/governance.html` with the rest of `web/` intact to browse the saved cases offline. To change a role, region or expiry, run these commands from the repository root on macOS or Linux with Python 3.12 and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync --locked --python 3.12
 .venv/bin/python -m accessrisk.replay_server --port 18860
 ```
 
-Visit the [local workbench](http://127.0.0.1:18860/governance.html#request/wide). Change a role, region or expiry and inspect the new decision. The server binds to loopback. No operation changes an external directory.
+Open the [local workbench](http://127.0.0.1:18860/governance.html#request/wide) and select **调整申请** (edit request). Try requesting `order_admin` in South China for 30 days. All 15 permissions are outside E101’s scope and the six required in East China are still missing. Stop the loopback server with Ctrl+C.
 
-## Inspect the evidence
+## Trace a review from CSV to JSON
 
-| Review question | Method |
-| --- | --- |
-| Is there a smaller grant that still covers the task? | [Search the role catalogue](project-docs/LEAST_PRIVILEGE.md) against task constraints and the user's existing rights. |
-| Whose work would a shared-role edit interrupt? | [Simulate a change](https://bryanxu3.github.io/AccessRisk/governance.html#shared/base~least) and check affected users against [independent rules](project-docs/SHARED_REVIEW.md). |
-| Can a removed permission survive through a group? | [Replay inherited access](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/inherited) and compare effective reads with the expected scope. |
-| How much evidence is enough to decide? | [Vary missing task facts](project-docs/PURPOSE_REVIEW.md) across 4,096 states in an eight-task case. |
-
-## Verify locally
+1. Start with the [four sample CSVs](examples/access-review/csv/) for people and tasks, current grants, activity and review requests. Use synthetic identifiers only.
+2. AccessRisk [expands inherited roles](src/accessrisk/enterprise_iam.py) and [checks task coverage, expiry and conflicting duties](src/accessrisk/governance.py). The [role search](src/accessrisk/least_privilege.py) minimizes extra permissions first, then the number of new roles.
+3. Compare R003 and R004 in the [JSON report](examples/access-review/report.json). The combined role grants 13 permissions. Two narrower roles grant exactly the ten required. Each case includes the before and after permissions, gaps and a recommendation.
 
 ```sh
 .venv/bin/python scripts/rehearse_access.py --check
-.venv/bin/python scripts/synthetic_replay.py
+.venv/bin/python scripts/study_governance.py --check
 make verify
 ```
 
-The first command checks 11 requests from [four CSV inputs](examples/access-review/csv). The second generates 2,560 account-days in DuckDB and compares four rankings. Its evidence checks distinguish an observed event, an event absent from covered logs and missing coverage. The full external IAM replay requires a separate dataset and local index.
+The first check reproduces the CSV report for five requests and six reviews of existing access. The second checks 22 separate workbench cases. [Change one activity record](project-docs/REVIEW_INTAKE.md) to see how a denied export and a successful one affect the recommendation.
 
-The workbench uses synthetic identities. Public dataset studies report aggregates under their [respective terms](project-docs/DATA_SOURCES.md). Counts in a catalogue measure permission scope. They cannot estimate how often real data would leak.
+## Evidence and limits
 
-[MIT license](LICENSE)
+- [Role selection](project-docs/LEAST_PRIVILEGE.md) matched exhaustive enumeration on 5,000 synthetic requests. The search accepts up to 18 candidate grants and 4,096 distinct permissions.
+- [Batch review](project-docs/GOVERNANCE_BATCH.md) found 60 of 7,510 simulated removals that caused a gap only later in the task. These counts describe the fixtures and cannot estimate incident rates.
+- [Review queue research](research/review_transfer/) uses 32,769 historical requests from OpenML 4135. At 3,276 review slots, boosted trees retrieved more historical non-approvals than logistic regression in the matched control, but fewer when training excluded both manager and resource history. [Follow-up tests](research/representation_check/) vary features and models separately. A past non-approval cannot establish misuse. These rankings play no part in grant decisions.
+
+`make verify` checks the bundled studies, runs pytest and lints the code. The optional IAM integration test requires a separate dataset and local index. Replaying live database queries or refitting models on third-party data requires additional setup.
+
+[Reproduction guide](project-docs/REPRODUCE.md) · [Data sources](project-docs/DATA_SOURCES.md) · [MIT license](LICENSE)

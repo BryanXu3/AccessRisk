@@ -178,4 +178,4 @@ from +37 to +98 expected hits in the control. With both groups held out its
 difference ranges from −81 to −15.5. The sign also survives all possible
 orderings of ties at the boundary. Pooling itself does not consistently help.
 
-[Explore the study](https://bryanxu3.github.io/BryanXu3/?lang=en#transfer) · [中文交互实验](https://bryanxu3.github.io/BryanXu3/?lang=zh#transfer)
+[Compare queue policies on a local CSV](pooling/README.md#try-two-policies-on-your-own-scores) · [Separate feature and learner effects](../representation_check/) · [中文研究说明](../../project-docs/APPROVAL_QUEUE.md)

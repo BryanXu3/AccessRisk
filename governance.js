@@ -64,6 +64,15 @@
       document.querySelector('.gov-nav [aria-current]')?.focus({preventScroll:true});
   });
   mobile.addEventListener('change',()=>showNavigation(mobile.matches?mobileOpen:desktopOpen));
+  const navStrip=document.querySelector('.gov-nav');
+  function scrollHints() {
+    const left=navStrip.scrollLeft>2;
+    const right=navStrip.scrollWidth-navStrip.clientWidth-navStrip.scrollLeft>2;
+    navStrip.dataset.fade=left&&right?'both':left?'left':right?'right':'none';
+  }
+  navStrip.addEventListener('scroll',scrollHints,{passive:true});
+  if(typeof ResizeObserver==='function') new ResizeObserver(scrollHints).observe(navStrip);
+  scrollHints();
   document.querySelector('.gov-nav').addEventListener('click',event=>{
     if(mobile.matches && event.target.closest('a')) showNavigation(false);
   });
@@ -84,7 +93,7 @@
   const systems = indexed(catalog.systems);
   const fields = indexed(catalog.fields);
   const assets = indexed(catalog.assets);
-  const labels = {request:'开通前审核',inventory:'存量复核',batch:'批量盘点',map:'企业数据地图',changes:'目录变更影响',directory:'员工与角色',shared:'共享角色调整',clarify:'核实任务依据',research:'方法与实验',intake:'自定义演练',acceptance:'授权验收',fields:'字段必要性',pairing:'脱敏工单联查',queue:'申请复核队列',influence:'字段影响实验'};
+  const labels = {request:'开通前审核',inventory:'存量复核',batch:'批量盘点',joint:'组合试撤',map:'企业数据地图',changes:'目录变更影响',directory:'员工与角色',shared:'共享角色调整',clarify:'核实任务依据',research:'方法与实验',intake:'自定义演练',acceptance:'授权验收',fields:'字段必要性',pairing:'脱敏工单联查',queue:'申请复核队列',influence:'字段影响实验'};
   const isKey = (d,k) => Object.prototype.hasOwnProperty.call(d,k);
   const online = document.querySelector('#gov-connection');
   const notice = text => {
@@ -153,6 +162,10 @@
       label:'自定义演练报告',assets:['governance-intake.css','governance-intake-data.js','governance-intake.js'],
       back:'#request/wide',backLabel:'返回开通前审核',show:id=>window.renderIntake(main,data,id)
     },
+    joint:{
+      label:'组合试撤数据',assets:['governance-joint.css','governance-batch-data.js','joint-data.js','joint-model.js','joint-commit-data.js','joint-transfer-data.js','joint-calendar-data.js','governance-calendar.css','governance-calendar.js','governance-joint.js'],
+      back:'#batch',backLabel:'返回批量盘点',show:id=>window.renderJointReview(main,id)
+    },
     batch:{
       label:'独立盘点快照',assets:['governance-batch.css','governance-batch-data.js','governance-batch.js'],
       back:'#inventory/unused',backLabel:'回到单人示例',show:()=>window.renderGovernanceBatch(main)
@@ -198,7 +211,7 @@
       if(followed && oldHash.startsWith('#map/') && isKey(fields,oldHash.slice(5).split('?')[0]))
         history.replaceState({fromField:oldHash},'',location.href);
     }
-    if(['shared','clarify'].includes(section) && tail.length)id='invalid';
+    if(['shared','clarify','joint'].includes(section) && tail.length)id='invalid';
     if(section.startsWith('directory?'))section='directory';
     let prior=null;
     if(section==='trial') {
@@ -213,7 +226,7 @@
     const publicData=section==='research' && id==='public';
     online.hidden=section==='research'||isKey(modules,section);
     sample.hidden=!online.hidden;
-    sample.textContent=section==='queue'?'OpenML · 公开申请汇总':publicData?'UCI · 公开样本汇总':section==='batch'?'独立合成快照':section==='intake'?'只读 · 本地报告':'本地实验汇总';
+    sample.textContent=section==='queue'?'OpenML · 公开申请汇总':publicData?'UCI · 公开样本汇总':['batch','joint'].includes(section)?'独立合成快照':section==='intake'?'只读 · 本地报告':'本地实验汇总';
     document.querySelector('#gov-date').hidden=publicData||section==='queue';
     document.title = labels[tab]+' · Access Risk';
     document.querySelector('#gov-section').textContent=labels[tab];

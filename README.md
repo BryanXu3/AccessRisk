@@ -38,6 +38,7 @@ Of 5,000 synthetic employees, 4,501 had eligible records. For 880, at least two 
 | --- | --- |
 | [Two reviewers submit together](https://bryanxu3.github.io/AccessRisk/governance.html#joint/race~delayed~AB~revision_today) | In [72 local PostgreSQL runs](research/review_commit/README.md), checking only today on a version change still left a gap in 2 of 12 schedules. Rechecking the entire term left none in those 12. |
 | [A backup has two breaks](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar) | The start and final expiry look safe. A [calendar of actual windows](research/withdrawal_calendar/README.md) exposes two two-day gaps. Edit the five-day schedule to test a different renewal. |
+| [Keep optional access](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~optional_trade~1.2.3~0~10) | G1 and G3 tie. G2 alone covers optional dashboard fields on eight days. [Inspect the first affected fields](research/withdrawal_calendar/options/README.md) or try the tied alternative. |
 | [Change how roles overlap](https://bryanxu3.github.io/AccessRisk/governance.html#joint/study) | A greedy rule matched exhaustive search on three additional rosters. [Changing the structure](research/withdrawal_transfer/README.md) made it worse under every source ordering in 17 of 1,190 eligible configurations. |
 
 The roster deliberately includes overlapping grants. These are read-only simulations and controlled database experiments. No changes are applied to an IAM system.

@@ -1,5 +1,6 @@
 """Exercise the local read-only planner, including each measured PostgreSQL interleaving."""
 
+import argparse
 import json
 import subprocess
 import sys
@@ -282,6 +283,89 @@ def custom_calendar(page, exhaustive):
     fits(page)
 
 
+def calendar_options(page):
+    plan = page.locator(".wo-summary [data-plan]")
+    metrics = page.locator(".wo-stats b")
+    preserve = page.locator('[data-policy="preserve"]')
+    conflict = page.locator('[data-policy="priority"]')
+    back = page.locator("[data-back]")
+    name = URI + "calendar~"
+    page.goto(name + "renewal_gap")
+    expect(plan).to_have_attribute("data-plan", "1")
+    expect(page.locator(".wo-alt")).to_contain_text("效果相同")
+    page.goto(name + "optional_trade~1.2.3~0")
+    expect(plan).to_have_attribute("data-plan", "2.3")
+    expect(metrics).to_have_text(["48", "24", "0"])
+    expect(conflict).to_have_count(0)
+    expect(page.locator(".wo-alt")).to_contain_text("少消除 48 个越界项天")
+    expect(page.locator(".wc-command code")).to_contain_text(
+        "options/run.py --example C05 --remove 1 2 3"
+    )
+    page.locator(".wo-command summary").click()
+    preserve.check()
+    expect(page.locator(".wo-command code")).to_contain_text(
+        "options/run.py --example C05 --candidates 1 2 3 --preserve-optional"
+    )
+    assert page.url.endswith("optional_trade~1.2.3~0~10")
+    page.reload()
+    expect(preserve).to_be_checked()
+    expect(plan).to_have_attribute("data-plan", "1")
+    expect(metrics).to_have_text(["0", "0", "0"])
+    expect(page.locator(".wo-summary")).to_contain_text("2 个同等最优方案")
+    expect(page.locator('[data-keep="2"]')).to_contain_text("保护可选权限")
+    expect(page.locator('[data-keep="3"]')).to_contain_text("可以互换")
+    fits(page)
+    # Simulate a browser refusing a burst of History API edits.
+    page.evaluate(
+        """() => {
+            history.replaceState = () => { throw new DOMException("Busy", "SecurityError"); };
+        }"""
+    )
+    length = page.evaluate("history.length")
+    page.locator('[data-keep="3"] [data-inspect-day]').click()
+    expect(page).to_have_url(name + "optional_trade~1.3~4~10")
+    assert page.evaluate("history.length") == length
+    expect(page.locator(".wc-inspect h3")).to_contain_text("12/17")
+    back.click()
+    assert page.url.endswith("optional_trade~1.2.3~0~10")
+    page.locator(".wo-alt button").click()
+    expect(plan).to_have_attribute("data-plan", "3")
+    expect(page.locator(".wc-result h2")).to_contain_text("没有新增缺口")
+    back.click()
+    expect(plan).to_have_attribute("data-plan", "1")
+    page.locator('[data-keep="2"] [data-inspect-day]').click()
+    expect(page.locator(".wc-inspect")).to_contain_text("失去可选")
+    expect(back).to_be_visible()
+    page.locator("[data-restart]").click()
+    expect(back).to_have_count(0)
+    expect(preserve).not_to_be_checked()
+    page.reload()
+    page.goto(name + "conflict_trade~1.2~0")
+    expect(plan).to_have_attribute("data-plan", "")
+    expect(metrics).to_have_text(["0", "0", "4"])
+    expect(page.locator(".wo-alt")).to_contain_text("多失去 12 个可选项天")
+    conflict.check()
+    expect(plan).to_have_attribute("data-plan", "2")
+    expect(metrics).to_have_text(["0", "12", "0"])
+    assert page.url.endswith("conflict_trade~1.2~0~01")
+    preserve.check()
+    expect(metrics).to_have_text(["0", "0", "4"])
+    assert page.url.endswith("conflict_trade~1.2~0~11")
+    page.reload()
+    expect(preserve).to_be_checked()
+    expect(conflict).to_be_checked()
+    expect(plan).to_have_attribute("data-plan", "")
+    expect(page.locator(".wo-command code")).to_contain_text(
+        "C06 --candidates 1 2 --preserve-optional --conflicts-first"
+    )
+    page.locator(".wo-summary [data-combination]").click()
+    expect(page.locator(".wo-summary")).to_contain_text("没有勾选候选来源")
+    expect(page.locator(".wc-selection :checked")).to_have_count(0)
+    expect(page.locator(".wo-command code")).to_contain_text("--candidates --preserve-optional")
+    back.click()
+    fits(page)
+
+
 def calendar(page, exhaustive):
     page.get_by_role("link", name="分段排期", exact=True).click()
     expect(page.locator(".wc-result h2")).to_contain_text("有 4 天缺少必需权限，最早 12/16")
@@ -335,12 +419,17 @@ def calendar(page, exhaustive):
             if exhaustive or trial["remove"] == case["focus"]:
                 calendar_trial(page, case, trial)
         fits(page)
+    calendar_options(page)
     custom_calendar(page, exhaustive)
     for suffix in (
         "unknown",
         "renewal_gap~1.1~0",
         "renewal_gap~2.1~0",
         "handoff~1~12",
+        "optional_trade~1.2~0~11",
+        "conflict_trade~1.2~0~01~bad",
+        "renewal_gap~1.2~0~10",
+        "conflict_trade~1.2~0~2",
         "custom~00000.11111.00000",
         "custom~11111.01111.00000",
         "custom~11111.11111.12345",
@@ -436,9 +525,18 @@ def mismatches(page):
 
 
 def run():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--browser", choices=("chrome", "chromium", "firefox", "webkit"), default="chrome"
+    )
+    args = parser.parse_args()
     check_stamps()
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="chrome", headless=True)
+        browser = (
+            pw.chromium.launch(channel="chrome", headless=True)
+            if args.browser == "chrome"
+            else getattr(pw, args.browser).launch(headless=True)
+        )
         for width in (1440, 1032, 820, 390, 320):
             page = browser.new_page(viewport={"width": width, "height": 920}, offline=True)
             errors = []
@@ -458,7 +556,7 @@ def run():
             assert not errors, errors
             page.close()
             print(
-                f"{width}px: selection, reload, exclusions, export, commit, transfer and calendar OK"
+                f"{width}px: selection, reload, exclusions, export, commit, transfer and calendar options OK"
             )
         browser.close()
 

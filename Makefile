@@ -12,6 +12,7 @@ verify-studies:
 	"$(LAB_PYTHON)" -I -S -B research/withdrawal_transfer/run.py --check > /dev/null
 	"$(LAB_PYTHON)" -I -S -B research/withdrawal_transfer/export_view.py --check
 	"$(LAB_PYTHON)" -I -S -B research/withdrawal_calendar/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/withdrawal_calendar/options/run.py --check
 	"$(LAB_PYTHON)" -I -S -B scripts/export_calendar_web.py --check
 	"$(LAB_PYTHON)" -I -S -B research/review_commit/run.py
 	"$(LAB_PYTHON)" -I -S -B research/review_commit/export_view.py --check

@@ -106,3 +106,36 @@
 .wc-command{border-top:1px solid var(--jr-rule);margin-top:15px;padding-top:13px}
 .wc-command summary{font-size:13px;color:var(--g-blue);cursor:pointer}
 .wc-command code{display:block;white-space:pre-wrap;user-select:all;font:12px/1.7 var(--g-mono);background:var(--jr-mist);padding:11px;margin-top:8px;border-radius:8px}
+
+.wc-result{scroll-margin-top:20px}
+.wo-panel{margin-top:16px}
+.wo-grid{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.32fr);gap:clamp(18px,2vw,34px);align-items:start;margin-top:17px}
+.wo-summary{background:#f5f8ff;padding:18px;border:1px solid #e1eafb;border-radius:12px}
+.wo-summary strong{font-size:19px;font-weight:640;color:#173c85}
+.wo-summary .jr-row,.wo-reasons .jr-row{gap:8px}
+.wo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0;padding:12px 0;border-block:1px solid #dce6f5}
+.wo-stats span{display:block;color:var(--jr-muted);font-size:12px}
+.wo-stats b{font-weight:620;font-size:20px}
+.wo-stats small{font-size:11px}
+.wo-reasons{display:grid;gap:16px}
+.wo-reasons article+article{border-top:1px solid var(--jr-rule);padding-top:15px}
+.wo-reasons h3{display:flex;align-items:center;gap:10px;font-size:15px}
+.wo-fields,.wo-alt{font-size:13px;line-height:1.7;margin-top:8px}
+.wo-fields{padding:8px 12px;border-left:2px solid #bad0f9;background:var(--jr-mist);border-radius:0 6px 6px 0}
+.wo-fields span{color:var(--jr-muted)}
+.wo-alt{display:flex;align-items:center;justify-content:space-between;gap:6px 15px;flex-wrap:wrap}
+.wo-command{font-size:13px;margin-top:11px}
+.wo-command summary{cursor:pointer;color:var(--g-blue)}
+.wo-command code{display:block;font:12px/1.7 var(--g-mono);padding:10px;margin-top:8px;white-space:pre-wrap;user-select:all;border-radius:8px;background:white}
+.wo-panel .jr-options{gap:10px 15px}
+.wo-panel .jr-options input{width:16px;height:16px;accent-color:var(--g-blue);margin:0}
+@container wc (max-width:800px){
+  .wo-grid{grid-template-columns:1fr}
+  .wo-summary{padding:14px}
+}
+@container wc (max-width:440px){
+  .wo-summary strong{font-size:17px}
+  .wo-stats small{display:block}
+  .wo-reasons h3{font-size:14px}
+  .wo-panel .jr-options{align-items:start;flex-direction:column}
+}

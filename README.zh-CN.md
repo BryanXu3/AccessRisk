@@ -38,6 +38,7 @@ AccessRisk 是一个最小权限审核工作台。开通前，可以查清角色
 | --- | --- |
 | [两名管理员同时提交](https://bryanxu3.github.io/AccessRisk/governance.html#joint/race~delayed~AB~revision_today) | [72 次本地 PostgreSQL 实测](research/review_commit/README.md)中，版本变化时只复查今天，12 种安排里仍有 2 种产生缺口。复查完整任务期，这 12 种都没有新增缺口。 |
 | [备用授权断了两次](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar) | 今天和最后一天都能用，中间却有两段各两天的空档。[按实际有效区间计算](research/withdrawal_calendar/README.md)，也能自定五天排期进行对照。 |
+| [为什么留下 G2](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~optional_trade~1.2.3~0~10) | 开启可选权限保护后，撤 G1 和撤 G3 同样可行。G2 单独覆盖了 8 天的可选看板权限。点开[保留理由与替代方案](research/withdrawal_calendar/options/README.md)，可以核对具体字段和日期。 |
 | [改变角色重叠方式](https://bryanxu3.github.io/AccessRisk/governance.html#joint/study) | 一条贪心规则在三份新名单上都选出了最优解。[改动授权组合和到期日](research/withdrawal_transfer/README.md)后，1,190 种合格结构中有 17 种无论按什么顺序处理都比穷举结果差。 |
 
 样本刻意构造了重复授权。上述结果仅描述这批合成数据和受控数据库实验，系统不会连接企业 IAM 执行撤权。

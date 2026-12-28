@@ -44,6 +44,19 @@ python3.12 -ISB research/review_commit/run.py
 2. [续期案例 C01](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar)有两段各两天的缺口，每天影响 3 项。第三行对应[自己编排的五天](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~custom~11111.11111.10101)，三串数字依次表示任务、待撤来源和备用来源。1 表示有效。第二、四天没有备用授权，损失 6 项天。
 3. 最后一行离线重建名册，核对[已记录的 72 场提交](../research/review_commit/observations.json)。运行时没有启动数据库。要重复双连接实测，按[数据库实验条件](../research/review_commit/README.md)准备本机镜像并加 `--postgres`。网页可直接[交换两人提交的顺序](https://bryanxu3.github.io/AccessRisk/governance.html#joint/race~delayed~AB~revision_today)。
 
+### 核对候选池与替代方案
+
+```sh
+python3.12 -ISB research/withdrawal_calendar/options/run.py --example C05 --candidates 1 2 3 --preserve-optional
+python3.12 -ISB research/withdrawal_calendar/options/run.py --example C06 --conflicts-first
+python3.12 -ISB research/withdrawal_calendar/options/run.py --check
+python3.12 -ISB scripts/verify_calendar_options.py
+```
+
+[C05](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~optional_trade~1.2.3~0~10) 的 `optimal_count` 为 2。保护可选权限时，G2 的 `reason` 为 `protected_optional`，G3 的 `alternative.difference` 为 `tie`。C06 的冲突优先方案撤回 G2，`remaining_conflict_region_days` 为 0。若只想算一个指定的撤权组合，可把候选集和开关一起换成 `--remove 1 2`。
+
+第三条命令按天独立复核 500 种合成排期的 16,000 个决策，再与原名单上的 18,004 次推荐核对共有字段。最后一条需要 Node.js，对照网页端与 Python 的 160 个候选集与策略组合。逐次比对建议、可行数、并列数、保留理由、最早受影响的一组字段及可行替代方案。
+
 ### 在浏览器之外复核一次选择
 
 在员工联合试算页面点击“导出本次试算 JSON”，用文件的实际路径运行 `python3.12 -ISB scripts/verify_joint_preview.py joint-preview-S02375.json`。[校验器](../scripts/verify_joint_preview.py)重建模拟授权与任务，逐日核对原有缺口、本次选择、推荐组合及两项策略开关。它不会拿导出文件里的汇总数当标准答案。校验成功只说明可由该版本模拟数据复现，不能证明文件作者或审批身份。

@@ -18,6 +18,7 @@ from .enterprise_fixture import AS_OF, CONFLICTS, DUTIES, PERMITTED_FIELDS, REGI
 from .enterprise_iam import Atom, approved, atoms, expand_roles
 from .joint_withdrawal import Ineligible, item_days
 from .projection_contracts import check_actions
+from .withdrawal_options import explain_options
 
 _MIN_DAY = (date.min - AS_OF).days
 _MAX_DAY = (date.max - AS_OF).days
@@ -258,8 +259,7 @@ class CalendarReview:
             "conflict_region_days": conflicts,
         }
 
-    def simulate(self, employee: str, remove: Iterable[int]) -> dict:
-        """Evaluate one local selection against every known segment. No writes or ranking."""
+    def _selection(self, employee: str, remove: Iterable[int]) -> frozenset[int]:
         if employee != self.employee:
             raise ValueError("Employee mismatch")
         if isinstance(remove, (str, bytes, Mapping)) or not isinstance(remove, Iterable):
@@ -272,11 +272,22 @@ class CalendarReview:
             raise ValueError("Expected scheduled source IDs for this employee")
         if len(chosen) != len(request):
             raise ValueError("Duplicate source in selection")
+        return chosen
+
+    def simulate(self, employee: str, remove: Iterable[int]) -> dict:
+        """Evaluate one local selection against every known segment. No writes or ranking."""
+        return self._trial(self._selection(employee, remove))
+
+    def _trial(self, chosen, *, previous=()):
+        """For an explanation, count only additional losses beyond a previous subset."""
         impact, outside, optional = [], [], []
         conflicts = 0
         for s in self._calendar:
+            before = s.held
+            if previous:
+                before = frozenset().union(*(rights for i, rights in s.paths if i not in previous))
             after = frozenset().union(*(rights for i, rights in s.paths if i not in chosen))
-            lost = s.held - after
+            lost = before - after
             impact.append((s, lost & s.required))
             outside.append((s, lost - s.allowed))
             optional.append((s, (lost & s.allowed) - s.required))
@@ -291,3 +302,36 @@ class CalendarReview:
             count = "lost" if key == "impact" else key
             result[count + "_item_days"] = item_days(result[key])
         return result
+
+    def recommend(
+        self,
+        employee: str,
+        candidates: Iterable[int] | None = None,
+        *,
+        preserve_optional=False,
+        conflicts_first=False,
+    ) -> dict:
+        """Choose a feasible subset using the same preferences as the day-zero model."""
+        return self.explain(
+            employee,
+            candidates,
+            preserve_optional=preserve_optional,
+            conflicts_first=conflicts_first,
+        )["recommended"]
+
+    def explain(
+        self,
+        employee: str,
+        candidates: Iterable[int] | None = None,
+        *,
+        preserve_optional=False,
+        conflicts_first=False,
+    ) -> dict:
+        """Explain retained candidates, including the best feasible trade for each one."""
+        return explain_options(
+            self,
+            employee,
+            candidates,
+            preserve_optional=preserve_optional,
+            conflicts_first=conflicts_first,
+        )

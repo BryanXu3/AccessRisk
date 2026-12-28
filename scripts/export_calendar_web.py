@@ -3,9 +3,16 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
+
+from accessrisk.withdrawal_calendar import WithdrawalCalendar
+from research.withdrawal_calendar.options.fixtures import examples
+from research.withdrawal_calendar.run import illustrate
+
 STUDY = ROOT / "research/withdrawal_calendar/results.json"
 TARGET = ROOT / "web/joint-calendar-data.js"
 CASES = ["renewal_gap", "handoff", "future_cover", "scope_change"]
@@ -21,6 +28,16 @@ def render():
         or [x["id"] for x in data["examples"]] != ["C01", "C02", "C03", "C04"]
     ):
         raise ValueError("Expected only the four fixed examples")
+    calendar = WithdrawalCalendar()
+    projected = [illustrate(calendar, sample) for sample in examples()]
+    if (
+        projected[:4] != data["examples"]
+        or [case["id"] for case in projected[4:]] != ["C05", "C06"]
+        or [case["kind"] for case in projected[4:]] != ["optional_trade", "conflict_trade"]
+    ):
+        raise ValueError("Calendar samples changed")
+    data["examples"] = projected
+    data["schema"] = "withdrawal-calendar/2"
     for example in data["examples"]:
         for row in example["grants"]:
             if set(row) != {"source", "role", "scope", "via", "start", "end"}:
@@ -33,10 +50,12 @@ def render():
     # Keep the source digest for offline indexing. The short stamp only detects an
     # accidentally stale or incomplete view. Neither one authenticates the source.
     encoded = json.dumps(data, separators=(",", ":"), allow_nan=False).encode("ascii")
+    if b"<" in encoded or b"/Users/" in encoded:
+        raise ValueError("Unexpected projected text")
     stamp = 2166136261
     for byte in encoded:
         stamp = ((stamp ^ byte) * 16777619) & 0xFFFFFFFF
-    source = hashlib.sha256(raw).hexdigest()
+    source = hashlib.sha256(encoded).hexdigest()
     return (
         f"// Synthetic schedule evidence · {source}\n"
         f"window.WITHDRAWAL_CALENDAR={{stamp:{stamp},data:{encoded.decode('ascii')}}};\n"
@@ -54,7 +73,7 @@ def main():
         TARGET.write_bytes(content)
     if not TARGET.is_file() or content != TARGET.read_bytes():
         raise SystemExit("Calendar projection differs. Recheck the study before --write.")
-    print("Verified four calendar examples and the five-day comparison.")
+    print("Verified six calendar examples and the five-day comparison.")
 
 
 if __name__ == "__main__":

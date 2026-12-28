@@ -1,4 +1,4 @@
-"""Preview local coded duty and grant calendars. JSON goes only to standard output."""
+"""Preview local coded duty and grant calendars. JSON or offline HTML on standard output."""
 
 import argparse
 import re
@@ -16,6 +16,7 @@ from accessrisk.schedule_intake import (
     build_report,
     encode,
 )
+from accessrisk.schedule_view import render
 
 
 class _Parser(argparse.ArgumentParser):
@@ -45,6 +46,7 @@ def _review(argv):
     parser = _Parser(description=__doc__, allow_abbrev=False)
     parser.add_argument("directory", nargs="?", help="Directory with duties.csv and grants.csv")
     parser.add_argument("--as-of", metavar="YYYY-MM-DD", help="First day of review")
+    parser.add_argument("--html", choices=("zh", "en"), help="Print a standalone local report")
     parser.add_argument("--order", choices=("min_open", "source"), default="min_open")
     parser.add_argument("--allow-optional-loss", action="store_true")
     parser.add_argument("--conflicts-first", action="store_true")
@@ -70,7 +72,7 @@ def _review(argv):
         preserve_optional=not args.allow_optional_loss,
         conflicts_first=args.conflicts_first,
     )
-    sys.stdout.buffer.write(encode(report))
+    sys.stdout.buffer.write(render(report, args.html) if args.html else encode(report))
     totals = report["totals"]
     return 0 if totals["exact"] == totals["employees"] else 3
 

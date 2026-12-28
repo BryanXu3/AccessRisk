@@ -8,6 +8,8 @@ verify: verify-studies
 
 verify-studies:
 	"$(LAB_PYTHON)" -I -S -B scripts/review_schedule.py --check
+	"$(LAB_PYTHON)" -I -S -B scripts/explain_schedule.py --check
+	"$(LAB_PYTHON)" -I -S -B scripts/render_schedule.py --check
 	"$(LAB_PYTHON)" -I -S -B scripts/verify_joint_preview.py --check
 	"$(LAB_PYTHON)" -I -S -B research/joint_withdrawal/run.py --check > /dev/null
 	"$(LAB_PYTHON)" -I -S -B research/withdrawal_transfer/run.py --check > /dev/null
@@ -45,7 +47,7 @@ verify-public:
 
 verify-browser:
 	@set -e; for check in static_site governance_web grant_acceptance_web bounds_web review_view drift_lab \
-		enterprise_map directory_web influence_web governance_batch_web joint_web public_groups_web changes_web intake_web \
+		enterprise_map directory_web influence_web governance_batch_web joint_web schedule_web public_groups_web changes_web intake_web \
 		field_trials_web case_pairing_web approval_queue_web shared_web purpose_web; do \
 		echo "Checking $$check"; "$(LAB_PYTHON)" -B "scripts/verify_$$check.py"; \
 	done

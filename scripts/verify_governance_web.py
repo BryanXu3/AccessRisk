@@ -43,6 +43,8 @@ def server():
         (target / "web").mkdir()
         for pattern in (
             "governance*",
+            "joint*.js",
+            "schedule.html",
             "enterprise-map*",
             "least-privilege-data.js",
             "pooled-data.js",

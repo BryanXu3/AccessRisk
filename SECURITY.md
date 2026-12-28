@@ -6,4 +6,6 @@ The local server writes state under `runs/`. Use a fresh test directory for each
 
 The [schedule preview](examples/schedule-review/README.md) accepts coded CSV files in a trusted local directory. Codes, dates, assignments and the input digest can still link people across reports. Use synthetic data and keep output off shared logs. The digest identifies input bytes only. The review assumes a complete schedule and the bundled role definitions.
 
+The [explanation](examples/schedule-review/explanation/README.md) validates the full input before isolating one person. HTML reports work offline without JavaScript. They include the same sensitive aliases and policy details as JSON. Use a new private output path. The six public examples are synthetic. A modeled alternative does not verify effective permissions in any connected database.
+
 For a security issue, use [private reporting](https://github.com/BryanXu3/AccessRisk/security/advisories/new). Include the revision, the affected check, a synthetic input and the expected and observed decisions. Omit real subject identifiers and credentials.

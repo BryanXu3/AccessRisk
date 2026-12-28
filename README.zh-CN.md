@@ -66,6 +66,14 @@ python3.12 -ISB scripts/review_schedule.py examples/schedule-review/csv --as-of 
 
 [查看 P008 的默认方案](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~scale~D08~10)。保护可选工作时，减少 60 项天越界，仍有 13 区天职责冲突。加上 `--allow-optional-loss --conflicts-first` 可消除全部冲突，代价是失去 51 项天可选权限。两种方案都列出 12 月 26 日原本就缺少的四个审批字段。
 
+**保留某项授权是唯一解吗？** [反过来试一次](https://bryanxu3.github.io/AccessRisk/schedule.html#P001-G2)。单独撤回 P001 的 G2 会新增 12 项天缺口。保留 G1 并撤回 G2，工作仍然完整，收益相同。换成 [P008 的 G16](https://bryanxu3.github.io/AccessRisk/schedule.html#P008-G16)，即使其他来源全留，也会新增 6 项天必需缺口。
+
+给两条命令加上 `--html zh` 或 `--html en` 可生成离线报告。下面的[单项解释](examples/schedule-review/explanation/README.md)先只翻转这一项，再固定相反选择重新优化其余来源。
+
+```sh
+python3.12 -ISB scripts/explain_schedule.py examples/schedule-review/csv --as-of 2026-12-13 --subject P001 --source 2 --html zh > review.html
+```
+
 ## 从四张 CSV 到一份复核报告
 
 1. [四张 CSV 样表](examples/access-review/csv/)分别记录人员与任务、授权来源、活动记录和待审工单。自行修改时只使用合成编号。

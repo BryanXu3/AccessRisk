@@ -153,7 +153,9 @@
           `<button data-daycheck="${i}" aria-pressed="${day===i}" aria-label="${short(i)} ${i%7<5?'华东':'华北'}，职责冲突 ${d[3]}，原有缺口 ${d[0]}">
             <span>${short(i)}</span><b>${i%7<5?'华东':'华北'}</b>
             <i class="${d[0]?'prior':d[3]?'conflict':'clear'}">${d[0]?'缺口':d[3]?'冲突':'分离'}</i></button>`).join('')}
-        </div><div class="ws-specific"></div></div>`;
+        </div><div class="ws-specific"></div>
+        <a class="ws-compare" href="schedule.html#P008-G16">G16 能用另一份授权替代吗？<span>查看保护可选权限时的复核单 →</span></a>
+      </div>`;
     }
     function dayDetail(){
       const p=current(),[prior,excess,loss,conflicts]=p.days[day];

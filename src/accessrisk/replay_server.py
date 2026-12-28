@@ -49,6 +49,7 @@ MODELS = (DEFAULT_MODEL,)
 REVIEW_ASSETS = {
     "/access-risk.svg": "image/svg+xml",
     "/governance.html": "text/html",
+    "/schedule.html": "text/html",
     "/governance.css": "text/css",
     "/governance.js": "text/javascript",
     "/governance-directory.js": "text/javascript",

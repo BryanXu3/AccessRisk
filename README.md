@@ -66,6 +66,14 @@ python3.12 -ISB scripts/review_schedule.py examples/schedule-review/csv --as-of 
 
 For [P008](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~scale~D08~10), preserving optional work removes 60 excess permission-days and leaves 13 region-days of conflicting duties. Add `--allow-optional-loss --conflicts-first` to clear those conflicts at a cost of 51 optional permission-days. The four missing approval fields on December 26 predate both plans.
 
+**Is keeping this grant the only option?** [Reverse the decision for P001](https://bryanxu3.github.io/AccessRisk/schedule.html#P001-G2). Dropping G2 alone loses 12 required item-days. Keeping G1 instead gives an equally good plan with no new loss. For [P008’s G16](https://bryanxu3.github.io/AccessRisk/schedule.html#P008-G16) even retaining every other source leaves six new required item-days uncovered.
+
+Both commands accept `--html en` or `--html zh` for an offline report. The [single-source explanation](examples/schedule-review/explanation/README.md) first flips one choice in isolation, then optimizes the rest under that constraint.
+
+```sh
+python3.12 -ISB scripts/explain_schedule.py examples/schedule-review/csv --as-of 2026-12-13 --subject P001 --source 2 --html en > review.html
+```
+
 ## Trace a review from CSV to JSON
 
 1. Start with the [four sample CSVs](examples/access-review/csv/) for people and tasks, current grants, activity and review requests. Use synthetic identifiers only.

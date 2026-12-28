@@ -23,6 +23,24 @@ The third command removes 84 excess item-days and clears those conflicts
 at a cost of 51 optional item-days. On Dec 26, four approval fields are
 already missing. Source 16 must remain to preserve reconciliation.
 
+## Print an offline review
+
+Use a private, empty output directory for new reports. To display dates,
+removed sources and remaining gaps, run the batch with `--html en` or
+`--html zh`. The same flag works for a [single-source explanation](explanation/README.md).
+The latter runs two searches for one person and keeps the same input digest.
+Inspect the exit code before using the output. A budget stop is not proof
+that a constraint is impossible.
+
+```sh
+python3.12 -ISB scripts/review_schedule.py examples/schedule-review/csv --as-of 2026-12-13 --html en > roster.html
+python3.12 -ISB scripts/explain_schedule.py examples/schedule-review/csv --as-of 2026-12-13 --subject P008 --source 22 --html en > source.html
+```
+
+[Compare P008’s G22](https://bryanxu3.github.io/AccessRisk/schedule.html#P008-G22) with G16.
+Replanning G22 adds no required gap. It would still sacrifice three protected
+optional item-days. The four prior gaps remain visible in both reports.
+
 ## Prepare two tables
 
 Make a stable local directory containing exactly [duties.csv](csv/duties.csv)
@@ -115,5 +133,5 @@ Per-person limits are 128 scheduled sources, 64 constant intervals and
 Before search, the batch sums `2 × min(max_states, 2^n) × (n + intervals)`
 over eligible inputs with n candidates. Above 4,194,304 the whole batch
 is refused. Split by employee or lower the state budget. This conservative
-bound covers attempted transitions and interval evaluations. Reports are
-limited to 1 MiB.
+bound covers attempted transitions and interval evaluations. JSON reports are
+limited to 1 MiB and HTML to 6 MiB.

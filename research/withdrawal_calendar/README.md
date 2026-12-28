@@ -1,6 +1,6 @@
 # What happens between renewals?
 
-[Replay C01](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar) · [Edit five days](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~custom) · [Daily reference](oracle.py)
+[Replay C01](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar) · [Edit five days](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~custom) · [Daily reference](oracle.py) · [Larger schedules](compact/README.md) · [Order sensitivity](compact/order/README.md)
 
 C01 has two continuous routes to an east dashboard and one scheduled backup.
 Removing either continuous grant alone preserves access. Removing both loses

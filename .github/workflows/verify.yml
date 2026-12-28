@@ -38,6 +38,7 @@ jobs:
           node --check web/governance-joint.js
           node --check web/joint-commit-data.js
           node --check web/governance-calendar.js
+          node --check web/governance-scale.js
           node --check web/joint-calendar-data.js
       - name: Verify the DuckDB evidence checks
         run: .venv/bin/python scripts/synthetic_replay.py

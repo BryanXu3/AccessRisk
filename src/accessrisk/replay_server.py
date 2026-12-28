@@ -64,6 +64,8 @@ REVIEW_ASSETS = {
     "/joint-commit-data.js": "text/javascript",
     "/joint-transfer-data.js": "text/javascript",
     "/joint-calendar-data.js": "text/javascript",
+    "/governance-scale.css": "text/css",
+    "/governance-scale.js": "text/javascript",
     "/governance-calendar.js": "text/javascript",
     "/governance-calendar.css": "text/css",
     "/governance-intake.js": "text/javascript",

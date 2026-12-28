@@ -163,7 +163,7 @@
       back:'#request/wide',backLabel:'返回开通前审核',show:id=>window.renderIntake(main,data,id)
     },
     joint:{
-      label:'组合试撤数据',assets:['governance-joint.css','governance-batch-data.js','joint-data.js','joint-model.js','joint-commit-data.js','joint-transfer-data.js','joint-calendar-data.js','governance-calendar.css','governance-calendar.js','governance-joint.js'],
+      label:'组合试撤数据',assets:['governance-joint.css','governance-batch-data.js','joint-data.js','joint-model.js','joint-commit-data.js','joint-transfer-data.js','joint-calendar-data.js','governance-calendar.css','governance-scale.css','governance-scale.js','governance-calendar.js','governance-joint.js'],
       back:'#batch',backLabel:'返回批量盘点',show:id=>window.renderJointReview(main,id,syncSelection)
     },
     batch:{

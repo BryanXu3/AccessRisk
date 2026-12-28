@@ -366,6 +366,117 @@ def calendar_options(page):
     fits(page)
 
 
+def scale_options(page, exhaustive):
+    parent = ROOT / "research/withdrawal_calendar/compact/order"
+    cases = json.loads((parent / "results.json").read_bytes())["examples"]
+    mixed = json.loads((parent / "mixed.json").read_bytes())["panels"]
+    page.locator('.wc-nav a[href="#joint/calendar~scale"]').click()
+    select = page.locator("[data-design]")
+    expect(select).to_have_value("D08")
+    expect(page.locator(".ws-days button")).to_have_count(14)
+    expect(page.locator(".ws-specific")).to_contain_text("再撤 G16")
+    page.locator('[data-daycheck="0"]').click()
+    expect(page.locator(".ws-specific")).to_contain_text("12/13")
+    page.locator(".ws-panel summary").click()
+    for i, budget in enumerate(mixed[0]["budgets"]):
+        cap = budget["cap"]
+        page.locator(f'.ws-paired [data-scale="{cap}"]').click()
+        keys = ["both", "source_only", "ordered_only", "neither"]
+        expected = [f"{sum(row['budgets'][i][k] for row in mixed):,}次" for k in keys]
+        expect(page.locator(".ws-paired dd")).to_have_text(expected)
+        fits(page)
+    for case in cases:
+        select.select_option(case["id"])
+        expect(page.locator(".ws-id")).to_contain_text(case["id"])
+        for p in case["plans"]:
+            if not exhaustive and p["preserve_optional"] and case["id"] not in ("D03", "D08"):
+                continue
+            page.locator("[data-keep]").set_checked(p["preserve_optional"])
+            page.locator("[data-first]").set_checked(p["conflicts_first"])
+            cells = page.locator(".ws-totals dd")
+            c = p["choice"]
+            counts = [f"{int(case['subsets']):,}"]
+            if c:
+                counts += [f"{int(c[k]):,}" for k in ("feasible_count", "optimal_count")]
+                expect(page.locator(".ws-result .jr-row h3")).to_contain_text(
+                    f"撤回 {c['remove_count']} 份" if c["remove_count"] else "全部保留"
+                )
+                expected = [
+                    str(c["outside_removed_item_days"]) + "项天",
+                    str(c["optional_lost_item_days"]) + "项天",
+                    str(c["remaining_conflict_region_days"]) + "区天",
+                    str(case["prior_item_days"]) + "项天",
+                ]
+                expect(page.locator(".ws-result .ws-stats dd")).to_have_text(expected)
+            else:
+                counts += ["未知", "未知"]
+                expect(page.locator(".ws-refuse")).to_contain_text("无法给出建议")
+                expect(page.locator(".ws-result")).to_have_count(0)
+            expect(cells).to_have_text(counts)
+            for i, order in enumerate(("source", "min_open")):
+                m = p[order]
+                label = f"{m['peak_states']:,}" if m["status"] == "exact" else "超过 8,192"
+                expect(page.locator(".ws-method b").nth(i)).to_have_text(label)
+                cli = (
+                    "python3.12 -ISB research/withdrawal_calendar/compact/order/run.py "
+                    f"--example {case['id']} --order {order} --max-states 8192"
+                    + (" --preserve-optional" if p["preserve_optional"] else "")
+                    + (" --conflicts-first" if p["conflicts_first"] else "")
+                )
+                assert page.locator(".ws-evidence code").nth(i).text_content() == cli
+                if exhaustive and case["id"] in ("D06", "D07", "D08") and not i:
+                    replay = subprocess.run(
+                        [sys.executable, *cli.split()[1:]],
+                        check=False,
+                        cwd=ROOT,
+                        capture_output=True,
+                        timeout=30,
+                    )
+                    assert replay.returncode == (0 if m["status"] == "exact" else 2)
+                    actual = json.loads(replay.stdout)
+                    if m["status"] == "exact":
+                        assert actual["recommended"]["remove"] == c["remove"]
+                    else:
+                        assert actual == m
+            fits(page)
+    select.select_option("D05")
+    expect(page.locator(".ws-specific")).to_contain_text("连续覆盖 33 天")
+    page.locator("[data-example]").click()
+    expect(page.locator(".ws-specific")).to_contain_text("缺少 8 天覆盖")
+    assert page.url.endswith("~D05~00~8192~11.19")
+    page.reload()
+    expect(page.locator(".ws-specific")).to_contain_text("12/24 至 12/31")
+    page.locator('[data-edge="end"]').select_option("21")
+    expect(page.locator(".ws-specific")).to_contain_text("重叠 2 天")
+    page.locator('[data-edge="start"]').select_option("21")
+    expect(page.locator(".ws-specific")).to_contain_text("次日接手")
+    page.locator('.ws-cap [data-scale="8"]').click()
+    expect(page.locator(".ws-result")).to_have_count(0)
+    expect(page.locator(".ws-totals dd").last).to_have_text("未知")
+    page.locator('.ws-cap [data-scale="32"]').click()
+    expect(page.locator(".ws-totals dd").last).to_have_text("528")
+    expect(page.locator('[data-edge="start"]')).to_have_value("21")
+    page.locator(".ws-evidence summary").click()
+    fits(page)
+    if exhaustive:
+        # Replay a corrupted count with the asset stamp recomputed.
+        page.evaluate(
+            "WITHDRAWAL_CALENDAR.data.scale.examples[4].plans[0].choice.optimal_count='529'"
+        )
+        raw = page.evaluate("JSON.stringify(WITHDRAWAL_CALENDAR.data)")
+        page.evaluate("stamp => WITHDRAWAL_CALENDAR.stamp=stamp", _fingerprint(raw))
+        page.goto(URI + "calendar~scale~D05")
+        expect(page.locator(".jr-empty[role=alert]")).to_contain_text("快照不一致")
+        page.reload()
+        expect(page.locator(".ws-result")).to_be_visible()
+        page.evaluate("WITHDRAWAL_CALENDAR.data.scale.examples[7].plans[0].days[13][0]=3")
+        page.locator("[data-first]").click()
+        expect(page.locator(".jr-empty[role=alert]")).to_contain_text("快照不一致")
+        page.reload()
+    page.goto(URI + "calendar")
+    expect(page.locator(".wc-selection h2")).to_contain_text("C01")
+
+
 def calendar(page, exhaustive):
     page.get_by_role("link", name="分段排期", exact=True).click()
     expect(page.locator(".wc-result h2")).to_contain_text("有 4 天缺少必需权限，最早 12/16")
@@ -420,9 +531,16 @@ def calendar(page, exhaustive):
                 calendar_trial(page, case, trial)
         fits(page)
     calendar_options(page)
+    scale_options(page, exhaustive)
     custom_calendar(page, exhaustive)
     for suffix in (
         "unknown",
+        "scale~D05~00~8192~00.33",
+        "scale~D05~02",
+        "scale~D05~00~8~11.12~33",
+        "scale~D07~00~8~1.2",
+        "scale~D06~10~8193",
+        "scale~constructor",
         "renewal_gap~1.1~0",
         "renewal_gap~2.1~0",
         "handoff~1~12",
@@ -556,7 +674,7 @@ def run():
             assert not errors, errors
             page.close()
             print(
-                f"{width}px: selection, reload, exclusions, export, commit, transfer and calendar options OK"
+                f"{width}px: selection, reload, exclusions, export, commit, transfer, calendar and eight scale cases OK"
             )
         browser.close()
 

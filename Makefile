@@ -7,12 +7,17 @@ verify: verify-studies
 	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar
 
 verify-studies:
+	"$(LAB_PYTHON)" -I -S -B scripts/review_schedule.py --check
 	"$(LAB_PYTHON)" -I -S -B scripts/verify_joint_preview.py --check
 	"$(LAB_PYTHON)" -I -S -B research/joint_withdrawal/run.py --check > /dev/null
 	"$(LAB_PYTHON)" -I -S -B research/withdrawal_transfer/run.py --check > /dev/null
 	"$(LAB_PYTHON)" -I -S -B research/withdrawal_transfer/export_view.py --check
 	"$(LAB_PYTHON)" -I -S -B research/withdrawal_calendar/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/withdrawal_calendar/options/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/withdrawal_calendar/compact/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/withdrawal_calendar/compact/frontier.py --check
+	"$(LAB_PYTHON)" -I -S -B research/withdrawal_calendar/compact/order/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/withdrawal_calendar/compact/order/mixed.py --check
 	"$(LAB_PYTHON)" -I -S -B scripts/export_calendar_web.py --check
 	"$(LAB_PYTHON)" -I -S -B research/review_commit/run.py
 	"$(LAB_PYTHON)" -I -S -B research/review_commit/export_view.py --check

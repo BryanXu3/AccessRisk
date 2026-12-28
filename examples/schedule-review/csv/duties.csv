@@ -1,0 +1,12 @@
+subject,status,duty,region,start,until_exclusive
+P001,active,summary,east,2026-12-13,2026-12-25
+P003,active,track,east,2026-12-08,2026-12-17
+P003,active,summary,north,2026-12-19,2026-12-23
+P008,active,verify,east,2026-12-13,2026-12-18
+P008,active,track,east,2026-12-13,2026-12-18
+P008,active,verify,north,2026-12-18,2026-12-20
+P008,active,track,north,2026-12-18,2026-12-20
+P008,active,verify,east,2026-12-20,2026-12-25
+P008,active,track,east,2026-12-20,2026-12-25
+P008,active,verify,north,2026-12-25,2026-12-27
+P008,active,track,north,2026-12-25,2026-12-27

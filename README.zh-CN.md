@@ -40,6 +40,8 @@ AccessRisk 是一个最小权限审核工作台。开通前，可以查清角色
 | [备用授权断了两次](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar) | 今天和最后一天都能用，中间却有两段各两天的空档。[按实际有效区间计算](research/withdrawal_calendar/README.md)，也能自定五天排期进行对照。 |
 | [为什么留下 G2](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~optional_trade~1.2.3~0~10) | 开启可选权限保护后，撤 G1 和撤 G3 同样可行。G2 单独覆盖了 8 天的可选看板权限。点开[保留理由与替代方案](research/withdrawal_calendar/options/README.md)，可以核对具体字段和日期。 |
 | [改变角色重叠方式](https://bryanxu3.github.io/AccessRisk/governance.html#joint/study) | 一条贪心规则在三份新名单上都选出了最优解。[改动授权组合和到期日](research/withdrawal_transfer/README.md)后，1,190 种合格结构中有 17 种无论按什么顺序处理都比穷举结果差。 |
+| [试算两轮代班](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~scale~D08~00) | 54 份授权中，建议撤掉 14 份，减少 84 项天越界，仍有 13 区天职责冲突。改为优先消除冲突，能消除这 13 区天，代价是再损失 39 项天可选能力。 |
+| [移动交接日期](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~scale~D05~00~8192~11.19) | 从 64 份授权中保留两份就有机会覆盖 33 天，共 528 种并列最优组合。查看[如何精确计数](research/withdrawal_calendar/compact/README.md)，以及[哪些排期会超过上限](research/withdrawal_calendar/compact/order/README.md)。 |
 
 样本刻意构造了重复授权。上述结果仅描述这批合成数据和受控数据库实验，系统不会连接企业 IAM 执行撤权。
 
@@ -53,6 +55,16 @@ uv sync --locked --python 3.12
 ```
 
 打开[本机工作台](http://127.0.0.1:18860/governance.html#request/wide)，点击「调整申请」。保留「订单管理」，把范围改为华南，期限改为 30 天。华南的 15 项全部超出职责，华东必需的 6 项却仍然缺失。服务只监听本机回环地址，按 Ctrl+C 停止。
+
+## 用自己的排班试算撤权
+
+准备[任务和授权两张代号表](examples/schedule-review/README.md)，用 macOS 或 Linux 上的 Python 3.12 即可生成 JSON。工具只读，部分人员无法给出建议时退出码为 3。
+
+```sh
+python3.12 -ISB scripts/review_schedule.py examples/schedule-review/csv --as-of 2026-12-13
+```
+
+[查看 P008 的默认方案](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~scale~D08~10)。保护可选工作时，减少 60 项天越界，仍有 13 区天职责冲突。加上 `--allow-optional-loss --conflicts-first` 可消除全部冲突，代价是失去 51 项天可选权限。两种方案都列出 12 月 26 日原本就缺少的四个审批字段。
 
 ## 从四张 CSV 到一份复核报告
 

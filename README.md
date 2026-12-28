@@ -40,6 +40,8 @@ Of 5,000 synthetic employees, 4,501 had eligible records. For 880, at least two 
 | [A backup has two breaks](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar) | The start and final expiry look safe. A [calendar of actual windows](research/withdrawal_calendar/README.md) exposes two two-day gaps. Edit the five-day schedule to test a different renewal. |
 | [Keep optional access](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~optional_trade~1.2.3~0~10) | G1 and G3 tie. G2 alone covers optional dashboard fields on eight days. [Inspect the first affected fields](research/withdrawal_calendar/options/README.md) or try the tied alternative. |
 | [Change how roles overlap](https://bryanxu3.github.io/AccessRisk/governance.html#joint/study) | A greedy rule matched exhaustive search on three additional rosters. [Changing the structure](research/withdrawal_transfer/README.md) made it worse under every source ordering in 17 of 1,190 eligible configurations. |
+| [Plan two rotations](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~scale~D08~00) | There are 54 assignments. Dropping 14 removes 84 excess item-days but leaves 13 conflict region-days. Prioritizing conflicts clears those 13 at a cost of 39 **additional** optional item-days. |
+| [Move the handoff date](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~scale~D05~00~8192~11.19) | Two out of 64 assignments can cover all 33 days. Exactly 528 pairs tie. [Compare the counting method](research/withdrawal_calendar/compact/README.md) with [cases where the search stops](research/withdrawal_calendar/compact/order/README.md). |
 
 The roster deliberately includes overlapping grants. These are read-only simulations and controlled database experiments. No changes are applied to an IAM system.
 
@@ -53,6 +55,16 @@ uv sync --locked --python 3.12
 ```
 
 Open the [local workbench](http://127.0.0.1:18860/governance.html#request/wide) and select **调整申请** (edit request). Try requesting `order_admin` in South China for 30 days. All 15 permissions are outside E101’s scope and the six required in East China are still missing. Stop the loopback server with Ctrl+C.
+
+## Review a duty roster locally
+
+Use [two coded CSV files](examples/schedule-review/README.md) to compare shifts with grant windows. Python 3.12 on macOS or Linux prints a read-only JSON report. A partial result exits 3. No access is changed.
+
+```sh
+python3.12 -ISB scripts/review_schedule.py examples/schedule-review/csv --as-of 2026-12-13
+```
+
+For [P008](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~scale~D08~10), preserving optional work removes 60 excess permission-days and leaves 13 region-days of conflicting duties. Add `--allow-optional-loss --conflicts-first` to clear those conflicts at a cost of 51 optional permission-days. The four missing approval fields on December 26 predate both plans.
 
 ## Trace a review from CSV to JSON
 

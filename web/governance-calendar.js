@@ -200,7 +200,7 @@
     const evidence=snapshot.data;
     engine.inspect(batch,data,'S02375'); // existing field catalog, rule and roster consistency checks
     check(matches(evidence,snapshot.stamp) && evidence.input_sha256===batch.input_sha256 &&
-      evidence.schema==='withdrawal-calendar/2' && evidence.as_of===batch.as_of && evidence.seed===batch.seed &&
+      evidence.schema==='withdrawal-calendar/3' && evidence.as_of===batch.as_of && evidence.seed===batch.seed &&
       evidence.synthetic===true && evidence.overlap.people===data.study.cohort.people &&
       evidence.overlap.eligible===data.study.cohort.eligible &&
       evidence.overlap.eligible===data.study.oracle.people &&
@@ -220,9 +220,9 @@
         <p>未载入任何试撤方案。请从固定案例重新选择。</p>
         <a class="g-btn" href="#joint/calendar">打开续期断档</a></section>`;
     };
-    if(index<0 && item!=='custom') return bad();
-    const menu=ids.concat('custom').map((name,i)=>`<a href="${prefix+name}" ${item===name?'aria-current="true"':''}>
-      ${titles[i]||'自定五天'}</a>`).join('');
+    if(index<0 && !['custom','scale'].includes(item)) return bad();
+    const menu=ids.concat('custom','scale').map((name,i)=>`<a href="${prefix+name}" ${item===name?'aria-current="true"':''}>
+      ${titles[i]||(name==='scale'?'多来源排期':'自定五天')}</a>`).join('');
     body.innerHTML=`<div class="jr-cases wc-nav" aria-label="切换排期">${menu}</div>
       <div class="wc-work"></div>
       <section class="jr-panel wc-data">
@@ -261,6 +261,13 @@
     work.addEventListener('change',guard,true);
     work.addEventListener('click',guard,true);
     const evidenceTable=body.querySelector('.wc-data');
+    if(item==='scale'){
+      check(window.WithdrawalScale.validate(evidence.scale));
+      evidenceTable.remove();
+      work.addEventListener('input',guard,true);
+      return window.WithdrawalScale.render({work,raw:routeParts.slice(2),study:evidence.scale,
+        bad,route,num,short,flag});
+    }
     const detail=(title,fields)=>`<div class="wc-detail"><small>${title}</small><div>${fields||'无'}</div></div>`;
     const focus=selector=>{if(selector) work.querySelector(selector)?.focus({preventScroll:true});};
     const card=(label,count,unit,copy,kind='')=>`<div class="wc-score ${kind}">

@@ -34,6 +34,14 @@ AccessRisk 是一个最小权限审核工作台。开通前，可以查清角色
 
 在独立的单组实验里[换一列或换一个区域](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/grid~547~1)。两条 PostgreSQL 连接分别用普通查询和预备语句，1,024 种配置的观测结果一致。每份结果对照 15 种在岗区域组合，有 1,440 组总数相同，其中仅 15 组逐项匹配。[查看实测方法与复现命令](research/grant_reconciliation/database/README.md)。
 
+### 为甲改共享组，乙会临时多读什么？
+
+[先把共享组改到华东](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1)，甲的岗位已经匹配，尚未退组的乙却临时多读华东六列。[让乙先退组](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~leave-first~1)，乙仍靠直接授权完成华南工作，之后改组便不再影响他。
+
+[两人复查实验](research/grant_reconciliation/shared/README.md)用独立的 PostgreSQL 读连接，逐步核对 12 条顺序及 4 条整体提交或回滚路径。50 个检查点共查 2,800 格。事务中另有 16 次单字段探测，12 次等锁超时，这些记录无法证明权限已经收回。
+
+[本地变更规划器](research/grant_reconciliation/shared/planner/README.md)逐步核对候选路径。限定同一个目标后，两种顺序都只需两步。先移组会让 B 临时多读六个字段，因此规划器建议 B 先退组。它只读取提供的状态和候选变更，不会修改任何权限。
+
 ## 两条权限单独都能撤，一起撤会怎样？
 
 打开 [S02375 的试算](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375)，分别勾选 G1、G2，再同时勾选。单独撤销任何一条，另一条都能覆盖整个任务期。一起撤掉后，备用授权只能支撑 45 天。60 天的任务还剩 15 天，3 个看板字段都用不了，合计损失 **45 个权限项天**。

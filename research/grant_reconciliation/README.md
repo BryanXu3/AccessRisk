@@ -76,6 +76,10 @@ return `unverified`. A `match` covers only this projection at that point.
 Optional dashboards, source authenticity and future coverage remain unchecked.
 The digest detects snapshot drift and supplies no signature.
 
+## When one role changes two people's access
+
+[Compare the order of the changes](shared/README.md) for two readers with continuing assignments. The [interactive replay](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) lets you inspect both sessions after each commit. A separate probe runs inside the writer's transaction window. Its lock timeout cannot establish the effective grant.
+
 ## Independent finite check
 
 [enumerate_cells.py](enumerate_cells.py) creates 1,024 synthetic probes from

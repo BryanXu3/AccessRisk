@@ -29,7 +29,7 @@ def metrics(page, values, matches):
 def working(page, app):
     page.goto(app + "#acceptance/residual")
     tabs = page.locator(".ga-tabs a")
-    expect(tabs).to_have_text(["变更验收", "在岗复核", "权限试配"])
+    expect(tabs).to_have_text(["变更验收", "在岗复核", "权限试配", "共享组调整"])
     expect(tabs.first).to_have_attribute("aria-current", "page")
     expect(page.locator(".ga-metrics dd")).to_have_text(["0", "6", "6", "0", "0"])
     tabs.nth(1).press("Enter")
@@ -121,7 +121,7 @@ def grid(page, app, code, job):
 
 
 def edit(page, app):
-    page.locator(".ga-tabs a").last.press("Enter")
+    page.locator(".ga-tabs a").nth(2).press("Enter")
     grid(page, app, 547, 1)
     assert page.evaluate("window.GRANT_COMPARISON.grid") == GRID
     page.locator("#ga-replay summary").press("Space")

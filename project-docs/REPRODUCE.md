@@ -29,6 +29,14 @@ make verify-studies
 
 不同表使用不同计数单位。合成数据刻意包含超配、缺权和日志不全等条件。参考输出用于检查实现和反例，不能估计真实组织的违规比例。
 
+### 同一共享组里的两名员工
+
+[逐步复查](../research/grant_reconciliation/shared/README.md)从相同的双人初始授权出发，固定甲的华东和华北任务、乙的华南任务。用 `python3.12 -ISB research/grant_reconciliation/shared/verify_live.py` 独立核对保存的每格结果。要区分整体提交、回滚与等锁超时，按实验说明启动一次性 PostgreSQL 17 集群。
+
+[比较调整顺序](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~commit-leave~1)时，事务内只测华东服务名称，提交或回滚后再查全量，二者分开计数。
+
+运行 `python3.12 -ISB research/grant_reconciliation/shared/planner/run.py --case one_goal`，对比同一个终点下的两条路径。先看 `endpoint_only` 中出现的临时越权，再对照 `plan` 中的建议顺序。[规划器说明](../research/grant_reconciliation/shared/planner/README.md)列出了输入格式、证据不足时的处理与独立核对方法。
+
 ## 两笔撤权、一次续期和两名复核人
 
 下面的命令在仓库根目录用 Python 3.12 标准库运行，无需启动服务或连接企业目录。

@@ -213,7 +213,7 @@
   function evidence(d) {
     const bundle=window.GRANT_COMPARISON, g=bundle?.grid;
     const ensure=ok=>{if(!ok)throw Error('Unexpected duty or grid evidence')};
-    ensure(bundle?.schema==='grant-comparison/1'&&bundle.continuing.length===10&&
+    ensure(bundle?.schema==='grant-comparison/2'&&bundle.continuing.length===10&&
       g.schema==='accessrisk/pg-grid-1'&&g.postgres===d.postgres&&g.synthetic===true&&
       same(g.regions,regions)&&same(g.columns,columns)&&same(g.statements,['direct','prepared'])&&
       same(g.selection_bits,[...regions,...choices.map(c=>columns[c])])&&g.cells.length===1024);
@@ -236,7 +236,8 @@
   function tabs(active,name) {
     const sample=name==='grid'?'residual':name;
     return `<nav class="ga-tabs" aria-label="核对目标">${[
-      ['original',sample,'变更验收'],['working','working~'+sample,'在岗复核'],['grid','grid~547~1','权限试配']
+      ['original',sample,'变更验收'],['working','working~'+sample,'在岗复核'],['grid','grid~547~1','权限试配'],
+      ['team','team~group-first~1','共享组调整']
     ].map(([id,slug,title])=>`<a href="#acceptance/${slug}" ${id===active?'aria-current="page"':''}>${title}</a>`).join('')}</nav>`;
   }
   function picker(d,name) {
@@ -380,6 +381,10 @@
 
   window.renderAcceptance=(main,d,source,token='',sync)=>{
     validate(d);
+    if(/^team(~|$)/.test(token)){
+      const bundle=evidence(d);
+      return window.renderGrantTeam(main,bundle,token,sync,tabs('team','inherited'));
+    }
     if(/^(grid|working)(~|$)/.test(token))return comparison(main,d,source,token,sync);
     const [key,query]=token.split('?');
     const row=d.cases.find(x=>x.id===key)||d.cases.find(x=>x.id==='inherited');

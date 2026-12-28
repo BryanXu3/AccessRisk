@@ -155,7 +155,7 @@
       back:'#map/reconciliation.delta_minor',backLabel:'回到对账差额',show:id=>window.renderFieldTrials(main,window.FIELD_TRIALS,window.ROW_TRIALS,id)
     },
     acceptance:{
-      label:'数据库验收记录',assets:['governance-acceptance.css','grant-acceptance-data.js','grant-comparison-data.js','governance-acceptance.js'],
+      label:'数据库验收记录',assets:['governance-acceptance.css','grant-acceptance-data.js','grant-comparison-data.js','governance-team.css','governance-team.js','governance-acceptance.js'],
       back:'#request/wide',backLabel:'回到开通前审核',show:id=>window.renderAcceptance(main,window.GRANT_ACCEPTANCE,data,id,syncSelection)
     },
     intake:{

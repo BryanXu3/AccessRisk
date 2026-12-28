@@ -39,12 +39,6 @@
   const cases = (active) => `<div class="jr-cases" aria-label="切换合成案例">${Object.entries(samples).map(([id,title]) =>
     `<a href="#joint/${id}" ${active===id?'aria-current="true"':''}>${title}</a>`).join('')}</div>`;
   const flag = (kind, label) => `<span class="jr-flag ${kind}">${label}</span>`;
-  const route = hash => {
-    if (location.hash !== hash) {
-      try { history.replaceState(history.state,'',hash); } catch { /* file: remains usable */ }
-    }
-  };
-
   // verify_joint_web.py checks these FNV-1a stamps for accidental asset drift only.
   const commitStamp = 1122107375, transferStamp = 2612647271;
   function matches(value, expected) {
@@ -116,7 +110,7 @@
     return schedules;
   }
 
-  window.renderJointReview = (main, fragment) => {
+  window.renderJointReview = (main, fragment, route) => {
     const batch = window.GOVERNANCE_BATCH, data = window.JOINT_REVIEW, commit = window.JOINT_COMMIT;
     const engine = window.JointReview, {company,catalog} = window.GOVERNANCE;
     const study = data.study;

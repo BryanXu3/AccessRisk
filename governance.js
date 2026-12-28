@@ -164,7 +164,7 @@
     },
     joint:{
       label:'组合试撤数据',assets:['governance-joint.css','governance-batch-data.js','joint-data.js','joint-model.js','joint-commit-data.js','joint-transfer-data.js','joint-calendar-data.js','governance-calendar.css','governance-calendar.js','governance-joint.js'],
-      back:'#batch',backLabel:'返回批量盘点',show:id=>window.renderJointReview(main,id)
+      back:'#batch',backLabel:'返回批量盘点',show:id=>window.renderJointReview(main,id,syncSelection)
     },
     batch:{
       label:'独立盘点快照',assets:['governance-batch.css','governance-batch-data.js','governance-batch.js'],
@@ -199,7 +199,28 @@
     }
   }
   const trials = new Map();
+  // A rapid series of edits can exhaust the browser's history update budget.
+  // Replacing just the fragment also dispatches hashchange. Keep the current
+  // controls, focus and preview when the event reflects our own edit.
+  const editedLinks=[];
+  function syncSelection(hash){
+    if(location.hash===hash)return;
+    try { history.replaceState(history.state,'',hash); } catch { /* Same-document fallback below. */ }
+    if(location.hash===hash)return;
+    const oldURL=location.href;
+    try { location.replace(hash); } catch { /* Some local viewers disable navigation. */ }
+    if(location.hash===hash) editedLinks.push([oldURL,location.href]);
+    else notice('浏览器没有更新地址栏。复制链接前请重新选择。');
+  }
+  function ownEdit(event){
+    if(!event)return false;
+    const i=editedLinks.findIndex(([a,b])=>event.oldURL===a && event.newURL===b);
+    if(i<0)return false;
+    editedLinks.splice(0,i+1);
+    return true;
+  }
   function navigate(event) {
+    if(ownEdit(event))return;
     if (location.hash === '#work') { main.focus(); return; }
     epoch++;
     if (modal.open) modal.close();

@@ -1,13 +1,15 @@
-// Four scheduled withdrawals plus a controlled five-day exercise. Synthetic IDs only.
+// Six scheduled withdrawals plus a controlled five-day exercise. Synthetic IDs only.
 (() => {
   'use strict';
-  const ids=['renewal_gap','handoff','future_cover','scope_change'];
-  const titles=['续期断档','无缝交接','未来代班','跨区调岗'];
+  const ids=['renewal_gap','handoff','future_cover','scope_change','optional_trade','conflict_trade'];
+  const titles=['续期断档','无缝交接','未来代班','跨区调岗','保留可选权限','职责冲突'];
   const questions=[
     '撤掉 G1 和 G2 后，G3 的每次续期都能接上吗？',
     '如果下一段从上一段结束当天生效，交接日会不会少算？',
     '未来岗位还没开始。现在撤回看板，会影响代班的哪几天？',
-    '跨区调岗时，同一地区的两段任务需要中间那段权限吗？'
+    '跨区调岗时，同一地区的两段任务需要中间那段权限吗？',
+    '收回订单管理能减少越界，但也会收回可选能力。哪些组合还能让业务继续？',
+    '复核人同时拥有经办权限。要拆开这两项职责，必须放弃多少可选能力？'
   ];
   const label={all:'全部排期',prefix_only:'都从首日连续覆盖',delayed:'单段，有延后开始',split:'至少一项分段'};
   const equal=(x,y)=>x.length===y.length && x.every((v,i)=>v===y[i]);
@@ -61,7 +63,7 @@
       return {d,required,before,kept,prior,lost,outside,optional,defects:conflicts(kept),
         initial:conflicts(before),reduced:outside.filter(i=>!kept.includes(i)),
         forgone:optional.filter(i=>!kept.includes(i)),live:keys(live.map(g=>g.source)),
-        posts:posts.map(p=>[p.duty,p.region])};
+        posts:posts.map(p=>[p.duty,rules.duties[p.duty].nationwide?'all':p.region])};
     });
   }
   function validateRow(ex,policy,rules) {
@@ -91,6 +93,62 @@
     }
     check(table.has(ex.focus.join('.')));
     return {all,table};
+  }
+
+  // Recompute the decision from independently checked trials. Only a source
+  // in the submitted pool can be dropped. Every retained source gets one
+  // counterfactual against a feasible plan, or a reason it cannot be dropped.
+  function optionsFor(report,candidates,preserve=false,conflictsFirst=false) {
+    const {all,table}=report;
+    check(equal(candidates,keys(candidates)) && candidates.every(i=>all.includes(i)) &&
+      typeof preserve==='boolean' && typeof conflictsFirst==='boolean');
+    function rank(t) {
+      return [conflictsFirst?t.remaining_conflict_region_days:0,-t.outside_removed_item_days,
+        t.optional_lost_item_days,-t.remove.length];
+    }
+    function byList(a,b){
+      for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return a[i]-b[i];
+      return 0;
+    }
+    function firstLoss(audit,base){
+      // Find the first new interval for each atom, then group equal intervals.
+      for(const [kind,metric] of [['required','lost'],['optional','forgone']]){
+        const sets=audit.days.map((d,i)=>d[metric].filter(f=>!base.days[i][metric].includes(f)));
+        const start=sets.findIndex(items=>items.length);
+        if(start<0)continue;
+        const ends=sets[start].map(f=>{
+          let i=start+1;
+          while(i<sets.length && sets[i].includes(f))i++;
+          return i;
+        });
+        const end=Math.min(...ends);
+        return {kind,start,end,items:sets[start].filter((_,i)=>ends[i]===end)};
+      }
+      return null;
+    }
+    const blocked=t=>t.lost_item_days?'required':preserve&&t.optional_lost_item_days?'protected_optional':null;
+    const feasible=[...table.values()].filter(({t})=>!blocked(t)&&t.remove.every(s=>candidates.includes(s)));
+    feasible.sort(({t:a},{t:b})=>byList(rank(a),rank(b))||byList(a.remove,b.remove));
+    const best=feasible[0],score=rank(best.t);
+    const retained=candidates.filter(i=>!best.t.remove.includes(i)).map(source=>{
+      const single=table.get(String(source));
+      const reason=blocked(single.t);
+      const base=reason?table.get(''):best;
+      const against=reason?[source]:keys([...best.t.remove,source]);
+      const evidence=firstLoss(table.get(against.join('.')),base);
+      const forced=feasible.find(({t})=>t.remove.includes(source));
+      check(evidence && (!!reason===!forced));
+      let alternative=null;
+      if(forced){
+        const diff=rank(forced.t).findIndex((v,i)=>v!==score[i]);
+        const {remove,outside_removed_item_days,optional_lost_item_days,remaining_conflict_region_days}=forced.t;
+        alternative={remove,outside_removed_item_days,optional_lost_item_days,remaining_conflict_region_days,
+          difference:['conflicts','outside','optional','count'][diff]||'tie'};
+      }
+      return {source,reason:reason||'ranking',against,evidence,alternative};
+    });
+    return {recommended:best.t.remove,feasible_count:feasible.length,
+      optimal_count:feasible.filter(({t})=>equal(rank(t),score)).length,retained};
   }
 
   // The exercise varies only a three-field dashboard. Its independent support
@@ -142,7 +200,7 @@
     const evidence=snapshot.data;
     engine.inspect(batch,data,'S02375'); // existing field catalog, rule and roster consistency checks
     check(matches(evidence,snapshot.stamp) && evidence.input_sha256===batch.input_sha256 &&
-      evidence.schema==='withdrawal-calendar/1' && evidence.as_of===batch.as_of && evidence.seed===batch.seed &&
+      evidence.schema==='withdrawal-calendar/2' && evidence.as_of===batch.as_of && evidence.seed===batch.seed &&
       evidence.synthetic===true && evidence.overlap.people===data.study.cohort.people &&
       evidence.overlap.eligible===data.study.cohort.eligible &&
       evidence.overlap.eligible===data.study.oracle.people &&
@@ -209,7 +267,7 @@
       <small>${label}</small><div><strong>${num(count)}</strong> ${unit}</div><p>${copy}</p></div>`;
     const reproduce=options=>`<details class="wc-command"><summary>在本机复算这组选择</summary>
       <p>在项目根目录运行。输出含操作、字段及区域。结束日期是失效首日，比本页的最后有效日晚一天。</p>
-      <code>python3.12 -ISB research/withdrawal_calendar/run.py ${options}</code></details>`;
+      <code>python3.12 -ISB research/withdrawal_calendar/${index>=4?'options/':''}run.py ${options}</code></details>`;
     function metrics(today,guess,truth,wrong) {
       const brief=truth&&!guess?'漏掉新增缺口':!truth&&guess?'误报新增缺口':wrong?'缺口日期不符':'本例与逐日一致';
       return `<div class="wc-compare" aria-label="当前选择的三种算法">
@@ -236,10 +294,13 @@
     const ex=evidence.examples[index];
     const {all,table}=reports[index];
     let selected=routeParts[2]===undefined?ex.focus.join('.'):routeParts[2]==='none'?'':routeParts[2];
-    const pick=routeParts[3];
-    if(routeParts.length>4 || routeParts[2]==='' || !table.has(selected) ||
+    const pick=routeParts[3],flags=routeParts[4]??'00';
+    if(routeParts.length>5 || !/^[01]{2}$/.test(flags) ||
+      (flags[0]==='1'&&!ex.optional_item_days)||(flags[1]==='1'&&!ex.conflict_region_days) || routeParts[2]==='' || !table.has(selected) ||
       (pick!==undefined&&(!/^(0|[1-9]\d?)$/.test(pick)||+pick>=ex.horizon))) return bad();
     let day=pick===undefined?null:+pick;
+    let preserve=flags[0]==='1',priority=flags[1]==='1';
+    let previous=null;
     const alias=i=>'G'+i;
     const times=(g)=>short(Math.max(0,g.start))+'–'+short(Math.min(g.end,ex.horizon)-1);
     function firstInteresting(days) {
@@ -249,8 +310,70 @@
       return rows.map((s,i)=>`<span class="wc-cell ${s.type}" ${i===sel?'data-now':''}
         aria-label="${short(i)} ${s.name}" title="${short(i)} · ${s.name}">${s.title||''}</span>`).join('');
     }
+    function decisionPanel(trial){
+      const decision=optionsFor(reports[index],trial.remove,preserve,priority);
+      const best=table.get(decision.recommended.join('.')).t;
+      const names=ids=>ids.map(alias).join('、');
+      const describe=ids=>ids.length?'撤回 '+names(ids):'保留全部来源';
+      const checked=ok=>ok?'checked':'';
+      const apply=(ids,label,start)=>`<button class="jr-link" data-combination="${ids.join('.')}" ${start===undefined?'':`data-inspect-day="${start}"`}>${label} ${icon('next')}</button>`;
+      const canChoose=ex.optional_item_days||ex.conflict_region_days;
+      const counts=decision.optimal_count>1?`${decision.optimal_count} 个同等最优方案，按来源编号展示其一。`:'';
+      const switches=(ex.optional_item_days?`<label><input type="checkbox" data-policy="preserve" ${checked(preserve)}>保留全部可选权限</label>`:'')+
+        (ex.conflict_region_days?`<label><input type="checkbox" data-policy="priority" ${checked(priority)}>优先减少职责冲突</label>`:'');
+      const terms=`${preserve?'先确保可选权限也不减少。':''}${priority?'先减少职责冲突，再收窄越界范围。':'优先收窄越界范围。'}${ex.optional_item_days&&!preserve?'收益相同时保留更多可选权限。':''}条件相同才多撤来源。`;
+      const measure=(k,title,unit)=>`<div><span>${title}</span><b>${num(best[k])}</b><small> ${unit}</small></div>`;
+      const cli=`python3.12 -ISB research/withdrawal_calendar/options/run.py --example ${ex.id} --candidates${trial.remove.length?' '+trial.remove.join(' '):''}${preserve?' --preserve-optional':''}${priority?' --conflicts-first':''}`;
+      function alternative(a){
+        const why={
+          tie:'效果相同，两种方案都可选。',
+          outside:`相对建议方案，少消除 ${num(best.outside_removed_item_days-a.outside_removed_item_days)} 个越界项天。`,
+          optional:`相对建议方案，多失去 ${num(a.optional_lost_item_days-best.optional_lost_item_days)} 个可选项天。`,
+          conflicts:`相对建议方案，多留下 ${num(a.remaining_conflict_region_days-best.remaining_conflict_region_days)} 个冲突区域天。`,
+          count:`对权限和冲突的影响相同，少撤 ${best.remove.length-a.remove.length} 条来源。`
+        };
+        return `<div class="wo-alt"><span>改为${describe(a.remove)}。${why[a.difference]}</span>
+          ${apply(a.remove,'查看替代方案')}</div>`;
+      }
+      function reason({source,reason,against,evidence:e,alternative:a}){
+        const hard=reason!=='ranking';
+        const tag=reason==='required'?'必需权限':reason==='protected_optional'?'保护可选权限':
+          a.difference==='tie'?'可以互换':'方案取舍';
+        const condition=hard?'单独撤掉这条来源':best.remove.length?`按建议撤掉 ${names(best.remove)} 后，再撤掉 ${alias(source)}`:`撤掉 ${alias(source)}`;
+        const span=e.start+1===e.end?short(e.start):`${short(e.start)}–${short(e.end-1)}`;
+        return `<article data-keep="${source}">
+          <div class="jr-row"><h3>保留 ${alias(source)} ${flag(hard?'amber':'blue',tag)}</h3>${apply(against,'查看影响日',e.start)}</div>
+          <p>${condition}，${span} 会少 ${e.items.length} 项${e.kind==='required'?'必需':'可选'}权限。以下为最早受影响的一组字段。</p>
+          <div class="wo-fields">${listFields(e.items)}</div>
+          ${a?alternative(a):'<p>当前约束下，候选中没有可以撤掉它的可行组合。</p>'}
+        </article>`;
+      }
+      return `<section class="jr-panel wo-panel" aria-label="排期撤权建议">
+        <div class="jr-row"><h2 tabindex="-1">哪些来源值得保留？</h2>${canChoose?`<div class="jr-options">${switches}</div>`:flag('blue','只在已勾选的来源中比较')}</div>
+        <div class="wo-grid">
+          <div class="wo-summary">
+            <div class="jr-row"><strong data-plan="${best.remove.join('.')}" role="status">${describe(best.remove)}</strong>
+            ${equal(best.remove,trial.remove)?flag('ok','当前选择一致'):apply(best.remove,'按建议试算')}</div>
+            <p>${trial.remove.length?`在 ${2**trial.remove.length} 种组合中有 ${decision.feasible_count} 种满足约束，含保留全部。${counts}`:'没有勾选候选来源。勾选上方任一来源后，可比较撤权方案。'}</p>
+            <div class="wo-stats">
+              ${measure('outside_removed_item_days','减少越界','项天')}
+              ${measure('optional_lost_item_days','失去可选','项天')}
+              ${measure('remaining_conflict_region_days','剩余冲突','区域天')}
+            </div>
+            <p>只比较不增加必需缺口的组合。${terms}</p>
+            <details class="wo-command"><summary>复算建议和保留理由</summary><code>${cli}</code></details>
+          </div>
+          <div class="wo-reasons">${decision.retained.length?decision.retained.map(reason).join(''):
+            `<article><h3>${trial.remove.length?'勾选的来源都能撤回':'尚未选择撤回来源'}</h3>
+            <p>${trial.remove.length?'原本满足的必需权限在试撤后仍有来源覆盖。':'本轮没有改变有效范围。'}${ex.prior_item_days?'原有缺口仍须另行处理。':''}未勾选的来源不参与筛选。</p>
+            ${!equal(all,trial.remove)?apply(all,'将所有来源纳入试算'):''}</article>`}
+          </div>
+        </div>
+      </section>`;
+    }
     function panel(selector) {
       const open=work.querySelector('.wc-command[open]');
+      const planOpen=work.querySelector('.wo-command[open]');
       const {t,days,proxy}=table.get(selected);
       if(day===null) day=firstInteresting(days);
       const r=days[day];
@@ -268,20 +391,21 @@
         <section class="jr-panel wc-selection">
           <div class="jr-row"><h2>${ex.id} · ${titles[index]}</h2><button class="jr-link" data-restart>还原方案</button></div>
           <p>${questions[index]}</p>
-          <div class="wc-duties">${ex.posts.map(p=>`<div><span>${text(regions[p.region])} · ${text(company.duties[p.duty].title)}</span>
+          <div class="wc-duties">${ex.posts.map(p=>`<div><span>${text(regions[data.rules.duties[p.duty].nationwide?'all':p.region])} · ${text(company.duties[p.duty].title)}</span>
               <small>${times(p)}</small></div>`).join('')}</div>
-          <h3>选择要撤回的授权来源</h3>
+          <h3>选择候选来源</h3>
           <div class="wc-sources">${all.map(s=>{
             const grants=ex.grants.filter(g=>g.source===s),g=grants[0],on=t.remove.includes(s);
             return `<label class="wc-choice ${on?'chosen':''}"><input type="checkbox" data-source="${s}" ${on?'checked':''}>
               <span><b>G${s} · ${text(company.roles[g.role].title)}</b><small>${text(regions[g.scope])} · ${g.via==='group'?'组成员':'直接授予'} · ${grants.length} 段</small>
               <span class="wc-ranges">${grants.map(p=>`<i>${times(p)}</i>`).join('')}</span></span></label>`;
           }).join('')}</div>
-          <p>撤回一个来源，将移除它在任务期内的所有已排定时段。</p>
+          <p>上方勾选的来源会一起试撤，涵盖任务期内的所有时段。下方建议会再比较这些来源的不同组合。</p>
         </section>
         <section class="jr-panel wc-result" aria-label="逐日复核">
           <div class="jr-row">${flag(dates.length?'amber':'ok',title)}<small>${date(0)} 至 ${date(ex.horizon-1)}</small></div>
-          <h2 role="status">${status}</h2>
+          <h2 role="status" tabindex="-1">${status}</h2>
+          ${previous?'<button class="jr-link wo-back" data-back>返回刚才的候选组合</button>':''}
           ${metrics(t.today_lost_items,t.last_end_lost_item_days,t.lost_item_days,wrong)}
           <div class="wc-key"><span><i class="live"></i>保留来源</span><span><i class="cut"></i>试撤</span>
             <span><i class="kept"></i>覆盖完整</span><span><i class="gap"></i>新增缺口</span><span><i class="prior"></i>已有缺口</span></div>
@@ -303,14 +427,36 @@
           </div>
           <p class="wc-totals">${ex.horizon} 天合计 · 原有缺口 ${ex.prior_item_days} · 收窄越界 ${t.outside_removed_item_days} · 失去可选 ${t.optional_lost_item_days}（项天）</p>
           ${reproduce(('--example '+ex.id+' --remove '+t.remove.join(' ')).trim())}
-        </section></div>`;
+        </section></div>${decisionPanel(t)}`;
       if(open)work.querySelector('.wc-command').open=true;
+      if(planOpen)work.querySelector('.wo-command').open=true;
       focus(selector);
       work.onclick=event=>{
         const btn=event.target.closest('button');
         if(!btn) return;
         let next;
-        if(btn.hasAttribute('data-restart')){selected=ex.focus.join('.');day=null;next='[data-restart]';}
+        if(btn.hasAttribute('data-back')){
+          ({selected,day,preserve,priority}=previous);
+          previous=null;
+          update();
+          const title=work.querySelector('.wo-panel h2');
+          title.scrollIntoView({block:'center'});
+          title.focus({preventScroll:true});
+          return;
+        }
+        if(btn.hasAttribute('data-restart')){
+          previous=null;
+          selected=ex.focus.join('.');day=null;preserve=false;priority=false;next='[data-restart]';
+        }else if(btn.hasAttribute('data-combination')){
+          previous={selected,day,preserve,priority};
+          selected=btn.dataset.combination;
+          day=btn.dataset.inspectDay===undefined?null:+btn.dataset.inspectDay;
+          update();
+          const result=work.querySelector('.wc-result');
+          result.scrollIntoView({block:'start'});
+          result.querySelector('h2').focus({preventScroll:true});
+          return;
+        }
         else if(btn.hasAttribute('data-nextgap')){day=boundary.find(x=>x.d>day)?.d??boundary[0].d;next='[data-nextgap]';}
         else if(btn.dataset.day!==undefined){day=+btn.dataset.day;next='[data-day="'+day+'"]';}
         else return;
@@ -319,10 +465,18 @@
     }
     function update(next){
       panel(next);
-      route(rootLink+'~'+(selected||'none')+'~'+day);
+      const suffix=preserve||priority?'~'+Number(preserve)+Number(priority):'';
+      route(rootLink+'~'+(selected||'none')+'~'+day+suffix);
     }
     work.onchange=event=>{
+      const option=event.target.dataset.policy;
+      if(option==='preserve'||option==='priority'){
+        if(option==='preserve')preserve=event.target.checked;else priority=event.target.checked;
+        update('[data-policy="'+option+'"]');
+        return;
+      }
       if(event.target.dataset.source===undefined) return;
+      previous=null;
       selected=[...work.querySelectorAll('[data-source]:checked')].map(i=>i.dataset.source).join('.');
       day=null;update('[data-source="'+event.target.dataset.source+'"]');
     };
@@ -335,6 +489,7 @@
         '00111.11000.00000':'检查误报','11111.11111.11111':'完整覆盖'};
       function paint(selector) {
         const open=work.querySelector('.wc-command[open]');
+      const planOpen=work.querySelector('.wo-command[open]');
         const f=five(...rows);
         const report=totals[f.shape];
         const working=rows.join('.');
@@ -398,5 +553,5 @@
       paint();
     }
   }
-  window.WithdrawalCalendar=Object.freeze({render,five});
+  window.WithdrawalCalendar=Object.freeze({render,five,optionsFor,validateRow});
 })();

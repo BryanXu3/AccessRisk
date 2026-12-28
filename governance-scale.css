@@ -108,3 +108,7 @@
   .ws-switch select{padding-inline:5px}
 }
 @media(max-width:600px){.jr .wc-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ws-compare{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;color:var(--g-ink);
+  padding:14px 2px 0;font-size:13px;font-weight:550;text-decoration:none}
+.ws-compare span{color:var(--g-blue);font-weight:500}
+.ws-compare:hover span{text-decoration:underline;text-underline-offset:4px}

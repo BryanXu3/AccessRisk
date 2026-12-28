@@ -437,6 +437,7 @@
            <button type="button" data-gb="return">${icon('back')}返回名单</button>
         </div>
         <p>${h(departments[r.dept])}　·　${h(jobs[r.job])}　·　${region(r.region)}</p>
+        <a href="#joint/${h(r.id)}" class="gb-joint">组合试撤 · 查看整个任务期 ${icon('next')}</a>
         <div class="gb-summary">
           ${tally('有效来源',fmt(r.grants.length)+' 条')}
           ${tally('上限外',num(r.outside)+' 项')}

@@ -30,5 +30,13 @@ jobs:
         run: uv sync --locked --python 3.12
       - name: Replay the synthetic cases and run the test suite
         run: make verify
+      - name: Compare the local withdrawal calculator with the Python model
+        run: |
+          .venv/bin/python -I -S -B research/joint_withdrawal/verify_web.py --check
+          .venv/bin/python -I -S -B research/withdrawal_calendar/verify_web.py
+          node --check web/governance-joint.js
+          node --check web/joint-commit-data.js
+          node --check web/governance-calendar.js
+          node --check web/joint-calendar-data.js
       - name: Verify the DuckDB evidence checks
         run: .venv/bin/python scripts/synthetic_replay.py

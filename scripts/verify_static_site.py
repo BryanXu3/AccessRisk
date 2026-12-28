@@ -10,6 +10,11 @@ BASE = "https://static.invalid/AccessRisk/"
 SECTIONS = (
     "inventory/unused",
     "batch",
+    "joint/S02375",
+    "joint/race",
+    "joint/calendar",
+    "joint/calendar~custom",
+    "joint/study",
     "map/customer.phone",
     "directory",
     "shared/base~least",
@@ -59,9 +64,10 @@ def verify(browser, width):
             """() => {
               const root = document.getElementById('work');
               return root && !root.querySelector('.g-empty[role=status]') &&
-                root.innerText.length > 50 && !root.innerText.includes('未能读取');
+                root.innerText.length > 50;
             }"""
         )
+        assert "未能读取" not in page.locator("#work").inner_text(), (section, errors)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), section
     page.goto(BASE + "bounds.html#alternate")
     expect(page.locator("#band")).to_be_disabled()

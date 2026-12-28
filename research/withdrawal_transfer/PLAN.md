@@ -1,0 +1,26 @@
+# Transfer check for the exposure tie break
+
+This design was written before this extension was executed. It is a local analysis plan, without a public registration or external timestamp. The original [joint withdrawal study](../joint_withdrawal/README.md), its complete fixed-sample agreement after changing the greedy tie break, the S02000 example and the constructed maker/checker counterexample were already known.
+
+## Frozen comparison
+
+Use the existing employee-local union model, the same full-term no-new-required-gap constraint, the original `exposure_tie` greedy procedure and the default `exact` policy unchanged. Reuse the original functions. Never use activity evidence as a withdrawal criterion. Start both methods from the same active sources and retain the empty set as a valid decision.
+
+Rank feasible selections by more net excess item-days removed, fewer approved optional item-days lost, more source edges removed and then lexicographically smaller sorted source IDs. Greedy considers one more edge at a time, breaks ties before ID by higher day-zero gross excess of the added source and stops if its best step would worsen the default ranking. Do not change these objectives or tie breaks after seeing the results.
+
+## Two fixed panels
+
+1. Use the existing synthetic CSV generator with seeds 20261214, 20261215 and 20261216, each with 5,000 employees. Apply the same exclusions in order as the original comparison. Report each seed separately with all eligible employees, including cases with fewer than two individually feasible sources. These are reruns of the same generator. They only test sensitivity within its staffing and assignment templates.
+2. Enumerate a separate finite family from the bundled directory. Use one active east-region post at its stated duration for each of the nine local duties with required actions. Exclude nationwide and ended assignments. Allow only complete roles that supply at least one required action of the duty, using the independent flat matrix to select roles. This rules out wholly unrelated assignments. Use 2, 3 or 4 active sources in the same region. Each role occurs at most twice, representing a direct path and an additional group membership. Use a common historical start, with each path ending either at the task deadline or at `max(1, floor(duration / 2))`. Deduplicate identical end choices. For a role with two different expiries, label the shorter path direct. The via label has no priority in the frozen methods.
+
+A structure is an unordered multiset of (role, end) pairs for one duty. Count structures before filtering, those missing any baseline required item-day, then those with fewer than two individually feasible sources. Keep the remainder and evaluate every distinct numbering of its paths. Permutations of identical pairs are equivalent. Treat variants with any short expiry and full-length-only variants as separate strata. Coverage of the same requirement through multiple grants is counted once per day.
+
+As a sensitivity check, label a structure previously seen if its duty and sorted (role, end) pairs occur in the original eligible 5,000-person study with one active local duty and all grants confined to its region. Ignore region names, job titles, employee IDs, source numbering and the direct/group label. Also label the already known full-term reconciliation structure with one maker and two checker paths. Report the remaining structures separately. Original duties and role definitions are shared across all panels.
+
+## Outcomes and verification
+
+- The primary comparison is how often greedy removes fewer excess item-days. Count affected source orderings and structures affected for some or all orderings. Give the sum of differences over orderings and the maximum single-ordering difference with an auditable example. Break example ties deterministically by the first in ascending duty, source count, sorted structure and ordering.
+- Separate the first differing objective component into excess, optional coverage, source count and ID-only differences. Count identical selections separately. Record total approved optional loss, net excess removed, source count and new required loss for both methods. Stop on any required loss or a reference disagreement.
+- Count distinct withdrawal sets whose outcomes each method would consult with per-employee memoization, including the empty set and the single-source screen. Exclude verification-only work. Also show the number of all subsets checked independently. Do not present query counts as elapsed time or a measured deployment saving.
+- Rebuild coverage day by day using the existing flat-matrix reference and independently rank all subsets. Check the greedy steps against the independently calculated day-zero exposure and per-subset outcomes. For permutations, a one-to-one source relabeling may reuse a verified daily calendar. Include the original known pattern only as disclosed above. Keep the original study untouched.
+- Report structural counts as properties of this finite construction. Assign no population weights, prevalence, significance, safety guarantee, general optimality or performance claim. Report a zero or negative finding openly. Do not add seeds, tune the method, broaden the grid or choose a new primary objective after seeing the output.

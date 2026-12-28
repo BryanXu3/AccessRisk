@@ -83,6 +83,9 @@ button:disabled{cursor:default;opacity:.56}
   .gov-logo,.gov-nav-label,.gov-nav-end{display:none}
   .gov-nav{display:flex;flex-direction:row;overflow:auto;padding:7px 14px;gap:5px;scrollbar-width:thin;
     background:var(--g-page);border-bottom:1px solid var(--g-line)}
+  .gov-shell[data-expanded=false] .gov-nav[data-fade=both]{mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+  .gov-shell[data-expanded=false] .gov-nav[data-fade=right]{mask-image:linear-gradient(to left,transparent,#000 20px)}
+  .gov-shell[data-expanded=false] .gov-nav[data-fade=left]{mask-image:linear-gradient(to right,transparent,#000 20px)}
   .gov-nav a{flex:none;white-space:nowrap;justify-content:center;font-size:13px;min-height:36px;gap:6px;padding:0 10px}
   .gov-nav .gov-create,.gov-nav .gov-create[aria-current]{margin:0;order:1}
   .gov-nav .gov-svg{width:16px}

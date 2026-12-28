@@ -2,7 +2,7 @@
 
 AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. Use a simulated organization to see what each role lets people read or export, find a smaller grant and test revocations without changing live access.
 
-[Open the demo (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+[Open the demo (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Review two removals](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
 
 ## Does order tracking require export access?
 
@@ -27,6 +27,20 @@ Follow the [phone number in the order export](https://bryanxu3.github.io/AccessR
 | [Expiring backup · S00116](https://bryanxu3.github.io/AccessRisk/governance.html#batch/S00116) | Removing the direct grant changes nothing today. But the group grant expires after 45 days, leaving a 15-day gap. |
 
 **What could the user actually read?** A separate [PostgreSQL experiment](project-docs/PG_GRANT_ACCEPTANCE.md) tested E101’s six-field target with synthetic orders. [Adding an inherited group](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/inherited) exposed seven columns in each of two regions. [Removing the direct role](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/residual) left three columns readable in both. The demo replays recorded query results.
+
+## Can two safe removals break a job?
+
+[Try S02375](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375). Remove G1 or G2 and the other route covers the whole assignment. Remove both and a backup keeps the dashboard working for 45 days. The job lasts 60 days. Three required fields disappear for the last 15 days, costing **45 permission-days**.
+
+Of 5,000 synthetic employees, 4,501 had eligible records. For 880, at least two grants could each be removed alone. Merging those individual decisions would leave **813 people with new gaps**. The [joint planner](research/joint_withdrawal/README.md) checks subsets against existing coverage. Its default choice removed 146,377 excess permission-days with zero additional required loss. The 55,278 permission-days already missing before the review are counted separately.
+
+| Try a decision | What the comparison shows |
+| --- | --- |
+| [Two reviewers submit together](https://bryanxu3.github.io/AccessRisk/governance.html#joint/race~delayed~AB~revision_today) | In [72 local PostgreSQL runs](research/review_commit/README.md), checking only today on a version change still left a gap in 2 of 12 schedules. Rechecking the entire term left none in those 12. |
+| [A backup has two breaks](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar) | The start and final expiry look safe. A [calendar of actual windows](research/withdrawal_calendar/README.md) exposes two two-day gaps. Edit the five-day schedule to test a different renewal. |
+| [Change how roles overlap](https://bryanxu3.github.io/AccessRisk/governance.html#joint/study) | A greedy rule matched exhaustive search on three additional rosters. [Changing the structure](research/withdrawal_transfer/README.md) made it worse under every source ordering in 17 of 1,190 eligible configurations. |
+
+The roster deliberately includes overlapping grants. These are read-only simulations and controlled database experiments. No changes are applied to an IAM system.
 
 ## Run locally
 

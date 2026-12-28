@@ -29,6 +29,33 @@ make verify-studies
 
 不同表使用不同计数单位。合成数据刻意包含超配、缺权和日志不全等条件。参考输出用于检查实现和反例，不能估计真实组织的违规比例。
 
+## 两笔撤权、一次续期和两名复核人
+
+下面的命令在仓库根目录用 Python 3.12 标准库运行，无需启动服务或连接企业目录。
+
+```sh
+python3.12 -ISB research/joint_withdrawal/run.py --employee S02375 --remove 1 2
+python3.12 -ISB research/withdrawal_calendar/run.py --example C01 --remove 1 2
+python3.12 -ISB research/withdrawal_calendar/run.py --schedule 11111 11111 10101
+python3.12 -ISB research/review_commit/run.py
+```
+
+1. 在[联合试算](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375)中同时选中 G1、G2。`requested` 模拟两条一起撤销，新增 45 个必需权限项天的缺口。`recommended` 只撤 G1，G2 继续覆盖任务。切换“保留可选权限”或“优先消除职责冲突”时，求解的目标随之变化。
+2. [续期案例 C01](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar)有两段各两天的缺口，每天影响 3 项。第三行对应[自己编排的五天](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar~custom~11111.11111.10101)，三串数字依次表示任务、待撤来源和备用来源。1 表示有效。第二、四天没有备用授权，损失 6 项天。
+3. 最后一行离线重建名册，核对[已记录的 72 场提交](../research/review_commit/observations.json)。运行时没有启动数据库。要重复双连接实测，按[数据库实验条件](../research/review_commit/README.md)准备本机镜像并加 `--postgres`。网页可直接[交换两人提交的顺序](https://bryanxu3.github.io/AccessRisk/governance.html#joint/race~delayed~AB~revision_today)。
+
+### 在浏览器之外复核一次选择
+
+在员工联合试算页面点击“导出本次试算 JSON”，用文件的实际路径运行 `python3.12 -ISB scripts/verify_joint_preview.py joint-preview-S02375.json`。[校验器](../scripts/verify_joint_preview.py)重建模拟授权与任务，逐日核对原有缺口、本次选择、推荐组合及两项策略开关。它不会拿导出文件里的汇总数当标准答案。校验成功只说明可由该版本模拟数据复现，不能证明文件作者或审批身份。
+
+```sh
+python3.12 -ISB scripts/verify_joint_preview.py --check
+python3.12 -ISB research/joint_withdrawal/verify_web.py --check
+python3.12 -ISB research/withdrawal_calendar/verify_web.py
+```
+
+后两行需要 Node.js。分别核对 4,501 人的 16,908 组可选组合和五天排期的 79,360 个逐日结果。`make verify-studies` 还会复算[结构变化实验](../research/withdrawal_transfer/README.md)。每项结论均限于列出的数据生成规则。
+
 ## 访问时点与证据补齐
 
 ```sh

@@ -8,6 +8,8 @@
 .gb :where(button,summary,a,select,input):focus-visible{outline:3px solid #269d93;outline-offset:2px}
 .gb :where(h2,h3){font-size:16px;font-weight:650;line-height:1.5}
 .gb :where(h1,h2,button,section){scroll-margin-top:12px}
+.gb-joint{display:inline-flex;align-items:center;gap:5px;margin-top:6px;color:var(--g-blue);font-size:13px;font-weight:550}
+.gb-joint:hover{text-decoration:underline}
 .gb button svg,.gb a svg{flex:none}
 .gb .g-page-top{gap:13px;margin-bottom:18px}
 .gb-card,.gb-stats{

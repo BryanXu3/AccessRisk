@@ -2,7 +2,7 @@
 
 AccessRisk 是一个最小权限审核工作台。开通前，可以查清角色能看哪些字段、能导出哪些地区的数据，找出满足任务的最小授权。复核存量权限时，可以试撤一条授权，查看哪些工作会中断、哪些权限仍然有效。演示使用模拟组织，不会变更真实权限。
 
-[打开演示](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
+[打开演示](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [合并撤权试算](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375) · [English](README.md) · [本机复算](#本机复算)
 
 ## 核对订单进度，需要导出明细吗？
 
@@ -27,6 +27,20 @@ AccessRisk 是一个最小权限审核工作台。开通前，可以查清角色
 | [备用授权到期 · S00116](https://bryanxu3.github.io/AccessRisk/governance.html#batch/S00116) | 撤掉直接授权，当天仍能看报表。但剩下的组授权只能用 45 天，任务最后 15 天会出现缺口。 |
 
 **数据库实际能读到什么？** 一项独立的 [PostgreSQL 验收实验](project-docs/PG_GRANT_ACCEPTANCE.md)用合成订单核对 E101 的华东六列要求。[叠加组授权](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/inherited)后，华东、华南各能读到 7 列。[撤掉直接角色](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/residual)后，两区仍各有 3 列可读。演示页回放的是实测查询结果。
+
+## 两条权限单独都能撤，一起撤会怎样？
+
+打开 [S02375 的试算](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375)，分别勾选 G1、G2，再同时勾选。单独撤销任何一条，另一条都能覆盖整个任务期。一起撤掉后，备用授权只能支撑 45 天。60 天的任务还剩 15 天，3 个看板字段都用不了，合计损失 **45 个权限项天**。
+
+5,000 名模拟员工中有 4,501 人具备联合试算条件。880 人至少有两条来源可以单独撤销。直接合并这些决定，**813 人会新增缺口**。按[联合试算](research/joint_withdrawal/README.md)的默认目标搜索组合，可消除 146,377 个超范围权限项天，没有新增必需权限损失。原有的 55,278 个缺权项天另计。
+
+| 试一试 | 可以核对什么 |
+| --- | --- |
+| [两名管理员同时提交](https://bryanxu3.github.io/AccessRisk/governance.html#joint/race~delayed~AB~revision_today) | [72 次本地 PostgreSQL 实测](research/review_commit/README.md)中，版本变化时只复查今天，12 种安排里仍有 2 种产生缺口。复查完整任务期，这 12 种都没有新增缺口。 |
+| [备用授权断了两次](https://bryanxu3.github.io/AccessRisk/governance.html#joint/calendar) | 今天和最后一天都能用，中间却有两段各两天的空档。[按实际有效区间计算](research/withdrawal_calendar/README.md)，也能自定五天排期进行对照。 |
+| [改变角色重叠方式](https://bryanxu3.github.io/AccessRisk/governance.html#joint/study) | 一条贪心规则在三份新名单上都选出了最优解。[改动授权组合和到期日](research/withdrawal_transfer/README.md)后，1,190 种合格结构中有 17 种无论按什么顺序处理都比穷举结果差。 |
+
+样本刻意构造了重复授权。上述结果仅描述这批合成数据和受控数据库实验，系统不会连接企业 IAM 执行撤权。
 
 ## 本机复算
 

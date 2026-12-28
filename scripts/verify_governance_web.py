@@ -51,6 +51,7 @@ def server():
             "public-groups-data.js",
             "catalog-changes-data.js",
             "grant-acceptance-data.js",
+            "grant-comparison-data.js",
             "field-trials-data.js",
             "row-trials-data.js",
             "case-pairing-data.js",

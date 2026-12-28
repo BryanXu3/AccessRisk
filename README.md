@@ -28,6 +28,12 @@ Follow the [phone number in the order export](https://bryanxu3.github.io/AccessR
 
 **What could the user actually read?** A separate [PostgreSQL experiment](project-docs/PG_GRANT_ACCEPTANCE.md) tested E101’s six-field target with synthetic orders. [Adding an inherited group](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/inherited) exposed seven columns in each of two regions. [Removing the direct role](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/residual) left three columns readable in both. The demo replays recorded query results.
 
+### Six visible cells. Are they the right six?
+
+[Keep the east assignment active](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/working~residual) after removing the direct grant. The group still exposes six cells. Four required fields are missing and four others remain exposed.
+
+[Change the columns or regions](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/grid~547~1) in a separate group-only experiment. Two PostgreSQL readers agreed on all 1,024 configurations, one using prepared statements. Applying 15 duty sets to each observation yields 1,440 equal-count comparisons. Only 15 match exactly. [Reproduce the sweep](research/grant_reconciliation/database/README.md).
+
 ## Can two safe removals break a job?
 
 [Try S02375](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375). Remove G1 or G2 and the other route covers the whole assignment. Remove both and a backup keeps the dashboard working for 45 days. The job lasts 60 days. Three required fields disappear for the last 15 days, costing **45 permission-days**.

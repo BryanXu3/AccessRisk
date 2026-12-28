@@ -4,9 +4,13 @@ LAB_PYTHON ?= .venv/bin/python
 
 verify: verify-studies
 	"$(LAB_PYTHON)" -m pytest -q -rs
-	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar
+	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation
 
 verify-studies:
+	"$(LAB_PYTHON)" -I -S -B research/grant_reconciliation/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/grant_reconciliation/enumerate_cells.py --check
+	"$(LAB_PYTHON)" -I -S -B research/grant_reconciliation/database/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/grant_reconciliation/export_web.py --check
 	"$(LAB_PYTHON)" -I -S -B scripts/review_schedule.py --check
 	"$(LAB_PYTHON)" -I -S -B scripts/explain_schedule.py --check
 	"$(LAB_PYTHON)" -I -S -B scripts/render_schedule.py --check
@@ -46,7 +50,7 @@ verify-public:
 	"$(LAB_PYTHON)" -B scripts/study_iam_replay.py --check
 
 verify-browser:
-	@set -e; for check in static_site governance_web grant_acceptance_web bounds_web review_view drift_lab \
+	@set -e; for check in static_site governance_web grant_acceptance_web grant_comparison_web bounds_web review_view drift_lab \
 		enterprise_map directory_web influence_web governance_batch_web joint_web schedule_web public_groups_web changes_web intake_web \
 		field_trials_web case_pairing_web approval_queue_web shared_web purpose_web; do \
 		echo "Checking $$check"; "$(LAB_PYTHON)" -B "scripts/verify_$$check.py"; \

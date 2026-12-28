@@ -8,4 +8,6 @@ The [schedule preview](examples/schedule-review/README.md) accepts coded CSV fil
 
 The [explanation](examples/schedule-review/explanation/README.md) validates the full input before isolating one person. HTML reports work offline without JavaScript. They include the same sensitive aliases and policy details as JSON. Use a new private output path. The six public examples are synthetic. A modeled alternative does not verify effective permissions in any connected database.
 
+The [database sweep](research/grant_reconciliation/database/README.md) starts fresh PostgreSQL 17 processes from a trusted local installation. Local trust assumes a private Unix socket directory and a trusted OS account. No external cluster or live identity belongs in this fixture. The saved grid is a replay of agreed statuses. A live capture is needed to compare independent reader sessions, role membership and exact masks. A successful check covers only the stated duty and observation point.
+
 For a security issue, use [private reporting](https://github.com/BryanXu3/AccessRisk/security/advisories/new). Include the revision, the affected check, a synthetic input and the expected and observed decisions. Omit real subject identifiers and credentials.

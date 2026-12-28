@@ -155,8 +155,8 @@
       back:'#map/reconciliation.delta_minor',backLabel:'回到对账差额',show:id=>window.renderFieldTrials(main,window.FIELD_TRIALS,window.ROW_TRIALS,id)
     },
     acceptance:{
-      label:'数据库验收记录',assets:['governance-acceptance.css','grant-acceptance-data.js','governance-acceptance.js'],
-      back:'#request/wide',backLabel:'回到开通前审核',show:id=>window.renderAcceptance(main,window.GRANT_ACCEPTANCE,data,id)
+      label:'数据库验收记录',assets:['governance-acceptance.css','grant-acceptance-data.js','grant-comparison-data.js','governance-acceptance.js'],
+      back:'#request/wide',backLabel:'回到开通前审核',show:id=>window.renderAcceptance(main,window.GRANT_ACCEPTANCE,data,id,syncSelection)
     },
     intake:{
       label:'自定义演练报告',assets:['governance-intake.css','governance-intake-data.js','governance-intake.js'],
@@ -232,7 +232,7 @@
       if(followed && oldHash.startsWith('#map/') && isKey(fields,oldHash.slice(5).split('?')[0]))
         history.replaceState({fromField:oldHash},'',location.href);
     }
-    if(['shared','clarify','joint'].includes(section) && tail.length)id='invalid';
+    if(['shared','clarify','joint','acceptance'].includes(section) && tail.length)id='invalid';
     if(section.startsWith('directory?'))section='directory';
     let prior=null;
     if(section==='trial') {

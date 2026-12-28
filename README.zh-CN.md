@@ -28,6 +28,12 @@ AccessRisk 是一个最小权限审核工作台。开通前，可以查清角色
 
 **数据库实际能读到什么？** 一项独立的 [PostgreSQL 验收实验](project-docs/PG_GRANT_ACCEPTANCE.md)用合成订单核对 E101 的华东六列要求。[叠加组授权](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/inherited)后，华东、华南各能读到 7 列。[撤掉直接角色](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/residual)后，两区仍各有 3 列可读。演示页回放的是实测查询结果。
 
+### 可读总数相同，员工还能完成工作吗？
+
+[继续承担华东查单任务](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/working~residual)。撤掉直接角色后，组授权仍能读到 6 项，逐项核对却少了 4 项必需权限，也多了 4 项不该开放的权限。
+
+在独立的单组实验里[换一列或换一个区域](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/grid~547~1)。两条 PostgreSQL 连接分别用普通查询和预备语句，1,024 种配置的观测结果一致。每份结果对照 15 种在岗区域组合，有 1,440 组总数相同，其中仅 15 组逐项匹配。[查看实测方法与复现命令](research/grant_reconciliation/database/README.md)。
+
 ## 两条权限单独都能撤，一起撤会怎样？
 
 打开 [S02375 的试算](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375)，分别勾选 G1、G2，再同时勾选。单独撤销任何一条，另一条都能覆盖整个任务期。一起撤掉后，备用授权只能支撑 45 天。60 天的任务还剩 15 天，3 个看板字段都用不了，合计损失 **45 个权限项天**。

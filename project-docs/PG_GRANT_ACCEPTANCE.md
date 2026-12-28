@@ -78,3 +78,9 @@ export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
 [隔离运行器](../scripts/verify_pg_grant_acceptance.py#L155) 根据本地镜像 ID 启动唯一命名的临时容器。网络为 `none`，数据库数据目录使用内存文件系统，关闭 TCP 监听，读写仅经容器内 Unix 套接字。脚本交叉检查新容器回执、镜像 ID、网络及端口设置，只用本次回执的完整 ID 清理，随后按同一 ID 确认退出。查询不回传业务值。页面只保存实验条件、状态矩阵和计数，不写出原始数据库行、SQL 错误正文、会话或容器标识。
 
 实测使用 PostgreSQL 17.12。两次独立启动的最终版实验分别执行 `--write-web` 和 `--check`，生成的 [页面快照](../web/grant-acceptance-data.js) 逐字节相同，长度 7,114 字节，SHA-256 为 `a8847dc31c10d2630ad51f46393a93d45e35cd92184a6abb6df8dcc520fc2fe9`。默认运行只输出统计与摘要，显式传入 `--write-web` 才更新快照。版本号也在校验范围内。
+
+## 如果华东查单任务还在继续
+
+原验收对 `residual` 和 `revoked` 的目标是清零。可以保持原记录不变，按[任务持续在岗](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/working~residual)重新算一次。继承组剩余的 6 项里只有 2 项符合在岗要求。正确的操作需要同时检查该补的 4 项和该撤的 4 项。
+
+[独立的单组实验](../research/grant_reconciliation/database/README.md)用两个临时 PostgreSQL 17 实例先后复核上面的十种配置和另一组 1,024 种配置。后者每次只改一个区域或一列，提交后再让两条常驻读连接分别查询。1,425 组等量错位来自同一批观测与不同职责集合的组合，不能据此估计企业的误配比例。

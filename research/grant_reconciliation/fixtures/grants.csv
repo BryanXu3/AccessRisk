@@ -1,0 +1,5 @@
+subject,source,via,role,scope,start,until_exclusive,mode
+P001,1,direct,orders,east,2026-12-13,2026-12-14,candidate
+P001,2,group,orders,east,2026-12-13,2026-12-14,fixed
+P002,1,direct,orders,east,2026-12-13,2026-12-14,candidate
+P002,2,group,orders,east,2026-12-13,2026-12-15,candidate

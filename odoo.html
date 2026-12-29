@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Odoo 报价单审计 · Access Risk</title>
+  <link rel="icon" href="access-risk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="odoo.css">
+  <script defer src="odoo-evidence.js"></script>
+  <script defer src="odoo.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="governance.html#request/wide" aria-label="Access Risk 治理工作台">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>
+        Access Risk
+      </a>
+      <span class="bar-title">Odoo 报价单审计</span>
+      <span class="snapshot"><span data-icon="archive"></span>实测快照</span>
+      <a class="back" href="governance.html#request/wide"><span data-icon="back"></span>工作台</a>
+    </div>
+  </header>
+  <main class="layout" hidden>
+    <aside>
+      <div class="rail">
+        <h2>销售案例<span id="case-count"></span></h2>
+        <nav id="case-list" aria-label="切换销售案例"></nav>
+        <p>列表结论以逐张复核为准。</p>
+        <nav id="additional" aria-label="独立变更实验" hidden></nav>
+        <button class="compare-link" type="button" data-go="comparison"><span data-icon="chart"></span>效果与成本<span data-icon="down"></span></button>
+      </div>
+    </aside>
+    <article>
+      <div class="context">
+        <span>Odoo Community 18 <span class="slash">/</span> 销售<span class="compact-only"> · 实测快照</span></span>
+        <button type="button" data-go="method-note">如何核查<span data-icon="info"></span></button>
+      </div>
+      <select id="case-picker" aria-label="切换销售案例"></select>
+      <header class="intro">
+        <h1 id="case-title" tabindex="-1"></h1>
+        <p id="context-line"></p>
+      </header>
+      <section class="desk" aria-label="报价单权限核查">
+        <nav id="methods" aria-label="观察方法"></nav>
+        <nav id="steps" aria-label="查看不同组配置的回读结果" hidden></nav>
+        <div class="workspace">
+          <div class="matrix">
+            <div id="finding" aria-live="polite"></div>
+            <table aria-label="两家公司的六张报价单，选择单据查看证据">
+              <thead>
+                <tr><th scope="col">所属公司</th><th scope="col">本人</th><th scope="col">待分配</th><th scope="col">同事</th></tr>
+              </thead>
+              <tbody id="quotes"></tbody>
+            </table>
+            <div class="matrix-help"><span data-icon="cursor"></span><span id="hint"></span></div>
+          </div>
+          <section class="evidence" id="evidence" aria-label="单据证据" aria-live="polite"></section>
+        </div>
+      </section>
+      <section class="changes" id="change-review" hidden></section>
+      <section class="comparison" id="comparison" tabindex="-1" aria-labelledby="comparison-title">
+        <div class="section-head">
+          <h2 id="comparison-title">效果与成本</h2>
+          <button type="button" data-go="case-title">返回案例<span data-icon="up"></span></button>
+        </div>
+        <p id="basis"></p>
+        <div id="results"></div>
+        <div id="cost"></div>
+      </section>
+      <details id="method-note">
+        <summary><span data-icon="info"></span>如何核查这些报价单<span data-icon="down"></span></summary>
+        <p>本页回放 Odoo Community 18 销售模块的本地测试。账号、公司和报价单均为测试数据。浏览页面不会连接 Odoo，也不会更改权限。</p>
+        <p>每个账号核查华东、华南各三张报价单。本人指销售员是该账号，待分配指尚未指定销售员，同事指销售员是另一人。岗位所需集合既是必须能读的范围，也是允许读取的上限。</p>
+        <p>角色推断只看角色名称和获准公司。两种查询使用同一账号调用 <code>sale.order.search</code>，限定在这六张测试单据内，只返回单据 ID。只查华东时，未查到的单据一律按不可见计，因此可能漏掉华南的访问权限。</p>
+        <p>逐张复核在全部获准公司下调用 <code>sale.order.read</code>，逐一确认能否读到报价单的草稿状态（<code>state = draft</code>）。它只验证这六张单据的状态字段，不能说明其他字段也可读，或账号可以修改单据。</p>
+        <p>实验在进程内通过 WSGI 处理 XML-RPC 调用。查询和逐单复核分别计时，不含登录和建库。结果无法代表公网延迟或生产环境性能。</p>
+      </details>
+    </article>
+  </main>
+  <p class="unavailable" role="alert" hidden>无法读取完整的 Odoo 实测快照。请检查同目录的 odoo-evidence.js。</p>
+  <noscript>请启用 JavaScript 以查看报价单核查记录。</noscript>
+</body>
+</html>

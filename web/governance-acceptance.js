@@ -235,10 +235,11 @@
   }
   function tabs(active,name) {
     const sample=name==='grid'?'residual':name;
-    return `<nav class="ga-tabs" aria-label="核对目标">${[
+    return `<div class="ga-nav"><nav class="ga-tabs" aria-label="核对目标">${[
       ['original',sample,'变更验收'],['working','working~'+sample,'在岗复核'],['grid','grid~547~1','权限试配'],
       ['team','team~group-first~1','共享组调整']
-    ].map(([id,slug,title])=>`<a href="#acceptance/${slug}" ${id===active?'aria-current="page"':''}>${title}</a>`).join('')}</nav>`;
+    ].map(([id,slug,title])=>`<a href="#acceptance/${slug}" ${id===active?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+      <a class="ga-audit-link" href="#acceptance/audit~497~3" ${active==='audit'?'aria-current="page"':''}>抽查顺序</a></div>`;
   }
   function picker(d,name) {
     return `<select class="g-select" aria-label="验收场景" id="ga-case">
@@ -314,6 +315,7 @@
           <a href="#acceptance/grid~498~1">六列齐全，区域不对 →</a>
           <a href="#acceptance/grid~993~1">同一区域，缺一列又多一列 →</a>
           <a href="#acceptance/grid~547~1">两区三列，共有六格 →</a>
+          ${job===1?`<a href="#acceptance/audit~${code}~3">抽查当前配置的前三格 →</a>`:''}
         </section>`;
       const instructions=working?`python3.12 -ISB research/grant_reconciliation/run.py --case ${name}`:
         `python3.12 -ISB research/grant_reconciliation/database/run.py --case ${code} ${regions.filter((_,i)=>bit(job,i)).join(',')}`;
@@ -381,6 +383,9 @@
 
   window.renderAcceptance=(main,d,source,token='',sync)=>{
     validate(d);
+    if(/^audit(~|$)/.test(token)){
+      return window.renderGrantAudit(main,evidence(d).grid,token,sync,tabs('audit','inherited'));
+    }
     if(/^team(~|$)/.test(token)){
       const bundle=evidence(d);
       return window.renderGrantTeam(main,bundle,token,sync,tabs('team','inherited'));

@@ -21,6 +21,17 @@ Run the [offline planner](research/grant_reconciliation/shared/planner/README.md
 python3.12 -ISB research/grant_reconciliation/shared/planner/run.py --case one_goal
 ```
 
+## Which six checks distinguish the approved role?
+
+[Start with three observations](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/audit~497~3). Fifteen other configurations still fit. In the [1,024-setting PostgreSQL grid](research/grant_reconciliation/audit/README.md), six carefully chosen observations identify the target. Collapsing an empty result and a denied query into one outcome raises the minimum to nine.
+
+Of 960 minimum sets, [576 return only one visible value and no phone suffix](research/grant_reconciliation/audit/EXPOSURE.md) on the approved setting. They still query a phone column. [Change a single untested cell](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/audit~leak~6) to see why the model cannot certify a live account.
+
+```sh
+python3.12 -ISB research/grant_reconciliation/audit/run.py --case 1009 --budget 6
+python3.12 -ISB research/grant_reconciliation/audit/minimize.py --check
+```
+
 ## Does order tracking require export access?
 
 Support agent E101 needs 30 days to check order status in East China. The request copies a colleague’s `order_admin` role for 180 days across four regions. It would also allow bulk exports and access to full phone numbers.

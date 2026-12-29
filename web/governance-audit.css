@@ -1,0 +1,120 @@
+/* Fit the audit link alongside the four existing acceptance views. */
+.ga-nav{display:flex;align-items:baseline;gap:14px;justify-content:space-between;border-bottom:1px solid #d8e1e9;margin:0 0 var(--gap)}
+.ga-nav .ga-tabs{border:0;margin:0}
+.ga-audit-link{color:var(--g-teal);font-weight:600;white-space:nowrap;padding:6px 2px 13px;margin-bottom:-1px;border-bottom:2px solid transparent}
+.ga-audit-link:hover,.ga-audit-link[aria-current]{border-color:currentColor}
+.ga-audit-link:not([aria-current])::after{content:' ↗'}
+.au-shell{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(344px,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+.au-tools,.au-range,.au-switch,.au-steps,#au-links{display:flex;align-items:center}
+.au-tools{grid-column:1/-1;justify-content:space-between;gap:clamp(15px,3.4vw,65px);padding:15px var(--pad)}
+.au-switch{border-radius:10px;background:#edf2f7;padding:4px;gap:3px}
+.au-switch button{font-size:13px;min-height:33px;padding:5px 15px;border-radius:7px;white-space:nowrap;color:var(--g-soft);font-weight:570}
+.au-switch button[aria-pressed=true]{background:white;color:var(--g-teal);box-shadow:0 1px 5px #183b601c}
+.au-range{flex:1;gap:18px}
+.au-range label{font-size:13px;white-space:nowrap;color:var(--g-soft)}
+.au-range b{display:inline-block;color:var(--g-ink);font:620 21px/1.3 var(--g-mono);min-width:2ch;text-align:center}
+.au-range input{margin:0;cursor:pointer;flex:1;min-width:45px;accent-color:var(--g-teal);height:35px}
+.au-steps{gap:8px}
+#au-next{background:var(--g-teal);border-color:var(--g-teal);color:white}
+#au-next:hover:not(:disabled){background:#04584f}
+#au-case{padding:0 10px}
+.au-board{display:flex;flex-direction:column}
+.au-grid{border-collapse:separate;width:calc(100% + 12px);margin:10px -6px 13px;border-spacing:6px;flex:1;table-layout:fixed}
+.au-grid th{font-size:13px;color:var(--g-soft);font-weight:540;padding:3px 0}
+.au-grid th:first-child{text-align:left;width:20%}
+.au-grid tbody th{color:var(--g-ink);font-size:14px}
+.au-grid td{padding:0}
+.au-grid button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:49px;height:100%;border-radius:8px;border:1px solid transparent;color:#788ba3;background:#f2f5f9;font-size:16px;font-weight:600}
+.au-grid button:hover{border-color:#92a8bf}
+.au-grid button.au-seen,.au-grid button.au-diff,.au-grid button.au-next{font-size:13px}
+.au-grid .au-seen{color:#095e53;background:#ddf4ec}
+.au-grid .au-diff{color:#a5312b;background:#ffe8e4}
+.au-grid .au-next{color:#1757b5;border:1px dashed #3672bf;background:#e7f1ff}
+.au-grid small{font:500 11px/1.2 var(--g-mono);opacity:.9}
+.au-side{display:grid;grid-template-rows:auto 1fr;gap:var(--gap);min-width:0}
+.au-kicker{color:var(--g-soft);font-size:13px}
+.au-verdict h2{font-size:23px;margin:7px 0;color:var(--g-ink)}
+.au-verdict [data-status="target_excluded"] h2,.au-verdict [data-status="outside_grid"] h2{color:var(--g-red)}
+.au-verdict [data-status="target_only"] h2{color:var(--g-teal)}
+.au-verdict p{font-size:14px}
+.au-action{background:#f0f6ff;color:#184e92;padding:12px 15px;border-radius:10px;margin-top:16px}
+.au-action p{margin-top:4px;font-size:13px;color:#36587b}
+#au-links{flex-wrap:wrap;gap:10px 20px;margin-top:15px}
+#au-links:empty{display:none}
+#au-links a{font-size:13px;font-weight:570;color:var(--g-teal)}
+#au-bars{margin:15px 0;display:grid;gap:10px}
+#au-bars div{display:grid;grid-template-columns:9.4em 1fr 4ch;align-items:center;gap:8px;font-size:13px;color:var(--g-soft)}
+#au-bars i,#au-bars b{display:block;height:8px;background:#edf2f8;border-radius:10px}
+#au-bars b{background:#7191b3}
+#au-bars div:first-child b{background:#087d70}
+#au-bars div:last-child b{background:#c78753}
+#au-bars strong{text-align:right;font:600 13px var(--g-mono);color:var(--g-ink)}
+@media(max-width:1150px){
+  .au-shell{grid-template-columns:minmax(0,1.2fr) minmax(316px,1fr)}
+  .au-tools{gap:16px}
+  .au-grid{border-spacing:4px}
+  .au-grid button{gap:4px}
+  .au-switch button{padding-inline:10px}
+}
+@media(max-width:780px){
+  .au-shell{grid-template-columns:minmax(0,1fr)}
+  .au-tools{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:12px var(--pad)}
+  .au-switch{justify-self:start}
+  .au-range{grid-row:2;grid-column:1/-1}
+  .au-side{display:contents}
+  .au-verdict{grid-row:2}
+  .au-verdict h2{font-size:20px}
+  .au-grid button{min-height:44px}
+}
+@media(max-width:660px){
+  .ga-nav{font-size:13px;gap:8px}
+  .ga-audit-link{padding:4px 0 10px}
+  .au-action{margin-top:11px;padding:10px 12px}
+  .au-action p{margin-top:2px}
+  #au-links{margin-top:11px}
+  .au-grid{margin:8px -4px;width:calc(100% + 8px);border-spacing:3px 4px}
+  .au-grid tbody th,.au-grid th{font-size:12px}
+  .au-grid button.au-seen,.au-grid button.au-next,.au-grid button.au-diff{font-size:12px}
+  .au-grid button{border-radius:6px;gap:3px}
+  .au-grid button small{font-size:10px}
+  .au-grid th:first-child{width:22%}
+  .au-tools{padding-inline:12px}
+  .au-switch button,.au-steps button{padding-inline:9px;font-size:12px}
+  .au-steps{gap:5px}
+}
+@media(max-width:420px){
+  .ga-nav .ga-tabs{gap:clamp(6px,3vw,13px);font-size:12px}
+  .ga-audit-link{font-size:12px}
+  .ga-audit-link::after{display:none}
+  .au-tools{gap:5px}
+  .au-switch button,.au-steps button{padding-inline:6px}
+  #au-bars div{font-size:12px;gap:6px}
+}
+@media(max-width:355px){
+  .ga-nav .ga-tabs{gap:7px}
+  .au-grid button{flex-direction:column;gap:0}
+  .au-steps button,.au-switch button{padding-inline:4px}
+  .au-tools{padding-inline:8px}
+  .au-board{padding-inline:10px}
+}
+#au-read{display:flex;flex-wrap:wrap;gap:6px 17px;font-size:13px;color:var(--g-soft);margin-top:12px}
+#au-read b{color:var(--g-ink);font:600 14px var(--g-mono)}
+#au-warning{margin-top:6px;color:var(--g-rust)}
+.au-grid small{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:5px;background:rgba(255,255,255,.84);font-size:10px}
+@media(max-width:900px) and (min-width:781px){
+  .au-switch button{padding-inline:8px}
+  .au-tools{padding-inline:16px;gap:13px}
+  .au-range{gap:8px}
+  .au-steps button{padding-inline:9px}
+}
+@media(max-width:435px){
+  .au-tools{grid-template-columns:1fr 1fr;gap:8px}
+  .au-switch{grid-column:1/-1;width:100%;justify-content:stretch}
+  .au-switch button{flex:1;min-height:30px}
+  .au-range{grid-column:1;flex-wrap:wrap;justify-content:flex-start;gap:0}
+  .au-range input{flex-basis:100%;height:23px}
+  .au-range b{font-size:16px}
+  .au-steps{justify-self:end}
+  .au-steps button{min-height:40px}
+  #au-read{font-size:12px}
+}

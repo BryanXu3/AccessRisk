@@ -74,6 +74,8 @@ REVIEW_ASSETS = {
     "/governance-intake-data.js": "text/javascript",
     "/grant-acceptance-data.js": "text/javascript",
     "/grant-comparison-data.js": "text/javascript",
+    "/governance-audit.js": "text/javascript",
+    "/governance-audit.css": "text/css",
     "/governance-team.js": "text/javascript",
     "/governance-team.css": "text/css",
     "/governance-acceptance.js": "text/javascript",

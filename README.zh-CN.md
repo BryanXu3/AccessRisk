@@ -21,6 +21,17 @@ AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角
 python3.12 -ISB research/grant_reconciliation/shared/planner/run.py --case one_goal
 ```
 
+## 28 格权限，先查哪六格？
+
+[先看三项观测](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/audit~497~3)，还有 15 种其他配置与目标相符。在 [1,024 种 PostgreSQL 配置](research/grant_reconciliation/audit/README.md)里，选对六格就能唯一识别目标。把空结果和无查询权限合并后，最少得查九格。
+
+960 组最小方案里，[576 组在目标配置下只返回一个可见值，且看不到手机尾号](research/grant_reconciliation/audit/EXPOSURE.md)。它们仍会查询手机列。[手工改动一格未测权限](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/audit~leak~6)，就能看到为什么不能只凭模型通过就关闭真实工单。
+
+```sh
+python3.12 -ISB research/grant_reconciliation/audit/run.py --case 1009 --budget 6
+python3.12 -ISB research/grant_reconciliation/audit/minimize.py --check
+```
+
 ## 核对订单进度，需要导出明细吗？
 
 客服 E101 只需在 30 天内核对华东的售后工单。申请单却照搬了师傅的「订单管理」角色（`order_admin`），覆盖四个区域，有效期 180 天，还能批量导出订单、查看完整手机号。

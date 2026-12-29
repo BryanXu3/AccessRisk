@@ -1,0 +1,287 @@
+:root {
+  --ink: #172e4a;
+  --text: #425876;
+  --muted: #60738b;
+  --line: #dce4ee;
+  --blue: #1f56c4;
+  --pale: #edf4ff;
+  --mint: #0d725e;
+  --red: #ab3a38;
+  --amber: #985607;
+  --pad: clamp(22px, 3.2vw, 54px);
+  --rail: 226px;
+  font: 14px/1.58 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+a, button, select, summary { color: inherit; font: inherit; cursor: pointer }
+a { text-decoration: none }
+button { border: 0; padding: 0; background: none }
+code { font: 12px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace }
+svg { width: 17px; height: 17px; flex: none; vertical-align: -3px }
+:focus-visible { outline: 3px solid #185bc8; outline-offset: 3px }
+[tabindex="-1"]:focus { outline: none }
+:where(h1, section, details) { scroll-margin-block-start: 25px }
+.bar { border-bottom: 1px solid var(--line) }
+.bar-inner, .layout { max-width: 1536px; margin: 0 auto }
+.bar-inner, .brand, .back, .snapshot, .context, button, .section-head, .rail h2, .evidence h2, summary {
+  display: flex;
+  align-items: center;
+}
+.bar-inner { height: 62px; gap: 23px; padding-inline: 26px var(--pad) }
+.brand { font-size: 18px; font-weight: 680; letter-spacing: -.55px; gap: 9px }
+.brand svg { width: 30px; height: 30px }
+.bar-title { border-left: 1px solid var(--line); padding-left: 22px; font-weight: 590; font-size: 15px }
+.snapshot { margin-left: auto; font-size: 13px; color: var(--muted); gap: 6px }
+.back, button { color: var(--blue); gap: 6px; font-weight: 520; font-size: 13px }
+.back:hover, button:hover, .example:hover { text-decoration: underline; text-underline-offset: 4px }
+.layout { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); min-height: calc(100vh - 63px) }
+aside { border-right: 1px solid var(--line); background: #f8fafc }
+.rail { position: sticky; top: 0; max-height: 100dvh; overflow-y: auto; scrollbar-width: thin; padding: 27px 13px 24px }
+.rail h2 { justify-content: space-between; color: var(--text); font-size: 13px; padding: 0 12px 12px }
+.rail h2 span { color: var(--muted); font-size: 12px; font-weight: 500 }
+#case-list { display: grid; gap: 3px }
+.rail a { display: flex; align-items: baseline; gap: 12px; border-radius: 8px; padding: 9px 12px; font-weight: 540 }
+.rail a:hover { background: #eef3f9 }
+.rail code { color: var(--muted); font-weight: 520 }
+.rail small { display: block; font-size: 12px; margin-top: 1px }
+.rail b { font-weight: 450 }
+.rail a[aria-current=page] { background: #e5efff; color: var(--blue); box-shadow: inset 3px 0 var(--blue) }
+.rail [aria-current=page] code { color: inherit }
+.rail p { font-size: 12px; color: var(--muted); margin: 11px 12px 15px }
+.compare-link { padding: 11px 12px; width: 100% }
+.compare-link span:last-child { margin-left: auto }
+#case-picker, .compact-only { display: none }
+#additional { padding-top: 8px; border-top: 1px solid var(--line) }
+#additional small { color: var(--blue); font-weight: 520 }
+article { width: 100%; min-width: 0; padding: 27px var(--pad) 55px }
+.context, .section-head { justify-content: space-between }
+.context { color: var(--muted); font-size: 13px; font-weight: 490 }
+.slash { margin-inline: 5px; color: #9eacbe }
+.intro { margin-block: 8px 23px }
+h1 { font-size: clamp(24px, 2.15vw, 31px); line-height: 1.42; letter-spacing: -.025em; font-weight: 660 }
+.intro p { color: var(--text); margin-top: 8px }
+h2 { font-size: 20px; letter-spacing: -.015em; font-weight: 640 }
+h3 { font-size: 15px; font-weight: 600 }
+.desk { border: 1px solid #d6e0ec; border-radius: 14px; overflow: clip; box-shadow: 0 3px 12px #24476e06 }
+#methods { display: flex; gap: clamp(22px, 3vw, 49px); padding-inline: 25px; border-bottom: 1px solid var(--line) }
+#methods a { position: relative; padding: 15px 1px 14px; color: var(--text); font-weight: 500 }
+#methods a:hover, #methods a[aria-current=true] { color: var(--blue) }
+#methods a[aria-current=true] { font-weight: 630 }
+#methods a[aria-current=true]::after {
+  content: ""; height: 3px; position: absolute; inset: auto 0 -1px;
+  background: var(--blue); border-radius: 3px 3px 0 0;
+}
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) clamp(277px, 28%, 334px) }
+.matrix { min-width: 0; padding: 23px clamp(18px, 2vw, 32px) 20px }
+#finding > div { display: flex; gap: 13px; align-items: center; flex-wrap: wrap; line-height: 1.4 }
+#finding b { font-size: 22px; letter-spacing: -.02em; font-weight: 650 }
+#finding span { color: var(--muted); font-size: 13px }
+#finding p { margin: 7px 0 20px; color: var(--text); min-height: 23px }
+#finding strong { color: var(--red); font-weight: 570 }
+#finding strong svg { margin-right: 5px }
+.match { color: var(--mint); --wash: #e4f5ef }
+.excess { color: var(--red); --wash: #ffedeb }
+.missing { color: var(--amber); --wash: #fff3d9 }
+.outside { color: #617087; --wash: #f1f4f8 }
+table { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px }
+th { font-weight: 520 }
+thead { color: var(--muted); font-size: 13px }
+.matrix table { table-layout: fixed; border-spacing: 7px; border-collapse: separate; width: calc(100% + 14px); margin-inline: -7px }
+.matrix th, .matrix td { padding: 0 }
+.matrix th:first-child { width: 100px; text-align: left }
+.matrix tbody th { font-weight: 570; white-space: nowrap }
+.matrix tbody th span:first-child {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px;
+  background: #e9f0fc; color: #345c99; margin-right: 7px; font: 600 12px ui-monospace, monospace;
+}
+.matrix tr + tr th span:first-child { background: #f0edfb; color: #6b51a9 }
+.matrix td a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  position: relative; min-height: 83px; background: var(--wash); border: 2px solid transparent;
+  border-radius: 8px; font-size: 13px; font-weight: 550; transition: border-color .14s;
+}
+.matrix td a:hover { border-color: #94afdc }
+.matrix td a[aria-current=true] { border-color: var(--blue); box-shadow: 0 0 0 2px #fff inset }
+.matrix td a[aria-current=true]::after { content: ""; position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue) }
+.matrix td svg { width: 20px; height: 20px; stroke-width: 2.1 }
+.matrix td small { font-size: 11px; font-weight: 600; color: var(--red) }
+.matrix td a:has(small) { gap: 0 }
+.matrix-help { display: flex; align-items: center; color: var(--muted); font-size: 12px; gap: 5px; margin-top: 9px }
+.matrix-help svg { width: 15px; height: 15px }
+.evidence { background: #f8fafd; border-left: 1px solid var(--line); padding: 23px clamp(17px, 1.9vw, 28px) 18px }
+.evidence h2 { font-size: 13px; font-weight: 540; gap: 5px; color: var(--text) }
+.evidence code { margin-left: auto; color: var(--muted) }
+.evidence h3 { font-size: 18px; margin: 12px 0 10px; letter-spacing: -.02em }
+dl > div { display: flex; justify-content: space-between; align-items: center; color: var(--text); font-size: 13px }
+.evidence dl > div { padding: 7px 8px; margin-inline: -8px }
+.evidence dl > div:first-child { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 5px }
+.evidence dl .highlight { background: #e7f0ff; border-radius: 6px; color: var(--blue); font-weight: 580 }
+dd { font-weight: 550 }
+.evidence p { padding-top: 13px; margin-top: 10px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.75 }
+.comparison, .changes { margin-top: 30px }
+.changes > p { color: var(--text); margin-top: 7px; line-height: 1.75 }
+.changes .example { font-size: 13px; font-weight: 520 }
+.changes .fine { color: var(--muted); font-size: 12px }
+.order { display: grid; grid-template-columns: 1fr minmax(300px, 42%); gap: 3px 32px; margin-top: 17px; padding-block: 16px; border-block: 1px solid var(--line) }
+.order p { font-size: 13px; color: var(--text) }
+.order dl { grid-column: 2; grid-row: 1/3; display: grid; gap: 6px }
+.order dd { font-weight: 620; font-size: 15px; word-spacing: 4px }
+.sequence, #steps { display: flex; padding: 0 }
+.sequence { margin: 15px 0 0; list-style: none; border-block: 1px solid var(--line) }
+.sequence li { position: relative; flex: 1; padding: 16px 15px 16px 28px }
+.sequence li:first-child { padding-left: 0 }
+.sequence div, #steps a { display: flex; align-items: center; gap: 8px; font-weight: 580 }
+.sequence div span, #steps a span {
+  display: inline-grid; place-items: center; border-radius: 50%; width: 21px; height: 21px;
+  font-size: 12px; color: var(--blue); background: #e6efff;
+}
+.sequence p { color: var(--muted); font-size: 13px; margin: 5px 0 2px }
+.sequence b { font-size: 13px; font-weight: 560 }
+.sequence li + li::before {
+  content: "→"; position: absolute; top: 13px; left: -14px; color: #8699b5; font-size: 18px;
+}
+#steps { border-bottom: 1px solid var(--line) }
+#steps a { flex: 1; padding: 16px 22px; position: relative; font-weight: 560 }
+#steps a + a { border-left: 1px solid var(--line) }
+#steps a b { margin-left: auto; font-size: 13px; font-weight: 530; color: var(--text) }
+#steps a:hover { background: #f8faff }
+#steps a[aria-current=true] { color: var(--blue); background: var(--pale); box-shadow: 0 -3px 0 var(--blue) inset }
+#steps a[aria-current=true] span { color: white; background: var(--blue) }
+#steps a[aria-current=true] b { color: var(--blue) }
+.comparison > p, #results p, details p { margin-top: 6px; color: var(--text) }
+#results { margin: 17px 0 23px }
+#results th, #results td, #cost th, #cost td { padding: 11px 8px; border-bottom: 1px solid var(--line) }
+#results th:first-child, #cost th:first-child { text-align: left }
+#results thead, #cost thead { background: #f6f8fb }
+#results p, #cost small { color: var(--muted); font-size: 12px }
+.example { color: var(--blue); font-weight: 590; display: inline-block }
+.accuracy, #cost td span { display: flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap }
+meter { appearance: none; width: 95px; height: 7px; border: none; border-radius: 100px; background: #e9eff6; vertical-align: middle }
+meter::-webkit-meter-bar { background: #e9eff6; border: none; border-radius: 100px }
+meter::-webkit-meter-optimum-value { background: var(--bar, #258e79); border-radius: 100px }
+meter::-moz-meter-bar { background: var(--bar, #258e79); border-radius: 100px }
+#cost { padding-bottom: 24px }
+#cost table { margin-block: 10px 6px }
+#cost td span { margin: auto; justify-content: space-between; max-width: 265px }
+#cost meter { width: calc(100% - 50px); --bar: #3b74ce; height: 8px }
+#cost tr + tr meter { --bar: #9caec6 }
+#cost td:nth-child(2) { width: 34% }
+details { border-block: 1px solid var(--line); padding: 14px 0; color: var(--text) }
+summary { gap: 7px; list-style: none; font-weight: 550; font-size: 13px; color: var(--blue) }
+summary::-webkit-details-marker { display: none }
+summary span:last-child { margin-left: auto }
+details[open] summary span:last-child { transform: rotate(180deg) }
+details p { font-size: 13px; line-height: 1.85; margin-top: 11px; max-width: 85ch }
+.unavailable { padding: 50px 6%; color: var(--red) }
+@media (max-height: 840px) {
+  .rail { padding-top: 18px }
+  .rail a { padding-block: 6px }
+}
+@media (max-width: 1180px) {
+  :root { --rail: 201px; --pad: 23px }
+  #steps a { padding: 13px; font-size: 13px }
+  #steps a b { font-size: 12px }
+  .rail { padding-inline: 8px }
+  .rail a { gap: 8px }
+  .matrix th:first-child { width: 68px }
+  .suffix { display: none }
+  .matrix { padding-inline: 18px }
+  .matrix td a { min-height: 81px }
+  #finding > div { gap: 8px }
+}
+@media (max-width: 1010px) {
+  .layout { display: block }
+  aside { display: none }
+  #case-picker { display: block; min-height: 38px; margin-top: 15px; border: 1px solid #b9cce9; border-radius: 7px; padding: 6px 28px 6px 10px; background: #f4f8ff; color: var(--blue); font-size: 14px; max-width: 100% }
+  article { padding-top: 18px }
+  .intro { margin-bottom: 18px }
+}
+@media (max-width: 780px) {
+  :root { --pad: 17px }
+  .workspace { display: block }
+  .matrix { padding-top: 16px }
+  .matrix td a { min-height: 72px }
+  .evidence { border: 0; border-top: 1px solid var(--line); padding: 15px 18px }
+  .evidence h3 { margin-block: 6px; font-size: 16px }
+  .evidence dl > div { padding-block: 5px }
+  .evidence p { margin-top: 7px; padding-top: 9px }
+  .accuracy meter { display: none }
+  #methods { justify-content: space-between; padding-inline: 18px; gap: 8px }
+  #methods a { padding-block: 13px }
+  .bar-inner { height: 56px; padding-inline: 16px; gap: 12px }
+  .bar-title { padding-left: 12px; font-size: 14px }
+  #results th, #results td { padding-inline: 4px }
+  #finding p { margin-bottom: 6px }
+  .snapshot { display: none }
+  .compact-only { display: inline }
+  #steps a { flex-direction: column; text-align: center; font-size: 13px; gap: 3px; padding: 10px 5px 12px }
+  #steps a b { margin-left: 0 }
+  .order { display: block }
+  .order p { margin: 5px 0 11px }
+  .order dd { font-size: 14px; word-spacing: 1px }
+  .sequence { display: block }
+  .sequence li, .sequence li:first-child { padding: 12px 0; display: grid; grid-template-columns: 1fr auto; align-items: center }
+  .sequence li + li { border-top: 1px solid var(--line) }
+  .sequence li + li::before { display: none }
+  .sequence p { grid-column: 1/3; margin: 4px 0 0 29px }
+  .sequence b { grid-row: 1; grid-column: 2 }
+  .changes > p { font-size: 13px }
+  .changes .section-head { flex-wrap: wrap; gap: 4px 12px }
+  .changes .example { font-size: 12px }
+  .back { margin-left: auto }
+}
+@media (max-width: 610px) {
+  :root { --pad: 13px }
+  .brand { font-size: 15px; gap: 5px }
+  .brand svg { width: 24px; height: 24px }
+  .bar-inner { gap: 8px; padding-inline: 12px }
+  .bar-title { font-size: 13px; padding-left: 9px }
+  .context, .context button { font-size: 12px }
+  #case-picker { margin-top: 12px }
+  .intro h1 { font-size: 21px }
+  .intro p, #finding p, .comparison > p { font-size: 13px }
+  #methods { padding-inline: 12px; gap: 0; font-size: 13px }
+  .matrix { padding: 15px 12px 13px }
+  #finding b { font-size: 18px }
+  #finding span { font-size: 12px }
+  .matrix table { border-spacing: 4px; width: calc(100% + 8px); margin-inline: -4px }
+  .matrix th, .matrix td a { font-size: 12px }
+  .matrix th:first-child { width: 52px }
+  .matrix tbody th span:first-child { width: 17px; height: 20px; margin-right: 3px; font-size: 11px }
+  .matrix td a { min-height: 68px; gap: 3px }
+  .matrix td svg { width: 17px; height: 17px }
+  .matrix td a[aria-current=true]::after { top: 5px; right: 5px; width: 5px; height: 5px }
+  .matrix-help { margin-top: 6px }
+  .comparison { margin-top: 26px }
+  h2 { font-size: 18px }
+  #cost th, #cost td { padding: 8px 3px; font-size: 12px }
+  #cost td { white-space: nowrap }
+  #cost td:nth-child(2) { width: auto }
+  #cost td span { justify-content: center }
+  #cost meter { display: none }
+  #results table { font-size: 12px; table-layout: fixed }
+  #results thead { font-size: 12px }
+  #results th, #results td { padding: 9px 2px }
+  #results th:first-child { width: 20% }
+  #results th:last-child { width: 20% }
+  #results thead th { word-break: keep-all }
+}
+@media (max-width: 370px) {
+  .context > span { font-size: 11px }
+  .back span, .matrix tbody th span:first-child { display: none }
+  .matrix th:first-child { width: 34px }
+  .matrix td a, #methods { font-size: 11px }
+  #finding span { font-size: 11px }
+  .bar-title { padding-left: 7px }
+  .matrix th:first-child { font-size: 0 }
+  .matrix tbody th:first-child { font-size: 12px }
+  #steps a { font-size: 11px }
+  .intro h1 { font-size: 19px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

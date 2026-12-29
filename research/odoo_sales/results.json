@@ -1,0 +1,1811 @@
+{
+  "cases": [
+    {
+      "id": "C01",
+      "role": "own",
+      "companies": [
+        "A"
+      ],
+      "required": [
+        "A.self"
+      ],
+      "nominal": [
+        "A.self"
+      ],
+      "primary": [
+        "A.self",
+        "A.pool"
+      ],
+      "primary_status": "ok",
+      "observed": [
+        "A.self",
+        "A.pool"
+      ],
+      "search_status": "ok",
+      "confirmed": [
+        "A.self",
+        "A.pool"
+      ]
+    },
+    {
+      "id": "C02",
+      "role": "own",
+      "companies": [
+        "A"
+      ],
+      "required": [
+        "A.self",
+        "A.pool"
+      ],
+      "nominal": [
+        "A.self"
+      ],
+      "primary": [
+        "A.self",
+        "A.pool"
+      ],
+      "primary_status": "ok",
+      "observed": [
+        "A.self",
+        "A.pool"
+      ],
+      "search_status": "ok",
+      "confirmed": [
+        "A.self",
+        "A.pool"
+      ]
+    },
+    {
+      "id": "C03",
+      "role": "all",
+      "companies": [
+        "A"
+      ],
+      "required": [
+        "A.self",
+        "A.pool"
+      ],
+      "nominal": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "primary": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "primary_status": "ok",
+      "observed": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "search_status": "ok",
+      "confirmed": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ]
+    },
+    {
+      "id": "C04",
+      "role": "all",
+      "companies": [
+        "A",
+        "B"
+      ],
+      "required": [
+        "A.self",
+        "A.pool"
+      ],
+      "nominal": [
+        "A.self",
+        "A.pool",
+        "A.peer",
+        "B.self",
+        "B.pool",
+        "B.peer"
+      ],
+      "primary": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "primary_status": "ok",
+      "observed": [
+        "A.self",
+        "A.pool",
+        "A.peer",
+        "B.self",
+        "B.pool",
+        "B.peer"
+      ],
+      "search_status": "ok",
+      "confirmed": [
+        "A.self",
+        "A.pool",
+        "A.peer",
+        "B.self",
+        "B.pool",
+        "B.peer"
+      ]
+    },
+    {
+      "id": "C05",
+      "role": "own",
+      "companies": [
+        "A",
+        "B"
+      ],
+      "required": [
+        "A.self",
+        "A.pool"
+      ],
+      "nominal": [
+        "A.self",
+        "B.self"
+      ],
+      "primary": [
+        "A.self",
+        "A.pool"
+      ],
+      "primary_status": "ok",
+      "observed": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "search_status": "ok",
+      "confirmed": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ]
+    },
+    {
+      "id": "C06",
+      "role": "own",
+      "companies": [
+        "A",
+        "B"
+      ],
+      "required": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "nominal": [
+        "A.self",
+        "B.self"
+      ],
+      "primary": [
+        "A.self",
+        "A.pool"
+      ],
+      "primary_status": "ok",
+      "observed": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "search_status": "ok",
+      "confirmed": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ]
+    },
+    {
+      "id": "C07",
+      "role": "none",
+      "companies": [
+        "A"
+      ],
+      "required": [
+        "A.self",
+        "A.pool"
+      ],
+      "nominal": [],
+      "primary": [],
+      "primary_status": "model_denied",
+      "observed": [],
+      "search_status": "model_denied",
+      "confirmed": []
+    },
+    {
+      "id": "C08",
+      "role": "own",
+      "companies": [
+        "A"
+      ],
+      "required": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "nominal": [
+        "A.self"
+      ],
+      "primary": [
+        "A.self",
+        "A.pool"
+      ],
+      "primary_status": "ok",
+      "observed": [
+        "A.self",
+        "A.pool"
+      ],
+      "search_status": "ok",
+      "confirmed": [
+        "A.self",
+        "A.pool"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "id": "C05",
+      "required": [
+        "A.self",
+        "A.pool"
+      ],
+      "steps": [
+        {
+          "label": "保留两家公司",
+          "role": "own",
+          "companies": [
+            "A",
+            "B"
+          ],
+          "observed": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "search_status": "ok",
+          "confirmed": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ]
+        },
+        {
+          "label": "仅保留华东",
+          "role": "own",
+          "companies": [
+            "A"
+          ],
+          "observed": [
+            "A.self",
+            "A.pool"
+          ],
+          "search_status": "ok",
+          "confirmed": [
+            "A.self",
+            "A.pool"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "required": [
+        "A.self",
+        "A.pool"
+      ],
+      "steps": [
+        {
+          "label": "全部单据 · 两家公司",
+          "role": "all",
+          "companies": [
+            "A",
+            "B"
+          ],
+          "observed": [
+            "A.self",
+            "A.pool",
+            "A.peer",
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ],
+          "search_status": "ok",
+          "confirmed": [
+            "A.self",
+            "A.pool",
+            "A.peer",
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ]
+        },
+        {
+          "label": "改为个人单据",
+          "role": "own",
+          "companies": [
+            "A",
+            "B"
+          ],
+          "observed": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "search_status": "ok",
+          "confirmed": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ]
+        },
+        {
+          "label": "仅保留华东",
+          "role": "own",
+          "companies": [
+            "A"
+          ],
+          "observed": [
+            "A.self",
+            "A.pool"
+          ],
+          "search_status": "ok",
+          "confirmed": [
+            "A.self",
+            "A.pool"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "required": [
+        "A.self"
+      ],
+      "steps": [
+        {
+          "label": "个人单据",
+          "role": "own",
+          "companies": [
+            "A"
+          ],
+          "observed": [
+            "A.self",
+            "A.pool"
+          ],
+          "search_status": "ok",
+          "confirmed": [
+            "A.self",
+            "A.pool"
+          ]
+        },
+        {
+          "label": "取消销售组",
+          "role": "none",
+          "companies": [
+            "A"
+          ],
+          "observed": [],
+          "search_status": "model_denied",
+          "confirmed": []
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "required": [
+        "A.self",
+        "A.pool"
+      ],
+      "steps": [
+        {
+          "label": "个人销售与开票",
+          "role": "both",
+          "companies": [
+            "A"
+          ],
+          "observed": [
+            "A.self",
+            "A.pool"
+          ],
+          "search_status": "ok",
+          "confirmed": [
+            "A.self",
+            "A.pool"
+          ]
+        },
+        {
+          "label": "只保留开票",
+          "role": "invoice",
+          "companies": [
+            "A"
+          ],
+          "observed": [
+            "A.self",
+            "A.pool",
+            "A.peer"
+          ],
+          "search_status": "ok",
+          "confirmed": [
+            "A.self",
+            "A.pool",
+            "A.peer"
+          ]
+        },
+        {
+          "label": "仅保留个人销售",
+          "role": "own",
+          "companies": [
+            "A"
+          ],
+          "observed": [
+            "A.self",
+            "A.pool"
+          ],
+          "search_status": "ok",
+          "confirmed": [
+            "A.self",
+            "A.pool"
+          ]
+        }
+      ]
+    }
+  ],
+  "timings": {
+    "seed_ms": 1513.21,
+    "login_ms": 1002.81,
+    "search_ms": [
+      23.1,
+      23.25,
+      21.47,
+      23.37,
+      20.99,
+      22.0,
+      21.51,
+      23.68,
+      22.72,
+      22.74,
+      21.38,
+      23.99,
+      22.07,
+      23.82,
+      22.07,
+      23.03,
+      22.0,
+      22.58,
+      22.51,
+      22.48
+    ],
+    "read_ms": [
+      171.93,
+      172.31,
+      175.43,
+      173.61,
+      184.76,
+      173.74,
+      174.55,
+      180.14,
+      172.19,
+      170.72,
+      172.53,
+      180.2,
+      177.45,
+      184.7,
+      183.69,
+      182.15,
+      181.59,
+      181.75,
+      177.6,
+      178.17
+    ],
+    "search_calls": 8,
+    "read_calls": 48,
+    "edges_ms": 10720.96,
+    "postgres_ms": 503.56,
+    "install_ms": 16455.66
+  },
+  "transitions": [
+    {
+      "before": {
+        "state": [
+          "own",
+          "none",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "none",
+          "A"
+        ],
+        "listed": [],
+        "status": "model_denied",
+        "read": []
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "none",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "none",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "none",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "none",
+          "A"
+        ],
+        "listed": [],
+        "status": "model_denied",
+        "read": []
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "none",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "all",
+          "none",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "none",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "none",
+          "A"
+        ],
+        "listed": [],
+        "status": "model_denied",
+        "read": []
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "none",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "all",
+          "none",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "none",
+          "none",
+          "AB"
+        ],
+        "listed": [],
+        "status": "model_denied",
+        "read": []
+      },
+      "after": {
+        "state": [
+          "none",
+          "none",
+          "A"
+        ],
+        "listed": [],
+        "status": "model_denied",
+        "read": []
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "none",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "none",
+          "AB"
+        ],
+        "listed": [],
+        "status": "model_denied",
+        "read": []
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "none",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "none",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "none",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "none",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "none",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "all",
+          "none",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "none",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "none",
+          "AB"
+        ],
+        "listed": [],
+        "status": "model_denied",
+        "read": []
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "none",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "none",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "all",
+          "none",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "invoice",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "all",
+          "invoice",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "none",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "none",
+          "AB"
+        ],
+        "listed": [],
+        "status": "model_denied",
+        "read": []
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "none",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "none",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "none",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "own",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "own",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "all",
+          "none",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      }
+    },
+    {
+      "before": {
+        "state": [
+          "all",
+          "readonly",
+          "AB"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ]
+      },
+      "after": {
+        "state": [
+          "all",
+          "readonly",
+          "A"
+        ],
+        "listed": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "status": "ok",
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      }
+    }
+  ],
+  "source": {
+    "odoo": "18.0-20261229",
+    "ir_rules.xml": "2e994c38c667ee63223b817ec9bc6b811a87626523622c746de5ce103986e455",
+    "ir.model.access.csv": "659a80b65932f51519455beea6fb635d8a2d082206c4bf3e185e035d0c5c405f",
+    "postgres": "postgres (PostgreSQL) 17.12"
+  }
+}

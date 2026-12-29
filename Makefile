@@ -4,9 +4,11 @@ LAB_PYTHON ?= .venv/bin/python
 
 verify: verify-studies
 	"$(LAB_PYTHON)" -m pytest -q -rs
-	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation research/role_transition research/transition_review
+	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation research/role_transition research/transition_review research/odoo_sales
 
 verify-studies:
+	"$(LAB_PYTHON)" -I -S -B research/odoo_sales/audit.py --check
+	"$(LAB_PYTHON)" -I -S -B research/odoo_sales/order.py --all
 	"$(LAB_PYTHON)" -I -S -B research/role_transition/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/role_transition/build_web.py --check
 	"$(LAB_PYTHON)" -I -S -B research/transition_review/activity.py --check

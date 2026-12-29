@@ -2,7 +2,20 @@
 
 AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角色可读、可导出的字段和区域。复核时，试撤已有授权，查看谁会失去工作所需的权限。演示使用模拟组织，不会变更真实权限。
 
-[审一张调岗单](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [回放共享组调整](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [审核开通申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
+[审一张 Odoo 报价单](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/observed/B.pool) · [审一张调岗单](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [回放共享组调整](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [审核开通申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
+
+## 撤掉一个组，为什么反而多看一张报价单？
+
+华东接单员同时有个人销售和开票权限，可以读本人和待分配的两张报价单。[撤掉个人销售组](https://bryanxu3.github.io/AccessRisk/odoo.html#C09/invoice/A.peer)，同事的报价单也能读了。开票组仍提供读取权，个人销售组附带的单据限制却随之消失。实际提交的 33 组单步调整中，20 组缩小可读范围，9 组不变，4 组反而扩大。
+
+[![Odoo 实测。只保留开票组后，华东同事的报价单变为可读。](docs/images/odoo.png)](https://bryanxu3.github.io/AccessRisk/odoo.html#C09/invoice/A.peer)
+
+[另看 8 人调岗复核](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/primary/B.pool)。只查主公司会漏报 1 人、误报 1 人。切到全部获准公司后，每人查 6 张指定报价单，结果与 48 次逐张读状态一致。[接入记录](research/odoo_sales/README.md)提供安装、调用耗时、表格练习和撤组顺序推演。实验运行了 Odoo Community 18 销售模块与 PostgreSQL，岗位和单据均为合成样本。
+
+```sh
+python3.12 -ISB research/odoo_sales/audit.py --case C05
+python3.12 -ISB research/odoo_sales/order.py
+```
 
 ## 人已调岗，哪些权限今天撤，哪些留到交接结束？
 

@@ -2,7 +2,20 @@
 
 AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. See who can read or export a field, find a smaller grant and test removals in a simulated organization. No live permissions change.
 
-[Review a transfer](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [Replay a group change (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+[Audit an Odoo quotation](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/observed/B.pool) · [Review a transfer](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [Replay a group change (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+
+## One less group, one more quotation
+
+An Odoo user can read two East quotations with personal sales and invoicing. [Remove personal sales](https://bryanxu3.github.io/AccessRisk/odoo.html#C09/invoice/A.peer) and a colleague’s quotation becomes readable too. Invoicing still permits reads and the personal filter has gone. In 33 measured one-step reductions, access expanded 4 times, stayed unchanged 9 times and narrowed 20 times.
+
+[![Odoo Sales review with the additional peer quotation highlighted.](docs/images/odoo.png)](https://bryanxu3.github.io/AccessRisk/odoo.html#C09/invoice/A.peer)
+
+In a separate eight-worker audit, [checking only the primary company](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/primary/B.pool) missed one worker and flagged one incorrectly. Listing six designated quotations per worker across all assigned companies agreed with all 48 individual status reads. The [integration study](research/odoo_sales/README.md) runs Odoo Community 18 Sales on PostgreSQL with synthetic tasks. It includes measured setup and request costs, a local worksheet and a replay of withdrawal order.
+
+```sh
+python3.12 -ISB research/odoo_sales/audit.py --case C05
+python3.12 -ISB research/odoo_sales/order.py
+```
 
 ## Which permissions should move with an employee?
 

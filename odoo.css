@@ -62,6 +62,8 @@ aside { border-right: 1px solid var(--line); background: #f8fafc }
 article { width: 100%; min-width: 0; padding: 27px var(--pad) 55px }
 .context, .section-head { justify-content: space-between }
 .context { color: var(--muted); font-size: 13px; font-weight: 490 }
+.pair-link { margin-left: auto; margin-right: 21px; color: var(--blue); font-weight: 540 }
+.pair-link:hover { text-decoration: underline; text-underline-offset: 4px }
 .slash { margin-inline: 5px; color: #9eacbe }
 .intro { margin-block: 8px 23px }
 h1 { font-size: clamp(24px, 2.15vw, 31px); line-height: 1.42; letter-spacing: -.025em; font-weight: 660 }
@@ -243,6 +245,9 @@ details p { font-size: 13px; line-height: 1.85; margin-top: 11px; max-width: 85c
   .bar-inner { gap: 8px; padding-inline: 12px }
   .bar-title { font-size: 13px; padding-left: 9px }
   .context, .context button { font-size: 12px }
+  .context { flex-wrap: wrap; gap: 7px 9px }
+  .compact-only { display: none }
+  .pair-link { margin-right: 0 }
   #case-picker { margin-top: 12px }
   .intro h1 { font-size: 21px }
   .intro p, #finding p, .comparison > p { font-size: 13px }
@@ -273,6 +278,7 @@ details p { font-size: 13px; line-height: 1.85; margin-top: 11px; max-width: 85c
   #results thead th { word-break: keep-all }
 }
 @media (max-width: 370px) {
+  .edition { display: none }
   .context > span { font-size: 11px }
   .back span, .matrix tbody th span:first-child { display: none }
   .matrix th:first-child { width: 34px }

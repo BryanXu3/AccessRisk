@@ -4,9 +4,15 @@ LAB_PYTHON ?= .venv/bin/python
 
 verify: verify-studies
 	"$(LAB_PYTHON)" -m pytest -q -rs
-	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation
+	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation research/role_transition research/transition_review
 
 verify-studies:
+	"$(LAB_PYTHON)" -I -S -B research/role_transition/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/role_transition/build_web.py --check
+	"$(LAB_PYTHON)" -I -S -B research/transition_review/activity.py --check
+	"$(LAB_PYTHON)" -I -S -B research/transition_review/demo.py --check
+	"$(LAB_PYTHON)" -I -S -B research/transition_review/acceptance.py
+	"$(LAB_PYTHON)" -I -S -B research/transition_review/roster_test.py
 	"$(LAB_PYTHON)" -I -S -B research/grant_reconciliation/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/grant_reconciliation/enumerate_cells.py --check
 	"$(LAB_PYTHON)" -I -S -B research/grant_reconciliation/database/run.py --check
@@ -57,6 +63,7 @@ verify-public:
 	"$(LAB_PYTHON)" -B scripts/study_iam_replay.py --check
 
 verify-browser:
+	"$(LAB_PYTHON)" -B research/transition_review/verify_web.py
 	"$(LAB_PYTHON)" -B research/grant_reconciliation/audit/verify_web.py
 	@set -e; for check in static_site governance_web grant_acceptance_web grant_comparison_web team_web bounds_web review_view drift_lab \
 		enterprise_map directory_web influence_web governance_batch_web joint_web schedule_web public_groups_web changes_web intake_web \

@@ -1,0 +1,582 @@
+{
+  "catalog_sha256": "c2a88eabe33f648fcf4175315eafaeffbe3c3030ea95e843cf3a5d2bf5727965",
+  "funds_grid": {
+    "comparisons": {
+      "days": 216,
+      "feasible_calendars": 34,
+      "method_days": 852,
+      "subsets": 396
+    },
+    "reasons": {
+      "covered": 34,
+      "fixed_outside": 9,
+      "mandatory_conflict": 9,
+      "missing_coverage": 20
+    },
+    "reports_sha256": "b44d9146efb1a63340406d83837dedcc2aa98a597cb9effe9869c0a290313711",
+    "settings": 72
+  },
+  "illustrations": {
+    "backup": {
+      "methods": {
+        "greedy": {
+          "changes": 3,
+          "conflicts": 0,
+          "duplicates": 36,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 16
+        },
+        "plan": {
+          "changes": 3,
+          "conflicts": 0,
+          "duplicates": 36,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 16
+        },
+        "replace": {
+          "changes": 2,
+          "conflicts": 0,
+          "duplicates": 60,
+          "missing": 0,
+          "optional": 0,
+          "outside": 16,
+          "source_days": 20
+        },
+        "stack": {
+          "changes": 1,
+          "conflicts": 0,
+          "duplicates": 68,
+          "missing": 0,
+          "optional": 0,
+          "outside": 16,
+          "source_days": 22
+        },
+        "unchanged": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 12,
+          "missing": 16,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 12
+        }
+      },
+      "oracle": {
+        "days": 10,
+        "feasible_calendars": 3,
+        "method_days": 50,
+        "subsets": 10
+      },
+      "reason": "covered",
+      "report_sha256": "9c17e9b30662e62d1fdb058c94db0ea1be21534d0046121c61cb660b96001fc0",
+      "status": "optimal"
+    },
+    "blocked": {
+      "methods": {
+        "replace": {
+          "changes": 1,
+          "conflicts": 5,
+          "duplicates": 30,
+          "missing": 0,
+          "optional": 6,
+          "outside": 12,
+          "source_days": 15
+        },
+        "stack": {
+          "changes": 1,
+          "conflicts": 5,
+          "duplicates": 30,
+          "missing": 0,
+          "optional": 6,
+          "outside": 12,
+          "source_days": 15
+        },
+        "unchanged": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 58,
+          "optional": 6,
+          "outside": 0,
+          "source_days": 5
+        }
+      },
+      "oracle": {
+        "days": 10,
+        "feasible_calendars": 0,
+        "method_days": 30,
+        "subsets": 6
+      },
+      "reason": "mandatory_conflict",
+      "report_sha256": "460ddcb2ebe2e2608feb8704cd608fd99760a6ad8481decc76573647a713b646",
+      "status": "infeasible"
+    },
+    "bundle": {
+      "methods": {
+        "replace": {
+          "changes": 1,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 8,
+          "source_days": 2
+        },
+        "stack": {
+          "changes": 1,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 8,
+          "source_days": 2
+        },
+        "unchanged": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 8,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 0
+        }
+      },
+      "oracle": {
+        "days": 2,
+        "feasible_calendars": 0,
+        "method_days": 6,
+        "subsets": 2
+      },
+      "reason": "unsafe_bundle",
+      "report_sha256": "5e0ec33235e9d331a1089022acd57844b387d068ed226d68470db21da8c83d74",
+      "status": "infeasible"
+    },
+    "choice": {
+      "methods": {
+        "greedy": {
+          "changes": 5,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 22
+        },
+        "plan": {
+          "changes": 4,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 28
+        },
+        "replace": {
+          "changes": 1,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 80,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 2
+        },
+        "stack": {
+          "changes": 1,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 80,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 2
+        },
+        "unchanged": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 112,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 0
+        }
+      },
+      "oracle": {
+        "days": 7,
+        "feasible_calendars": 17,
+        "method_days": 35,
+        "subsets": 48
+      },
+      "reason": "covered",
+      "report_sha256": "6d0d07b1ccdd7ddfa649d1a92f3ac6e44c5ba5d43be54af27ea905890c1e2f36",
+      "status": "optimal"
+    },
+    "future": {
+      "methods": {
+        "plan": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 6,
+          "outside": 0,
+          "source_days": 7
+        },
+        "replace": {
+          "changes": 1,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 9,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 2
+        },
+        "stack": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 6,
+          "outside": 0,
+          "source_days": 7
+        },
+        "unchanged": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 6,
+          "outside": 0,
+          "source_days": 7
+        }
+      },
+      "oracle": {
+        "days": 5,
+        "feasible_calendars": 1,
+        "method_days": 20,
+        "subsets": 4
+      },
+      "reason": "covered",
+      "report_sha256": "9fbdadbea865ea517be3b4a432fa53a33ce0297730a5490ea259a1a0b7197092",
+      "status": "optimal"
+    },
+    "gap": {
+      "methods": {},
+      "oracle": {
+        "days": 10,
+        "feasible_calendars": 0,
+        "method_days": 0,
+        "subsets": 0
+      },
+      "reason": "task_gap",
+      "report_sha256": "2a3b02c5730aa48399b60bbef9fa98405faa653e4caf79f8a67c863b84198e16",
+      "status": "unknown"
+    },
+    "handover": {
+      "methods": {
+        "greedy": {
+          "changes": 4,
+          "conflicts": 0,
+          "duplicates": 12,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 34
+        },
+        "plan": {
+          "changes": 4,
+          "conflicts": 0,
+          "duplicates": 12,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 34
+        },
+        "replace": {
+          "changes": 3,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 12,
+          "optional": 42,
+          "outside": 0,
+          "source_days": 16
+        },
+        "stack": {
+          "changes": 1,
+          "conflicts": 0,
+          "duplicates": 48,
+          "missing": 0,
+          "optional": 54,
+          "outside": 174,
+          "source_days": 38
+        },
+        "unchanged": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 48,
+          "missing": 140,
+          "optional": 12,
+          "outside": 174,
+          "source_days": 24
+        }
+      },
+      "oracle": {
+        "days": 14,
+        "feasible_calendars": 625,
+        "method_days": 70,
+        "subsets": 112
+      },
+      "reason": "covered",
+      "report_sha256": "872e3fd61a5961608ec681ae8208ab2f744f2b8e9e526091e93e45d824b5dc34",
+      "status": "optimal"
+    },
+    "mapping": {
+      "methods": {},
+      "oracle": {
+        "days": 4,
+        "feasible_calendars": 0,
+        "method_days": 0,
+        "subsets": 0
+      },
+      "reason": "unknown_mapping",
+      "report_sha256": "616e80a4ffe354619e05251e1cc5dfa1259fcaeca26353c194dbb1dcfea9388c",
+      "status": "unknown"
+    },
+    "reopen": {
+      "methods": {
+        "replace": {
+          "changes": 1,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 6,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 1
+        },
+        "stack": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 3,
+          "source_days": 4
+        },
+        "unchanged": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 3,
+          "source_days": 4
+        }
+      },
+      "oracle": {
+        "days": 3,
+        "feasible_calendars": 0,
+        "method_days": 9,
+        "subsets": 6
+      },
+      "reason": "held_would_reopen",
+      "report_sha256": "d6d301b47eba2fe179db6fa065fcf2e54747f5c830fa422ee4fcd39de54ae2fc",
+      "status": "infeasible"
+    },
+    "rotation": {
+      "methods": {
+        "greedy": {
+          "changes": 2,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 10
+        },
+        "plan": {
+          "changes": 2,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 10
+        },
+        "replace": {
+          "changes": 2,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 9,
+          "optional": 0,
+          "outside": 12,
+          "source_days": 10
+        },
+        "stack": {
+          "changes": 1,
+          "conflicts": 10,
+          "duplicates": 60,
+          "missing": 0,
+          "optional": 21,
+          "outside": 12,
+          "source_days": 20
+        },
+        "unchanged": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 28,
+          "optional": 21,
+          "outside": 0,
+          "source_days": 10
+        }
+      },
+      "oracle": {
+        "days": 10,
+        "feasible_calendars": 1,
+        "method_days": 50,
+        "subsets": 8
+      },
+      "reason": "covered",
+      "report_sha256": "2ef48f5b63748f1f7d2437aed8648e00800d656b114f1268224fae0e086360a2",
+      "status": "optimal"
+    },
+    "support": {
+      "methods": {
+        "greedy": {
+          "changes": 2,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 11
+        },
+        "plan": {
+          "changes": 2,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 11
+        },
+        "replace": {
+          "changes": 2,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 60,
+          "optional": 0,
+          "outside": 54,
+          "source_days": 10
+        },
+        "stack": {
+          "changes": 1,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 0,
+          "optional": 0,
+          "outside": 54,
+          "source_days": 20
+        },
+        "unchanged": {
+          "changes": 0,
+          "conflicts": 0,
+          "duplicates": 0,
+          "missing": 6,
+          "optional": 0,
+          "outside": 0,
+          "source_days": 10
+        }
+      },
+      "oracle": {
+        "days": 10,
+        "feasible_calendars": 1,
+        "method_days": 50,
+        "subsets": 12
+      },
+      "reason": "covered",
+      "report_sha256": "4bb78e4b646b2ada2cd3fa8269c17592a1c1b6a6fddd70d22f505e9eea8bb30e",
+      "status": "optimal"
+    }
+  },
+  "schema": "transition-study/1",
+  "service_grid": {
+    "comparisons": {
+      "days": 972,
+      "feasible_calendars": 15740,
+      "fewer_edits_at_equal_exposure": 5,
+      "greedy_dead_end": 38,
+      "method_days": 4350,
+      "subsets": 14040
+    },
+    "reasons": {
+      "covered": 258,
+      "held_would_reopen": 21,
+      "unsafe_bundle": 45
+    },
+    "reports_sha256": "ef08229c290a6344c03e2cfea4dcf0160d42a07892ad44a6aa05aefb9a553fae",
+    "settings": 324
+  },
+  "summary": {
+    "cases": 7,
+    "infeasible": 1,
+    "limit": 0,
+    "methods": {
+      "greedy": {
+        "changes": 16,
+        "conflicts": 0,
+        "duplicates": 48,
+        "missing": 0,
+        "optional": 0,
+        "outside": 0,
+        "source_days": 93,
+        "subjects": 5
+      },
+      "plan": {
+        "changes": 15,
+        "conflicts": 0,
+        "duplicates": 48,
+        "missing": 0,
+        "optional": 0,
+        "outside": 0,
+        "source_days": 99,
+        "subjects": 5
+      },
+      "replace": {
+        "changes": 10,
+        "conflicts": 0,
+        "duplicates": 60,
+        "missing": 161,
+        "optional": 42,
+        "outside": 82,
+        "source_days": 58,
+        "subjects": 5
+      },
+      "stack": {
+        "changes": 5,
+        "conflicts": 10,
+        "duplicates": 176,
+        "missing": 80,
+        "optional": 75,
+        "outside": 256,
+        "source_days": 102,
+        "subjects": 5
+      },
+      "unchanged": {
+        "changes": 0,
+        "conflicts": 0,
+        "duplicates": 60,
+        "missing": 302,
+        "optional": 33,
+        "outside": 174,
+        "source_days": 56,
+        "subjects": 5
+      }
+    },
+    "optimal": 5,
+    "subject_days": 51,
+    "unknown": 1
+  }
+}

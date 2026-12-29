@@ -2,7 +2,24 @@
 
 AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角色可读、可导出的字段和区域。复核时，试撤已有授权，查看谁会失去工作所需的权限。演示使用模拟组织，不会变更真实权限。
 
-[回放共享组调整](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [审核开通申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
+[审一张调岗单](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [回放共享组调整](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [审核开通申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
+
+## 人已调岗，哪些权限今天撤，哪些留到交接结束？
+
+客服从华东调到华南，旧工单还要处理四天。**现在有两条路径能查华东订单，其中一条两天后到期。** 今天直接撤掉另一条，第三天就会断档。沿用旧管理组，又会保留导出和明文手机号权限。
+
+1. [比较交接方案](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0)。从排班查到操作、字段、区域和实际授权路径。
+2. [切换付款岗位](https://bryanxu3.github.io/AccessRisk/governance.html#transition/rotation~plan~1)。先开会同时拥有经办和复核权，先撤会中断对账。
+3. [核对变更结果](https://bryanxu3.github.io/AccessRisk/governance.html#transition/receipt~extra)。六条授权来源都与计划相符，仍有一项明文字段越界可见。
+
+[全期规划](research/role_transition/README.md)在 324 种客服配置中找到 258 种可行安排，其中 38 种用逐段优化会走进死路。[离线表格流程](research/transition_review/README.md)可核对输入清单、日期和变更后的实际字段结果。人员和排班全部为合成样例，工具不执行变更。
+
+[闲置复核](https://bryanxu3.github.io/AccessRisk/governance.html#transition/activity~90~12)另用公开 IAM-UEBA 日志。12 期内，16,030 个有登录历史且连续 90 天未登录的去重账号中，有 730 个至少一次在随后 30 天重新登录。平台登录无法确定具体岗位权限是否必要。
+
+```sh
+python3.12 -ISB research/role_transition/run.py --case handover
+python3.12 -ISB research/transition_review/acceptance.py
+```
 
 ## 先改共享组，还是先让乙退组？
 

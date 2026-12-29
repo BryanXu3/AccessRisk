@@ -9,6 +9,9 @@ WEB = Path(__file__).resolve().parents[1] / "web"
 BASE = "https://static.invalid/AccessRisk/"
 SECTIONS = (
     "inventory/unused",
+    "transition/handover~plan~0",
+    "transition/receipt~mask",
+    "transition/activity~90~12",
     "batch",
     "joint/S02375",
     "joint/race",
@@ -77,6 +80,14 @@ def verify(browser, width):
     expect(page.locator("#scenario-title")).to_have_text("原始记录")
     page.close()
     expected = {p.name for p in WEB.glob("*-data.js")}
+    expected.update(
+        {
+            "transition-activity.js",
+            "transition-readback.js",
+            "governance-transition.css",
+            "governance-transition.js",
+        }
+    )
     assert not errors, errors
     assert not (expected - paths), sorted(expected - paths)
     print(f"{width}px: loaded {len(paths)} static assets without API requests.")

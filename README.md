@@ -2,7 +2,24 @@
 
 AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. See who can read or export a field, find a smaller grant and test removals in a simulated organization. No live permissions change.
 
-[Replay a group change (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+[Review a transfer](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [Replay a group change (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+
+## Which permissions should move with an employee?
+
+An employee changes regions and still has four days of cases to close. **Two grants cover the old queue today. One expires in two days.** Removing the other now would interrupt work. Keeping the old manager group would also retain exports and unmasked phone access.
+
+1. [Compare the handover plans](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0). Inspect the duty, field, region and every path that supplies it.
+2. [Review a payments handoff](https://bryanxu3.github.io/AccessRisk/governance.html#transition/rotation~plan~1). Adding first combines incompatible duties. Removing first interrupts reconciliation.
+3. [Check the result](https://bryanxu3.github.io/AccessRisk/governance.html#transition/receipt~extra). Six assignment checks match. One field is still visible outside the approved scope.
+
+The [planner](research/role_transition/README.md) found complete calendars in 258 of 324 controlled service configurations. Optimizing one period at a time got stuck in 38 of those 258. The [offline CSV workflow](research/transition_review/README.md) also checks source completeness, dates and observed field results. All staffing cases are fictional. No changes are submitted.
+
+[Explore inactivity](https://bryanxu3.github.io/AccessRisk/governance.html#transition/activity~90~12) separately. In 12 windows of the public IAM-UEBA data, 730 of 16,030 distinct accounts with a prior login and a 90-day gap returned at least once in the following 30 days. A sign-in cannot tell you which grant a job requires.
+
+```sh
+python3.12 -ISB research/role_transition/run.py --case handover
+python3.12 -ISB research/transition_review/acceptance.py
+```
 
 ## Who can read orders between two changes?
 

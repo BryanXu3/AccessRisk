@@ -2,7 +2,19 @@
 
 AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. See who can read or export a field, find a smaller grant and test removals in a simulated organization. No live permissions change.
 
-[Audit an Odoo quotation](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/observed/B.pool) · [Review a transfer](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [Replay a group change (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+[Audit Odoo and Grafana together](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [Audit an Odoo quotation](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/observed/B.pool) · [Review a transfer](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [Replay a group change (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+
+## Can a reviewer keep working through a transfer?
+
+A sales worker loses access to South quotations but can still open the old dashboard. [Retire the direct grant](https://bryanxu3.github.io/AccessRisk/pair.html#E01/2) and the team still grants access. [Remove the team too](https://bryanxu3.github.io/AccessRisk/pair.html#E01/3) and the dashboard title still appears in the immediate search, while the worker's GET returns 403.
+
+[![The same employee’s quotation and dashboard access after leaving the South team.](docs/images/pair.png)](https://bryanxu3.github.io/AccessRisk/pair.html#E01/3)
+
+The [paired study](research/paired_review/README.md) joins department, job and approved tasks to two account bindings. Across ten synthetic assignments it generates six plans, blocks two, holds one for identity review and leaves one alone. We checked 23 states in local Odoo and Grafana OSS instances. [Reordering the same three changes](https://bryanxu3.github.io/AccessRisk/pair.html#E02/2) reduced conflicting checkpoints from two to zero while preserving dashboard view. The four control observations are counted separately.
+
+```sh
+python3.12 -ISB research/paired_review/run.py --case E02
+```
 
 ## One less group, one more quotation
 

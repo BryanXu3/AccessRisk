@@ -1,0 +1,398 @@
+{
+  "as_of": "2026-12-29",
+  "tasks": {
+    "接手华东报价": [
+      "A.self",
+      "A.pool"
+    ],
+    "查看华东销售看板": [
+      "A.view"
+    ],
+    "复核华东全组报价": [
+      "A.self",
+      "A.pool",
+      "A.peer"
+    ],
+    "维护华东销售看板": [
+      "A.view",
+      "A.edit"
+    ],
+    "接手华南报价": [
+      "B.self",
+      "B.pool"
+    ],
+    "查看华南销售看板": [
+      "B.view"
+    ],
+    "仅跟进本人报价": [
+      "A.self"
+    ],
+    "职责交回": []
+  },
+  "jobs": [
+    {
+      "department": "销售运营部",
+      "job": "华东接单员",
+      "eligible": [
+        "接手华东报价",
+        "查看华东销售看板"
+      ],
+      "ceiling": [
+        "A.self",
+        "A.pool",
+        "A.view"
+      ]
+    },
+    {
+      "department": "销售内控部",
+      "job": "报价复核员",
+      "eligible": [
+        "复核华东全组报价",
+        "查看华东销售看板"
+      ],
+      "ceiling": [
+        "A.self",
+        "A.pool",
+        "A.peer",
+        "A.view"
+      ]
+    },
+    {
+      "department": "经营分析部",
+      "job": "看板维护员",
+      "eligible": [
+        "维护华东销售看板"
+      ],
+      "ceiling": [
+        "A.view",
+        "A.edit"
+      ]
+    },
+    {
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "eligible": [
+        "接手华东报价",
+        "查看华东销售看板",
+        "接手华南报价",
+        "查看华南销售看板"
+      ],
+      "ceiling": [
+        "A.self",
+        "A.pool",
+        "A.view",
+        "B.self",
+        "B.pool",
+        "B.view"
+      ]
+    },
+    {
+      "department": "销售运营部",
+      "job": "个人跟单员",
+      "eligible": [
+        "仅跟进本人报价"
+      ],
+      "ceiling": [
+        "A.self"
+      ]
+    },
+    {
+      "department": "经营分析部",
+      "job": "复核兼维护",
+      "eligible": [
+        "复核华东全组报价",
+        "维护华东销售看板"
+      ],
+      "ceiling": [
+        "A.self",
+        "A.pool",
+        "A.peer",
+        "A.view",
+        "A.edit"
+      ]
+    },
+    {
+      "department": "财务共享部",
+      "job": "双岗交接",
+      "eligible": [
+        "职责交回"
+      ],
+      "ceiling": [],
+      "release_finance": true
+    }
+  ],
+  "people": [
+    {
+      "id": "E01",
+      "title": "跨区调岗",
+      "department": "销售运营部",
+      "job": "华东接单员",
+      "erp": "S01",
+      "board": "G01",
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E01",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2027-02-01",
+        "tasks": [
+          "接手华东报价",
+          "查看华东销售看板"
+        ]
+      },
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "south",
+        "direct"
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "接手报价复核",
+      "department": "销售内控部",
+      "job": "报价复核员",
+      "erp": "S02",
+      "board": "G02",
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E02",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2027-02-01",
+        "tasks": [
+          "复核华东全组报价",
+          "查看华东销售看板"
+        ]
+      },
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east_edit"
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "同区职责重叠",
+      "department": "经营分析部",
+      "job": "看板维护员",
+      "erp": "S03",
+      "board": "G03",
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E03",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2027-02-01",
+        "tasks": [
+          "维护华东销售看板"
+        ]
+      },
+      "odoo": [
+        "all",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east_edit"
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "临时支援华南",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S04",
+      "board": "G04",
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E04",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2026-12-31",
+        "tasks": [
+          "接手华东报价",
+          "查看华东销售看板",
+          "接手华南报价",
+          "查看华南销售看板"
+        ]
+      },
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "只可看本人",
+      "department": "销售运营部",
+      "job": "个人跟单员",
+      "erp": "S05",
+      "board": "G05",
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E05",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2027-02-01",
+        "tasks": [
+          "仅跟进本人报价"
+        ]
+      },
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": []
+    },
+    {
+      "id": "E06",
+      "title": "任务相互冲突",
+      "department": "经营分析部",
+      "job": "复核兼维护",
+      "erp": "S06",
+      "board": "G06",
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E06",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2027-02-01",
+        "tasks": [
+          "复核华东全组报价",
+          "维护华东销售看板"
+        ]
+      },
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "账号映射缺失",
+      "department": "销售运营部",
+      "job": "华东接单员",
+      "erp": "S07",
+      "board": null,
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E07",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2027-02-01",
+        "tasks": [
+          "接手华东报价",
+          "查看华东销售看板"
+        ]
+      },
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "当班权限吻合",
+      "department": "销售运营部",
+      "job": "华东接单员",
+      "erp": "S08",
+      "board": "G08",
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E08",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2027-02-01",
+        "tasks": [
+          "接手华东报价",
+          "查看华东销售看板"
+        ]
+      },
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ]
+    },
+    {
+      "id": "E09",
+      "title": "双岗职责交回",
+      "department": "财务共享部",
+      "job": "双岗交接",
+      "erp": "S09",
+      "board": "G09",
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E09",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2027-02-01",
+        "tasks": [
+          "职责交回"
+        ]
+      },
+      "odoo": [
+        "own",
+        "invoice",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ]
+    },
+    {
+      "id": "E10",
+      "title": "重复授权清理",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S10",
+      "board": "G10",
+      "confirmed_on": "2026-12-29",
+      "ticket": {
+        "owner": "E10",
+        "approved": true,
+        "from": "2026-12-15",
+        "until": "2027-02-01",
+        "tasks": [
+          "接手华东报价",
+          "查看华东销售看板",
+          "接手华南报价",
+          "查看华南销售看板"
+        ]
+      },
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south",
+        "direct"
+      ]
+    }
+  ]
+}

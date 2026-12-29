@@ -2,7 +2,19 @@
 
 AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角色可读、可导出的字段和区域。复核时，试撤已有授权，查看谁会失去工作所需的权限。演示使用模拟组织，不会变更真实权限。
 
-[审一张 Odoo 报价单](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/observed/B.pool) · [审一张调岗单](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [回放共享组调整](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [审核开通申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
+[跨系统权限复核](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [审一张 Odoo 报价单](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/observed/B.pool) · [审一张调岗单](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [回放共享组调整](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [审核开通申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
+
+## 调岗后，旧区域的销售看板还能打开吗？
+
+华东接单员已经看不到华南报价。[撤掉个人直授](https://bryanxu3.github.io/AccessRisk/pair.html#E01/2)后，团队依然允许查看华南看板。[再退出团队](https://bryanxu3.github.io/AccessRisk/pair.html#E01/3)，搜索里一度还有标题，但用本人账号打开已返回 403。
+
+[![同一员工在报价系统和销售看板的权限变化](docs/images/pair.png)](https://bryanxu3.github.io/AccessRisk/pair.html#E01/3)
+
+[跨系统实验](research/paired_review/README.md)把部门、岗位、有效业务单和两套账号绑定起来，在 576 个组合配置中寻找满足任务的最小权限方案。10 名合成员工中，6 人有整改建议，2 人需要先拆角色或职责，1 人身份待核，1 人保持原状。用本地 Odoo 和 Grafana 开源版复核了 23 个检查点，另设 4 个对照检查点。[同样的三项变更](https://bryanxu3.github.io/AccessRisk/pair.html#E02/2)，调整顺序后既保留查看能力，又把职责冲突从 2 步降到 0 步。
+
+```sh
+python3.12 -ISB research/paired_review/run.py --case E02
+```
 
 ## 撤掉一个组，为什么反而多看一张报价单？
 

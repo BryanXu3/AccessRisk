@@ -61,7 +61,7 @@ def settings(env, role, companies):
     }
 
 
-def seed(odoo, registry):
+def seed(odoo, registry, cards=None):
     # Fixture setup only. No admin privileges or admin session carried into the RPC probes.
     with registry.cursor() as cr:
         env = odoo.api.Environment(
@@ -76,7 +76,9 @@ def seed(odoo, registry):
             dict(name="Peer", login="peer", **settings(env, "own", list(co.values())))
         )
         users = {}
-        for code, role, comp, required in CARDS + [("C09", "both", "A", A)]:
+        for code, role, comp, required in (
+            cards if cards is not None else CARDS + [("C09", "both", "A", A)]
+        ):
             password = secrets.token_urlsafe(24)
             account = owners.create(
                 dict(
@@ -112,6 +114,41 @@ def seed(odoo, registry):
     return co, users, peer.id
 
 
+def checked_reader(odoo, registry, co, users, peer, clients, counts, code, role, comp):
+    uid, pw, mapping = users[code]
+    firms = [co[c] for c in comp]
+    # Independent fixture inventory, never used for the subject's access decision.
+    with registry.cursor() as cr:
+        env = odoo.api.Environment(cr, odoo.SUPERUSER_ID, {})
+        account = env["res.users"].browse(uid)
+        actual = {
+            name for name in set().union(*GROUPS.values()) if env.ref(name) in account.groups_id
+        }
+        expected = set(GROUPS[role])
+        if set(GROUPS["all"]) <= expected:
+            expected.update(GROUPS["own"])
+        if (
+            actual != expected
+            or set(account.company_ids.ids) != set(firms)
+            or account.company_id.id != firms[0]
+        ):
+            raise EvidenceError(f"Unexpected fixture configuration in {code}: {actual}")
+        for key, rid in mapping.items():
+            row = env["sale.order"].browse(rid)
+            if (
+                row.state != "draft"
+                or row.company_id.id != co[key[0]]
+                or row.user_id.id != {"self": uid, "pool": False, "peer": peer}[key.split(".")[1]]
+            ):
+                raise EvidenceError("Canary inventory changed")
+
+    def execute(model, method, args, kw):
+        counts[method] += 1
+        return rpc(clients[code], "object", "execute_kw", DB, uid, pw, model, method, args, kw)
+
+    return Reader(execute, firms, mapping)
+
+
 def observe(odoo, registry):
     from werkzeug.test import Client
 
@@ -129,39 +166,7 @@ def observe(odoo, registry):
     counts = {"search": 0, "read": 0}
 
     def reader(code, role, comp):
-        uid, pw, mapping = users[code]
-        firms = [co[c] for c in comp]
-        # Independent fixture inventory, never used for the subject's access decision.
-        with registry.cursor() as cr:
-            env = odoo.api.Environment(cr, odoo.SUPERUSER_ID, {})
-            account = env["res.users"].browse(uid)
-            actual = {
-                name for name in set().union(*GROUPS.values()) if env.ref(name) in account.groups_id
-            }
-            expected = set(GROUPS[role])
-            if set(GROUPS["all"]) <= expected:
-                expected.update(GROUPS["own"])
-            if (
-                actual != expected
-                or set(account.company_ids.ids) != set(firms)
-                or account.company_id.id != firms[0]
-            ):
-                raise EvidenceError(f"Unexpected fixture configuration in {code}: {actual}")
-            for key, rid in mapping.items():
-                row = env["sale.order"].browse(rid)
-                if (
-                    row.state != "draft"
-                    or row.company_id.id != co[key[0]]
-                    or row.user_id.id
-                    != {"self": uid, "pool": False, "peer": peer}[key.split(".")[1]]
-                ):
-                    raise EvidenceError("Canary inventory changed")
-
-        def execute(model, method, args, kw):
-            counts[method] += 1
-            return rpc(clients[code], "object", "execute_kw", DB, uid, pw, model, method, args, kw)
-
-        return Reader(execute, firms, mapping)
+        return checked_reader(odoo, registry, co, users, peer, clients, counts, code, role, comp)
 
     readers = {code: reader(code, role, comp) for code, role, comp, _ in CARDS}
     results = []
@@ -262,7 +267,7 @@ def observe(odoo, registry):
     return {"cases": results, "changes": changes, "timings": metrics, "transitions": edges}
 
 
-def trial(source, socket, home):
+def trial(source, socket, home, observer):
     sys.path.insert(0, str(source))
     import odoo
     from odoo.service.server import load_server_wide_modules
@@ -286,7 +291,7 @@ def trial(source, socket, home):
     load_server_wide_modules()
     registry = odoo.modules.registry.Registry(DB)
     try:
-        result = observe(odoo, registry)
+        result = observer(odoo, registry)
         sale = source / "odoo/addons/sale/security"
         result["source"] = {
             "odoo": odoo.release.version,
@@ -300,14 +305,7 @@ def trial(source, socket, home):
         odoo.sql_db.close_all()
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument(
-        "--source", type=Path, required=True, help="Trusted extracted Odoo 18 source release"
-    )
-    source = p.parse_args().source.resolve()
-    if not (source / "odoo/addons/sale/security/ir_rules.xml").is_file():
-        p.error("Expected Odoo source distribution with Sales")
+def launch(source, observer=observe):
     # Short, private Unix socket, independent of an existing Odoo or PG installation.
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="ar-") as td:
         folder = Path(td)
@@ -358,13 +356,25 @@ def main():
                 stdout=subprocess.DEVNULL,
             )
             install_ms = timer(start)
-            result = trial(source, folder, home)
+            result = trial(source, folder, home, observer)
             result["timings"].update(postgres_ms=pg_ms, install_ms=install_ms)
             result["source"]["postgres"] = subprocess.check_output(
                 ["postgres", "-V"], text=True
             ).strip()
         finally:
             command("pg_ctl", "-D", db, "-m", "fast", "-w", "stop")
+    return result
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--source", type=Path, required=True, help="Trusted extracted Odoo 18 source release"
+    )
+    source = p.parse_args().source.resolve()
+    if not (source / "odoo/addons/sale/security/ir_rules.xml").is_file():
+        p.error("Expected Odoo source distribution with Sales")
+    result = launch(source)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

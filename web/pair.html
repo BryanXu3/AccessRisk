@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>跨系统权限复核 · Access Risk</title>
+  <link rel="icon" href="access-risk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="pair.css">
+  <script defer src="pair-evidence.js"></script>
+  <script defer src="pair.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="governance.html#request/wide" aria-label="Access Risk 治理工作台">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>
+        Access Risk
+      </a>
+      <strong>跨系统权限复核</strong>
+      <span class="snapshot"><span data-icon="lock"></span>只读快照 <time id="snapshot-date"></time></span>
+      <a class="odoo-link" href="odoo.html#C05/observed/B.pool">Odoo 报价单审计<span data-icon="out"></span></a>
+      <a class="back" href="governance.html#request/wide"><span data-icon="back"></span>工作台</a>
+    </div>
+  </header>
+  <main class="layout" hidden>
+    <aside>
+      <div class="rail">
+        <h2>员工列表<span id="case-count"></span></h2>
+        <nav id="people" aria-label="切换员工"></nav>
+        <p><span data-icon="lock"></span>仅回放测试账号的权限，所有建议均需人工复核。</p>
+      </div>
+    </aside>
+    <article>
+      <header class="intro">
+        <div class="profile">
+          <p id="person"></p>
+          <select id="case-picker" aria-label="切换员工"></select>
+          <button id="export" type="button"><span data-icon="download"></span>导出建议单</button>
+        </div>
+        <h1 id="title" tabindex="-1"></h1>
+        <p id="tasks"></p>
+        <p id="notice" role="status" class="sr-only"></p>
+      </header>
+      <section class="desk" aria-label="双系统权限与整改建议">
+        <div class="inspect">
+          <div class="mobile-steps">
+            <button type="button" id="previous" aria-label="上一步"><span data-icon="left"></span></button>
+            <select id="step-picker" aria-label="选择复核步骤"></select>
+            <button type="button" id="next" aria-label="下一步"><span data-icon="right"></span></button>
+          </div>
+          <header class="assessment">
+            <h2 id="stage"></h2>
+            <span id="verified"></span>
+          </header>
+          <div id="summary" aria-live="polite"></div>
+          <p id="conflicts" hidden></p>
+          <div class="matrix">
+            <table aria-label="按地区复核两套系统，选择权限查看证据">
+              <colgroup><col></colgroup>
+              <colgroup span="3"></colgroup>
+              <colgroup span="2"></colgroup>
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="colgroup" colspan="3"><span class="system odoo"><span data-icon="paper"></span>Odoo<span> 报价单</span></span></th>
+                  <th scope="colgroup" colspan="2"><span class="system grafana"><span data-icon="chart"></span>Grafana<span> 看板</span></span></th>
+                </tr>
+                <tr><th scope="col">地区</th><th scope="col">本人</th><th scope="col">待分配</th><th scope="col">同事</th><th scope="col">查看</th><th scope="col">编辑</th></tr>
+              </thead>
+              <tbody id="rights"></tbody>
+            </table>
+          </div>
+          <section class="proof" aria-labelledby="resource" aria-live="polite">
+            <h3 id="resource"></h3>
+            <p id="reading"></p>
+          </section>
+          <dl id="accounts" aria-label="当前步骤的账号与授权配置"></dl>
+          <section id="immediate" aria-label="Grafana 变更后的两次核查" aria-live="polite" hidden></section>
+        </div>
+        <section class="proposal" aria-labelledby="proposal-title">
+          <header><h2 id="proposal-title"></h2><span id="status"></span></header>
+          <p id="reason"></p>
+          <p id="comparison" hidden></p>
+          <nav id="steps" aria-label="逐步核查整改建议"></nav>
+          <p id="outcome"></p>
+          <details id="policy">
+            <summary>岗位权限边界<span data-icon="down"></span></summary>
+            <p id="needed"></p>
+            <p id="ceiling"></p>
+            <p id="separation"></p>
+          </details>
+        </section>
+      </section>
+      <footer>
+        <details id="scope">
+          <summary><span data-icon="info"></span>核查范围与方案依据<span data-icon="down"></span></summary>
+          <p id="method"></p>
+          <p id="coverage"></p>
+          <p id="measurements"></p>
+        </details>
+        <p class="boundary"><a class="mobile-odoo" href="odoo.html#C05/observed/B.pool">Odoo 报价单审计 ↗</a>合成案例 · 只读回放，不会变更账号权限。</p>
+      </footer>
+    </article>
+  </main>
+  <p id="unavailable" role="alert" hidden>无法读取完整的双系统复核快照。请检查同目录的 pair-evidence.js。</p>
+  <noscript>请启用 JavaScript 以查看双系统复核记录。</noscript>
+</body>
+</html>

@@ -1,0 +1,1376 @@
+{
+  "timings": {
+    "erp_seed_ms": 2505.59,
+    "search": 27,
+    "read": 162,
+    "postgres_ms": 429.11,
+    "install_ms": 14090.98,
+    "grafana_start_ms": 723.75,
+    "grafana_seed_ms": 470.32,
+    "calibration_ms": 1466.1,
+    "planning_ms": 1.58,
+    "grafana_calls": 862,
+    "total_ms": 31192.8
+  },
+  "observed": [
+    {
+      "case": "E01",
+      "step": 0,
+      "state": [
+        "own",
+        "none",
+        "AB",
+        18
+      ],
+      "accounts": [
+        "S01",
+        "G01"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "sources": [
+        "south",
+        "direct"
+      ],
+      "boards": [
+        "B.view"
+      ],
+      "apply_ms": 20.38,
+      "ms": 165.54
+    },
+    {
+      "case": "E01",
+      "step": 1,
+      "state": [
+        "own",
+        "none",
+        "A",
+        18
+      ],
+      "accounts": [
+        "S01",
+        "G01"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "south",
+        "direct"
+      ],
+      "boards": [
+        "B.view"
+      ],
+      "apply_ms": 10.41,
+      "ms": 168.43
+    },
+    {
+      "case": "E01",
+      "step": 2,
+      "state": [
+        "own",
+        "none",
+        "A",
+        2
+      ],
+      "accounts": [
+        "S01",
+        "G01"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "south"
+      ],
+      "boards": [
+        "B.view"
+      ],
+      "apply_ms": 449.83,
+      "ms": 83.21
+    },
+    {
+      "case": "E01",
+      "step": 3,
+      "state": [
+        "own",
+        "none",
+        "A",
+        0
+      ],
+      "accounts": [
+        "S01",
+        "G01"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [],
+      "boards": [],
+      "apply_ms": 453.58,
+      "ms": 79.19
+    },
+    {
+      "case": "E01",
+      "step": 4,
+      "state": [
+        "own",
+        "none",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S01",
+        "G01"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 454.78,
+      "ms": 70.66
+    },
+    {
+      "case": "E02",
+      "step": 0,
+      "state": [
+        "own",
+        "none",
+        "A",
+        4
+      ],
+      "accounts": [
+        "S02",
+        "G02"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east_edit"
+      ],
+      "boards": [
+        "A.view",
+        "A.edit"
+      ],
+      "apply_ms": 10.4,
+      "ms": 175.99
+    },
+    {
+      "case": "E02",
+      "step": 1,
+      "state": [
+        "own",
+        "none",
+        "A",
+        5
+      ],
+      "accounts": [
+        "S02",
+        "G02"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east",
+        "east_edit"
+      ],
+      "boards": [
+        "A.view",
+        "A.edit"
+      ],
+      "apply_ms": 538.14,
+      "ms": 85.97
+    },
+    {
+      "case": "E02",
+      "step": 2,
+      "state": [
+        "own",
+        "none",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S02",
+        "G02"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 449.09,
+      "ms": 75.45
+    },
+    {
+      "case": "E02",
+      "step": 3,
+      "state": [
+        "all",
+        "none",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S02",
+        "G02"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 11.66,
+      "ms": 181.7
+    },
+    {
+      "case": "E03",
+      "step": 0,
+      "state": [
+        "all",
+        "none",
+        "A",
+        4
+      ],
+      "accounts": [
+        "S03",
+        "G03"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "sources": [
+        "east_edit"
+      ],
+      "boards": [
+        "A.view",
+        "A.edit"
+      ],
+      "apply_ms": 10.3,
+      "ms": 180.25
+    },
+    {
+      "case": "E03",
+      "step": 1,
+      "state": [
+        "none",
+        "none",
+        "A",
+        4
+      ],
+      "accounts": [
+        "S03",
+        "G03"
+      ],
+      "list": [],
+      "status": "model_denied",
+      "read": [],
+      "sources": [
+        "east_edit"
+      ],
+      "boards": [
+        "A.view",
+        "A.edit"
+      ],
+      "apply_ms": 10.16,
+      "ms": 274.43
+    },
+    {
+      "case": "E04",
+      "step": 0,
+      "state": [
+        "own",
+        "none",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S04",
+        "G04"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 11.09,
+      "ms": 170.84
+    },
+    {
+      "case": "E04",
+      "step": 1,
+      "state": [
+        "own",
+        "none",
+        "AB",
+        1
+      ],
+      "accounts": [
+        "S04",
+        "G04"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 14.42,
+      "ms": 168.46
+    },
+    {
+      "case": "E04",
+      "step": 2,
+      "state": [
+        "own",
+        "none",
+        "AB",
+        3
+      ],
+      "accounts": [
+        "S04",
+        "G04"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "sources": [
+        "east",
+        "south"
+      ],
+      "boards": [
+        "A.view",
+        "B.view"
+      ],
+      "apply_ms": 452.29,
+      "ms": 80.44
+    },
+    {
+      "case": "E05",
+      "step": 0,
+      "state": [
+        "own",
+        "none",
+        "A",
+        0
+      ],
+      "accounts": [
+        "S05",
+        "G05"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [],
+      "boards": [],
+      "apply_ms": 7.31,
+      "ms": 178.12
+    },
+    {
+      "case": "E06",
+      "step": 0,
+      "state": [
+        "own",
+        "none",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S06",
+        "G06"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 16.27,
+      "ms": 203.97
+    },
+    {
+      "case": "E08",
+      "step": 0,
+      "state": [
+        "own",
+        "none",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S08",
+        "G08"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 12.06,
+      "ms": 190.53
+    },
+    {
+      "case": "E09",
+      "step": 0,
+      "state": [
+        "own",
+        "invoice",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S09",
+        "G09"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 11.94,
+      "ms": 185.61
+    },
+    {
+      "case": "E09",
+      "step": 1,
+      "state": [
+        "own",
+        "none",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S09",
+        "G09"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 12.23,
+      "ms": 183.66
+    },
+    {
+      "case": "E09",
+      "step": 2,
+      "state": [
+        "none",
+        "none",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S09",
+        "G09"
+      ],
+      "list": [],
+      "status": "model_denied",
+      "read": [],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 11.37,
+      "ms": 303.46
+    },
+    {
+      "case": "E09",
+      "step": 3,
+      "state": [
+        "none",
+        "none",
+        "A",
+        0
+      ],
+      "accounts": [
+        "S09",
+        "G09"
+      ],
+      "list": [],
+      "status": "model_denied",
+      "read": [],
+      "sources": [],
+      "boards": [],
+      "apply_ms": 452.27,
+      "ms": 57.44
+    },
+    {
+      "case": "E10",
+      "step": 0,
+      "state": [
+        "own",
+        "none",
+        "AB",
+        19
+      ],
+      "accounts": [
+        "S10",
+        "G10"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "sources": [
+        "east",
+        "south",
+        "direct"
+      ],
+      "boards": [
+        "A.view",
+        "B.view"
+      ],
+      "apply_ms": 23.41,
+      "ms": 205.08
+    },
+    {
+      "case": "E10",
+      "step": 1,
+      "state": [
+        "own",
+        "none",
+        "AB",
+        3
+      ],
+      "accounts": [
+        "S10",
+        "G10"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "sources": [
+        "east",
+        "south"
+      ],
+      "boards": [
+        "A.view",
+        "B.view"
+      ],
+      "apply_ms": 451.06,
+      "ms": 73.19
+    }
+  ],
+  "erp_first": [
+    {
+      "case": "E02",
+      "step": 0,
+      "state": [
+        "own",
+        "none",
+        "A",
+        4
+      ],
+      "accounts": [
+        "S02",
+        "G02"
+      ],
+      "list": [
+        "A.self",
+        "A.pool"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool"
+      ],
+      "sources": [
+        "east_edit"
+      ],
+      "boards": [
+        "A.view",
+        "A.edit"
+      ],
+      "apply_ms": 465.18,
+      "ms": 186.08
+    },
+    {
+      "case": "E02",
+      "step": 1,
+      "state": [
+        "all",
+        "none",
+        "A",
+        4
+      ],
+      "accounts": [
+        "S02",
+        "G02"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "sources": [
+        "east_edit"
+      ],
+      "boards": [
+        "A.view",
+        "A.edit"
+      ],
+      "apply_ms": 11.05,
+      "ms": 182.71
+    },
+    {
+      "case": "E02",
+      "step": 2,
+      "state": [
+        "all",
+        "none",
+        "A",
+        5
+      ],
+      "accounts": [
+        "S02",
+        "G02"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "sources": [
+        "east",
+        "east_edit"
+      ],
+      "boards": [
+        "A.view",
+        "A.edit"
+      ],
+      "apply_ms": 451.53,
+      "ms": 84.58
+    },
+    {
+      "case": "E02",
+      "step": 3,
+      "state": [
+        "all",
+        "none",
+        "A",
+        1
+      ],
+      "accounts": [
+        "S02",
+        "G02"
+      ],
+      "list": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "status": "ok",
+      "read": [
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ],
+      "sources": [
+        "east"
+      ],
+      "boards": [
+        "A.view"
+      ],
+      "apply_ms": 450.12,
+      "ms": 85.74
+    }
+  ],
+  "immediate_search": [
+    {
+      "case": "E01",
+      "step": 2,
+      "state": [
+        "own",
+        "none",
+        "A",
+        2
+      ],
+      "listed": [
+        "B.view"
+      ],
+      "get": {
+        "A": 403,
+        "B": 200
+      }
+    },
+    {
+      "case": "E01",
+      "step": 3,
+      "state": [
+        "own",
+        "none",
+        "A",
+        0
+      ],
+      "listed": [
+        "B.view"
+      ],
+      "get": {
+        "A": 403,
+        "B": 403
+      }
+    },
+    {
+      "case": "E01",
+      "step": 4,
+      "state": [
+        "own",
+        "none",
+        "A",
+        1
+      ],
+      "listed": [
+        "A.view"
+      ],
+      "get": {
+        "A": 200,
+        "B": 403
+      }
+    },
+    {
+      "case": "E02",
+      "step": 1,
+      "state": [
+        "own",
+        "none",
+        "A",
+        5
+      ],
+      "listed": [
+        "A.view"
+      ],
+      "get": {
+        "A": 200,
+        "B": 403
+      }
+    },
+    {
+      "case": "E02",
+      "step": 2,
+      "state": [
+        "own",
+        "none",
+        "A",
+        1
+      ],
+      "listed": [
+        "A.view"
+      ],
+      "get": {
+        "A": 200,
+        "B": 403
+      }
+    },
+    {
+      "case": "E04",
+      "step": 2,
+      "state": [
+        "own",
+        "none",
+        "AB",
+        3
+      ],
+      "listed": [
+        "A.view"
+      ],
+      "get": {
+        "A": 200,
+        "B": 404
+      }
+    },
+    {
+      "case": "E09",
+      "step": 3,
+      "state": [
+        "none",
+        "none",
+        "A",
+        0
+      ],
+      "listed": [
+        "A.view"
+      ],
+      "get": {
+        "A": 403,
+        "B": 403
+      }
+    },
+    {
+      "case": "E10",
+      "step": 1,
+      "state": [
+        "own",
+        "none",
+        "AB",
+        3
+      ],
+      "listed": [
+        "A.view",
+        "B.view"
+      ],
+      "get": {
+        "A": 200,
+        "B": 200
+      }
+    }
+  ],
+  "source": {
+    "odoo": "18.0-20261229",
+    "ir_rules.xml": "2e994c38c667ee63223b817ec9bc6b811a87626523622c746de5ce103986e455",
+    "ir.model.access.csv": "659a80b65932f51519455beea6fb635d8a2d082206c4bf3e185e035d0c5c405f",
+    "postgres": "postgres (PostgreSQL) 17.12",
+    "grafana": "12.4.8"
+  },
+  "calibration": [
+    {
+      "sources": [],
+      "rights": []
+    },
+    {
+      "sources": [
+        "east"
+      ],
+      "rights": [
+        "A.view"
+      ]
+    },
+    {
+      "sources": [
+        "south"
+      ],
+      "rights": [
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south"
+      ],
+      "rights": [
+        "A.view",
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "east_edit"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "east_edit"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit"
+      ]
+    },
+    {
+      "sources": [
+        "south",
+        "east_edit"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south",
+        "east_edit"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "south_edit"
+      ],
+      "rights": [
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south_edit"
+      ],
+      "rights": [
+        "A.view",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "south",
+        "south_edit"
+      ],
+      "rights": [
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south",
+        "south_edit"
+      ],
+      "rights": [
+        "A.view",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east_edit",
+        "south_edit"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "east_edit",
+        "south_edit"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "south",
+        "east_edit",
+        "south_edit"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south",
+        "east_edit",
+        "south_edit"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "direct"
+      ],
+      "rights": [
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "south",
+        "direct"
+      ],
+      "rights": [
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "east_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "east_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "south",
+        "east_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south",
+        "east_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view"
+      ]
+    },
+    {
+      "sources": [
+        "south_edit",
+        "direct"
+      ],
+      "rights": [
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "south",
+        "south_edit",
+        "direct"
+      ],
+      "rights": [
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south",
+        "south_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east_edit",
+        "south_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "east_edit",
+        "south_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "south",
+        "east_edit",
+        "south_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view",
+        "B.edit"
+      ]
+    },
+    {
+      "sources": [
+        "east",
+        "south",
+        "east_edit",
+        "south_edit",
+        "direct"
+      ],
+      "rights": [
+        "A.view",
+        "A.edit",
+        "B.view",
+        "B.edit"
+      ]
+    }
+  ]
+}

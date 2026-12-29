@@ -8,6 +8,7 @@
   let epoch = 0;
   let noticeTimer;
   const paths = {
+    transfer:'<path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5 5-5-5 5-5"/>',
     lineage: '<path d="M6 12h3a4 4 0 0 0 4-4V6h5M9 12a4 4 0 0 1 4 4v2h5"/><circle cx="4" cy="12" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="20" cy="18" r="2"/>',
     eye: '<path d="M2 12C7 2 17 2 22 12 17 22 7 22 2 12Z"/><circle cx="12" cy="12" r="3"/>',
     audit: '<path d="M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6Z"/><path d="m8 12 2.6 2.6 5.4-5.4"/>',
@@ -93,7 +94,7 @@
   const systems = indexed(catalog.systems);
   const fields = indexed(catalog.fields);
   const assets = indexed(catalog.assets);
-  const labels = {request:'开通前审核',inventory:'存量复核',batch:'批量盘点',joint:'组合试撤',map:'企业数据地图',changes:'目录变更影响',directory:'员工与角色',shared:'共享角色调整',clarify:'核实任务依据',research:'方法与实验',intake:'自定义演练',acceptance:'授权验收',fields:'字段必要性',pairing:'脱敏工单联查',queue:'申请复核队列',influence:'字段影响实验'};
+  const labels = {transition:'调岗与兼岗',request:'开通前审核',inventory:'存量复核',batch:'批量盘点',joint:'组合试撤',map:'企业数据地图',changes:'目录变更影响',directory:'员工与角色',shared:'共享角色调整',clarify:'核实任务依据',research:'方法与实验',intake:'自定义演练',acceptance:'授权验收',fields:'字段必要性',pairing:'脱敏工单联查',queue:'申请复核队列',influence:'字段影响实验'};
   const isKey = (d,k) => Object.prototype.hasOwnProperty.call(d,k);
   const online = document.querySelector('#gov-connection');
   const notice = text => {
@@ -130,6 +131,11 @@
     return waiting.get(path);
   }
   const modules={
+    transition:{
+      label:'调岗复核数据',assets:['governance-transition.css','transition-data.js','transition-activity.js','transition-readback.js','governance-transition.js'],
+      back:'#inventory/transfer',backLabel:'回到单人复核',
+      show:id=>window.renderTransition(main,window.TRANSITION_DATA,id,syncSelection,window.TRANSITION_ACTIVITY,window.TRANSITION_READBACK)
+    },
     clarify:{
       label:'任务依据',assets:['governance-purpose.css','purpose-review-data.js','governance-purpose.js'],
       back:'#request/wide',backLabel:'回到开通前审核',show:id=>window.renderPurposeReview(main,id)
@@ -232,7 +238,7 @@
       if(followed && oldHash.startsWith('#map/') && isKey(fields,oldHash.slice(5).split('?')[0]))
         history.replaceState({fromField:oldHash},'',location.href);
     }
-    if(['shared','clarify','joint','acceptance'].includes(section) && tail.length)id='invalid';
+    if(['shared','clarify','joint','acceptance','transition'].includes(section) && tail.length)id='invalid';
     if(section.startsWith('directory?'))section='directory';
     let prior=null;
     if(section==='trial') {
@@ -247,8 +253,8 @@
     const publicData=section==='research' && id==='public';
     online.hidden=section==='research'||isKey(modules,section);
     sample.hidden=!online.hidden;
-    sample.textContent=section==='queue'?'OpenML · 公开申请汇总':publicData?'UCI · 公开样本汇总':['batch','joint'].includes(section)?'独立合成快照':section==='intake'?'只读 · 本地报告':'本地实验汇总';
-    document.querySelector('#gov-date').hidden=publicData||section==='queue';
+    sample.textContent=section==='transition'?(id?.startsWith('activity')?'IAM-UEBA · 公开汇总':'合成调岗演练'):section==='queue'?'OpenML · 公开申请汇总':publicData?'UCI · 公开样本汇总':['batch','joint'].includes(section)?'独立合成快照':section==='intake'?'只读 · 本地报告':'本地实验汇总';
+    document.querySelector('#gov-date').hidden=publicData||section==='queue'||(section==='transition'&&!!id?.startsWith('activity'));
     document.title = labels[tab]+' · Access Risk';
     document.querySelector('#gov-section').textContent=labels[tab];
     document.querySelector('#gov-group').textContent=['acceptance','research','queue','fields','intake'].includes(tab)?'证据与验证':'访问治理';

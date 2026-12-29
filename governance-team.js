@@ -133,7 +133,7 @@
     if(s.type==='lock')return ['等待超时','两名员工都在等写事务释放表锁','只探测华东的服务名称。两次查询均超时，无法判断完整可读范围。'];
     if(s.type==='filtered')return ['查询完成','两人查询华东服务均为 0 行','退组尚未提交，两名读者仍看到原成员关系。这里仅探测一个字段。'];
     if(!step)return ['初始偏差','甲能读 12 项，仍有 6 项开错区域','华北六列符合需要。甲缺华东六列，却从共享组多拿到华南六列。乙的华南权限完整。'];
-    if(s.type==='expand')return ['临时多开','乙临时多读 '+s.gained+' 项','甲的岗位已经匹配。乙仍在组内，除华南外又能读取'+(s.gained===12?'华东和华北':'华东')+'。结束前只验收甲会漏掉这次扩权。'];
+    if(s.type==='expand')return ['临时多开','乙临时多了 '+s.gained+' 项读取权限','甲的权限已经符合岗位。乙仍在组内，除华南外又能读取'+(s.gained===12?'华东和华北':'华东')+'。只验收甲会漏掉这次扩权。'];
     if(s.type==='loss'&&!s.lost)return ['影响持续','甲仍失去原有的 '+s.oldLoss+' 项必要读取','甲能查到新区域的两列，但退组后缺少的原有权限还没有补齐。'];
     if(s.type==='loss')return ['工作受阻','甲在这一步失去 '+s.lost+' 项必要读取','退组后，甲的直接授权仅含客户大区和手机尾号。原来随组可读的其余列需要补开。'];
     if(s.type==='ok')return ['两人均匹配',route.outcome?'提交后，两人的权限都已到位':'两人的可读范围都符合岗位','甲可读华东、华北各六列。乙只读华南六列。结束时核对一致，仍需回看执行中间的状态。'];
@@ -142,7 +142,47 @@
     return ['仍需调整',s.missing?'甲还缺 '+s.missing+' 项必要读取':'甲仍可额外读取华南六列','这一步没有新增越权，也没有丢失原有的必要读取。按顺序继续核对剩余差异。'];
   }
 
-  function details(d,now){
+  const pair=['group-first','leave-first'].map(key=>routeNames.findIndex(([slug])=>slug===key));
+  const readable=(sample,p,area)=>sample.readers[p].cells.slice(area*7,area*7+7).split('V').length-1;
+  // Only compare committed samples. A pending transaction has no complete grid.
+  function pairedEvidence(d){
+    const [first,other]=pair.map(i=>d.separate[i].states);
+    assert(first[0]===other[0]&&first[2]===other[2]);
+    const temporary=d.columns.filter((_,c)=>{
+      const visible=index=>d.samples[index].readers.B.cells[c]==='V';
+      return !required('B',c)&&visible(first[1])&&!other.some(visible);
+    });
+    assert(same(temporary,d.columns.slice(0,6)));
+    return temporary;
+  }
+  function sideBySide(d,choices,column,active,step){
+    const c=d.columns.indexOf(column);
+    const stages=['调整前','第 1 步','第 2 步'];
+    function result(i,n){
+      const sample=d.samples[d.separate[i].states[n]],code=sample.readers.B.cells[c];
+      const areas=people.map(p=>names.filter((_,k)=>readable(sample,p,k)>0).join('、'));
+      const label=`${routeNames[i][1]}，${stages[n]}，甲可读${areas[0]}，乙可读${areas[1]}，乙的华东${fields[c]}${statuses[code]}，查看这次查询`;
+      return `<td><button type="button" data-team-check="${routeNames[i][0]}~${n}" data-code="${code}"
+        aria-pressed="${i===active&&n===step}" aria-controls="gt-probes" aria-label="${label}">
+        ${people.map((p,k)=>`<span><b>${employee[p]}</b>${areas[k]}</span>`).join('')}
+        <strong>${statuses[code]} <span aria-hidden="true">↘</span></strong>
+      </button></td>`;
+    }
+    return `<div class="ga-split"><div>
+      <h2 id="gt-pair-title">先改组，乙可临时读取华东 ${choices.length} 个字段</h2>
+      <p>甲应读华东、华北，乙只需华南，每区六列。</p>
+      </div><label>核对乙在华东的<select id="gt-field" class="g-select">
+        ${choices.map(key=>`<option value="${key}"${key===column?' selected':''}>${fields[d.columns.indexOf(key)]}</option>`).join('')}
+      </select></label></div>
+      <table aria-label="两次逐步提交后，甲乙的可读区域和乙的华东${fields[c]}查询结果">
+        <thead><tr><th scope="col">逐步提交</th><th scope="col">先改组 → 乙退组</th><th scope="col">乙退组 → 再改组</th></tr></thead>
+        <tbody>${stages.map((stage,n)=>`<tr><th scope="row">${stage}</th>${pair.map(i=>result(i,n)).join('')}</tr>`).join('')}</tbody>
+      </table>
+      <div class="ga-split"><p>两条路径的终点相同。乙先退组也能凭直接授权读华南，甲到第二步才补齐华东。</p>
+        <span>选择任一格，核对已记录的查询结果</span></div>`;
+  }
+
+  function details(d,now,column){
     return `<details id="gt-probes"><summary>核对全部 56 次查询</summary>
       <p>每人各查四个区域、七个字段。0 行表示查询成功但没有返回记录。“拒绝”表示查询权限不足。</p>
       <div class="gt-tables">${people.map(p=>{
@@ -154,20 +194,23 @@
             ${d.regions.map((area,k)=>{
               const i=k*7+c,state=r.cells[i],want=required(p,i);
               const mark=want!==(state==='V')?'flagged':state==='V'?'within':'';
-              return `<td class="${mark}" data-team-cell="${p}-${area}-${name}" data-code="${state}">${statuses[state]}</td>`;
+              const picked=p==='B'&&area==='east'&&name===column;
+              const focus=picked?`tabindex="-1" aria-label="乙，华东，${fields[c]}，${statuses[state]}"`:'';
+              return `<td class="${mark}${picked?' gt-picked':''}" data-team-cell="${p}-${area}-${name}" data-code="${state}" ${focus}>${statuses[state]}</td>`;
             }).join('')}</tr>`).join('')}</tbody>
           <tfoot><tr><td colspan="5">手机尾号已核实　${checked.join('、')}</td></tr></tfoot></table>`;
-      }).join('')}</div></details>`;
+      }).join('')}</div>
+      ${column?`<div class="ga-split gt-selected"><span>乙 · <code>east.${column}</code></span>
+        <button type="button" class="gt-back">回到对照 ↑</button></div>`:''}</details>`;
   }
 
-  function matrix(d,s){
+  function matrix(d,s,column){
     return `<div class="gt-grid" aria-label="两人实际读取与岗位要求">
       <div class="gt-row gt-head"><span>实际可读</span>${names.map(n=>`<span>${n}</span>`).join('')}</div>
       ${people.map(p=>`<div class="gt-row">
         <div class="gt-who"><b>员工${employee[p]}</b><small>${s.now.readers[p].member?'组内':'已退组'}</small></div>
         ${d.regions.map((region,i)=>{
-          const count=sample=>sample.readers[p].cells.slice(i*7,i*7+7).split('V').length-1;
-          const n=count(s.now),change=n-count(s.prev),target=wants[p].includes(i)?6:0;
+          const n=readable(s.now,p,i),change=n-readable(s.prev,p,i),target=wants[p].includes(i)?6:0;
           const mode=n>target?'extra':n<target?'missing':n?'match':'clear';
           const word=n>target?'多开 '+n:n<target?'缺 '+(target-n):n?'符合':'无需';
           const label=employee[p]+'，'+names[i]+'，应读 '+target+' 项，实读 '+n+' 项，与上次相比变化 '+change+' 项';
@@ -177,7 +220,7 @@
         }).join('')}</div>`).join('')}
     </div>
     <div class="gt-note">每项代表一个区域中的一个字段。甲需要华东、华北各六列，乙只需要华南六列。控制列均不在岗位范围内。</div>
-    ${details(d,s.now)}`;
+    ${details(d,s.now,column)}`;
   }
   function observation(s){
     const lock=s.type==='lock';
@@ -209,25 +252,30 @@
 
   window.renderGrantTeam=(main,bundle,token,sync,tabs)=>{
     const routes=verify(bundle),d=bundle.team;
-    const match=/^team~([a-z-]+)~([0-3])$/.exec(token);
+    const match=/^team~([a-z-]+)~([0-3])(?:\?cell=east\.([a-z_]+))?$/.exec(token);
     assert(match);
     let i=routeNames.findIndex(t=>t[0]===match[1]),step=Number(match[2]);
     assert(i>=0&&step<(routes[i].states?.length||4));
+    const choices=pairedEvidence(d);
+    let column=match[3]||'service';
+    assert(!match[3]||pair.includes(i)&&choices.includes(column));
     const groups=[['联合调整',0,6],['仅修改甲',6,12],['合并到同一事务',12,16]];
     const swaps=[1,0,3,2,5,4,11,9,10,7,8,6,13,12,15,14];
     document.title='共享组调整 · 授权验收 · Access Risk';
     main.innerHTML=`<div class="g-page-top"><div><h1>调整共享组，谁会受影响？</h1>
-      <p>PostgreSQL ${d.postgres}　·　两个独立读者　·　合成订单</p></div>
+      <p>PostgreSQL ${d.postgres} · 两个独立读者 · 合成订单</p></div>
       <select aria-label="选择调整顺序" class="g-select" id="gt-route">
         ${groups.map(([title,a,b])=>`<optgroup label="${title}">${routeNames.slice(a,b).map(([key,text])=>
           `<option value="${key}">${text}</option>`).join('')}</optgroup>`).join('')}
       </select></div>${tabs}
+      <section class="g-panel" id="gt-pair" aria-labelledby="gt-pair-title" hidden></section>
       <div class="gt-layout">
         <section class="g-panel gt-steps" aria-label="选择检查点"></section>
         <section class="g-panel gt-pane" id="gt-state" aria-live="polite" aria-atomic="true"></section>
       </div><div id="gt-contrast" class="g-panel"></div>${proof(d)}`;
     const picker=main.querySelector('#gt-route'),rail=main.querySelector('.gt-steps');
     const state=main.querySelector('#gt-state'),compareBox=main.querySelector('#gt-contrast');
+    const paired=main.querySelector('#gt-pair');
     let expanded=false;
     const labelsByType={expand:'临时多开',loss:'必要权限受损',hold:'尚有偏差',ok:'岗位匹配',lock:'等锁超时',filtered:'查到 0 行'};
     function paint(focus){
@@ -238,6 +286,8 @@
       const opened=state.querySelector('#gt-probes');
       if(opened)expanded=opened.open;
       picker.value=title;
+      paired.hidden=!pair.includes(i);
+      paired.innerHTML=paired.hidden?'':sideBySide(d,choices,column,i,step);
       rail.innerHTML=`<div class="ga-split"><h2>执行顺序</h2><span>${tx?'同一事务':'逐步提交'}</span></div>
         <div class="gt-line">${stages.map((text,n)=>{
           const {type}=checkpoint(d,row,n);
@@ -248,16 +298,37 @@
       state.dataset.teamResult=part.type;
       state.innerHTML=`<div class="ga-overline"><span class="ga-badge ${['expand','loss'].includes(part.type)?'fail':''}">${tag}</span>
         <span>${step===0?'共同起点':(tx&&step!==3?'尚未提交':stages[step])}</span></div>
-        <h2>${heading}</h2><p>${info}</p>${part.pending?observation(part):matrix(d,part)}`;
+        <h2>${heading}</h2><p>${info}</p>${part.pending?observation(part):matrix(d,part,paired.hidden?null:column)}`;
       if(expanded&&state.querySelector('#gt-probes'))state.querySelector('#gt-probes').open=true;
       const switchTo=i<6?[[2,'先改共享组'],[3,'乙先退组'],[12,'合并提交'],[14,'整体回滚']]:
         i<12?[[6,'区域优先'],[7,'先改区域再退组'],[10,'先退组'],[2,'联合调整']]:
         [[2,'逐步提交'],[12,'改组再提交'],[13,'退组再提交'],[14,'整体回滚']];
       compareBox.innerHTML=`<h3>对照另一条路径</h3><div>${switchTo.map(([j,name])=>
         `<button type="button" data-team-path="${routeNames[j][0]}" aria-pressed="${i===j}">${name}</button>`).join('')}</div>`;
-      sync('#acceptance/team~'+title+'~'+step);
+      const query=!paired.hidden&&column!=='service'?'?cell=east.'+column:'';
+      sync('#acceptance/team~'+title+'~'+step+query);
       if(focus)main.querySelector(focus)?.focus({preventScroll:true});
     }
+    paired.addEventListener('change',event=>{
+      if(!choices.includes(event.target.value))return;
+      column=event.target.value;
+      paint('#gt-field');
+    });
+    paired.addEventListener('click',event=>{
+      const button=event.target.closest('[data-team-check]');
+      if(!button)return;
+      const [slug,n]=button.dataset.teamCheck.split('~');
+      i=routeNames.findIndex(t=>t[0]===slug);
+      step=Number(n);
+      state.querySelector('#gt-probes').open=true;
+      paint('.gt-picked');
+      state.querySelector('.gt-picked').scrollIntoView({block:'center'});
+    });
+    state.addEventListener('click',event=>{
+      if(!event.target.closest('.gt-back'))return;
+      paired.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      paired.scrollIntoView({block:'start'});
+    });
     picker.addEventListener('change',()=>{
       i=routeNames.findIndex(t=>t[0]===picker.value);
       step=1;

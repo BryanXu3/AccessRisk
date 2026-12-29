@@ -1,5 +1,31 @@
 /* Shared role replay. Steps stay visible next to the two independent readers. */
 #gt-route{width:auto;max-width:100%;font-size:14px;padding:0 14px}
+#gt-pair{margin-bottom:var(--gap);padding:20px var(--pad);scroll-margin-top:14px}
+#gt-pair h2{font-size:18px;margin-bottom:3px}
+#gt-pair label{display:flex;align-items:center;gap:8px}
+#gt-field{width:auto;min-height:35px;padding:0 10px;color:var(--g-ink)}
+#gt-pair table{width:calc(100% + 12px);border-spacing:6px 4px;margin:9px -6px;table-layout:fixed;font-size:13px}
+#gt-pair th{font-weight:550;text-align:left;padding:0;color:var(--g-soft)}
+#gt-pair thead th{padding-bottom:3px}
+#gt-pair th:first-child{width:74px}
+#gt-pair thead th:not(:first-child){padding-left:12px;color:var(--g-ink)}
+#gt-pair td{padding:0}
+#gt-pair button{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;width:100%;padding:9px 12px;text-align:left;
+  border:1px solid transparent;border-radius:8px;background:#f5f8fb;color:var(--g-ink)}
+#gt-pair b{color:var(--g-soft);margin-right:8px;font-weight:600}
+#gt-pair strong{display:flex;align-items:center;justify-content:space-between;gap:7px;color:var(--g-teal);font-weight:600}
+#gt-pair [aria-pressed=true]{border-color:#97cfc3;background:var(--g-mint)}
+#gt-pair [data-code=V]{background:#fff1e9}
+#gt-pair [data-code=V] :is(strong,span:nth-child(2)){color:#a03725;font-weight:600}
+#gt-pair [data-code=V][aria-pressed=true]{border-color:#edac8b}
+#gt-pair button:hover{border-color:var(--g-teal)}
+#gt-pair .ga-split:last-child{font-size:12px}
+#gt-pair .ga-split:last-child p{font-size:13px}
+.gt-tables .gt-picked{outline:2px solid var(--g-teal);outline-offset:-2px;font-weight:650;border-radius:4px}
+.gt-tables .gt-picked:focus-visible{outline-color:var(--g-blue)}
+.gt-selected{margin-top:14px;padding-top:10px;border-top:1px solid var(--g-line)}
+.gt-back{min-height:34px;color:var(--g-teal);font-size:13px;font-weight:540}
+.gt-back:hover{text-decoration:underline}
 .gt-layout{display:grid;grid-template-columns:minmax(234px,29%) minmax(0,1fr);align-items:start;gap:var(--gap);scroll-margin-top:14px}
 .gt-layout section{min-width:0}
 .gt-steps,.gt-pane{padding:var(--pad)}
@@ -63,7 +89,22 @@
   .gt-line button:not(:last-child):after{display:none}
   .gt-steps .g-btn{font-size:13px}
 }
+@media(max-width:840px){
+  #gt-pair button{padding:8px;gap:2px;font-size:12px}
+  #gt-pair b{margin-right:4px}
+  #gt-pair th:first-child{width:60px}
+  #gt-pair thead th:not(:first-child){padding-left:8px}
+}
 @media(max-width:660px){
+  #gt-pair{padding:14px}
+  #gt-pair h2{font-size:16px}
+  #gt-pair table{font-size:12px;border-spacing:4px;margin:8px -4px;width:calc(100% + 8px)}
+  #gt-pair th:first-child{width:50px}
+  #gt-pair thead th:not(:first-child){padding-left:5px}
+  #gt-pair button{grid-template-columns:1fr;padding:7px}
+  #gt-pair .ga-split{font-size:12px;gap:5px}
+  #gt-pair .ga-split:last-child p{font-size:12px}
+  #gt-field{min-height:32px;font-size:12px}
   .ga-tabs{gap:0;justify-content:space-between}
   .gt-steps{gap:8px;padding:12px}
   .gt-steps .g-btn{min-height:34px;padding:6px 9px;font-size:12px}
@@ -89,6 +130,10 @@
   #gt-contrast button{padding:5px}
 }
 @media(max-width:375px){
+  #gt-pair{padding:12px 9px}
+  #gt-pair h2{font-size:15px}
+  #gt-pair button{padding:6px 5px}
+  #gt-pair thead th:not(:first-child){padding-left:2px}
   .ga-tabs{font-size:12px}
   .gt-steps{padding:10px}
   .gt-who{font-size:11px}

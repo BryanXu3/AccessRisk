@@ -1,8 +1,23 @@
 # AccessRisk
 
-AccessRisk 是一个最小权限审核工作台。开通前，可以查清角色能看哪些字段、能导出哪些地区的数据，找出满足任务的最小授权。复核存量权限时，可以试撤一条授权，查看哪些工作会中断、哪些权限仍然有效。演示使用模拟组织，不会变更真实权限。
+AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角色可读、可导出的字段和区域。复核时，试撤已有授权，查看谁会失去工作所需的权限。演示使用模拟组织，不会变更真实权限。
 
-[打开演示](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [合并撤权试算](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375) · [English](README.md) · [本机复算](#本机复算)
+[回放共享组调整](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [审核开通申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
+
+## 先改共享组，还是先让乙退组？
+
+甲要查华东、华北的订单，乙只需查华南。两人所在的共享组目前覆盖华南。下面两种顺序的最终权限相同，差别在第一步。
+
+- **先把共享组改到华东。** 甲的权限已经符合岗位要求，乙在退组前却能额外读取华东的六个字段。
+- **[让乙先退组](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~leave-first~1)。** 乙靠直接授权仍能查华南。再把共享组改到华东，乙就不会多拿权限。
+
+[PostgreSQL 双账号实验](research/grant_reconciliation/shared/README.md)在 50 个检查点逐项核对了 2,800 次读取。事务提交或回滚前，另做了 16 次单字段查询，其中 12 次等锁超时，无法据此判断能否读取。
+
+在仓库根目录用 Python 3.12 运行[离线规划器](research/grant_reconciliation/shared/planner/README.md)。对照两条路径第一步的 `new_extra`。`endpoint_only` 列出乙（`P002`）多出的六项读取权，`plan` 里这一项为空。
+
+```sh
+python3.12 -ISB research/grant_reconciliation/shared/planner/run.py --case one_goal
+```
 
 ## 核对订单进度，需要导出明细吗？
 
@@ -33,14 +48,6 @@ AccessRisk 是一个最小权限审核工作台。开通前，可以查清角色
 [继续承担华东查单任务](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/working~residual)。撤掉直接角色后，组授权仍能读到 6 项，逐项核对却少了 4 项必需权限，也多了 4 项不该开放的权限。
 
 在独立的单组实验里[换一列或换一个区域](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/grid~547~1)。两条 PostgreSQL 连接分别用普通查询和预备语句，1,024 种配置的观测结果一致。每份结果对照 15 种在岗区域组合，有 1,440 组总数相同，其中仅 15 组逐项匹配。[查看实测方法与复现命令](research/grant_reconciliation/database/README.md)。
-
-### 为甲改共享组，乙会临时多读什么？
-
-[先把共享组改到华东](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1)，甲的岗位已经匹配，尚未退组的乙却临时多读华东六列。[让乙先退组](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~leave-first~1)，乙仍靠直接授权完成华南工作，之后改组便不再影响他。
-
-[两人复查实验](research/grant_reconciliation/shared/README.md)用独立的 PostgreSQL 读连接，逐步核对 12 条顺序及 4 条整体提交或回滚路径。50 个检查点共查 2,800 格。事务中另有 16 次单字段探测，12 次等锁超时，这些记录无法证明权限已经收回。
-
-[本地变更规划器](research/grant_reconciliation/shared/planner/README.md)逐步核对候选路径。限定同一个目标后，两种顺序都只需两步。先移组会让 B 临时多读六个字段，因此规划器建议 B 先退组。它只读取提供的状态和候选变更，不会修改任何权限。
 
 ## 两条权限单独都能撤，一起撤会怎样？
 

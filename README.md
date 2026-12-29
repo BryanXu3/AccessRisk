@@ -1,8 +1,23 @@
 # AccessRisk
 
-AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. Use a simulated organization to see what each role lets people read or export, find a smaller grant and test revocations without changing live access.
+AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. See who can read or export a field, find a smaller grant and test removals in a simulated organization. No live permissions change.
 
-[Open the demo (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Review two removals](https://bryanxu3.github.io/AccessRisk/governance.html#joint/S02375) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+[Replay a group change (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+
+## Who can read orders between two changes?
+
+A needs to look up orders in East and North China. B needs only South China. Their shared group covers the South. Both sequences end with the same permissions.
+
+- **Move the group to East first.** A has the right access, but B can read six extra fields in the East until B leaves the group.
+- **[Let B leave first](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~leave-first~1).** B can still work in the South through a direct grant. Moving the group then leaves B’s access unchanged.
+
+The [PostgreSQL replay](research/grant_reconciliation/shared/README.md) recorded 2,800 field checks across 50 checkpoints for the two accounts. Of 16 additional checks during open transactions, 12 timed out waiting for a lock. Their results remain unknown.
+
+Run the [offline planner](research/grant_reconciliation/shared/planner/README.md) with Python 3.12 from the repository root. Compare `new_extra` in the first step of each route. It lists six fields for B (`P002`) in `endpoint_only` and none in `plan`.
+
+```sh
+python3.12 -ISB research/grant_reconciliation/shared/planner/run.py --case one_goal
+```
 
 ## Does order tracking require export access?
 
@@ -33,14 +48,6 @@ Follow the [phone number in the order export](https://bryanxu3.github.io/AccessR
 [Keep the east assignment active](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/working~residual) after removing the direct grant. The group still exposes six cells. Four required fields are missing and four others remain exposed.
 
 [Change the columns or regions](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/grid~547~1) in a separate group-only experiment. Two PostgreSQL readers agreed on all 1,024 configurations, one using prepared statements. Applying 15 duty sets to each observation yields 1,440 equal-count comparisons. Only 15 match exactly. [Reproduce the sweep](research/grant_reconciliation/database/README.md).
-
-### What can a teammate read halfway through a change?
-
-[Move a group to East, then remove B](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1). A can now do the job. B can also read six extra fields until the second step. [Reverse the steps](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~leave-first~1) and B keeps the South assignment through a direct grant.
-
-The [two-reader experiment](research/grant_reconciliation/shared/README.md) tested twelve staged orders plus four transaction outcomes on PostgreSQL. Separate sessions verified 2,800 cells at 50 checkpoints. Of 16 additional reads during open transactions, twelve hit the lock timeout. A timeout leaves the access decision unknown.
-
-The [local planner](research/grant_reconciliation/shared/planner/README.md) can compare two routes to the same approved endpoint. In the `one_goal` example, both take two steps. It recommends that B leave first because moving the group first exposes six fields. The planner reads a supplied graph and never changes permissions.
 
 ## Can two safe removals break a job?
 

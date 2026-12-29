@@ -11,6 +11,8 @@ AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角
 - **先把共享组改到华东。** 甲的权限已经符合岗位要求，乙在退组前却能额外读取华东的六个字段。
 - **[让乙先退组](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~leave-first~1)。** 乙靠直接授权仍能查华南。再把共享组改到华东，乙就不会多拿权限。
 
+[追踪乙能否读到华东的手机尾号](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1?cell=east.phone)。并排看两条路径中间的一步，点开任一结果，就能在该检查点的 56 项查询中找到对应记录。两条路径的起点和终点均返回 0 行。
+
 [PostgreSQL 双账号实验](research/grant_reconciliation/shared/README.md)在 50 个检查点逐项核对了 2,800 次读取。事务提交或回滚前，另做了 16 次单字段查询，其中 12 次等锁超时，无法据此判断能否读取。
 
 在仓库根目录用 Python 3.12 运行[离线规划器](research/grant_reconciliation/shared/planner/README.md)。对照两条路径第一步的 `new_extra`。`endpoint_only` 列出乙（`P002`）多出的六项读取权，`plan` 里这一项为空。

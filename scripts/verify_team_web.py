@@ -40,6 +40,7 @@ NEED = {
     for key in job
 }
 TEAM = "#acceptance/team~"
+PAIR = ("group-first", "leave-first")
 RETRY = ".g-btn[data-op=retry-acceptance]"
 LABELS = {"V": "可读", "D": "拒绝", "F": "0 行", "55P03": "等待超时"}
 
@@ -85,10 +86,18 @@ def expected(slug, step):
     return status, impact, counts, observed, {}
 
 
-def checkpoint(page, app, slug, step):
+def checkpoint(page, app, slug, step, field="service"):
     status, impact, areas, full, pending = expected(slug, step)
-    expect(page).to_have_url(f"{app}{TEAM}{slug}~{step}")
+    query = "" if field == "service" else f"?cell=east.{field}"
+    expect(page).to_have_url(f"{app}{TEAM}{slug}~{step}{query}")
     expect(page.locator("#gt-route")).to_have_value(slug)
+    if slug in PAIR:
+        expect(page.locator("#gt-field")).to_have_value(field)
+        expect(page.locator("[data-team-check][aria-pressed=true]")).to_have_attribute(
+            "data-team-check", f"{slug}~{step}"
+        )
+    else:
+        expect(page.locator("#gt-field, [data-team-check], .gt-picked, .gt-back")).to_have_count(0)
     expect(page.locator("button[data-team-step][aria-pressed=true]")).to_have_attribute(
         "data-team-step", str(step)
     )
@@ -167,8 +176,71 @@ def traverse(page, app):
     checkpoint(page, app, "rollback-leave", 3)
 
 
+def compare_orders(page, app):
+    # Derive the difference from the two full reader logs, independently of the UI.
+    def visible(index):
+        return {key for key, code in cells(index).items() if code == "V"}
+
+    first, other = (ROUTES[slug]["states"] for slug in PAIR)
+    assert first[0] == other[0] and first[2] == other[2]
+    temporary = visible(first[1]) - NEED - set().union(*(visible(i) for i in other))
+    fields = [key for key in LIVE["columns"] if f"B-east-{key}" in temporary]
+    assert len(fields) == len(temporary) == 6
+    regions = dict(zip(LIVE["regions"], ("华东", "华南", "华西", "华北"), strict=True))
+    page.goto(f"{app}{TEAM}group-first~1")
+    picker = page.locator("#gt-field")
+    expect(picker).to_have_value("service")
+    assert picker.locator("option").evaluate_all("nodes=>nodes.map(n=>n.value)") == fields
+    length = page.evaluate("history.length")
+    for field, (slug, step) in zip(fields, product(PAIR, range(3)), strict=True):
+        picker.focus()
+        picker.select_option(field)
+        expect(picker).to_be_focused()
+        rows = page.locator("[data-team-check]").evaluate_all(
+            """nodes=>nodes.map(n=>[n.dataset.teamCheck,n.dataset.code,
+              n.children[0].textContent,n.children[1].textContent,
+              n.querySelector('strong').firstChild.textContent.trim()])"""
+        )
+        wanted = []
+        for n, route in product(range(3), PAIR):
+            index = ROUTES[route]["states"][n]
+            observed = visible(index)
+            code = cells(index)[f"B-east-{field}"]
+            areas = [
+                label
+                + "、".join(
+                    name
+                    for area, name in regions.items()
+                    if any(key.startswith(f"{person}-{area}-") for key in observed)
+                )
+                for person, label in (("A", "甲"), ("B", "乙"))
+            ]
+            wanted.append([f"{route}~{n}", code, *areas, LABELS[code]])
+        assert rows == wanted, (field, rows)
+        button = page.locator(f'[data-team-check="{slug}~{step}"]')
+        button.press("Enter")
+        selected = page.locator(".gt-picked")
+        expect(selected).to_be_focused()
+        expect(selected).to_be_in_viewport()
+        expect(selected).to_have_attribute("data-team-cell", f"B-east-{field}")
+        checkpoint(page, app, slug, step, field)
+        page.keyboard.press("Tab")
+        expect(page.locator(".gt-back")).to_be_focused()
+        page.keyboard.press("Space")
+        expect(button).to_be_focused()
+        expect(button).to_be_in_viewport()
+    assert page.evaluate("history.length") == length
+    page.goto(f"{app}{TEAM}group-first~1?cell=east.phone")
+    page.reload()
+    checkpoint(page, app, "group-first", 1, "phone")
+    page.locator("[data-team-swap]").press("Enter")
+    checkpoint(page, app, "leave-first", 1, "phone")
+    page.locator("#gt-route").select_option("commit-group")
+    checkpoint(page, app, "commit-group", 1)
+
+
 def layouts(page, app):
-    for width in (390, 320):
+    for width in (1360, 390, 320):
         page.set_viewport_size({"width": width, "height": 850})
         for slug, step in (
             ("group-first", 1),
@@ -180,6 +252,13 @@ def layouts(page, app):
         ):
             page.goto(f"{app}{TEAM}{slug}~{step}")
             checkpoint(page, app, slug, step)
+            if slug in PAIR:
+                button = page.locator("[data-team-check][aria-pressed=true]")
+                button.click()
+                expect(page.locator(".gt-picked")).to_be_in_viewport()
+                page.locator(".gt-back").click()
+                expect(button).to_be_focused()
+                expect(button).to_be_in_viewport()
             overflow = page.evaluate("""() => [...document.querySelectorAll('#work *')].filter(n=>{
               const r=n.getBoundingClientRect();
               return r.width && (r.left < -1 || r.right > innerWidth+1 ||
@@ -198,7 +277,16 @@ def rejected(page, url):
 
 
 def recovery(page, app):
-    for token in ("unknown~1", "group-first~-1", "group-first~3", "commit-group~4", "a-scf~1~0"):
+    for token in (
+        "unknown~1",
+        "group-first~-1",
+        "group-first~3",
+        "commit-group~4",
+        "a-scf~1~0",
+        "group-first~1?cell=east.control_only",
+        "leave-first~1?cell=south.phone",
+        "commit-group~1?cell=east.phone",
+    ):
         rejected(page, app + TEAM + token)
     # Touch only the first in-memory asset assignment. A retry can load clean evidence.
     page.add_init_script("""Object.defineProperty(window,'GRANT_COMPARISON',{
@@ -244,6 +332,7 @@ def run(browser, app):
     try:
         page = context.new_page()
         traverse(page, app)
+        compare_orders(page, app)
         layouts(page, app)
         recovery(context.new_page(), app)
         assert not errors, errors
@@ -251,7 +340,8 @@ def run(browser, app):
         context.close()
     print(
         "file" if app == PAGE else "loopback",
-        "· 16 team routes, 50 full checkpoints, 8 pending steps, focus, mobile and recovery passed",
+        "· 16 team routes, 50 full checkpoints, 8 pending steps, 6 fields across both orders, "
+        "focus, mobile and recovery passed",
         flush=True,
     )
 

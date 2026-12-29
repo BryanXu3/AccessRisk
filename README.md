@@ -11,6 +11,8 @@ A needs to look up orders in East and North China. B needs only South China. The
 - **Move the group to East first.** A has the right access, but B can read six extra fields in the East until B leaves the group.
 - **[Let B leave first](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~leave-first~1).** B can still work in the South through a direct grant. Moving the group then leaves B’s access unchanged.
 
+[Follow B’s access to a masked phone number in East China](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1?cell=east.phone). Both sequences return zero rows at the start and end. Compare the middle step, then select either result to locate the read among the 56 checks at that point.
+
 The [PostgreSQL replay](research/grant_reconciliation/shared/README.md) recorded 2,800 field checks across 50 checkpoints for the two accounts. Of 16 additional checks during open transactions, 12 timed out waiting for a lock. Their results remain unknown.
 
 Run the [offline planner](research/grant_reconciliation/shared/planner/README.md) with Python 3.12 from the repository root. Compare `new_extra` in the first step of each route. It lists six fields for B (`P002`) in `endpoint_only` and none in `plan`.

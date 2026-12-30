@@ -83,7 +83,8 @@
   });
   let selected = "LF77";
   const join = (xs) => xs.map(escape).join("、");
-  const full = (key) => data.catalog[key].replace(" · ", "");
+  const full = (key) =>
+    data.catalog[key].replace(" · ", "").replace("查看看板", "看板查看权").replace("编辑看板", "看板编辑权");
   const terms = (xs) => (xs.length ? join(xs.map(full)) : "无");
   const say = (s) => {
     q("#announce").textContent = s;
@@ -520,14 +521,269 @@
       <p>本地运行 Odoo ${escape(data.source.odoo)}、Grafana ${escape(data.source.grafana)} 和 PostgreSQL。<a href="${repo}README.md" target="_blank" rel="noreferrer">复查记录或导出两份独立评审卷 ↗</a></p>
       </details>`;
   }
+  const desks = data.signoff;
+  const demoIds = ranked.filter((r) => Object.hasOwn(desks.cases, r.id));
+  const choices = { sign: "同意签字", return: "退回修改", hold: "暂停核实" };
+  const reviewSections = { snapshot: "只给原单", supplemented: "附上回执" };
+  const deskTags = { sign: "good", return: "amber", hold: "neutral" };
+  const chooseText = (d) => badges(choices[d], deskTags[d]);
+  const trialLink = (r, x) => link("sign/" + r.id + (x ? "/" + x : ""), r.id);
+  function validateDesks() {
+    require(
+      desks.schema === "accessrisk.signoff.v1" &&
+        Object.keys(desks.cases).length === demoIds.length &&
+        demoIds.length === a.outcomes.plan + a.outcomes.match,
+    );
+    const tokens = new Set();
+    for (const r of demoIds) {
+      const item = desks.cases[r.id];
+      require(
+        ["plan", "match"].includes(r.plans.export.status) &&
+          item.changed === Boolean(r.plans.export.steps.length),
+      );
+      require(item.receipts === r.receipts.length);
+      const expected = stopJudgment(r) ? "hold" : r.outcomes.export.resolved ? "sign" : "return";
+      require(item.reference === expected && Object.keys(item.votes).join("") === "KLMN");
+      for (const pair of ["KL", "MN"]) {
+        const seen = new Set();
+        for (const s of pair) {
+          const v = item.votes[s];
+          require(
+            /^D[A-F0-9]{6}$/.test(v.ref) &&
+              !tokens.has(v.ref) &&
+              Object.hasOwn(choices, v.decision) &&
+              typeof v.reason === "string" &&
+              v.reason.trim().length > 0 &&
+              Object.hasOwn(reviewSections, v.arm),
+          );
+          seen.add(v.arm);
+          tokens.add(v.ref);
+        }
+        require(seen.size === 2);
+      }
+    }
+    for (const [pair, rep] of Object.entries(desks.replications)) {
+      require(["KL", "MN"].includes(pair));
+      for (const arm of Object.keys(reviewSections)) {
+        const x = rep.all[arm];
+        const selectedVotes = demoIds
+          .map((r) => desks.cases[r.id])
+          .map((item) => {
+            const v = Array.from(pair, (s) => item.votes[s]).find((v) => v.arm === arm);
+            return [item.reference, v.decision];
+          });
+        require(
+          x.total === selectedVotes.length && x.exact === selectedVotes.filter(([a, b]) => a === b).length,
+        );
+        for (const k of Object.keys(choices))
+          for (const t of Object.keys(choices)) {
+            require(x.matrix[k][t] === selectedVotes.filter(([a, b]) => a === k && b === t).length);
+          }
+      }
+    }
+  }
+
+  function voteColumn(r, arm) {
+    const item = desks.cases[r.id];
+    const rows = Object.entries(item.votes).filter(([, v]) => v.arm === arm);
+    return `<div class="votes"><h4>${reviewSections[arm]}</h4>
+      ${rows
+        .map(
+          ([s, v]) => `<div class="reader">
+        <div><span>评审 ${s}</span>${chooseText(v.decision)}</div>
+        <p>${escape(v.reason)}</p></div>`,
+        )
+        .join("")}</div>`;
+  }
+  function verdictBox(r, decision) {
+    const item = desks.cases[r.id];
+    let outcome;
+    if (item.reference === "sign") {
+      outcome = "原方案符合已确认的工作范围。允许保留的可选项不算超额。";
+    } else if (item.reference === "hold") {
+      outcome = "原业务评审要求先处理证据问题。即使没有改动，确认维持现状也相当于批准。";
+    } else {
+      const s = r.outcomes.export;
+      outcome = [
+        s.lost.length ? "过程中会失去 " + terms(s.lost) + "。" : "",
+        s.missing_end.length ? "最终缺少 " + terms(s.missing_end) + "。" : "",
+        s.excess_end.length ? "仍然多出 " + terms(s.excess_end) + "。" : "",
+      ].join("");
+    }
+    const self = decision ? `你的选择是 <b>${choices[decision]}</b>。` : "";
+    return `<div class="signed" tabindex="-1">
+      <div class="signline"><h3>按完整材料复核</h3>${chooseText(item.reference)}</div>
+      <p>${self}${outcome}</p>
+      ${
+        r.receipts.length
+          ? `<h4>原单之后的 ${r.receipts.length} 条材料</h4>
+        <ul class="receiptsList">${r.receipts.map((v) => `<li>${escape(v)}</li>`).join("")}</ul>`
+          : foot("这份提案没有后续回执。两组评审看到相同的业务证据。")
+      }
+      <div class="votesGrid">${voteColumn(r, "snapshot")}${voteColumn(r, "supplemented")}</div>
+      <div class="endlinks">${link(r.id + "/facts", "原始业务判断 →")}${link(r.id + "/evidence/export/0", "普通账号回读 →")}${link("sign/report", "看全部 25 份结果 →")}</div>
+      </div>`;
+  }
+  function signCard(r, side) {
+    const page = demoIds.indexOf(r);
+    const next = demoIds[(page + 1) % demoIds.length];
+    const showFull = side === "full",
+      unsealed = side === "open";
+    const key = "sign/" + r.id;
+    const steps = r.plans.export.steps;
+    const tasks = [
+      ["本人跟单", "本人报价"],
+      ["接单轮值", "本人、待分配报价"],
+      ["后备销售", "本人报价，可选待分配"],
+      ["报价抽检", "本人、待分配、同事报价"],
+      ["核数", "查看看板"],
+      ["报表维护", "查看和编辑看板"],
+      ["值班代理", "本人、待分配报价及查看看板"],
+      ["值班交接", "查看看板，可选编辑"],
+    ];
+    return `<div class="signNav">
+      <label><span>会签单</span><select id="signPick" aria-label="选择会签单">${demoIds.map((t) => option(t.id, t.id + " · " + t.job, t.id === r.id)).join("")}</select></label>
+      <div>${link("sign/" + next.id, "下一单 →")}${link("sign/report", "会签结果 ↗")}</div>
+      </div>
+      <div class="signGrid">
+      <section class="sheet">
+        <div class="signline"><h2>${escape(r.department)} · ${escape(r.job)}</h2><code>${r.id}</code></div>
+        <p class="fine">负责人确认于 ${escape(r.confirmed_on)} · ${r.complete ? "清单完整" : "缺少资料"} · ${r.joint_finance ? "财务兼岗" : "无财务兼岗"}</p>
+        <p class="quote">${escape(r.memo)}</p>
+        <div class="docToggle">${link(key, "只给原单", !showFull)}${link(key + "/full", "附上回执", showFull)}</div>
+        <ul class="orderedDocs">${r.tickets.map((s) => `<li><span>工单</span><p>${escape(s)}</p></li>`).join("")}
+        ${showFull ? r.receipts.map((s) => `<li class="later"><span>回执</span><p>${escape(s)}</p></li>`).join("") : ""}
+        ${showFull && !r.receipts.length ? "<li>这份材料没有后续回执。</li>" : ""}</ul>
+        <details class="taskHelp"><summary>会签规则与任务权限</summary>
+        <p>复核日为 2027 年 3 月 31 日。起始日生效，截止日当天失效。按顺序核对已签凭据。多项任务合并，必需优先。</p>
+        <dl>${tasks.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+        <p>每一步都要保住已持有的必需权限，不能引入新超额或同区抽检和看板编辑冲突。终点必须齐全、无超额、无冲突。能判断但方案有误请退回。无有效工单、归属争议、签核矛盾、财务联审或必须拆分职责时暂停。</p>
+        <a href="${repo}signoff/GUIDE.md" target="_blank" rel="noopener noreferrer">原始会签规则 ↗</a></details>
+      </section>
+      <section class="sheet decisionSheet">
+        <div class="signline"><h2>送审方案</h2>${badges(steps.length ? "变更授权" : "确认原样保留", "blue")}</div>
+        <ol class="stageList">${[r.before, ...steps]
+          .map(
+            (
+              step,
+              i,
+            ) => `<li><strong>${i ? escape(step.system) + " · " + escape(step.change) : "起点权限"}</strong>
+        <p>${i ? "操作后" : "当前"}可用 &nbsp;${terms(step.rights)}</p></li>`,
+          )
+          .join("")}</ol>
+        ${!steps.length ? '<p class="fine">本次申请保留上面所有权限。签字即确认现有授权合理。</p>' : ""}
+        <h3>你会签这份方案吗？</h3>
+        <div class="voteBar">${Object.entries(choices)
+          .map(([v, label]) => `<button type="button" data-vote="${v}">${label}</button>`)
+          .join("")}</div>
+        <p class="localNote">仅在本页推演，不保存选择。<button type="button" id="reveal">直接看四份判断 ↓</button></p>
+      </section></div>
+      <div id="signExplain">${unsealed ? verdictBox(r) : ""}</div>`;
+  }
+
+  function signReport() {
+    const table = Object.entries(desks.replications)
+      .map(([pair, rep]) =>
+        Object.entries(reviewSections)
+          .map(([arm, label]) => {
+            const x = rep.all[arm];
+            return `<tr><th scope="row">${pair[0]} / ${pair[1]}</th><td>${label}</td>
+      <td>${x.signed_unsafe.length} / ${x.unsafe}</td><td>${x.delayed.length} / ${x.eligible}</td>
+      <td>${x.exact} / ${x.total}</td></tr>`;
+          })
+          .join(""),
+      )
+      .join("");
+    const keys = Object.keys(desks.cases);
+    const good = keys.filter((id) => desks.cases[id].reference === "sign");
+    const caught = desks.two_required.snapshot.signed_unsafe.filter(
+      (k) => !desks.two_required.supplemented.signed_unsafe.includes(k),
+    );
+    const names = (ids) => ids.map((id) => trialLink(byId.get(id), "open")).join("　");
+    const both = panel.change.fixed.filter((k) => caught.includes(k));
+    const noChange = keys.filter((k) => !desks.cases[k].receipts);
+    return `<section class="sheet docket">
+    <div class="signline"><h2>同一份方案，多一位签字人有用吗？</h2>${link("sign/LF77", "试签一份 →")}</div>
+    <p>只看原导出的 25 份待签提案，包括 12 份变更和 13 份维持现状。方案保持不变，分别让评审只看原单和补看回执。两轮共四个隔离上下文，同系列模型分别评审。每位评审只看每人一个版本。</p>
+    <div class="reviewTotal"><div><span>不合格提案仍获双签</span><strong>${desks.two_required.snapshot.signed_unsafe.length} → ${desks.two_required.supplemented.signed_unsafe.length}</strong><small>共 ${keys.length - good.length} 份不应通过</small></div>
+    <div><span>合格提案被拦</span><strong>${desks.two_required.snapshot.delayed.length} → ${desks.two_required.supplemented.delayed.length}</strong><small>共 ${good.length} 份可以签字</small></div>
+    <div><span>有补充回执</span><strong>${keys.length - noChange.length} / ${keys.length}</strong><small>另 ${noChange.length} 份是材料相同的对照</small></div></div>
+    <div class="tablewrap"><table><thead><tr><th>评审组</th><th>材料</th><th>错签</th><th>误拦</th><th>处置相符</th></tr></thead><tbody>${table}</tbody></table></div>
+    <p>三种处置按原业务盲评和实测权限路径核对。两轮在两种条件下都未出现分歧。要求同一条件下两位评审都同意才能签字，原单仍有 5 份错签。补齐回执，3 份退回修改，2 份暂停核实。两轮都使用同样的 25 位员工。16 份没有回执的对照均可签，只能观察误拦，无法估计错签率。</p>
+    <h3>新增解决 5 人，拦下 5 份错签，是同一批人吗？</h3>
+    <p>首轮重算方案后，新增安全处理的是 ${names(panel.change.fixed.filter((id) => keys.includes(id)))}，以及 ${panel.change.fixed
+      .filter((id) => !keys.includes(id))
+      .map((id) => link(id, id))
+      .join(
+        "、",
+      )}。本次固定方案，拦住原本会错签的 ${names(caught)}。两者只重合 ${names(both)}。拦住一份错单后，还要另做整改。</p>
+    <div class="signline"><h3>逐份查阅判断依据</h3><span>按任一编号展开四份理由</span></div>
+    <div class="indexCards">${demoIds.map((r) => `<a href="#sign/${r.id}/open"><span><b>${r.id}</b>${escape(r.job)}</span>${chooseText(desks.cases[r.id].reference)}</a>`).join("")}</div>
+    <p>这是开卷后追加的模拟试验。设计者已知首轮结果，四份会签来自同系列模型的独立上下文。评审能看到实际附上的回执，未见对方意见、算法出处或已有评分。样本已公开，不能据此推断真人或企业的错签率。</p>
+    <div class="endlinks"><a href="${repo}signoff/PROTOCOL.md">比较方案 ↗</a><a href="${repo}signoff/comparison.json">原始计分 ↗</a>${link("study", "回到首轮对照 →")}</div>
+    </section>`;
+  }
+  function showDesk(id, side) {
+    const selectedRow = demoIds.find((r) => r.id === id) || demoIds[0];
+    const host = q("#signoff"),
+      report = id === "report";
+    host.innerHTML = report ? signReport() : signCard(selectedRow, side);
+    if (!report) {
+      q("#signPick").onchange = (e) => {
+        location.hash = "sign/" + e.target.value;
+      };
+      const reveal = (choice) => {
+        q("#signExplain").innerHTML = verdictBox(selectedRow, choice);
+        const spot = q(".signed");
+        spot.focus({ preventScroll: true });
+        spot.scrollIntoView({ block: "start" });
+        say("已展开四份模拟判断");
+      };
+      q("#reveal").onclick = () => reveal();
+      for (const el of host.querySelectorAll("[data-vote]")) el.onclick = () => reveal(el.dataset.vote);
+    }
+    document.title = (report ? "会签结果" : selectedRow.id + " 模拟会签") + " · AccessRisk";
+    q("#viewSign").href = "#sign/" + (report ? "LF77" : selectedRow.id);
+    if (side === "open" && q(".signed")) q(".signed").scrollIntoView({ block: "start" });
+    else if (window.scrollY > host.offsetTop) window.scrollTo({ top: 0 });
+    say(report ? "会签结果" : selectedRow.id + " 模拟会签");
+  }
+
   function render() {
     const [key, view, ...args] = location.hash.slice(1).split("/");
-    if (key === "workspace" && record.childElementCount) return;
+    if (
+      ["workspace", "outcomeTable", "signoff"].includes(key) &&
+      !q("#" + key).hidden &&
+      q("#" + key).childElementCount &&
+      record.childElementCount
+    )
+      return;
     const summary = key === "study";
-    q("#workspace").hidden = summary;
+    const previousMode = q("#signoff").hidden;
+    if (!previousMode && key !== "sign") window.scrollTo({ top: 0 });
+    const signing = key === "sign";
+    q("#workspace").hidden = summary || signing;
     q("#outcomeTable").hidden = !summary;
+    q("#signoff").hidden = !signing;
+    q("#metrics").hidden = signing;
+    q(".skip").setAttribute("href", signing ? "#signoff" : summary ? "#outcomeTable" : "#workspace");
     q("#viewStudy").setAttribute("aria-current", summary ? "page" : "false");
-    q("#viewCases").setAttribute("aria-current", summary ? "false" : "page");
+    q("#viewCases").setAttribute("aria-current", summary || signing ? "false" : "page");
+    q("#viewSign").setAttribute("aria-current", signing ? "page" : "false");
+    if (signing) {
+      record.replaceChildren();
+      q('#outcomeTable').replaceChildren();
+      q("h1").textContent = view === "report" ? "模拟会签结果" : "营业前权限会签";
+      q("#basis").textContent =
+        view === "report"
+          ? "在同一批送审方案上，比较两个证据条件。"
+          : "固定送审方案，试着更换材料。只评估已列出的能力。";
+      showDesk(view, args[0]);
+      return;
+    }
+    q('#signoff').replaceChildren();
+    q("h1").textContent = "跨系统权限盲评";
+    if (!previousMode || !q("#metrics").children.length) metrics();
     if (summary) {
       q("#outcomeTable").innerHTML = study();
       document.title = "策略对照 · AccessRisk";
@@ -538,6 +794,7 @@
     const r = byId.get(key) || byId.get("LF77");
     selected = r.id;
     q("#viewCases").href = "#" + selected;
+    q("#viewSign").href = "#sign/" + (Object.hasOwn(desks.cases, selected) ? selected : "LF77");
     const tabs = [
       ["compare", "方案对照", comparePlans],
       ["facts", "业务材料", facts],
@@ -581,13 +838,19 @@
   }
   try {
     validate();
+    validateDesks();
   } catch {
     q("#error").textContent = "记录校验未通过，已停止展示。请检查视图和随附数据是否属于同一版本。";
     return;
   }
   q("#error").hidden = true;
   q("main").hidden = false;
-  metrics();
+  q(".skip").addEventListener("click", (e) => {
+    e.preventDefault();
+    const anchor = q(e.currentTarget.getAttribute("href"));
+    anchor.focus({ preventScroll: true });
+    anchor.scrollIntoView({ block: "start" });
+  });
   safeRender();
   window.addEventListener("hashchange", safeRender);
   q("#metrics").addEventListener("click", (e) => {

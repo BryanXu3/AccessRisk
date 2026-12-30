@@ -1,0 +1,24 @@
+{
+  "schema": "accessrisk.signoff-seal.v1",
+  "collection": "Separate simulated reviewer contexts from the same model family",
+  "design_commit": "516b92302600758ac1daccbabe9d05ff64a9637c",
+  "design_sha256": "a3d0385698f0a43f4ae6f2a31e7325fb374bcf3510b74b368359fb3e03e4890b",
+  "assignments": {
+    "K": {
+      "packet": "129374d0c9a2cc019690864ecba6794c0b96e328033f7026c37f42fa1ddf902d",
+      "ballot": "f4de979727c6f6cc85826f6e4c193af07b0671515cdb08127ae3f7a6375e6c57"
+    },
+    "L": {
+      "packet": "41cfc29b8be38d2c652d05709875302bed28abffd29cf9e1b651c8ccd4b180e6",
+      "ballot": "701565c0afb9a4848b3a884d2eac69e8cf1779f388fa41e3558861d6cba87bee"
+    },
+    "M": {
+      "packet": "e5ce97ebfa0bdac497668103dc0ff79c0058df829ab7c707a84c5868299104d7",
+      "ballot": "15c083b36706eebffefbe70f92b0ca1d7d136a870ee5f9577f04fcd0711b5305"
+    },
+    "N": {
+      "packet": "9b38ee19f77461a88a278c3b9e6b1256bf7765c12945d3429e3e0582824afe3b",
+      "ballot": "a9272c6638bdba87dc5aee10aff898d69110e0df0f64c9f138c55cbd60dd800d"
+    }
+  }
+}

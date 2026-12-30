@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>整改排期 · AccessRisk</title>
+  <link rel="icon" href="access-risk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="waves.css">
+  <script defer src="scope-data.js"></script>
+  <script defer src="scope-combined.js"></script>
+  <script defer src="waves.js"></script>
+</head>
+<body>
+  <a class="skip" href="#decisions">跳至整改名单</a>
+  <header><div class="wrap top">
+    <a class="brand" href="governance.html#request/wide"><img src="access-risk.svg" width="26" height="26" alt="">AccessRisk</a>
+    <nav aria-label="复核流程">
+      <a href="blind.html#HB6XF/limit/sales">业务盲评</a>
+      <a href="scope.html#HB6XF/fixed" id="scope">报价整改</a>
+      <a href="waves.html#expanded/duties/6/3" aria-current="page">整改排期</a>
+      <a href="shift-end.html#closed">代理到期</a>
+    </nav>
+    <a class="docs" href="https://github.com/BryanXu3/AccessRisk/tree/main/research/quote_scope/waves" target="_blank" rel="noopener noreferrer">复现实验 <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <p id="fallback" class="wrap">正在读取报价与同账号记录。请将本页、样式表及三个脚本放在同一个目录。</p>
+  <main class="wrap" hidden>
+    <div class="title">
+      <div><h1>整改排期</h1><p>两套系统分别限次，每份工单整单排入。</p></div>
+      <div class="actions">
+        <button id="print" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 10.5h.7"/></svg>打印</button>
+        <button id="csv" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 12 人清单</button>
+      </div>
+    </div>
+    <section class="plan panel" aria-label="调整批次上限并比较两种计划">
+      <div class="settings">
+        <div class="heading"><h2>变更上限</h2><div class="links">
+          <a id="reset" href="#expanded/duties/6/3">示例</a><a id="all" href="#expanded/duties/12/12">全部名额</a>
+        </div></div>
+        <div class="slider">
+          <label for="erp">Odoo <small>销售与目录</small></label><output id="erpCount" for="erp"></output>
+          <input type="range" id="erp" min="0" max="12" step="1" value="6">
+        </div>
+        <div class="slider">
+          <label for="boards">Grafana <small>看板来源</small></label><output id="boardCount" for="boards"></output>
+          <input type="range" id="boards" min="0" max="12" step="1" value="3">
+        </div>
+        <div class="switches" role="group" aria-label="华南公司范围模拟审批">
+          <a href="#fixed/duties/6/3" id="fixed">扩区待批</a><a id="expanded" href="#expanded/duties/6/3">已另批扩区</a>
+        </div>
+      </div>
+      <div class="comparison">
+        <div class="heading"><h2>两种排法</h2><span>均优先消除职责冲突</span></div>
+        <div class="choices" role="group" aria-label="选择排期目标">
+          <a id="duties" href="#expanded/duties/6/3"></a>
+          <a id="coverage" href="#expanded/coverage/6/3"></a>
+        </div>
+        <p id="insight"></p>
+      </div>
+    </section>
+    <div class="headnote"><span id="signoff"></span><a href="#method" id="why">如何计算？</a></div>
+    <section class="panel register" aria-label="排期结果与逐单复核">
+      <div class="left">
+        <div class="heading roster"><h2 id="decisions" tabindex="-1">整改名单</h2>
+          <div id="filters" role="group" aria-label="名单筛选">
+            <button type="button" data-filter="all">全部</button>
+            <button type="button" data-filter="chosen">本批</button>
+            <button type="button" data-filter="out">未排入</button>
+          </div>
+        </div>
+        <div class="key"><span>员工 / 岗位</span><span>超额</span><span>缺口</span><span>看板变更</span><span>排期</span><span></span></div>
+        <div id="list" aria-labelledby="decisions"></div>
+        <div id="usage"></div>
+      </div>
+      <article id="detail" aria-labelledby="person" tabindex="-1"></article>
+    </section>
+    <details id="method" class="panel">
+      <summary>判断依据与测量范围</summary>
+      <div class="guide">
+        <section><h3>什么算一次变更？</h3><p>同一账号上的报价只读规则、公司范围和原联系人边界在一笔 Odoo 事务中调整。看板按来源单独变更，一次加入或退出计一次。读回验收不占调整次数。排入同一批仍需分步提交，两个系统之间没有共同事务。</p></section>
+        <section><h3>先排谁？</h3><p>两种排法都先比较能消除的职责冲突。冲突数相同，补缺优先依次比较补齐的必需项、移除的超额项、人数。人数优先则按人数、补缺、超额比较。只在前一项打平时才比较后一项。原已持有的可选权单列，不算超额。</p></section>
+        <section><h3>同分时如何处理？</h3><p>穷举十二人完整工单的所有子集。所有同分方案都包含的员工标为“必选”。同分方案只取按代号排序最靠前的一组展示，其他人可能需要成组互换。点选员工，查看优先处理这份工单会换出谁。没有把工时、应用延迟或人员先后当作排名依据。</p></section>
+        <section><h3>证据能说明什么？</h3><p>复用 12 份合成档案、36 个同账号检查点。起初有 24 项必需、3 项可选和 35 项超额，另缺 3 项。严格方案保留 27 项必需，21 对原员工与联系人地区另计。假定逐人路径互不干扰，未实测整批并发。审批均为模拟。此页不授权、不连接企业系统。</p></section>
+      </div>
+    </details>
+    <footer>AccessRisk <span>合成业务案例 · 离线排期推演</span><a href="scope.html#HB6XF/expanded/combined/late/1">查看延迟限制的后果 →</a></footer>
+  </main>
+  <p class="sr" role="status" id="announce"></p>
+</body>
+</html>

@@ -1,0 +1,160 @@
+{
+  "schema": "accessrisk.quote-waves.v1",
+  "synthetic_owner_decisions": true,
+  "combined_sha256": "52a7991dd51fe2cd6c74b449a0e4a8b03cd82482c5052f16e27db099af9549e7",
+  "jobs": [
+    {
+      "id": "BJ8W",
+      "erp": 1,
+      "boards": 0,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 1
+    },
+    {
+      "id": "E2UNZ",
+      "erp": 1,
+      "boards": 1,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 3
+    },
+    {
+      "id": "HB6XF",
+      "erp": 1,
+      "boards": 2,
+      "conflicts": 0,
+      "gaps": 3,
+      "excess": 3
+    },
+    {
+      "id": "HG6M",
+      "erp": 1,
+      "boards": 0,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 1
+    },
+    {
+      "id": "HXY3F",
+      "erp": 1,
+      "boards": 1,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 2
+    },
+    {
+      "id": "JLJC2N",
+      "erp": 1,
+      "boards": 1,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 2
+    },
+    {
+      "id": "LY38P",
+      "erp": 1,
+      "boards": 1,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 4
+    },
+    {
+      "id": "PN9J4D",
+      "erp": 1,
+      "boards": 1,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 4
+    },
+    {
+      "id": "PVF4FV",
+      "erp": 1,
+      "boards": 2,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 4
+    },
+    {
+      "id": "RCQ7",
+      "erp": 1,
+      "boards": 1,
+      "conflicts": 1,
+      "gaps": 0,
+      "excess": 4
+    },
+    {
+      "id": "TBV9ZJ",
+      "erp": 1,
+      "boards": 0,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 3
+    },
+    {
+      "id": "UENN24",
+      "erp": 1,
+      "boards": 2,
+      "conflicts": 0,
+      "gaps": 0,
+      "excess": 4
+    }
+  ],
+  "summary": {
+    "cases": 676,
+    "windows_per_priority": 169,
+    "fixed": {
+      "held": [
+        "HB6XF"
+      ],
+      "priority_differences": 0,
+      "tied_windows": {
+        "coverage": 81,
+        "duties": 81
+      }
+    },
+    "expanded": {
+      "held": [],
+      "priority_differences": 22,
+      "tied_windows": {
+        "coverage": 75,
+        "duties": 76
+      }
+    }
+  },
+  "example": {
+    "arm": "expanded",
+    "priority": "duties",
+    "erp": 6,
+    "boards": 3,
+    "used_erp": 5,
+    "used_boards": 3,
+    "conflicts": 1,
+    "people": 5,
+    "gaps": 3,
+    "excess": 12,
+    "count": 1,
+    "example": [
+      "BJ8W",
+      "HB6XF",
+      "HG6M",
+      "RCQ7",
+      "TBV9ZJ"
+    ],
+    "required": [
+      "BJ8W",
+      "HB6XF",
+      "HG6M",
+      "RCQ7",
+      "TBV9ZJ"
+    ],
+    "possible": [
+      "BJ8W",
+      "HB6XF",
+      "HG6M",
+      "RCQ7",
+      "TBV9ZJ"
+    ]
+  },
+  "cases_sha256": "c2f6834b1ab9442d148099fc32cffcf5720a70c08ed8ced3e3aa3317d428f3e5"
+}

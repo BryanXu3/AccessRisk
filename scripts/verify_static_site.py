@@ -110,6 +110,14 @@ def verify(browser, width):
     expect(page.locator("#southRef strong")).to_have_text("仍留有修改")
     page.locator("#combined .renewal").click()
     expect(page.locator("#contactReview .duties")).to_be_visible()
+    page.locator('nav a[href^="waves.html"]').first.click()
+    expect(page.locator("#duties strong")).to_contain_text("5")
+    page.locator("#coverage").click()
+    expect(page.locator("#detail .what")).to_contain_text("换入 HB6XF")
+    page.locator("#scope").click()
+    expect(page.locator("#person")).to_have_text("HB6XF")
+    page.locator('#assumption a[href$="/contacts"]').click()
+    expect(page.locator("#contactReview .duties")).to_be_visible()
     page.locator("a.renewal").click()
     expect(page.locator("#cells td.closed")).to_have_count(3)
     page.locator("#contrast").click()
@@ -121,6 +129,8 @@ def verify(browser, width):
             "scope-contacts.js",
             "scope.js",
             "scope-combined.js",
+            "waves.js",
+            "waves.css",
             "scope.css",
             "shift-end.js",
             "shift-end.css",

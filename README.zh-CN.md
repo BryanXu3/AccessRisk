@@ -18,6 +18,12 @@ HB6XF 从华东调往华南。员工需要接手本人和待分配的报价，�
 
 [试用离线审核命令](research/quote_scope/README.md#run-without-a-service) · [已有直授与团队授权如何互相影响](https://bryanxu3.github.io/AccessRisk/scope.html#RCQ7/expanded/1) · [从盲评开始](https://bryanxu3.github.io/AccessRisk/blind.html#LF77)
 
+## 销售系统能改六次，看板能改三次，先处理谁？
+
+[比较整单排期](https://bryanxu3.github.io/AccessRisk/waves.html#expanded/duties/6/3) · [查看五种同分方案](https://bryanxu3.github.io/AccessRisk/waves.html#fixed/coverage/3/4) · [核算方法与结果](research/quote_scope/waves/README.md)
+
+两种排法都能消除 RCQ7 的职责冲突。优先补齐 HB6XF 代班所缺的 3 项权限，需要两次看板调整，本批共能办 5 人、撤 12 项超额。优先办更多人能办 6 人、撤 17 项超额，但华南代理仍不能正常接单。扩区获批后，169 组名额组合有 22 组出现这种取舍。结果由原 12 人的路径推算，按变更次数计，未实测批量操作和耗时。
+
 ## 昨天到期的授权，今天上班前能撤吗？
 
 [权限复核清单](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [复核临时授权](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [试排两张工单](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [跨系统调岗](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0)

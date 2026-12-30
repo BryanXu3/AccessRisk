@@ -18,6 +18,12 @@ The [twelve unresolved reviews](research/quote_scope/README.md) reused the origi
 
 [Try the offline intake](research/quote_scope/README.md#run-without-a-service) · [Trace a direct viewer grant](https://bryanxu3.github.io/AccessRisk/scope.html#RCQ7/expanded/1) · [Start with the original review](https://bryanxu3.github.io/AccessRisk/blind.html#LF77)
 
+## Six ERP changes, three dashboard changes. Who goes first?
+
+[Compare complete batches](https://bryanxu3.github.io/AccessRisk/waves.html#expanded/duties/6/3) · [Inspect a five-way tie](https://bryanxu3.github.io/AccessRisk/waves.html#fixed/coverage/3/4) · [Method and results](research/quote_scope/waves/README.md)
+
+Both priorities resolve RCQ7’s conflict. Restoring HB6XF's missing rights uses two dashboard slots, leaving room for five people in total. Prioritizing headcount instead fits six and removes 17 excess abilities, but the dispatcher still lacks all three South permissions. The priorities differ at 22 of 169 capacity pairs after company approval. The calculator uses the twelve recorded paths. One change consumes one slot regardless of duration. No bulk operation was executed.
+
 ## Would withdrawing yesterday’s access break this morning’s shift?
 
 [Open the review queue](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [Review an expiry](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Try a schedule](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Audit a transfer](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0)

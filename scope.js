@@ -103,7 +103,7 @@
       ${metric("可选保留", null, a.optional)}`;
     $("#assumption").innerHTML = `${icon("lock")}<span>模拟审批 · 假设业务方确认无需原销售组的编辑等功能，看板变更另批。${
       r.arm === "fixed" ? "公司范围不变。" : "仅 HB6XF 另获华南扩区批准。"}${
-      r.arm === "keep" ? "只保留原已持有的可选权限。" : ""} <a href="#${r.id}/${r.arm}/contacts">再查兼岗影响 →</a></span>`;
+      r.arm === "keep" ? "只保留原已持有的可选权限。" : ""} <a href="#${r.id}/${r.arm}/contacts">单查兼岗</a> <a id="compareOrder" href="${combinedLink(r.id,r.id === delayedId ? "late" : "safe")}">${r.id === delayedId?"对比扩区顺序":"同账号验收"} →</a></span>`;
     $("#comparison").innerHTML = `<table><thead><tr><th>整组终态</th><th>达标</th><th>越界</th><th>缺口</th>
         <th>保留可选</th><th>变更数</th></tr></thead><tbody>
       ${Object.keys(arms).map((arm) => [arm, data.summary.arms[arm]]).map(([arm, v]) => `<tr class="${arm === r.arm ? "chosen" : ""}">
@@ -130,7 +130,7 @@
     $("#reset").hidden = !q;
     $("#count").textContent = q ? `${filtered.length} / ${ids.length}` : ids.length;
     $("#people").innerHTML = filtered.map((r) =>
-      `<a href="${route(r)}" data-id="${r.id}" ${current.id === r.id ? 'aria-current="true"' : ""}>
+      `<a href="${personLink(r)}" data-id="${r.id}" ${current.id === r.id ? 'aria-current="true"' : ""}>
         <code>${r.id}</code><span>${h(r.job)}</span>${badge(r)}</a>`).join("")
       || "<p>没有匹配的员工</p>";
     $("#selectPerson").innerHTML = rows.map((r, i) =>
@@ -236,7 +236,7 @@
       </section>`;
   }
 
-  const contactArms = {reset: "整组重置", patch: "仅改销售组", bounded: "另限联系人"};
+  const contactArms = {reset: "整组重置", patch: "保留联系人组", bounded: "另限联系人"};
   const regional = (keys) => keys.map(z => regions[z]).join("、") || "无";
   function contactLines(id) {
     const c = duties.people[id];
@@ -271,6 +271,159 @@
     </details>`;
   }
 
+  // A separate paired capture. Never borrow an account or a read from the desk study.
+  const together = window.QUOTE_COMBINED;
+  const delayedId = "HB6XF";
+  const groupUri = "https://github.com/BryanXu3/AccessRisk/tree/main/research/quote_scope/combined";
+  const combinedLink = (id, path = "safe", step) => `#${id}/expanded/combined/${path}${step === undefined ? "" : "/" + step}`;
+  let activePair;
+  const personLink = r => activePair ? combinedLink(r.id) : route(r);
+
+  function pairState(id, routePath, index) {
+    const late = routePath === "late" && id === delayedId;
+    const entry = late ? together.control : together.people[id];
+    const first = id === delayedId ? 1 : entry.steps.length - 1;
+    const i = /^(0|[1-9]\d*)$/.test(index) && Number(index) < entry.steps.length ? Number(index) : first;
+    return {entry, late, i, s: entry.steps[i], path: late ? "late" : "safe"};
+  }
+
+  function changeTitle(entry, n) {
+    if (n === 0) return "初始账号";
+    const s = entry.steps[n], before = entry.steps[n-1];
+    if (s.system === "Odoo") {
+      if (s.companies !== before.companies) return s.ceiling ? "扩区并限目录" : "扩区未限目录";
+      return s.ceiling && !before.ceiling ? "补上目录限制" : "替换销售组";
+    }
+    const add = minus(s.sources, before.sources)[0];
+    const from = add || minus(before.sources, s.sources)[0];
+    return (add ? "加入" : "移除") + sourceNames[from];
+  }
+
+  const differs = s => s.missing_read.length || s.missing_edit.length || s.excess_read.length || s.excess_edit.length;
+  function combinedVerdict(p) {
+    const {entry,late,i,s} = p;
+    const prior = entry.steps.slice(0,i).some(differs);
+    if (entry.held) return ["hold","本案暂缓","审批不齐，维持已有配置。"];
+    if (differs(s)) {
+      return ["bad","联系人范围超出原职责",
+        `公司范围已加入华南，目录限制还未生效。普通账号可读华南联系人，也成功修改了编号。另一条连接确认修改已落库。`];
+    }
+    if (prior) {
+      return ["warn",i === entry.steps.length - 1 ? "终态符合，过程未通过" : "目录已收窄，早先的变化仍须记录",
+        "现在只能维护华东联系人。第 1 步已多读、多改一次。收回权限后编号仍保留，应单独复核该次修改。"];
+    }
+    if (i === 0) return ["start","先确定必须保住的工作","以原联系人区域为基线。报价、明细和两张看板按原账号实测，下一步再对照新任务。"];
+    if (i === entry.steps.length-1) return [
+      entry.path_exact ? "ok" : "warn",entry.path_exact ? "终态与已测过程均符合" : "全程仍需复核",
+      "检查每次提交后是否丢失已满足的必需权限、新增越界或影响联系人。未测两次检查之间的瞬时状态。"];
+    if (!late && entry.id === delayedId && i === 1) return ["ok","南区报价已开放，目录仍限华东",
+      "在一次 Odoo 提交里改公司、换销售组并限制联系人。南区联系人读取和修改均未通过。看板还需分步调整。"];
+    return ["start","继续核对下一项变更","本步完成后，联系人仍在原有范围。下表列出距离严格报价和看板目标还差什么。"];
+  }
+
+  function combinedRows(p) {
+    const {entry,s} = p, wanted = entry.required;
+    const quotes = wanted.filter(k=>!/\.(view|edit)$/.test(k));
+    const boards = wanted.filter(k=>!quotes.includes(k));
+    const rows = [
+      ["报价头",quotes,s.orders,labels],
+      ["报价明细",quotes,s.lines,labels],
+      ["看板",boards,s.dashboards,labels],
+      ["读联系人",entry.directory,s.read,regional],
+      ["改联系人编号",entry.directory,s.edit,regional],
+    ];
+    return rows.map(([name,goal,got,print],n) => {
+      const rest=minus(got,goal).length, gap=minus(goal,got).length;
+      const note=[rest && "多 "+rest, gap && "缺 "+gap].filter(Boolean).join(" · ");
+      return {name, goal:print(goal), got:print(got), note:note || "一致",
+        state: note ? n>2 ? "bad" : "diff" : "match"};
+    });
+  }
+
+  function pairTrace(p) {
+    const {entry,late,i,s,path} = p;
+
+    const modes = [false,true].map(otherLate => {
+      const tag = otherLate ? "late" : "safe";
+      // Compare equivalent business changes after the extra ERP step in the control.
+      const next = otherLate === late || i < 2 ? i : otherLate ? i+1 : i-1;
+      return `<a href="${combinedLink(entry.id,tag,next)}" data-path-choice="${tag}"
+        ${late === otherLate ? 'aria-current="true"' : ""}>${otherLate?"晚一步限制":"同时限制"}</a>`;
+    }).join("");
+    const tabs=entry.steps.map((step,j) => `<a href="${combinedLink(entry.id,path,j)}"
+      data-observation="${j}" ${j===i?'aria-current="step"':""} ${differs(step)?'class="attention"':""}>
+      <b>${j}</b><span>${changeTitle(entry,j)}</span></a>`).join("");
+    const switcher=entry.id===delayedId?`<nav id="pathSwitch" aria-label="目录限制生效顺序">${modes}</nav>`:
+      `<a href="${combinedLink(delayedId,"late",1)}">看扩区先后对照 →</a>`;
+    const [tone,title,explain]=combinedVerdict(p);
+    return `<div class="bar paired-title"><h3>同一账号逐步验收</h3>${switcher}</div>
+      <nav id="pairSteps" aria-label="选择联合验收步骤">${tabs}</nav>
+      <div id="combinedDecision" role="status" data-tone="${tone}"><strong>${title}</strong><p>${explain}</p></div>
+      <div class="paired-state"><b>第 ${i} 步 · ${s.system === "start"?"初态":s.system}</b>
+        <span>${profile(s)} · ${firms(s)}</span><span>${boardNames(s)}</span></div>`;
+  }
+
+  function pairBody(p,r) {
+    const {entry,late,i,s,path} = p, totals=together.summary;
+    const rows = combinedRows(p).map(x=>`<tr data-state="${x.state}">
+      <th scope="row">${x.name}</th><td>${x.goal}</td><td>${x.got}</td><td><span>${x.note}</span></td></tr>`).join("");
+    const bar=`<div class="identity"><div><h2><code id="person">${r.id}</code><span>${h(r.job)}</span>
+        <em class="${late?"wait":"opt"}">${late?"延后对照":"联合验收"}</em></h2>
+        <p>${h(r.department)}　<a href="${route(r)}">返回报价整改 ↗</a></p></div>
+        <div class="tools">
+          <button id="exportPair" type="button" title="导出验收记录" aria-label="导出验收记录">${icon("download")}<span>导出验收</span></button>
+          <button id="print" type="button" title="打印" aria-label="打印当前验收记录">${icon("print")}</button>
+        </div></div>`;
+    return `<section id="combined" data-path="${path}" data-step="${i}">${bar}
+      <p class="need"><b>工作需要</b>${business(r)}，保留${regional(entry.directory)}联系人读写。</p>
+      ${pairTrace(p)}
+      ${entry.id === delayedId ? `<div class="reference" id="southRef">
+        <span>华南联系人 · 实存编号</span>
+        <code>${h(entry.steps[0].refs.B)}</code><span aria-hidden="true">→</span><code>${h(s.refs.B)}</code>
+        <strong>${s.refs.B === entry.steps[0].refs.B ? "未改变" : s.edit.includes("B") ? "已被修改" : "仍留有修改"}</strong>
+        </div>`:""}
+      <table id="permissionRows">
+        <caption>${entry.id} 第 ${i} 步 · 各系统的普通账号回读</caption>
+        <thead><tr><th>核对项目</th><th>最终目标</th><th>此步实测</th><th>差异</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p class="paired-note">差异对比最终目标。改动尚未做完时的原有偏差，和变更中新放开的权限分开判断。
+        ${s.confirmed === true ? "看板列表与单项打开结果连续两次符合预期。" : ""}</p>
+      <div class="pairTotals"><div><span>全程符合</span><b>${totals.path_exact} / ${totals.employees} 人</b></div>
+        <div><span>兼岗区域保留</span><b>${totals.retained_regions} / ${totals.start_regions} 项</b></div>
+        <div><span>正例检查点</span><b>${totals.bounded_checkpoints} 个</b></div></div>
+      <p class="paired-note">以上汇总只计同时保护目录的 12 人。独立对照另用 HB6XF 的一对账号，不并入人数。正反两轮分别从新库开始。</p>
+      <details id="pairedProof"><summary>查看账号、证据和判定方式</summary>
+        <div class="body"><p>Odoo <code>${h(entry.erp)}</code> · Grafana <code>${h(entry.board)}</code>。在本条路径中始终使用这一对普通账号。
+          每次检查均逐条读取两区报价、明细和看板。对两区测试联系人尝试修改编号，另从数据库确认实值。</p>
+          <p>全程要求既有必需项不中断，不增加范围外能力或职责冲突，联系人始终保持原范围，最后达到严格目标。
+          仅覆盖已提交的检查点与本次合成记录。${late?"故意延后目录限制只用于对照，不得按此顺序执行。":""}</p>
+          <p><a href="${groupUri}" target="_blank" rel="noreferrer">核对实测代码与原始记录 ↗</a></p>
+          <pre>${h(JSON.stringify(s,null,2))}</pre></div>
+      </details>
+      <a class="renewal" href="${route(r)}/contacts">另查三种角色替换对兼岗的影响<span>单独实验 →</span></a>
+      <div class="printNote"><b>合成账号联合验收 · ${late?"延后目录限制的独立对照":"扩区获批后的严格方案"}</b>
+        <p>本页不构成变更审批。普通账号仅在临时实例中回读，两系统分开提交。</p></div>
+    </section>`;
+  }
+
+  function exportCombined() {
+    const p=activePair, {entry,late,i}=p;
+    const lines=[`# ${entry.id} 联合验收记录`,"","合成账号，只读记录，不具备审批或执行效力。",
+      late ? "独立负对照，故意延后目录限制，不得作为变更方案。" : "严格方案，工作流与目录范围等决定已模拟批准。",
+      `- Odoo　${entry.erp}　Grafana　${entry.board}`,`- 许可的目录范围　${regional(entry.directory)}`,
+      `- 终态符合　${entry.terminal_exact ? "是" : "否"}　全程符合　${entry.path_exact ? "是" : "否"}`,
+      `- 当前查看第 ${i} 步　${combinedVerdict(p)[1]}`,"",
+      ...entry.steps.flatMap((s,j) => [
+        `## 第 ${j} 步　${changeTitle(entry,j)}`,"",
+        `- ${profile(s)} · ${firms(s)} · ${boardNames(s)}`,
+        `- 测试联系人实存编号　华东 ${s.refs.A}　华南 ${s.refs.B}`,
+        ...combinedRows({entry,s}).map(row=>`- ${row.name}　目标 ${row.goal}　实测 ${row.got}　${row.note}`),"",
+      ]),"仅统计提交后的检查点与指定业务对象。",groupUri,""];
+    downloadNote(lines,`AccessRisk-${entry.id}-combined-${p.path}-${i}.md`);
+  }
+
+
   function record(r, i) {
     const s = r.steps[i], held = r.pending.length > 0;
     const state = held ? "待审批" : i === r.steps.length - 1 ? "终态达标" : i ? "调整中" : "初态";
@@ -284,11 +437,17 @@
         <button id="print" aria-label="打印当前复核记录" title="打印" type="button">${icon("print")}</button>
       </div></div>
       <p class="need"><b>工作需要</b>${business(r)}${optional(r).length ? `<span>另可选${labels(optional(r))}</span>` : ""}</p>
-      ${trace(r, i)}${matrix(r, s)}${evidence(r, s)}${contactReview(r)}
+      ${trace(r, i)}${matrix(r, s)}${evidence(r, s)}
+      <a id="pairAccess" href="${combinedLink(r.id)}">
+        <div><b>同一个账号，调岗过程中还能维护哪些联系人？</b>
+          <small>另用模拟获批的严格方案，逐步核对报价、看板和通讯录。</small></div>
+        <span>同账号验收 →</span>
+      </a>
+      ${contactReview(r)}
       ${r.id === "HB6XF" ? '<a class="renewal" href="shift-end.html#closed">华南代理到期后要不要恢复旧角色？<span>查看到期复核 →</span></a>' : ""}
       <div class="printNote"><h3>复核边界</h3><p>${armTitle(r.arm)} · 生效工单 ${r.plan.tickets.join("、")}。
         假设审批仅用于本次合成实验。未核实销售编辑需求前应暂停，本文不授予任何权限。</p></div>`;
-    for (const id of open) $("#" + id).open = true;
+    for (const id of open) if ($("#" + id)) $("#" + id).open = true;
     const issueNow = issue(r, s);
     const focusKey = issueNow.gap[0] || issueNow.extra[0] || optional(r)[0]
       || minus(read(r.steps[0]), read(s))[0] || r.plan.required[0];
@@ -325,9 +484,13 @@
       "未涵盖其他公司可见资源。此实验不改变上方审批结论。","",
       `方案摘要　${r.plan.proposal_sha256}`, "",
     ];
+    downloadNote(lines,`AccessRisk-${r.id}-${r.arm}-${selected}.md`);
+  }
+
+  function downloadNote(lines, filename) {
     const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }));
     const a = document.createElement("a");
-    a.download = `AccessRisk-${r.id}-${r.arm}-${selected}.md`;
+    a.download = filename;
     a.href = url;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 20000);
@@ -383,12 +546,14 @@
   }
 
   function render() {
-    const [id, arm, part] = location.hash.slice(1).split("/");
+    const [id, arm, part, path, position] = location.hash.slice(1).split("/");
     const r = lookup(ids.includes(id) ? id : ids[0], Object.hasOwn(arms, arm) ? arm : "fixed");
     const i = /^\d+$/.test(part) && Number(part) < r.steps.length ? Number(part) : r.steps.length - 1;
     const active = document.activeElement;
     const restore = ["step", "arm", "id"].find((key) => active?.dataset[key] !== undefined);
-    const switched = current?.id !== r.id;
+    const paired = part === "combined" && arm === "expanded" && ids.includes(id);
+    const switched = current?.id !== r.id || !!activePair !== paired;
+    activePair = paired ? pairState(id, path, position) : null;
     current = r;
     selected = i;
     if (switched) {
@@ -397,12 +562,35 @@
     }
     summary(r);
     directory();
+    if (activePair) {
+      const p = activePair;
+      const focus = ["observation","pathChoice","id"].find(k=>active?.dataset[k]!==undefined);
+      $("#review").innerHTML = pairBody(p,r);
+      $("#numbers .resolved span").textContent = "报价与看板达标";
+      $("#assumption").innerHTML = `${icon("lock")}<span>上栏是原 12 人报价与看板的终态。下方为另建的联合验收，目录范围已另行模拟审批。
+        <a href="${route(r)}">返回报价整改 →</a></span>`;
+      $("#origin").href = oldLink(r);
+      $("#home").href = route(r);
+      document.title = `${r.id} · 同账号验收 · AccessRisk`;
+      $("#announce").textContent = `${r.id} 联合验收，第 ${p.i} 步，${combinedVerdict(p)[1]}`;
+      const target = focus === "id" ? "#people [aria-current]" :
+        focus === "observation" ? "#pairSteps [aria-current]" :
+        focus === "pathChoice" ? "#pathSwitch [aria-current]" : null;
+      if (target) $(target)?.focus({preventScroll:true});
+      if (switched && active && active.closest("#review, #pairAccess, #contactReview, #compareOrder")) {
+        $("#review").focus({preventScroll:true});
+        $("#review").scrollIntoView({block:"start"});
+      }
+      return;
+    }
     record(r, i);
     if (part === "contacts") {
-      $("#contactReview").open = true;
+      const panel = $("#contactReview");
+      panel.open = true;
       requestAnimationFrame(() => {
-        $("#contactReview summary").focus({preventScroll:true});
-        $("#contactReview").scrollIntoView({block:"center"});
+        if (!panel.isConnected || !panel.open) return;
+        panel.querySelector("summary").focus({preventScroll:true});
+        panel.scrollIntoView({block:"center"});
       });
     }
     $("#origin").href = oldLink(r);
@@ -419,6 +607,10 @@
     }
     ids = [...new Set([...idFirst, ...data.rows.map((r) => r.id)])];
     if (ids.length !== 12 || byKey.size !== 36) throw Error("Incomplete cohort");
+    if (!together?.synthetic_owner_decisions || together.control?.id !== delayedId ||
+        ids.some(id=>together.people[id]?.id !== id || together.people[id].steps?.[0]?.step !== 0)) {
+      throw Error("Missing paired account controls");
+    }
     if (!duties?.synthetic_duties || ids.some(id=>!duties.people[id]?.arms?.bounded)) throw Error("Missing directory controls");
     study();
     render();
@@ -432,9 +624,9 @@
       if (e.key === "Escape") $("#reset").click();
     });
     $("#reset").onclick = () => { $("#search").value = ""; directory(); $("#search").focus(); };
-    $("#selectPerson").onchange = (e) => { location.hash = route(lookup(e.target.value, current.arm)); };
+    $("#selectPerson").onchange = (e) => { location.hash = personLink(lookup(e.target.value, current.arm)); };
     for (const [id, offset] of [["#previous", -1], ["#next", 1]]) {
-      $(id).onclick = () => { location.hash = route(lookup(ids[ids.indexOf(current.id) + offset], current.arm)); };
+      $(id).onclick = () => { location.hash = personLink(lookup(ids[ids.indexOf(current.id) + offset], current.arm)); };
     }
     $("#compare").onclick = () => {
       const node = $("#comparison");
@@ -452,11 +644,12 @@
       if (b.dataset.key) explain(b.dataset.key);
       if (b.dataset.level) { level = b.dataset.level; showLevel(); }
       if (b.id === "export") exportNote();
+      if (b.id === "exportPair" && activePair) exportCombined();
       if (b.id === "print") window.print();
     });
     document.addEventListener("keydown", (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      const nav = e.target.closest("#steps, #arms, #people");
+      const nav = e.target.closest("#steps, #arms, #people, #pairSteps, #pathSwitch");
       if (!nav) return;
       const buttons = [...nav.querySelectorAll("a")];
       const index = buttons.indexOf(e.target);
@@ -471,7 +664,7 @@
   try {
     init();
   } catch (err) {
-    $("#fallback").textContent = "无法核对完整的离线记录，请核对报价、兼岗两份数据与页面版本。";
+    $("#fallback").textContent = "无法核对完整的离线记录，请核对报价、兼岗、联合验收三份数据与页面版本。";
     console.error(err);
   }
 })();

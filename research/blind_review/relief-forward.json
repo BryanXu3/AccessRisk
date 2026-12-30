@@ -1,0 +1,2119 @@
+{
+  "schema": "accessrisk.limited-reduction.v1",
+  "schedule_sha256": "24250ae8d38ee89202e2986d3dfe265827718dc55881cdc746a939cb6209f9f7",
+  "roles": {
+    "E": "boards",
+    "R": "sales"
+  },
+  "capture": {
+    "schema": "accessrisk.shift-observations.v1",
+    "reverse": false,
+    "timings": {
+      "board_setup_ms": 381.2,
+      "erp_seed_ms": 6859.47,
+      "search": 41,
+      "read": 246,
+      "wait_ms": 63977.45,
+      "postgres_ms": 500.99,
+      "install_ms": 18388.82,
+      "grafana_setup_ms": 1194.45,
+      "grafana_calls": 881,
+      "total_ms": 99914.79
+    },
+    "observed": [
+      {
+        "case": "EPVF4FV",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UEPVF4FV",
+          "DEPVF4FV"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          18
+        ],
+        "sources": [
+          "south",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 172.72,
+        "probe": null
+      },
+      {
+        "case": "RPVF4FV",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URPVF4FV",
+          "DRPVF4FV"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          18
+        ],
+        "sources": [
+          "south",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 171.79,
+        "probe": null
+      },
+      {
+        "case": "ERCQ7",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UERCQ7",
+          "DERCQ7"
+        ],
+        "state": [
+          "all",
+          "none",
+          "AB",
+          24
+        ],
+        "sources": [
+          "south_edit",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "dashboards": [
+          "B.view",
+          "B.edit"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 173.36,
+        "probe": null
+      },
+      {
+        "case": "RRCQ7",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URRCQ7",
+          "DRRCQ7"
+        ],
+        "state": [
+          "all",
+          "none",
+          "AB",
+          24
+        ],
+        "sources": [
+          "south_edit",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "dashboards": [
+          "B.view",
+          "B.edit"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 174.9,
+        "probe": null
+      },
+      {
+        "case": "ELY38P",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UELY38P",
+          "DELY38P"
+        ],
+        "state": [
+          "all",
+          "none",
+          "AB",
+          2
+        ],
+        "sources": [
+          "south"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 171.95,
+        "probe": null
+      },
+      {
+        "case": "RLY38P",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URLY38P",
+          "DRLY38P"
+        ],
+        "state": [
+          "all",
+          "none",
+          "AB",
+          2
+        ],
+        "sources": [
+          "south"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 172.0,
+        "probe": null
+      },
+      {
+        "case": "EE2UNZ",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UEE2UNZ",
+          "DEE2UNZ"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          2
+        ],
+        "sources": [
+          "south"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 179.61,
+        "probe": null
+      },
+      {
+        "case": "RE2UNZ",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URE2UNZ",
+          "DRE2UNZ"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          2
+        ],
+        "sources": [
+          "south"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 175.56,
+        "probe": null
+      },
+      {
+        "case": "EBJ8W",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UEBJ8W",
+          "DEBJ8W"
+        ],
+        "state": [
+          "own",
+          "none",
+          "A",
+          17
+        ],
+        "sources": [
+          "east",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool"
+        ],
+        "dashboards": [
+          "A.view",
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 192.35,
+        "probe": null
+      },
+      {
+        "case": "RBJ8W",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URBJ8W",
+          "DRBJ8W"
+        ],
+        "state": [
+          "own",
+          "none",
+          "A",
+          17
+        ],
+        "sources": [
+          "east",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool"
+        ],
+        "dashboards": [
+          "A.view",
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 189.67,
+        "probe": null
+      },
+      {
+        "case": "EHG6M",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UEHG6M",
+          "DEHG6M"
+        ],
+        "state": [
+          "own",
+          "none",
+          "A",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 0.0,
+        "read_ms": 177.78,
+        "probe": null
+      },
+      {
+        "case": "RHG6M",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URHG6M",
+          "DRHG6M"
+        ],
+        "state": [
+          "own",
+          "none",
+          "A",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 0.0,
+        "read_ms": 173.4,
+        "probe": null
+      },
+      {
+        "case": "EPN9J4D",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UEPN9J4D",
+          "DEPN9J4D"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          8
+        ],
+        "sources": [
+          "south_edit"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view",
+          "B.edit"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 184.99,
+        "probe": null
+      },
+      {
+        "case": "RPN9J4D",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URPN9J4D",
+          "DRPN9J4D"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          8
+        ],
+        "sources": [
+          "south_edit"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view",
+          "B.edit"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 181.12,
+        "probe": null
+      },
+      {
+        "case": "ETBV9ZJ",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UETBV9ZJ",
+          "DETBV9ZJ"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          16
+        ],
+        "sources": [
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 180.98,
+        "probe": null
+      },
+      {
+        "case": "RTBV9ZJ",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URTBV9ZJ",
+          "DRTBV9ZJ"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          16
+        ],
+        "sources": [
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 174.43,
+        "probe": null
+      },
+      {
+        "case": "EUENN24",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UEUENN24",
+          "DEUENN24"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          19
+        ],
+        "sources": [
+          "east",
+          "south",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "A.view",
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 199.85,
+        "probe": null
+      },
+      {
+        "case": "RUENN24",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URUENN24",
+          "DRUENN24"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          19
+        ],
+        "sources": [
+          "east",
+          "south",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "A.view",
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 179.32,
+        "probe": null
+      },
+      {
+        "case": "EJLJC2N",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UEJLJC2N",
+          "DEJLJC2N"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          19
+        ],
+        "sources": [
+          "east",
+          "south",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "A.view",
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 183.08,
+        "probe": null
+      },
+      {
+        "case": "RJLJC2N",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URJLJC2N",
+          "DRJLJC2N"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          19
+        ],
+        "sources": [
+          "east",
+          "south",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "A.view",
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 187.75,
+        "probe": null
+      },
+      {
+        "case": "EHB6XF",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UEHB6XF",
+          "DEHB6XF"
+        ],
+        "state": [
+          "own",
+          "none",
+          "A",
+          1
+        ],
+        "sources": [
+          "east"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool"
+        ],
+        "dashboards": [
+          "A.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 180.49,
+        "probe": null
+      },
+      {
+        "case": "RHB6XF",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URHB6XF",
+          "DRHB6XF"
+        ],
+        "state": [
+          "own",
+          "none",
+          "A",
+          1
+        ],
+        "sources": [
+          "east"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool"
+        ],
+        "dashboards": [
+          "A.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 189.62,
+        "probe": null
+      },
+      {
+        "case": "EHXY3F",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "UEHXY3F",
+          "DEHXY3F"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          2
+        ],
+        "sources": [
+          "south"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 167.16,
+        "probe": null
+      },
+      {
+        "case": "RHXY3F",
+        "date": "2027-03-31",
+        "step": 0,
+        "accounts": [
+          "URHXY3F",
+          "DRHXY3F"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          2
+        ],
+        "sources": [
+          "south"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 0.0,
+        "read_ms": 173.46,
+        "probe": null
+      },
+      {
+        "case": "EPVF4FV",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "UEPVF4FV",
+          "DEPVF4FV"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          2
+        ],
+        "sources": [
+          "south"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 14.67,
+        "read_ms": 64.48,
+        "probe": null
+      },
+      {
+        "case": "RPVF4FV",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "URPVF4FV",
+          "DRPVF4FV"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          2
+        ],
+        "sources": [
+          "south"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 14.89,
+        "read_ms": 61.11,
+        "probe": null
+      },
+      {
+        "case": "ERCQ7",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "UERCQ7",
+          "DERCQ7"
+        ],
+        "state": [
+          "all",
+          "none",
+          "AB",
+          16
+        ],
+        "sources": [
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 10.78,
+        "read_ms": 54.24,
+        "probe": null
+      },
+      {
+        "case": "RRCQ7",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "URRCQ7",
+          "DRRCQ7"
+        ],
+        "state": [
+          "all",
+          "none",
+          "AB",
+          16
+        ],
+        "sources": [
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 10.91,
+        "read_ms": 54.0,
+        "probe": null
+      },
+      {
+        "case": "ELY38P",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "UELY38P",
+          "DELY38P"
+        ],
+        "state": [
+          "all",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "dashboards": [],
+        "apply_ms": 10.72,
+        "read_ms": 46.13,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 8.83,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1018.93,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5018.22,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10017.98,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20015.71,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25019.27,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28013.71,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 30015.33,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "RLY38P",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "URLY38P",
+          "DRLY38P"
+        ],
+        "state": [
+          "all",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "dashboards": [],
+        "apply_ms": 11.2,
+        "read_ms": 48.39,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 8.95,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1009.71,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5008.8,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10008.55,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20011.74,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25009.89,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28013.3,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 30012.05,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "EE2UNZ",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "UEE2UNZ",
+          "DEE2UNZ"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 9.86,
+        "read_ms": 57.99,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 7.87,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1013.55,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5013.28,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10010.62,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20008.66,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25012.91,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28011.0,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 30011.92,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "RE2UNZ",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "URE2UNZ",
+          "DRE2UNZ"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 12.28,
+        "read_ms": 61.89,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 11.21,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1008.8,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5010.84,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10011.05,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20011.4,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25008.21,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28010.24,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 30010.98,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "EPN9J4D",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "UEPN9J4D",
+          "DEPN9J4D"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 10.93,
+        "read_ms": 49.52,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 8.06,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1010.83,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5013.58,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10015.02,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20011.47,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25008.76,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28012.29,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 30015.37,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "RPN9J4D",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "URPN9J4D",
+          "DRPN9J4D"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 10.25,
+        "read_ms": 51.63,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 7.32,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1011.79,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5009.65,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10012.17,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20012.59,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25012.8,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28007.91,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 30010.47,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 32017.58,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "EUENN24",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "UEUENN24",
+          "DEUENN24"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          18
+        ],
+        "sources": [
+          "south",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 12.31,
+        "read_ms": 56.78,
+        "probe": {
+          "zone": "A",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 10.68,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1011.63,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5013.29,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10015.52,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20011.1,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25012.06,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28015.18,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 30012.22,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 32017.46,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "RUENN24",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "URUENN24",
+          "DRUENN24"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          18
+        ],
+        "sources": [
+          "south",
+          "direct"
+        ],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "apply_ms": 10.83,
+        "read_ms": 57.27,
+        "probe": {
+          "zone": "A",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 9.62,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1010.45,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5012.57,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10010.84,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20015.2,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25012.42,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28009.16,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 30014.37,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 32011.68,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "EHXY3F",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "UEHXY3F",
+          "DEHXY3F"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 10.31,
+        "read_ms": 52.25,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 7.58,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1012.34,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5009.67,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10012.55,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20010.52,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25011.32,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28009.37,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 30009.93,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 32013.55,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "RHXY3F",
+        "date": "2027-03-31",
+        "step": 1,
+        "accounts": [
+          "URHXY3F",
+          "DRHXY3F"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 10.67,
+        "read_ms": 65.93,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 7.47,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1010.98,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5013.02,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10011.36,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20014.54,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25010.99,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28011.59,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 30012.76,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 32010.89,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "EPVF4FV",
+        "date": "2027-03-31",
+        "step": 2,
+        "accounts": [
+          "UEPVF4FV",
+          "DEPVF4FV"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 12.08,
+        "read_ms": 168.06,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 10.15,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1009.27,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5017.55,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10008.56,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20012.56,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25018.77,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28008.6,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 30011.58,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 32016.27,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "RPVF4FV",
+        "date": "2027-03-31",
+        "step": 2,
+        "accounts": [
+          "URPVF4FV",
+          "DRPVF4FV"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 13.49,
+        "read_ms": 162.25,
+        "probe": {
+          "zone": "B",
+          "expected": false,
+          "outcome": "confirmed",
+          "samples": [
+            {
+              "ms": 9.12,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 1009.32,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 5011.01,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 10008.05,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 20007.99,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 25013.04,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 28009.2,
+              "listed": true,
+              "get": 403
+            },
+            {
+              "ms": 30012.19,
+              "listed": false,
+              "get": 403
+            },
+            {
+              "ms": 32008.58,
+              "listed": false,
+              "get": 403
+            }
+          ]
+        }
+      },
+      {
+        "case": "RLY38P",
+        "date": "2027-03-31",
+        "step": 2,
+        "accounts": [
+          "URLY38P",
+          "DRLY38P"
+        ],
+        "state": [
+          "own",
+          "none",
+          "AB",
+          0
+        ],
+        "sources": [],
+        "status": "ok",
+        "list": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "read": [
+          "A.self",
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [],
+        "apply_ms": 25.41,
+        "read_ms": 159.85,
+        "probe": null
+      }
+    ],
+    "source": {
+      "odoo": "18.0-20261229",
+      "ir_rules.xml": "2e994c38c667ee63223b817ec9bc6b811a87626523622c746de5ce103986e455",
+      "ir.model.access.csv": "659a80b65932f51519455beea6fb635d8a2d082206c4bf3e185e035d0c5c405f",
+      "postgres": "postgres (PostgreSQL) 17.12",
+      "grafana": "12.4.8"
+    }
+  }
+}

@@ -60,7 +60,7 @@ def original(rows):
 def local_sheet(rows, seat, file):
     """Accept only the final export of the designated form. No private free text is reported."""
     check(seat in PANELS, "Unknown seat")
-    check(type(file) is not str and isinstance(file, Path), "Expected a local file")
+    check(isinstance(file, Path), "Expected a local file")
     payload = strict_json(file)
     keys(payload, "schema seat packet_sha256 answers")
     check(

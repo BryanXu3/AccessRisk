@@ -2,7 +2,17 @@
 
 AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. See who can read or export a field, find a smaller grant and test removals in a simulated organization. No live permissions change.
 
-[Open the review queue](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [Review an expiry](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Try a schedule](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Audit a transfer](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Run locally](#run-locally) · [中文](README.zh-CN.md)
+[Compare two reviews](https://bryanxu3.github.io/AccessRisk/blind.html#LF77) · [Open the review queue](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [Review an expiry](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Try a schedule](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Audit a transfer](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Run locally](#run-locally) · [中文](README.zh-CN.md)
+
+## Would withdrawing yesterday’s access break this morning’s shift?
+
+[LF77](https://bryanxu3.github.io/AccessRisk/blind.html#LF77) appears to have finished covering the South. A signed extension arrived after the export. Closing the region removes two quotation reads the employee still needs. The corrected plan keeps both and removes an unrelated dashboard membership.
+
+[![The same employee under two review policies, with a side-by-side breakdown of retained and removed rights](docs/images/blind.png)](https://bryanxu3.github.io/AccessRisk/blind.html#LF77)
+
+Two isolated reviewers from the same model family judged 48 fictional employees without seeing grants or recommendations. [Reconciling receipts](https://bryanxu3.github.io/AccessRisk/blind.html#study) raised safe resolutions from **20 to 25 of 37** assessable cases, including **11 actual repairs**. The other 11 people needed evidence or a division of duties. Both runs on disposable Odoo and Grafana instances agreed at 136 checkpoints each.
+
+[Why 12 cases stayed open](https://bryanxu3.github.io/AccessRisk/blind.html#LY38P/limit/sales) · [Remove a receipt](https://bryanxu3.github.io/AccessRisk/blind.html#LF77/missing/XKF2M) · [Study, limitations and offline review forms](research/blind_review/README.md)
 
 ## One ticket expires. Which permissions should stay?
 

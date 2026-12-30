@@ -1,0 +1,634 @@
+/* Fixed synthetic evidence. No uploads, analytics or remote reads. */
+(() => {
+  "use strict";
+  const q = (s) => document.querySelector(s);
+  const data = window.BLIND_REVIEW;
+  const repo = "https://github.com/BryanXu3/AccessRisk/blob/main/research/blind_review/";
+  const escape = (v) =>
+    String(v).replace(
+      /[&<>"']/g,
+      (s) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[s],
+    );
+  const require = (ok) => {
+    if (!ok) throw new Error("Inconsistent evidence");
+  };
+  const panel = data.review;
+  const p = panel.policies;
+  const a = p.export,
+    b = p.receipts;
+  const all = data.cases;
+  const byId = new Map(all.map((r) => [r.id, r]));
+  const rights = Object.keys(data.catalog);
+  const labels = {
+    export: "只看工单",
+    receipts: "核对回执",
+    keep: "维持现状",
+    idle30: "停用阈值 30 天",
+    idle90: "停用阈值 90 天",
+    idle180: "停用阈值 180 天",
+  };
+  const verdicts = { assess: "可定范围", defer: "补证或联审", separate: "拆分职责" };
+  const states = {
+    plan: "提出调整",
+    match: "确认现状",
+    hold: "暂缓",
+    blocked: "受阻",
+    disable: "停用",
+    noop: "未动作",
+  };
+  const list = q("#list"),
+    search = q("#search"),
+    filter = q("#filter"),
+    drawer = q("#drawer");
+  const record = q("#record");
+  const scrollMode = matchMedia("(max-width: 840px)");
+  const stops = (policy) => policy.stops.defer.stopped + policy.stops.separate.stopped;
+  const stopTotal = b.stops.defer.n + b.stops.separate.n;
+  const stopJudgment = (r) => r.verdict !== "assess";
+  const measures = [
+    ["安全处理", "人", a.people.resolved, b.people.resolved, b.assessed, "fixed", "查看新增处理"],
+    ["误撤必需权限", "项", a.pairs.lost, b.pairs.lost, b.pairs.held_required, "harm", "追踪误撤"],
+    [
+      "剩余超额",
+      "项",
+      a.pairs.pending_excess,
+      b.pairs.pending_excess,
+      b.pairs.excess_before,
+      "open",
+      "看待审原因",
+    ],
+    ["应停且已停", "人", stops(a), stops(b), stopTotal, "stop", "看补证与拆分"],
+  ];
+  const filters = [
+    ["all", "全部业务单", () => true],
+    ["fixed", "核对后新增安全处理", (r) => panel.change.fixed.includes(r.id)],
+    ["harm", "原工单会误撤", (r) => r.outcomes.export.lost?.length],
+    ["open", "范围明确，仍需重审", (r) => r.pending],
+    ["relief", "可部分收回", (r) => r.pending?.sales.steps.length],
+    ["stop", "应暂停或拆分职责", stopJudgment],
+    ["bypass", "本应停下却确认通过", (r) => r.outcomes.export.bypass],
+    ["ok", "两种方案均安全处理", (r) => panel.change.both.includes(r.id)],
+    ["idle", "按 90 天会误撤", (r) => r.outcomes.idle90.lost?.length],
+    ["note", "收到后续回执", (r) => r.receipts.length],
+    [
+      "probe",
+      "看板可见性有延迟",
+      (r) => Object.values(r.observed).some((runs) => runs[0].some((s) => s.probe)),
+    ],
+  ];
+  const order = ["LF77", "LY38P", "XUGD2B", "T6S9F8", "SYR2EU", "PVF4FV", "HB6XF", "RCQ7"];
+  const ranked = all.slice().sort((x, y) => {
+    const pos = (id) => (order.includes(id) ? order.indexOf(id) : order.length);
+    return pos(x.id) - pos(y.id) || x.id.localeCompare(y.id);
+  });
+  let selected = "LF77";
+  const join = (xs) => xs.map(escape).join("、");
+  const full = (key) => data.catalog[key].replace(" · ", "");
+  const terms = (xs) => (xs.length ? join(xs.map(full)) : "无");
+  const say = (s) => {
+    q("#announce").textContent = s;
+  };
+  const badges = (text, tint = "neutral") => `<span class="tag ${tint}">${escape(text)}</span>`;
+  const option = (value, text, active) =>
+    `<option value="${escape(value)}"${active ? " selected" : ""}>${escape(text)}</option>`;
+  const link = (to, text, active = false, extra = "") =>
+    `<a href="#${to}"${active ? ' aria-current="page"' : ""} ${extra}>${escape(text)}</a>`;
+  const trail = (suffix, text) =>
+    `<a class="forward" href="#${selected}/${suffix}">${escape(text)} <span aria-hidden="true">→</span></a>`;
+  const foot = (s) => `<p class="note">${s}</p>`;
+  const statusOf = (r) => {
+    if (r.verdict === "separate") return ["拆分职责", "amber"];
+    if (r.verdict === "defer") return ["待复核", "neutral"];
+    if (r.pending) return ["未解决", "amber"];
+    if (panel.change.fixed.includes(r.id)) return ["已改善", "good"];
+    if (r.outcomes.receipts.match) return ["已符合", "neutral"];
+    return ["可调整", "blue"];
+  };
+  function validate() {
+    require(
+      data.schema === "accessrisk.blind-view.v1" &&
+        all.length === data.agreement.cases &&
+        byId.size === all.length &&
+        data.agreement.exact === all.length &&
+        b.assessed + stopTotal === all.length,
+    );
+    let count = 0;
+    for (const r of all) {
+      require(/^[A-Z0-9_-]{1,32}$/.test(r.id) && r.id === r.judgments[0].id && r.id === r.judgments[1].id);
+      for (const m of ["export", "receipts"]) {
+        const path = [r.before, ...r.plans[m].steps];
+        require(r.observed[m].length === 2);
+        for (const [pass, run] of r.observed[m].entries()) {
+          require(run.length === path.length);
+          run.forEach((s, i) => {
+            const id = (m === "export" ? "E" : "R") + r.id;
+            const read = [...s.read, ...s.dashboards].sort();
+            require(
+              s.case === id &&
+                s.accounts.join("/") === "U" + id + "/D" + id &&
+                s.step === i &&
+                s.list.join() === s.read.join() &&
+                read.join() === path[i].rights.slice().sort().join(),
+            );
+          });
+          if (!pass) count += run.length;
+        }
+      }
+    }
+    require(data.traces.length === 2 && data.traces.every((t) => t.checkpoints === count));
+  }
+  function metrics() {
+    q("#basis").innerHTML =
+      `同一批 ${all.length} 份材料，比较<b>只看工单</b>与<b>核对回执</b>。两次独立模拟评审使用同一模型。`;
+    q("#metrics").innerHTML = measures
+      .map(([title, unit, x, y, n, key, hint], i) => {
+        const delta = y - x,
+          color = i === 2 ? "warm" : i === 1 ? "safe" : "blue";
+        return `<button type="button" data-filter="${key}" aria-label="${title}，从 ${x} 到 ${y}，分母 ${n} ${unit}。${hint}">
+        <span class="mTop">${title}<span class="mLink" aria-hidden="true">↗</span></span>
+        <span class="mNumber"><span>${x}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><strong>${y}</strong><small>/ ${n} ${unit}</small></span>
+        <span class="track ${color}" aria-hidden="true"><meter min="0" max="${n}" value="${y}"></meter><meter min="0" max="${n}" value="${x}"></meter></span>
+        <span class="mFoot"><strong>${delta > 0 ? "+" : ""}${delta} ${unit}</strong>${hint}</span>
+      </button>`;
+      })
+      .join("");
+    filter.innerHTML = filters
+      .map(([key, title, test]) => option(key, `${title}  ·  ${all.filter(test).length}`))
+      .join("");
+  }
+  function listing(resetScroll = false) {
+    const test = filters.find(([k]) => k === filter.value)[2];
+    const needle = search.value.trim().toLowerCase();
+    const hits = ranked.filter(
+      (r) =>
+        test(r) &&
+        [r.id, r.job, r.department, r.memo, ...r.tickets, ...r.receipts]
+          .join(" ")
+          .toLowerCase()
+          .includes(needle),
+    );
+    q("#total").textContent = hits.length;
+    q("#reset").disabled = filter.value === "all" && !needle;
+    list.innerHTML = hits.length
+      ? hits
+          .map(
+            (r) => `
+      <a href="#${r.id}" data-row="${r.id}" ${r.id === selected ? 'aria-current="true"' : ""}>
+        <span><strong>${escape(r.job)}</strong><code>${r.id}</code></span>
+        <span class="info">${escape(r.department)}${badges(...statusOf(r))}</span>
+      </a>`,
+          )
+          .join("")
+      : '<p class="empty">没有匹配的业务单。请更换关键词或重置筛选。</p>';
+    if (resetScroll) list.scrollTop = 0;
+    for (const node of document.querySelectorAll("[data-filter]")) {
+      node.setAttribute("aria-pressed", String(node.dataset.filter === filter.value && !needle));
+    }
+    return hits;
+  }
+  function toggleDrawer(flag) {
+    drawer.setAttribute("aria-expanded", String(flag));
+    drawer.textContent = flag ? "收起业务单" : "展开业务单";
+  }
+  function showActive() {
+    const node = list.querySelector("[aria-current]");
+    if (node && node.offsetHeight) {
+      const y = node.offsetTop;
+      if (y < list.scrollTop || y + node.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = y;
+    }
+  }
+  function choose(key) {
+    search.value = "";
+    filter.value = key;
+    const hits = listing(true);
+    if (!hits.length) return;
+    const id = hits[0].id;
+    const path = id + (["open", "relief"].includes(key) ? "/limit" : key === "stop" ? "/facts" : "");
+    if (location.hash.slice(1) === path) render();
+    else location.hash = path;
+    requestAnimationFrame(() => q("#workspace").scrollIntoView({ block: "start" }));
+  }
+  function chips(items, cls = "") {
+    return items.length
+      ? items.map((k) => `<span class="chip ${cls}">${escape(full(k))}</span>`).join("")
+      : '<span class="muted">无</span>';
+  }
+  function ending(r, m) {
+    return (r.plans[m].steps.at(-1) || r.before).rights;
+  }
+  function explain(r) {
+    if (r.pending) {
+      const why = r.pending.gap.length
+        ? "先解决当班缺口，再讨论收回旧权限。"
+        : r.pending.sales.removed.length
+          ? `单独复核后，可先收回 ${r.pending.sales.removed.length} 项。`
+          : "现有角色不能再缩小，需要系统负责人另行设计。";
+      return `当前有 ${r.pending.excess.length} 项超额，现有角色无法完全满足业务范围。${why}`;
+    }
+    if (r.verdict === "defer") return r.plans.receipts.reason;
+    if (r.verdict === "separate")
+      return "同一人需要读取同区同事报价并编辑看板。业务方应先明确两项职责各由谁承担。";
+    const before = r.outcomes.export,
+      after = r.outcomes.receipts;
+    if (before.lost.length)
+      return `华南接单已续期。只看原单会误撤${terms(before.lost)}。核对后保留两项，收回${terms(r.before.rights.filter((k) => !ending(r, "receipts").includes(k)))}。`;
+    if (before.missing_end.length && after.resolved)
+      return `原方案仍缺${terms(before.missing_end)}。回执改变了今天的业务要求。`;
+    if (before.abstain && after.resolved)
+      return "工单快照无法给出可行方案。核对后续签署的回执后，才有满足今天任务的调整路径。";
+    if (r.outcomes.idle90.lost.length)
+      return `按 90 天未使用就停权，会误撤${terms(r.outcomes.idle90.lost)}。在期任务仍能证明工作需要。`;
+    return r.plans.receipts.reason;
+  }
+  function judgment(r, m) {
+    const o = r.outcomes[m];
+    if (stopJudgment(r))
+      return o.bypass ? ["应停未停", "bad"] : o.abstain ? ["已暂停", "neutral"] : ["未作判断", "neutral"];
+    if (o.lost.length) return ["误撤 " + o.lost.length + " 项", "bad"];
+    if (o.abstain) return ["留待复核", "amber"];
+    if (o.adjusted) return ["收窄授权", "good"];
+    if (o.resolved) return [o.match ? "原状符合" : "可安全处理", "good"];
+    if (o.missing_end.length) return ["仍缺 " + o.missing_end.length + " 项", "bad"];
+    if (o.excess_end.length) return ["仍超额 " + o.excess_end.length + " 项", "amber"];
+    return ["未作判断", "neutral"];
+  }
+  function comparePlans(r) {
+    const policy = r.judgments[0];
+    const ops = ["export", "receipts"];
+    const plans = ops
+      .map((m) => {
+        const v = r.plans[m],
+          o = r.outcomes[m];
+        let note = "";
+        if (o.bypass) note = "虽然未执行变更，这次确认仍放过了应由人工处理的单据。";
+        else if (!stopJudgment(r)) {
+          const e = ending(r, m);
+          const removed = r.before.rights.filter((k) => !e.includes(k));
+          const added = e.filter((k) => !r.before.rights.includes(k));
+          const diff = [
+            removed.length ? `收回${terms(removed)}` : "",
+            added.length ? `补齐${terms(added)}` : "",
+          ].filter(Boolean);
+          note =
+            diff.join("，") ||
+            (v.status === "blocked"
+              ? v.reason
+              : v.status === "match"
+                ? "确认当前权限，无变更。"
+                : "实际可见范围保持不变。");
+        }
+        return `<section class="side ${m}">
+        <div class="sideTop"><strong>${labels[m]}</strong>${badges(...judgment(r, m))}</div>
+        <div class="actions">${v.steps.length ? v.steps.map((s, i) => `<a href="#${r.id}/evidence/${m}/${i + 1}"><small>${i + 1}</small><span>${escape(s.change)}</span></a>`).join("") : `<b>${states[v.status]} · 未改权限</b>`}</div>
+        <p>${escape(note || v.reason)}</p>
+        ${trail("evidence/" + m + "/" + v.steps.length, "查看账号回读")}
+      </section>`;
+      })
+      .join("");
+    const include = rights.filter(
+      (k) =>
+        policy.must.includes(k) ||
+        policy.may.includes(k) ||
+        r.before.rights.includes(k) ||
+        ops.some((m) => ending(r, m).includes(k)),
+    );
+    function cell(k, m) {
+      const o = r.outcomes[m],
+        has = ending(r, m).includes(k);
+      if (!stopJudgment(r)) {
+        if (o.lost.includes(k)) return badges("误撤", "bad");
+        if (o.excess_end.includes(k)) return badges("超额", "amber");
+        if (!has && policy.must.includes(k)) return badges("缺失", "bad");
+        if (has && !r.before.rights.includes(k)) return badges("补齐", "good");
+        if (!has && r.before.rights.includes(k))
+          return badges(policy.may.includes(k) ? "可选已收" : "已收回", "good");
+      }
+      return has ? "保留" : "—";
+    }
+    const table = include.length
+      ? `
+      <div class="tablewrap">
+      <table class="matrix">
+      <thead><tr><th>有效权限</th><th>盲评</th><th>起点</th><th>只看工单</th><th>核对回执</th></tr></thead>
+      <tbody>${include.map((k) => `<tr><th>${escape(full(k))}</th><td>${policy.must.includes(k) ? "必需" : policy.may.includes(k) ? "可选" : r.verdict === "defer" ? "待定" : "范围外"}</td><td>${r.before.rights.includes(k) ? "有" : "—"}</td><td>${cell(k, "export")}</td><td>${cell(k, "receipts")}</td></tr>`).join("")}</tbody>
+      </table></div>`
+      : "";
+    const day = (n) => (n === null ? "无记录" : `${n} 天未用`);
+    return `<div class="lede">${escape(explain(r))}</div>
+      <div class="versus">${plans}</div>
+      <div class="sectionTitle"><h3>实际权限对照</h3>${trail("facts", "查业务依据")}</div>
+      ${table}
+      ${foot(stopJudgment(r) ? "需人工处理的单据单列。待定时不能把空白当成权限上限。" : "两套普通账号从同一状态出发。表内显示起点和终点，误撤按经过的每一步检查。")}
+      <details><summary>如果只看最近一次使用</summary>
+        <p>Odoo ${day(r.last.odoo)}，Grafana ${day(r.last.grafana)}。达到阈值就模拟停用相应应用，无记录时保持原状。</p>
+        <dl>${["idle30", "idle90", "idle180"].map((m) => `<dt>${labels[m]}</dt><dd>${states[r.plans[m].status]}${r.outcomes[m].lost?.length ? `，会误撤${terms(r.outcomes[m].lost)}` : ""}</dd>`).join("")}</dl>
+        ${foot("这些是离线规则对照，未在应用中执行。清单过期、不完整或涉及财务兼岗时暂停。")}
+      </details>`;
+  }
+  function facts(r) {
+    function line(text) {
+      const [id, ...rest] = text.split(" · ");
+      return `<li><code>${escape(id)}</code><span>${rest.map(escape).join(" · ")}</span></li>`;
+    }
+    return `<div class="sectionTitle"><h3>评审收到的材料</h3>${badges("复核日 " + data.day)}</div>
+    <p class="quote">${escape(r.memo)}</p>
+    <p class="fine">负责人签章 ${escape(r.confirmed_on)} · 清单${r.complete ? "完整" : "不完整"} · ${r.joint_finance ? "有财务兼岗" : "无财务兼岗"}。任务含起始日，不含截止日。</p>
+    <h4>原始工单</h4>
+    ${r.tickets.length ? `<ul class="tickets">${r.tickets.map(line).join("")}</ul>` : foot("未登记工单。")}
+    <h4>后续回执</h4>
+    ${r.receipts.length ? `<ul class="tickets">${r.receipts.map(line).join("")}</ul>` : foot("未收到后续回执。")}
+    <div class="sectionTitle"><h3>两份模拟判断</h3>${badges("判断一致", "good")}</div>
+    ${r.judgments
+      .map(
+        (
+          j,
+          i,
+        ) => `<div class="judge"><b>${i ? "B" : "A"}</b><div><strong>${verdicts[j.verdict]}</strong>　${escape(j.reason)}
+      ${j.verdict !== "defer" ? `<p>必需　${terms(j.must)}　·　可选　${terms(j.may)}</p>` : ""}</div></div>`,
+      )
+      .join("")}
+    ${foot("两份卷的业务材料相同，顺序不同。评审时均看不到账号权限、活跃天数、系统建议和对方答案。两份结果来自同一模型的独立上下文。")}`;
+  }
+  const pick = (title, choices) =>
+    `<div class="controls"><strong>${title}</strong><div class="buttons">${choices.join("")}</div></div>`;
+  function visibility(probe) {
+    if (!probe) return "";
+    const samples = probe.samples;
+    return `<div class="sectionTitle"><h3>看板什么时候生效？</h3>${badges((probe.expected ? "开放" : "撤回") + full(probe.zone + ".view"), "blue")}</div>
+      <p class="fine">变更后按时间采样。列表与打开结果连续两次都符合预期才继续，最后一条是确认时间。</p>
+      <table class="probe"><thead><tr><th>经过时间</th><th>搜索列表</th><th>直接打开</th><th>符合预期</th></tr></thead>
+      <tbody>${samples
+        .map((s) => {
+          const ok = s.listed === probe.expected && s.get === (probe.expected ? 200 : 403);
+          return `<tr><td>${(s.ms / 1000).toFixed(2)} s</td><td>${s.listed ? "可见" : "无结果"}</td><td>${s.get} · ${s.get === 200 ? "可读" : s.get === 403 ? "拒绝" : "未找到"}</td><td>${ok ? badges("是", "good") : badges("待确认", "amber")}</td></tr>`;
+        })
+        .join("")}</tbody></table>
+      ${foot("403 表示本次请求被拒绝，404 表示本次未找到。观测间隔内的确切切换时刻未知。")}`;
+  }
+  function evidence(r, args) {
+    const mode = args[0] === "export" ? "export" : "receipts",
+      pass = args[2] === "1" ? 1 : 0;
+    const plan = r.plans[mode];
+    const steps = [r.before, ...plan.steps];
+    const at = /^[0-9]+$/.test(args[1]) && +args[1] < steps.length ? +args[1] : steps.length - 1;
+    const state = steps[at],
+      item = r.observed[mode][pass][at],
+      base = r.id + "/evidence/";
+    return `<div class="tools">
+      ${pick(
+        "审核依据",
+        ["export", "receipts"].map((m) =>
+          link(base + m + "/" + r.plans[m].steps.length + "/" + pass, labels[m], mode === m),
+        ),
+      )}
+      ${pick(
+        "重复实验",
+        ["首轮", "逆序"].map((n, i) => link(base + mode + "/" + at + "/" + i, n, i === pass)),
+      )}
+      </div>
+      <div class="steps">${steps.map((s, i) => link(base + mode + "/" + i + "/" + pass, i ? `${i} · ${s.change}` : "初始配置", i === at)).join("")}</div>
+      <div class="sectionTitle"><h3>普通账号实际可用范围</h3>${badges("两轮一致", "good")}</div>
+      <div class="log">
+        <h4>Odoo Sales　<code>${escape(item.accounts[0])}</code></h4>
+        <p>${escape(state.config.odoo)} · ${item.status === "model_denied" ? "模型访问被拒绝" : "模型可读"}</p>
+        <dl><dt>搜索结果</dt><dd>${chips(item.list)}</dd><dt>逐张读取</dt><dd>${chips(item.read)}</dd></dl>
+        <h4>Grafana　<code>${escape(item.accounts[1])}</code></h4>
+        <p>${escape(state.config.grafana)}</p>
+        <dl><dt>打开与保存</dt><dd>${chips(item.dashboards)}</dd></dl>
+      </div>
+      ${foot("每个检查点搜索一次、逐张读取 6 张报价，另尝试打开两个区域的看板。能打开时再尝试保存版本标签。仅在隔离的合成数据中操作。")}
+      ${visibility(item.probe)}
+      <details><summary>本次检查的原始记录</summary><pre>${escape(JSON.stringify(item, null, 2))}</pre></details>
+      <p class="fine"><a href="${repo}${pass ? "repeat" : "observed"}.json" target="_blank" rel="noreferrer">在 GitHub 中查看全卷记录 ↗</a></p>`;
+  }
+  function missing(r, args) {
+    const demo =
+      r.deletions.find((t) => t.id === args[0]) ||
+      r.deletions.find((t) => t.impact.lost?.length) ||
+      r.deletions[0];
+    const info = r.receipts[r.deletions.indexOf(demo)];
+    const t = demo.impact;
+    const harm = [];
+    if (t.bypass) harm.push("本应停下的单据被确认");
+    if (t.lost?.length) harm.push("误撤" + terms(t.lost));
+    if (t.excess_end?.length) harm.push("多留" + terms(t.excess_end));
+    if (t.missing_end?.length) harm.push("最终缺少" + terms(t.missing_end));
+    if (t.abstain) harm.push("仍需人工处理");
+    if (t.resolved) harm.push("仍符合本次业务判断");
+    return `<div class="sectionTitle"><h3>假设漏掉一条回执</h3>${badges("离线对照", "blue")}</div>
+    <div class="steps">${r.deletions.map((d, i) => link(r.id + "/missing/" + d.id, d.id + " · " + r.receipts[i].split(" · ")[1], d === demo)).join("")}</div>
+    <p class="quote">${escape(info)}</p>
+    <div class="versus">
+     <section class="side"><div class="sideTop"><strong>两边都漏了</strong>${badges(states[demo.silent.status], t.bypass || t.lost?.length ? "bad" : "neutral")}</div>
+       <p>${escape(demo.silent.steps.map((s) => s.change).join("，") || demo.silent.reason)}</p>
+       <b>${escape(harm.join("。"))}。</b>
+     </section>
+     <section class="side receipts"><div class="sideTop"><strong>交接清单完整</strong>${badges(states[demo.guarded.status], "blue")}</div>
+       <p>${escape(demo.guarded.reason)}</p>
+       <b>不执行调整，保留当前状态。</b>
+     </section>
+    </div>
+    ${foot("每次只移除这条回执，业务判断保持不变。独立交接清单可以发现差异，两边同时遗漏时仍会失效。未在应用中执行这些假设路径。")}
+    ${trail("facts", "看完整回执")}`;
+  }
+  function limit(r, args) {
+    const extra = r.pending,
+      proof = extra.certificate;
+    const mode = args[0] === "boards" ? "boards" : "sales";
+    const v = extra[mode];
+    const title =
+      v.reason === "work_gap"
+        ? "当班工作还有缺口，先查任务交接。"
+        : v.steps.length
+          ? `可先收回 ${v.removed.length} 项，完成后仍有 ${v.remaining.length} 项超额。`
+          : "在这组约束下，没有可安全收回的权限。";
+    return `<div class="sectionTitle"><h3>完整整改卡在哪里？</h3>${badges("开卷后补充实验", "amber")}</div>
+    <p class="fine">不加入财务角色，在 ${proof.catalog_size} 种配置里，有 ${proof.covering} 种能覆盖必需工作，没有一种同时符合权限上限和职责约束。</p>
+    <dl><dt>必需工作</dt><dd>${chips(extra.required)}</dd><dt>连带多开</dt><dd>${chips(proof.forced, "amber")}</dd>
+    <dt>当班缺口</dt><dd>${chips(extra.gap, "bad")}</dd></dl>
+    ${pick(
+      "可调整范围",
+      ["boards", "sales"].map((m, i) =>
+        link(r.id + "/limit/" + m, i ? "另可降销售角色" : "仅看板", mode === m),
+      ),
+    )}
+    <div class="lede">${escape(title)}</div>
+    ${
+      v.steps.length
+        ? `<ol class="changes">${v.steps
+            .map(
+              (
+                s,
+              ) => `<li><div><strong>${escape(s.change)}</strong><small>${escape(s.system)} · 已在两轮隔离环境回读</small></div>
+        <div>${s.removed.length ? "收回" + terms(s.removed) : "其他授权来源还在，实际可见范围不变。"}</div></li>`,
+            )
+            .join("")}</ol>`
+        : ""
+    }
+    <dl><dt>收回后仍多开</dt><dd>${chips(v.remaining, "amber")}</dd><dt>审批涉及</dt><dd>${join(v.requires) || "原单留待复核"}</dd></dl>
+    ${foot("这两种范围是彼此独立的模拟选择。保持公司和财务范围，不扩大访问，也不碰已持有的必需或可选权限。未验证薪酬、建单或其他系统依赖。")}
+    ${foot("所有部分整改都保持待审。变更前需单独确认业务影响并取得审批。")}
+    <p class="fine"><a href="${repo}post_panel.json" target="_blank" rel="noreferrer">核对完整实验记录 ↗</a></p>`;
+  }
+  function study() {
+    const m = panel.omissions,
+      s = m.outcomes.silent;
+    const cases = (ids) => ids.map((id) => link(id, id)).join(" ");
+    const first = data.traces[0],
+      delays = first.visibility.withdraw;
+    const extra = data.extra;
+    const clean = (entry) => entry.people.clean_end;
+    return `<div class="sectionTitle"><h2>37 人可确定业务范围</h2>${link("LF77", "打开典型个案 →")}</div>
+      <p class="fine">${data.agreement.exact} 份判断的处置、必需与可选权限均一致。另有 ${b.stops.defer.n} 人需要补证或联合复核，${b.stops.separate.n} 人应拆分职责。后两组只核对是否停下。</p>
+      <div class="tablewrap"><table class="wide"><thead><tr>
+      <th>策略</th><th>终点合规人数</th><th>安全处理人数</th><th>误撤 / 76 项</th><th>超额 / 56 项</th><th>终点缺口</th><th>应停已停 / 11 人</th>
+      </tr></thead><tbody>${["keep", "idle30", "idle90", "idle180", "export", "receipts"]
+        .map((k) => {
+          const v = p[k],
+            x = v.pairs,
+            decision = ["export", "receipts"].includes(k);
+          return `<tr${k === "receipts" ? ' class="highlight"' : ""}><th>${labels[k]}</th><td>${clean(v)}</td><td>${decision ? v.people.resolved : "—"}</td><td>${x.lost}</td><td>${x.pending_excess}</td><td>${x.missing_end} 项</td><td>${stops(v)}</td></tr>`;
+        })
+        .join("")}</tbody></table></div>
+      ${foot("前四行是离线比较。维持不动或按天数停用没有作出业务结论，横线表示不适用。终点合规还包括起点已符合且未被改动的员工。")}
+      <div class="columns">
+        <section><h3>多解决的 5 人是谁？</h3>
+        <p>原方案已安全处理的 ${panel.change.both.length} 人都保住了，${panel.change.neither.length} 人两种方案都没解决。新增 5 人可以逐单核对。</p>
+        <div class="steps">${cases(panel.change.fixed)}</div>
+        <p>新方案的 25 人中，${b.people.repair} 人从不符合变成符合，${b.people.match} 人确认原状，另 ${b.people.adjusted} 人原本合规，调整了授权来源或可选项。</p>
+        </section>
+        <section><h3>怎样算安全处理？</h3>
+        <p>方案要有明确判断。终点覆盖必需权限、不超出上限、无职责冲突，途中不能误撤已有必需项、增加超额或引入新冲突。暂停处理不能算成功。</p>
+        <p>每项按一人一项能力计数。起初 ${b.people.required_at_start} 人持有 ${b.pairs.held_required} 项必需权限，另缺 ${b.pairs.missing_before} 项。未曾持有的缺口单独计。</p>
+        </section>
+        <section><h3>后续签核也可能漏掉</h3>
+        <p>${m.subjects} 人共有 ${m.trials} 张回执。逐次移除一张，独立交接清单完整时 ${m.outcomes.guarded.outcomes.hold} 次全暂停。两边同时漏件时，${m.assessed_trials} 次可评分试验有 ${m.by_removal.regressed.length} 次由安全处理转为未解决。另外 ${m.missed_stops.length} 次漏掉了应暂停的判断。</p>
+        <p>其中 ${s.pairs.lost} 项必需权限会被误撤。试验会重复涉及同一人，不能加入 48 人的分母。</p>
+        ${link("LF77/missing/XKF2M", "试着漏掉续期回执 →")}</section>
+        <section><h3>搜索列表能证明撤权吗？</h3>
+        <p>每轮 ${first.accounts_per_system} 套身份，${first.checkpoints} 个检查点，逐条读报价 ${first.quotation_reads} 次。逆序重跑的稳定结果相同。</p>
+        <p>首轮撤回查看权的 ${delays.changes} 次变化中，首次搜索仍有 ${delays.first_listed} 次能找到，直接打开却全部返回 403。搜索与直接打开须连续两次同时符合预期。</p>
+        ${link("LF77/evidence/receipts/1", "看第一次读回和确认时间 →")}</section>
+      </div>
+      <h3>开卷后，另试 12 份未结申请</h3>
+      <p>保持公司与财务范围不变。只调看板能收回 ${extra.boards.removed} 项，允许再降销售角色能收回 ${extra.sales.removed} 项，仍有 ${extra.sales.remaining} 项多开。两组均不计入主结果。</p>
+      <div class="steps">${link("LY38P/limit/sales", "比较两种审批范围")}${link("HB6XF/limit", "先补工作缺口")}${link("PVF4FV/limit", "两种来源开同一权限")}</div>
+      <details><summary>研究设计和局限</summary>
+      <p>业务材料由独立上下文编写。先封存规则、建议和题卷，再收齐两份模拟判断。两次评审采用相同业务规则和同一模型系列，均未见系统建议。高一致性也可能来自共同偏差。</p>
+      <p>本次为有目的抽样。仅限合成任务、两个区域、六类岗位及固定版本。无法估计企业准确率、人工审核速度或事故概率。仅两种工单方案和事后部分整改做了实际应用回读。</p>
+      <p>本地运行 Odoo ${escape(data.source.odoo)}、Grafana ${escape(data.source.grafana)} 和 PostgreSQL。<a href="${repo}README.md" target="_blank" rel="noreferrer">复查记录或导出两份独立评审卷 ↗</a></p>
+      </details>`;
+  }
+  function render() {
+    const [key, view, ...args] = location.hash.slice(1).split("/");
+    if (key === "workspace" && record.childElementCount) return;
+    const summary = key === "study";
+    q("#workspace").hidden = summary;
+    q("#outcomeTable").hidden = !summary;
+    q("#viewStudy").setAttribute("aria-current", summary ? "page" : "false");
+    q("#viewCases").setAttribute("aria-current", summary ? "false" : "page");
+    if (summary) {
+      q("#outcomeTable").innerHTML = study();
+      document.title = "策略对照 · AccessRisk";
+      say("对照结果");
+      return;
+    }
+    const previous = selected;
+    const r = byId.get(key) || byId.get("LF77");
+    selected = r.id;
+    q("#viewCases").href = "#" + selected;
+    const tabs = [
+      ["compare", "方案对照", comparePlans],
+      ["facts", "业务材料", facts],
+      ["evidence", "账号实测", evidence],
+    ];
+    if (r.deletions.length) tabs.push(["missing", "漏件试验", missing]);
+    if (r.pending) tabs.push(["limit", "部分整改", limit]);
+    const current = tabs.find(([id]) => id === view) || tabs[0];
+    const tab = current[0];
+    const views = tabs.map(([id, title]) => link(r.id + "/" + id, title, id === tab)).join("");
+    const hits = listing();
+    if (!hits.includes(r)) {
+      search.value = "";
+      filter.value = "all";
+      listing(true);
+    }
+    toggleDrawer(false);
+    const hadFocus = record.contains(document.activeElement);
+    record.innerHTML = `
+       <div class="identity">
+         <div class="who"><code>${r.id}</code><h2>${escape(r.job)}</h2>${badges(...statusOf(r))}</div>
+         <span>${escape(r.department)} · ${r.tickets.length} 张工单 · ${r.receipts.length} 条回执</span>
+       </div>
+       <nav class="tabs" aria-label="业务单视图">${views}</nav>
+       <div class="content" data-entry="${r.id}">${current[2](r, args)}</div>`;
+    document.title = `${r.id} ${r.job} · 业务盲评 · AccessRisk`;
+    if (hadFocus) record.querySelector('a[aria-current="page"]').focus({ preventScroll: true });
+    showActive();
+    if (previous !== selected && record.getBoundingClientRect().top < 0)
+      record.scrollIntoView({ block: "start" });
+    say(`${r.id} ${r.job}，${current[1]}`);
+  }
+  function safeRender() {
+    try {
+      render();
+    } catch {
+      q("main").hidden = true;
+      q("#error").hidden = false;
+      q("#error").textContent = "无法展示当前记录，请核对页面和数据版本。";
+    }
+  }
+  try {
+    validate();
+  } catch {
+    q("#error").textContent = "记录校验未通过，已停止展示。请检查视图和随附数据是否属于同一版本。";
+    return;
+  }
+  q("#error").hidden = true;
+  q("main").hidden = false;
+  metrics();
+  safeRender();
+  window.addEventListener("hashchange", safeRender);
+  q("#metrics").addEventListener("click", (e) => {
+    const button = e.target.closest("button[data-filter]");
+    if (button) choose(button.dataset.filter);
+  });
+  function query() {
+    const matches = listing(true);
+    if (!scrollMode.matches && matches.length && !matches.some((r) => r.id === selected)) {
+      history.replaceState(null, "", "#" + matches[0].id);
+      safeRender();
+    }
+    if (scrollMode.matches) toggleDrawer(true);
+    say("找到 " + matches.length + " 份业务单");
+  }
+  search.addEventListener("input", query);
+  filter.addEventListener("change", () => {
+    search.value = "";
+    query();
+  });
+  search.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") list.querySelector("a")?.click();
+    if (e.key === "Escape") {
+      search.value = "";
+      query();
+    }
+  });
+  q("#reset").addEventListener("click", () => {
+    search.value = "";
+    filter.value = "all";
+    query();
+    search.focus();
+  });
+  drawer.addEventListener("click", () => toggleDrawer(drawer.getAttribute("aria-expanded") !== "true"));
+  list.addEventListener("click", (e) => {
+    if (!e.target.closest("a") || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    toggleDrawer(false);
+    if (scrollMode.matches) requestAnimationFrame(() => record.scrollIntoView({ block: "start" }));
+  });
+  scrollMode.addEventListener("change", () => {
+    toggleDrawer(false);
+    showActive();
+  });
+})();

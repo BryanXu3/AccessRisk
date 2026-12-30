@@ -2,7 +2,17 @@
 
 AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角色可读、可导出的字段和区域。复核时，试撤已有授权，查看谁会失去工作所需的权限。演示使用模拟组织，不会变更真实权限。
 
-[权限复核清单](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [复核临时授权](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [试排两张工单](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [跨系统调岗](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [本机复算](#本机复算) · [English](README.md)
+[业务盲评](https://bryanxu3.github.io/AccessRisk/blind.html#LF77) · [权限复核清单](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [复核临时授权](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [试排两张工单](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [跨系统调岗](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [本机复算](#本机复算) · [English](README.md)
+
+## 昨天到期的授权，今天上班前能撤吗？
+
+[区域调度 LF77](https://bryanxu3.github.io/AccessRisk/blind.html#LF77) 的华南接单任务在导出的工单里已经到期。照单缩小公司范围，员工会失去本人和待分配两类报价。查到续期回执后，两项都要留。真正该撤的是华东看板查看组。
+
+[![同一员工只看工单与核对回执后的两份方案，逐项核对权限变化](docs/images/blind.png)](https://bryanxu3.github.io/AccessRisk/blind.html#LF77)
+
+48 份合成业务材料由两个隔离的同系列模型分别评审，评审时看不到现有授权和系统建议。[对比两种方案](https://bryanxu3.github.io/AccessRisk/blind.html#study)，37 人可判断，安全处理从 **20 人增至 25 人**，其中 11 人修正了原有问题。另 11 人需要补证或拆分职责。两轮隔离运行 Odoo 和 Grafana，每轮 136 个检查点，稳定后的实测结果一致。
+
+[追查 12 人为何待审](https://bryanxu3.github.io/AccessRisk/blind.html#LY38P/limit/sales) · [试着漏掉续期回执](https://bryanxu3.github.io/AccessRisk/blind.html#LF77/missing/XKF2M) · [实验方法、边界与离线评审表](research/blind_review/README.md)
 
 ## 接单任务到期，两天后还得核数，哪些权限可以收回？
 

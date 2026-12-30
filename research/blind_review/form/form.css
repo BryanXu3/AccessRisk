@@ -1,0 +1,256 @@
+:root {
+  color-scheme: light;
+  --ink: #172d31;
+  --muted: #5b6f73;
+  --line: #dce4e3;
+  --accent: #12695e;
+  --tint: #e6f3ef;
+  --rust: #973e26;
+  --gold: #925919;
+  --surface: #f3f6f5;
+  --gutter: clamp(18px, 2vw, 34px);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p, ol, ul, fieldset {margin: 0}
+body {display: grid; height: 100vh; height: 100dvh; grid-template-rows: auto minmax(0, 1fr) auto}
+button, input, textarea {font: inherit; color: inherit}
+button, textarea, .search {
+  background: white; border: 1px solid #cfdad8; border-radius: 8px; transition: background .15s, border-color .15s;
+}
+button {
+  display: inline-flex; gap: 7px; align-items: center; justify-content: center;
+  min-height: 38px; padding: 7px 14px; font-size: 14px; line-height: 1.4; font-weight: 500; cursor: pointer;
+}
+button:disabled {opacity: .48; cursor: default}
+button.quiet, button.close {background: transparent; border-color: transparent; color: var(--muted)}
+button.primary {background: var(--accent); border-color: var(--accent); color: white}
+button.danger {background: var(--rust); color: white; border-color: var(--rust)}
+button.close {min-height: 34px; width: 34px; padding: 0; font: 23px/1 sans-serif}
+button:focus-visible, textarea:focus-visible, .search:focus-within, label input:focus-visible + span {
+  outline: 3px solid #509e95; outline-offset: 2px;
+}
+svg {width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0}
+h1, h2, h3, strong, b, .reason-head label {font-weight: 600}
+h1 {font-size: 19px; letter-spacing: .035em}
+h2 {font-size: 18px}
+h3 {font-size: 15px}
+[hidden], .narrow {display: none !important}
+.sr, label input[type=radio] {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.between, .mast, .identity, .tools, footer, .dialog-head, .dialog-actions, .context, .date, .note {
+  display: flex; align-items: center; gap: 10px;
+}
+.between, .mast, .dialog-head, .note {justify-content: space-between}
+.mast, footer {background: white; padding: 13px var(--gutter)}
+.mast {border-bottom: 1px solid var(--line)}
+.logo {color: var(--accent); width: 34px; height: 34px}
+h1 span {display: inline-block; vertical-align: 1px; font-size: 15px; font-weight: 500; letter-spacing: .02em; padding-left: 16px; margin-left: 16px; border-left: 1px solid #cfdad8}
+.tag, .number {background: var(--tint); color: var(--accent); font-size: 13px; border-radius: 6px; padding: 2px 9px}
+#rules {color: var(--accent)}
+.workspace {display: grid; grid-template-columns: clamp(224px, 17vw, 278px) minmax(0, 1fr); min-height: 0}
+#rail {border-right: 1px solid var(--line); background: white; min-height: 0}
+#directory {height: 100%; display: flex; flex-direction: column; min-height: 0}
+.directory-head {padding: 20px 16px 10px}
+.directory-head h2 {font-size: 16px}
+.count, .muted, .context, .note, .state, #mobileState {color: var(--muted); font-size: 13px; font-weight: 400}
+progress {width: 100%; display: block; height: 5px; border: none; border-radius: 4px; margin: 12px 0 18px; overflow: hidden; accent-color: var(--accent); background: #e9efed; appearance: none}
+progress::-webkit-progress-bar {background: #e9efed}
+progress::-webkit-progress-value {background: var(--accent)}
+.search {display: flex; align-items: center; padding: 0 9px; background: #fafbfb; gap: 5px; color: var(--muted)}
+.search input {width: 100%; min-width: 0; height: 36px; border: none; outline: none; font-size: 13px; background: transparent; color: var(--ink)}
+input::placeholder, textarea::placeholder {color: #78878a; opacity: 1}
+#filters {display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-radius: 8px; margin-top: 12px; padding: 3px}
+#filters button {padding: 5px; font-size: 13px; min-height: 31px; border: 0; border-radius: 6px; background: transparent; color: var(--muted)}
+#filters button[aria-pressed=true] {color: var(--accent); font-weight: 600; background: white; box-shadow: 0 1px 4px #18392e1a}
+#people {overflow-y: auto; padding: 0 9px 16px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #ccd9d5 transparent}
+.person {width: 100%; display: grid; grid-template-columns: 19px 1fr auto 15px; text-align: left; gap: 6px; padding: 13px 8px; border: none; margin: 2px 0; color: var(--ink)}
+.person b {font: 600 14px/1.4 "SFMono-Regular", Consolas, monospace; letter-spacing: .015em}
+.person .ordinal, .todo {color: #718481; font-size: 12px}
+.person .job {color: var(--muted); font-weight: 400; font-size: 12px}
+.person[aria-current=true] {background: var(--tint); color: #0b5c53}
+.person[aria-current=true] .job, .done {color: var(--accent)}
+.marked, #flag[aria-pressed=true] {color: var(--gold)}
+#flag[aria-pressed=true] svg {fill: #f2d6a9}
+.empty {padding: 18px 8px; text-align: center; font-size: 14px; color: var(--muted)}
+#sheet {min-width: 0; overflow: auto; padding: 0 var(--gutter); scroll-padding: 12px}
+.context, .spread, .note {width: 100%; max-width: 1340px; margin: 0 auto}
+.context {padding: 20px 0 17px; gap: 18px; flex-wrap: wrap}
+.date {gap: 9px}
+.date strong {color: var(--ink); font-size: 15px}
+.date svg {color: var(--accent)}
+.privacy {margin-left: auto}
+.spread {display: grid; grid-template-columns: minmax(0, 1fr) minmax(460px, 1.05fr); gap: 18px; align-items: start}
+.paper {min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 1.65vw, 27px); background: white; box-shadow: 0 2px 4px #103e3203}
+#employee {font: 600 25px/1.35 "SFMono-Regular", Consolas, monospace; letter-spacing: .01em; outline: none}
+#flag {font-size: 13px; padding: 6px 8px; min-height: 32px}
+#team {margin-top: 6px; font-size: 15px}
+#stamp {display: flex; gap: 5px 0; flex-wrap: wrap; font-size: 13px; color: #415b5b; margin-top: 15px; padding: 11px 13px; border-radius: 8px; background: var(--surface)}
+#stamp span + span::before {content: "·"; padding: 0 8px; color: var(--muted)}
+.paper section {margin-top: 20px}
+.paper h3 {margin-bottom: 8px}
+#memo, .paper li {white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.85; color: #304448}
+.paper li {font-size: 14px; line-height: 1.8; list-style: none}
+.paper li + li {border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 10px}
+.paper ol {padding: 0}
+.paper li.absent {color: var(--muted)}
+.number {display: inline-block; font-size: 12px; margin-left: 4px; padding: 0 7px; background: var(--surface); color: var(--muted); vertical-align: 1px}
+.response h2 {line-height: 32px}
+#verdict, .options {display: grid; min-width: 0; grid-template-columns: repeat(3, 1fr); padding: 0; border: none; gap: 8px}
+#verdict {margin: 13px 0 9px}
+#verdict label, .options label {position: relative; display: flex; cursor: pointer; min-width: 0}
+#verdict label span, .options label span {
+  display: flex; width: 100%; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 500; line-height: 1.4; padding: 10px 2px;
+  border: 1px solid #cfdbd8; border-radius: 8px; color: #39514f; user-select: none;
+}
+#verdict input:checked + span, .options input:checked + span {
+  background: var(--tint); border-color: var(--accent); color: #0c554c; font-weight: 600;
+}
+#instruction {margin-bottom: 15px}
+table {border-collapse: collapse; width: 100%; text-align: left}
+.matrix th {font-weight: 500; font-size: 14px}
+.matrix thead th {background: #f5f7f7; padding: 8px 0; font-size: 13px; color: #465c5d}
+.matrix th:first-child {width: 21%; padding-left: 6px}
+.matrix th:not(:first-child) {text-align: center; width: 39.5%}
+.matrix thead span {font-size: 12px; color: var(--muted)}
+.matrix td {padding: 7px 4px}
+.matrix tbody tr {border-bottom: 1px solid #ebefee}
+.options {gap: 0}
+.options label span {border-radius: 0; font-size: 13px; padding: 8px 1px; font-weight: 400}
+.options label + label {margin-left: -1px}
+.options label:first-child span {border-radius: 7px 0 0 7px}
+.options label:last-child span {border-radius: 0 7px 7px 0}
+.options input:checked + span, .options input:focus-visible + span {position: relative; z-index: 1}
+.options input:disabled + span {color: #748485; border-color: #e1e7e5; background: #fafbfb; cursor: default}
+#picked, #reasonNote, #reasonError {margin-top: 8px}
+.reason-head {margin: 15px 0 7px}
+textarea {display: block; padding: 10px 12px; width: 100%; min-height: 75px; resize: vertical; line-height: 1.65; font-size: 14px}
+textarea[aria-invalid=true] {border-color: var(--rust)}
+.error {font-size: 13px; color: var(--rust)}
+.note {padding: 9px 0 18px}
+.note button {padding: 4px 1px; font-size: 13px; white-space: nowrap}
+footer {justify-content: flex-end; border-top: 1px solid var(--line); padding-block: 11px}
+.state {margin-right: auto}
+.state::before {content: ""; width: 7px; height: 7px; display: inline-block; vertical-align: 1px; margin-right: 8px; border-radius: 50%; background: #729c94}
+.dirty {color: var(--gold)}
+.state.dirty::before {background: #c88b3e}
+#review {margin-left: 3px; min-width: 135px}
+#message {position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: #203d3e; color: white; padding: 12px 17px; font-size: 14px; border-radius: 10px; box-shadow: 0 6px 32px #102c3120; max-width: 95vw; width: max-content; pointer-events: none}
+dialog {
+  max-height: min(88dvh, 960px); max-width: 94vw; width: 540px; padding: 0; border: none; border-radius: 16px;
+  color: var(--ink); box-shadow: 0 20px 90px #16343133;
+}
+dialog[open] {display: flex; flex-direction: column}
+dialog::backdrop {background: #172e3566}
+.dialog-head, .dialog-actions {padding: 14px 22px; border-bottom: 1px solid var(--line); flex-shrink: 0}
+.dialog-actions {justify-content: flex-end; border-top: 1px solid var(--line); border-bottom: none}
+.dialog-body, .rulebook {overflow: auto; padding: 21px 24px; overscroll-behavior: contain}
+.dialog-body p + p, .dialog-body h2 + p {margin-top: 10px}
+#guide {width: 810px}
+.rulebook {font-size: 15px; line-height: 1.85; padding: 23px 30px 30px}
+.rulebook h2, .rulebook p, .rulebook table {margin-bottom: 14px}
+.rulebook h3 {font-size: 17px; margin: 21px 0 11px; color: var(--accent)}
+.rulebook ul {padding-left: 1.5em; margin-bottom: 16px}
+.rulebook li + li {margin-top: 8px}
+.rulebook td, .rulebook th {border: 1px solid var(--line); padding: 7px 10px; font-size: 14px}
+.rulebook th {background: var(--surface)}
+.rulebook code {background: var(--surface); padding: 2px 5px; border-radius: 4px; font-size: .93em}
+#issues button {width: 100%; justify-content: space-between; text-align: right; gap: 12px; margin-top: 9px}
+#issues b {white-space: nowrap}
+#issues span {font-size: 13px; color: var(--muted)}
+#drawer {width: 350px; height: 84dvh}
+@media (hover:hover) {
+  button:not(:disabled):hover, label input:not(:disabled):not(:checked) + span:hover {border-color: #9bbab4; background: #f1f7f5}
+  button.primary:not(:disabled):hover {background: #08594e; border-color: #08594e}
+  button.danger:not(:disabled):hover {background: #82331f}
+  #clear:hover {color: var(--rust); background: transparent; border-color: transparent}
+}
+@media (max-width: 1150px) {
+  #rail, .state {display: none}
+  .narrow {display: flex !important}
+  .workspace {grid-template-columns: minmax(0, 1fr)}
+  .mobile-row {width: 100%; align-items: center; justify-content: space-between}
+  #openList {color: var(--accent); min-height: 34px; padding: 5px 10px}
+  .context {row-gap: 10px; padding: 13px 0}
+  .directory-head .count {margin-left: auto}
+  footer {justify-content: center}
+}
+@media (max-width: 885px) {
+  .spread, .context, .note {max-width: 680px}
+  .spread {grid-template-columns: minmax(0, 1fr); gap: 14px}
+  h1 span {display: none}
+  .paper {padding: 22px}
+  .matrix td {padding-block: 8px}
+}
+@media (max-width: 650px) {
+  :root {--gutter: 12px}
+  .mast {flex-wrap: wrap; gap: 8px; padding-block: 10px}
+  h1 {font-size: 16px}
+  .logo {width: 28px; height: 28px}
+  .identity {gap: 8px}
+  h1 span {display: inline-block; margin-left: 9px; padding-left: 9px; font-size: 13px}
+  .tag {font-size: 12px; padding-inline: 6px}
+  .tools {width: 100%; gap: 6px}
+  .tools button {flex: 1; padding: 7px 1px; min-height: 35px; gap: 4px; font-size: 13px}
+  .tools svg {width: 15px; height: 15px}
+  .context {gap: 7px 10px; font-size: 12px}
+  .date {width: 100%}
+  .date strong {font-size: 14px}
+  .privacy {margin-left: 0}
+  .paper {padding: 16px}
+  .response {padding: 15px 12px}
+  .matrix th, .matrix thead th {font-size: 12px}
+  .matrix th:first-child {width: 21%; padding-left: 0}
+  .matrix td {padding: 6px 2px}
+  .options label span {font-size: 12px; padding: 11px 0}
+  #verdict {gap: 6px}
+  #verdict label span {font-size: 13px}
+  .note {font-size: 12px}
+  .note button {align-self: flex-start}
+  .search input, textarea {font-size: 16px}
+  footer {padding: 8px; gap: 5px}
+  footer button, #review {flex: 1; min-width: 0; min-height: 40px; white-space: nowrap; font-size: 13px; padding: 6px 0}
+  #review {flex: 1.45; margin-left: 0}
+  #review svg {display: none}
+  .dialog-head, .dialog-actions {padding: 12px 15px}
+  .dialog-body, .rulebook {padding: 16px}
+  .rulebook {font-size: 14px}
+  .rulebook td, .rulebook th {padding: 5px; font-size: 13px}
+  .rulebook tr > :first-child {min-width: 5em}
+}
+@media (max-width: 365px) {
+  :root {--gutter: 8px}
+  .response {padding-inline: 8px}
+  .tools svg {display: none}
+  h1 span {font-size: 12px}
+  .options label span {font-size: 11px}
+  .matrix th {font-size: 11px}
+}
+@media (max-height: 540px) {
+  .mast {padding-block: 6px}
+  .logo {height: 26px; width: 26px}
+  footer {padding-block: 5px}
+  .directory-head {padding: 8px 14px}
+  progress {margin-block: 5px 8px}
+  #filters {margin-top: 5px}
+}
+@media (min-width: 886px) and (max-height: 860px) {
+  .mast, footer {padding-block: 9px}
+  .context {padding: 12px 0; row-gap: 7px}
+  .paper {padding: 16px 18px}
+  .paper section {margin-top: 15px}
+  .response h2 {line-height: 27px}
+  #verdict {margin: 10px 0 6px}
+  #verdict label span {padding-block: 8px}
+  #instruction {margin-bottom: 10px}
+  .matrix thead th {padding-block: 6px}
+  .matrix td {padding-block: 5px}
+  .options label span {padding-block: 6px}
+  .reason-head {margin: 10px 0 6px}
+  textarea {padding: 8px 10px; height: 68px; min-height: 68px}
+  #picked, #reasonNote {margin-top: 5px}
+  .note {padding: 5px 0}
+}

@@ -90,10 +90,19 @@ def verify(browser, width):
     expect(page.locator("#steps [aria-current=step]")).to_have_attribute("href", "#bulk/1")
     page.locator('a[href="term.html#T12/0"]').click()
     expect(page.locator("#role-study a")).to_have_attribute("href", "split.html#bulk/1")
+    page.goto(BASE + "governance.html#request/wide")
+    if width < 840:
+        page.locator('button[aria-controls="gov-sidebar"]').first.click()
+    page.locator('a[href="blind.html#LF77"]').click()
+    expect(page.locator(".identity")).to_contain_text("LF77")
+    page.locator('.tabs a[href$="/missing"]').click()
+    expect(page.locator(".quote")).to_contain_text("XKF2M")
     page.close()
     expected = {p.name for p in WEB.glob("*-data.js")}
     expected.update(
         {
+            "blind.js",
+            "blind.css",
             "split.js",
             "split.css",
             "queue.html",

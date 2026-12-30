@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src '${script_hash}'; style-src '${style_hash}'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>东澜设备 · 营业前的业务复核 · ${seat} 卷</title>
+<style>${style}</style>
+</head>
+<body>
+<noscript>请在允许执行 JavaScript 的浏览器中打开此离线答题包。</noscript>
+<header class="mast">
+  <div class="identity">
+    <svg class="logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect x="0" y="0" width="34" height="34" rx="9" fill="currentColor" stroke="none"/>
+      <path d="M8 16V9l9-3 9 3v7M8 21l9-3 9 3M8 26l9-3 9 3M13 14l4-1.5 4 1.5" stroke="white" stroke-width="1.8"/>
+    </svg>
+    <h1>东澜设备<span>营业前的业务复核</span></h1><b class="tag">${seat} 卷</b>
+  </div>
+  <div class="tools">
+    <button id="rules" class="quiet">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>复核规则
+    </button>
+    <button id="restore">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v5h18v-5M12 3v12M7 8l5-5 5 5"/></svg>导入草稿
+    </button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button id="draft">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v5h18v-5M12 3v12M7 10l5 5 5-5"/></svg>导出草稿
+    </button>
+  </div>
+</header>
+<div class="workspace">
+  <aside id="rail">
+    <div id="directory">
+      <div class="directory-head">
+        <div class="between">
+          <h2>复核名单</h2><span class="count" id="answered"></span>
+          <button class="close narrow" aria-label="关闭名单" id="closeList">×</button>
+        </div>
+        <progress aria-label="答题进度" id="progress" value="0"></progress>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" placeholder="编号、部门或岗位" aria-label="查找员工编号、部门或岗位" autocomplete="off">
+        </label>
+        <div id="filters" role="group" aria-label="按答题状态筛选">
+          <button data-filter="all" aria-pressed="true">全部</button>
+          <button data-filter="open" aria-pressed="false">待答</button>
+          <button data-filter="flagged" aria-pressed="false">复查</button>
+        </div>
+      </div>
+      <nav aria-label="员工列表" id="people"></nav>
+    </div>
+  </aside>
+  <main id="sheet">
+    <div class="context">
+      <div class="narrow mobile-row">
+        <button id="openList">复核名单 <span id="mobileCount"></span></button>
+        <span id="mobileState"></span>
+      </div>
+      <div class="date">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+        <strong>2027 年 3 月 31 日</strong>上海 · 营业开始时
+      </div>
+      <span>含起始日，不含截止日</span><span class="privacy">合成材料 · 请独立作答</span>
+    </div>
+    <div class="spread">
+      <article class="paper" aria-labelledby="employee">
+        <div class="between">
+          <h2 id="employee" tabindex="-1"></h2>
+          <button id="flag" class="quiet" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4c5-4 8 4 15 0v11c-7 4-10-4-15 0"/></svg><span>标记复查</span>
+          </button>
+        </div>
+        <div id="team"></div>
+        <div id="stamp"></div>
+        <section>
+          <h3>主管陈述</h3><p id="memo"></p>
+        </section>
+        <section>
+          <h3>基础工单 <span id="ticketsCount" class="number"></span></h3><ol id="tickets"></ol>
+        </section>
+        <section>
+          <h3>后续回执 <span id="receiptsCount" class="number"></span></h3><ol id="receipts"></ol>
+        </section>
+      </article>
+      <article class="paper response" aria-labelledby="responseTitle">
+        <div class="between">
+          <h2 id="responseTitle">我的判断</h2><span class="count" id="position"></span>
+        </div>
+        <fieldset id="verdict">
+          <legend class="sr">选择复核判断</legend>
+          <label><input type="radio" name="verdict" value="assess"><span>核对范围</span></label>
+          <label><input type="radio" name="verdict" value="separate"><span>拆分职责</span></label>
+          <label><input type="radio" name="verdict" value="defer"><span>暂缓判断</span></label>
+        </fieldset>
+        <p id="instruction" class="muted"></p>
+        <div id="permissions">
+          <table class="matrix" aria-label="按区域和权限选择必需、可选或无需">
+            <thead><tr><th scope="col">工作权限</th><th scope="col">华东 <span>A</span></th><th scope="col">华南 <span>B</span></th></tr></thead>
+            <tbody id="matrix"></tbody>
+          </table>
+          <p class="muted" id="picked"></p>
+        </div>
+        <div class="between reason-head">
+          <label for="reason">复核理由</label><span id="length" class="count"></span>
+        </div>
+        <textarea id="reason" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"
+          rows="3" placeholder="用一句话写明可从工单或材料查证的依据。" aria-describedby="reasonNote reasonError"></textarea>
+        <p id="reasonError" class="error" role="alert" hidden></p>
+        <p id="reasonNote" class="muted">只写合成业务信息。请勿填写姓名、签名、公司信息或其他个人资料。</p>
+      </article>
+    </div>
+    <div class="note">
+      <span>离线填写，关闭后不保留内容。请定期导出草稿，下次打开时再导入。</span>
+      <button class="quiet" id="clear">清空本卷</button>
+    </div>
+  </main>
+</div>
+<footer>
+  <div class="state" id="saveState"></div>
+  <button id="previous">上一单</button><button id="next">下一单</button>
+  <button class="quiet" id="pending">下一待答</button>
+  <button class="primary" id="review">检查与导出
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+  </button>
+</footer>
+<dialog id="drawer" aria-label="复核名单"></dialog>
+<dialog id="guide" aria-label="复核规则">
+  <div class="dialog-head"><strong>复核规则</strong><button class="close" data-close aria-label="关闭规则">×</button></div>
+  <article class="rulebook">${rubric}</article>
+</dialog>
+<dialog id="summary" aria-label="检查与导出">
+  <div class="dialog-head"><h2>检查与导出 · ${seat} 卷</h2><button class="close" data-close aria-label="关闭检查">×</button></div>
+  <div class="dialog-body">
+    <p id="statistics"></p>
+    <p class="muted" id="checkHint"></p>
+    <div id="issues"></div>
+  </div>
+  <div class="dialog-actions">
+    <button data-close>返回答题</button><button class="primary" id="submit" disabled>导出正式答卷</button>
+  </div>
+</dialog>
+<dialog id="prompt" aria-labelledby="promptTitle" aria-describedby="promptText">
+  <div class="dialog-body"><h2 id="promptTitle"></h2><p id="promptText"></p></div>
+  <div class="dialog-actions"><button data-close>取消</button><button class="danger" id="confirm"></button></div>
+</dialog>
+<div role="status" id="message" hidden></div>
+<script>${script}</script>
+</body>
+</html>

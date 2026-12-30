@@ -56,6 +56,10 @@ REVIEW_ASSETS = {
     "/settle.css": "text/css",
     "/term.html": "text/html",
     "/queue.html": "text/html",
+    "/blind.html": "text/html",
+    "/blind.js": "text/javascript",
+    "/blind-data.js": "text/javascript",
+    "/blind.css": "text/css",
     "/split.html": "text/html",
     "/split.js": "text/javascript",
     "/split-data.js": "text/javascript",
@@ -151,6 +155,7 @@ REVIEW_ASSETS = {
     "/drift-lab-data.js": "text/javascript",
 }
 SNAPSHOT_ASSETS = {
+    "/blind-data.js",
     "/governance-data.js",
     "/governance-batch-data.js",
     "/joint-data.js",

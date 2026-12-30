@@ -649,13 +649,14 @@ def test_governance_only_accepts_synthetic_selections(server):
     )
     assert request(server, path, raw_body='{"days":1,"days":2}')[0] == 400
     assert request(server, path, raw_body=" " * 4097)[0] == 400
-    for _ in range(3):
-        assert server.governance_slots.acquire(blocking=False)
-    try:
-        assert request(server, path, params)[0] == 429
-    finally:
+    # The client can finish reading a 400 response just before the handler
+    # releases its slot in finally. Wait for the previous handlers to finish.
+    # Once we own all three slots the next real request must still fail fast.
+    with ExitStack() as slots:
         for _ in range(3):
-            server.governance_slots.release()
+            assert server.governance_slots.acquire(timeout=2)
+            slots.callback(server.governance_slots.release)
+        assert request(server, path, params)[0] == 429
     assert request(server, path, params)[0] == 200
 
 
@@ -698,3 +699,12 @@ def test_head_matches_get_headers_without_writing_a_response_body(server):
         else:
             assert int(fields["Content-Length"]) == len(contents) > 0
         assert raw("HEAD", path, headers) == (status, fields, b"")
+
+
+def test_business_review_serves_only_the_public_study(server):
+    assets = Path(__file__).resolve().parents[1] / "web"
+    for filename in ("blind.html", "blind.css", "blind.js", "blind-data.js"):
+        shutil.copyfile(assets / filename, server.page.parent / filename)
+        assert request(server, "/" + filename) == (200, (assets / filename).read_bytes())
+    for name in ("/review-A.html", "/private/blind/review-B.html", "/comparison.json"):
+        assert request(server, name)[0] == 404

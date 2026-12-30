@@ -1,0 +1,2064 @@
+{
+  "schema": "accessrisk.shift-report.v1",
+  "as_of": "2027-03-31",
+  "panel_type": "simulated_same_model",
+  "ballot_commit": "73a0430e56337a81ef22d95c1a262afa23d4f007",
+  "ballot_record_sha256": "b684272d69d8aa91f307ab163280e6b9857142ef162e0856e91774a26da85f77",
+  "lock_sha256": "d9798e5cdb5cb2d4be04ec16b9da7997888ca934b700d85793669546bf0f3d14",
+  "source": {
+    "odoo": "18.0-20261229",
+    "ir_rules.xml": "2e994c38c667ee63223b817ec9bc6b811a87626523622c746de5ce103986e455",
+    "ir.model.access.csv": "659a80b65932f51519455beea6fb635d8a2d082206c4bf3e185e035d0c5c405f",
+    "postgres": "postgres (PostgreSQL) 17.12",
+    "grafana": "12.4.8"
+  },
+  "observations": {
+    "observed.json": "4b1016e6e13ac0b9654fbd2ad953a483427357ff5784194540abacfd146e7dbc",
+    "repeat.json": "67a496ce5e7c88ffd5e928b0b0ca8061115334608e86eca305e4cb6d5af0d7e1"
+  },
+  "measurements": [
+    {
+      "reverse": false,
+      "accounts_per_system": 96,
+      "checkpoints": 136,
+      "interventions": 40,
+      "searches": 136,
+      "quotation_reads": 816,
+      "get_calls_to_two_boards_at_checkpoints": 272,
+      "elapsed_ms": 132657.98,
+      "readback_sha256": "781a8dec1a35f8154a9367c10977ada337f9cb54d3caa564f937c6ff2fab1ee6",
+      "visibility": {
+        "grant": {
+          "changes": 1,
+          "confirmed_twice": 1,
+          "first_read": {
+            "404": 1
+          },
+          "first_listed": 0,
+          "first_agreed": 0,
+          "inconsistent_at_least_once": 1,
+          "max_confirmation_ms": 35017.04
+        },
+        "withdraw": {
+          "changes": 11,
+          "confirmed_twice": 11,
+          "first_read": {
+            "403": 11
+          },
+          "first_listed": 11,
+          "first_agreed": 0,
+          "inconsistent_at_least_once": 11,
+          "max_confirmation_ms": 32015.67
+        }
+      }
+    },
+    {
+      "reverse": true,
+      "accounts_per_system": 96,
+      "checkpoints": 136,
+      "interventions": 40,
+      "searches": 136,
+      "quotation_reads": 816,
+      "get_calls_to_two_boards_at_checkpoints": 272,
+      "elapsed_ms": 129051.27,
+      "readback_sha256": "781a8dec1a35f8154a9367c10977ada337f9cb54d3caa564f937c6ff2fab1ee6",
+      "visibility": {
+        "grant": {
+          "changes": 1,
+          "confirmed_twice": 1,
+          "first_read": {
+            "404": 1
+          },
+          "first_listed": 0,
+          "first_agreed": 0,
+          "inconsistent_at_least_once": 1,
+          "max_confirmation_ms": 35033.5
+        },
+        "withdraw": {
+          "changes": 11,
+          "confirmed_twice": 11,
+          "first_read": {
+            "403": 11
+          },
+          "first_listed": 11,
+          "first_agreed": 0,
+          "inconsistent_at_least_once": 11,
+          "max_confirmation_ms": 32031.24
+        }
+      }
+    }
+  ],
+  "agreement": {
+    "cases": 48,
+    "matching_dispositions": 48,
+    "exact": 48,
+    "disputed": [],
+    "disposition_table": {
+      "assess": {
+        "assess": 37,
+        "separate": 0,
+        "defer": 0
+      },
+      "separate": {
+        "assess": 0,
+        "separate": 2,
+        "defer": 0
+      },
+      "defer": {
+        "assess": 0,
+        "separate": 0,
+        "defer": 9
+      }
+    },
+    "disposition_kappa": 1.0
+  },
+  "common": {
+    "policies": {
+      "keep": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 0,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 14,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 0,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 5,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 37,
+          "action": 0
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 0,
+          "missing_end": 8,
+          "lost_end": 0,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 0,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 0,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 48,
+          "disable": 0
+        }
+      },
+      "idle30": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 4,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 10,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 4,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 9,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 33,
+          "action": 4
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 7,
+          "missing_end": 15,
+          "lost_end": 7,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 3,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 5,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 5,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 39,
+          "disable": 4
+        }
+      },
+      "idle90": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 2,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 12,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 2,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 7,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 35,
+          "action": 2
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 3,
+          "missing_end": 11,
+          "lost_end": 3,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 2,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 5,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 5,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 41,
+          "disable": 2
+        }
+      },
+      "idle180": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 0,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 14,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 0,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 5,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 37,
+          "action": 0
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 0,
+          "missing_end": 8,
+          "lost_end": 0,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 0,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 5,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 5,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 43,
+          "disable": 0
+        }
+      },
+      "export": {
+        "assessed": 37,
+        "people": {
+          "resolved": 20,
+          "broken": 1,
+          "new_risk": 0,
+          "restored_all": 3,
+          "excess_left": 16,
+          "clean_before": 14,
+          "clean_end": 20,
+          "match": 10,
+          "repair": 6,
+          "adjusted": 4,
+          "handled": 10,
+          "at_risk": 1,
+          "incorrect_decision": 3,
+          "required_at_start": 35,
+          "open_gap": 3,
+          "abstain": 14,
+          "decision": 23,
+          "unchanged": 28,
+          "action": 12
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 2,
+          "missing_end": 6,
+          "lost_end": 2,
+          "pending_excess": 47,
+          "new_excess": 0,
+          "excess_end": 47,
+          "released_optional": 1,
+          "restored": 4,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 7,
+            "proceeded": 2,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 2,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 7,
+          "blocked": 16,
+          "plan": 12,
+          "match": 13,
+          "noop": 0,
+          "disable": 0
+        }
+      },
+      "receipts": {
+        "assessed": 37,
+        "people": {
+          "resolved": 25,
+          "broken": 0,
+          "new_risk": 0,
+          "restored_all": 4,
+          "excess_left": 12,
+          "clean_before": 14,
+          "clean_end": 25,
+          "match": 10,
+          "repair": 11,
+          "adjusted": 4,
+          "handled": 15,
+          "at_risk": 0,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 1,
+          "abstain": 12,
+          "decision": 25,
+          "unchanged": 24,
+          "action": 15
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 0,
+          "missing_end": 3,
+          "lost_end": 0,
+          "pending_excess": 35,
+          "new_excess": 0,
+          "excess_end": 35,
+          "released_optional": 2,
+          "restored": 5,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 9,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 2,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 9,
+          "blocked": 14,
+          "plan": 15,
+          "match": 10,
+          "noop": 0,
+          "disable": 0
+        }
+      }
+    },
+    "change": {
+      "both": [
+        "AJ2T",
+        "CER5KN",
+        "CRS45",
+        "CS2Y",
+        "CVFVZ9",
+        "D9S5N",
+        "DR3R",
+        "HWL3VV",
+        "J9KLF",
+        "L2LDR",
+        "MZS9B",
+        "N35RRS",
+        "QM4VEV",
+        "QSH2",
+        "RAHB2",
+        "U6W4",
+        "X3FJA",
+        "XUGD2B",
+        "Z98L8",
+        "ZUJ7"
+      ],
+      "fixed": [
+        "LF77",
+        "NMV4W",
+        "SX4QW2",
+        "T6S9F8",
+        "W5WZ7V"
+      ],
+      "regressed": [],
+      "neither": [
+        "BJ8W",
+        "E2UNZ",
+        "HB6XF",
+        "HG6M",
+        "HXY3F",
+        "JLJC2N",
+        "LY38P",
+        "PN9J4D",
+        "PVF4FV",
+        "RCQ7",
+        "TBV9ZJ",
+        "UENN24"
+      ]
+    },
+    "omissions": {
+      "subjects": 19,
+      "trials": 28,
+      "assessed_trials": 23,
+      "by_removal": {
+        "both": [
+          "E9VA",
+          "G3WFL",
+          "GA4W6R",
+          "GDRE3",
+          "P6F6G",
+          "YTQ5R3"
+        ],
+        "fixed": [],
+        "regressed": [
+          "AD2W9V",
+          "HT7PZT",
+          "LY3K66",
+          "QAP543",
+          "RMALZ7",
+          "TCE3",
+          "XKF2M"
+        ],
+        "neither": [
+          "DHJD5",
+          "DP7LQ",
+          "FQR8C",
+          "FZ7XBK",
+          "GY3RD",
+          "ME6HW",
+          "T3CN",
+          "V5SXH8",
+          "VR8Z",
+          "YP8CX6"
+        ]
+      },
+      "missed_stops": [
+        "DXC9",
+        "M2JX"
+      ],
+      "outcomes": {
+        "intact": {
+          "assessed": 23,
+          "people": {
+            "resolved": 13,
+            "broken": 0,
+            "new_risk": 0,
+            "restored_all": 3,
+            "excess_left": 10,
+            "clean_before": 2,
+            "clean_end": 13,
+            "match": 0,
+            "repair": 11,
+            "adjusted": 2,
+            "handled": 13,
+            "at_risk": 0,
+            "incorrect_decision": 0,
+            "required_at_start": 21,
+            "open_gap": 2,
+            "abstain": 10,
+            "decision": 13,
+            "unchanged": 10,
+            "action": 13
+          },
+          "pairs": {
+            "held_required": 36,
+            "excess_before": 53,
+            "missing_before": 9,
+            "lost": 0,
+            "missing_end": 6,
+            "lost_end": 0,
+            "pending_excess": 34,
+            "new_excess": 0,
+            "excess_end": 34,
+            "released_optional": 2,
+            "restored": 3,
+            "new_conflicts": 0
+          },
+          "stops": {
+            "defer": {
+              "n": 4,
+              "stopped": 4,
+              "proceeded": 0,
+              "changed": 0
+            },
+            "separate": {
+              "n": 1,
+              "stopped": 1,
+              "proceeded": 0,
+              "changed": 0
+            }
+          },
+          "outcomes": {
+            "hold": 4,
+            "blocked": 11,
+            "plan": 13,
+            "match": 0,
+            "noop": 0,
+            "disable": 0
+          }
+        },
+        "guarded": {
+          "assessed": 23,
+          "people": {
+            "resolved": 0,
+            "broken": 0,
+            "new_risk": 0,
+            "restored_all": 0,
+            "excess_left": 18,
+            "clean_before": 2,
+            "clean_end": 2,
+            "match": 0,
+            "repair": 0,
+            "adjusted": 0,
+            "handled": 0,
+            "at_risk": 0,
+            "incorrect_decision": 0,
+            "required_at_start": 21,
+            "open_gap": 5,
+            "abstain": 23,
+            "decision": 0,
+            "unchanged": 23,
+            "action": 0
+          },
+          "pairs": {
+            "held_required": 36,
+            "excess_before": 53,
+            "missing_before": 9,
+            "lost": 0,
+            "missing_end": 9,
+            "lost_end": 0,
+            "pending_excess": 53,
+            "new_excess": 0,
+            "excess_end": 53,
+            "released_optional": 0,
+            "restored": 0,
+            "new_conflicts": 0
+          },
+          "stops": {
+            "defer": {
+              "n": 4,
+              "stopped": 4,
+              "proceeded": 0,
+              "changed": 0
+            },
+            "separate": {
+              "n": 1,
+              "stopped": 1,
+              "proceeded": 0,
+              "changed": 0
+            }
+          },
+          "outcomes": {
+            "hold": 28,
+            "blocked": 0,
+            "plan": 0,
+            "match": 0,
+            "noop": 0,
+            "disable": 0
+          }
+        },
+        "silent": {
+          "assessed": 23,
+          "people": {
+            "resolved": 6,
+            "broken": 1,
+            "new_risk": 0,
+            "restored_all": 3,
+            "excess_left": 14,
+            "clean_before": 2,
+            "clean_end": 7,
+            "match": 0,
+            "repair": 5,
+            "adjusted": 1,
+            "handled": 6,
+            "at_risk": 1,
+            "incorrect_decision": 4,
+            "required_at_start": 21,
+            "open_gap": 3,
+            "abstain": 13,
+            "decision": 10,
+            "unchanged": 16,
+            "action": 8
+          },
+          "pairs": {
+            "held_required": 36,
+            "excess_before": 53,
+            "missing_before": 9,
+            "lost": 2,
+            "missing_end": 6,
+            "lost_end": 2,
+            "pending_excess": 46,
+            "new_excess": 0,
+            "excess_end": 46,
+            "released_optional": 0,
+            "restored": 5,
+            "new_conflicts": 0
+          },
+          "stops": {
+            "defer": {
+              "n": 4,
+              "stopped": 2,
+              "proceeded": 2,
+              "changed": 0
+            },
+            "separate": {
+              "n": 1,
+              "stopped": 1,
+              "proceeded": 0,
+              "changed": 0
+            }
+          },
+          "outcomes": {
+            "hold": 5,
+            "blocked": 11,
+            "plan": 8,
+            "match": 4,
+            "noop": 0,
+            "disable": 0
+          }
+        }
+      }
+    }
+  },
+  "first": {
+    "policies": {
+      "keep": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 0,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 14,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 0,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 5,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 37,
+          "action": 0
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 0,
+          "missing_end": 8,
+          "lost_end": 0,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 0,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 0,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 48,
+          "disable": 0
+        }
+      },
+      "idle30": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 4,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 10,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 4,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 9,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 33,
+          "action": 4
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 7,
+          "missing_end": 15,
+          "lost_end": 7,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 3,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 5,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 5,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 39,
+          "disable": 4
+        }
+      },
+      "idle90": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 2,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 12,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 2,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 7,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 35,
+          "action": 2
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 3,
+          "missing_end": 11,
+          "lost_end": 3,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 2,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 5,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 5,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 41,
+          "disable": 2
+        }
+      },
+      "idle180": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 0,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 14,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 0,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 5,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 37,
+          "action": 0
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 0,
+          "missing_end": 8,
+          "lost_end": 0,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 0,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 5,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 5,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 43,
+          "disable": 0
+        }
+      },
+      "export": {
+        "assessed": 37,
+        "people": {
+          "resolved": 20,
+          "broken": 1,
+          "new_risk": 0,
+          "restored_all": 3,
+          "excess_left": 16,
+          "clean_before": 14,
+          "clean_end": 20,
+          "match": 10,
+          "repair": 6,
+          "adjusted": 4,
+          "handled": 10,
+          "at_risk": 1,
+          "incorrect_decision": 3,
+          "required_at_start": 35,
+          "open_gap": 3,
+          "abstain": 14,
+          "decision": 23,
+          "unchanged": 28,
+          "action": 12
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 2,
+          "missing_end": 6,
+          "lost_end": 2,
+          "pending_excess": 47,
+          "new_excess": 0,
+          "excess_end": 47,
+          "released_optional": 1,
+          "restored": 4,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 7,
+            "proceeded": 2,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 2,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 7,
+          "blocked": 16,
+          "plan": 12,
+          "match": 13,
+          "noop": 0,
+          "disable": 0
+        }
+      },
+      "receipts": {
+        "assessed": 37,
+        "people": {
+          "resolved": 25,
+          "broken": 0,
+          "new_risk": 0,
+          "restored_all": 4,
+          "excess_left": 12,
+          "clean_before": 14,
+          "clean_end": 25,
+          "match": 10,
+          "repair": 11,
+          "adjusted": 4,
+          "handled": 15,
+          "at_risk": 0,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 1,
+          "abstain": 12,
+          "decision": 25,
+          "unchanged": 24,
+          "action": 15
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 0,
+          "missing_end": 3,
+          "lost_end": 0,
+          "pending_excess": 35,
+          "new_excess": 0,
+          "excess_end": 35,
+          "released_optional": 2,
+          "restored": 5,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 9,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 2,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 9,
+          "blocked": 14,
+          "plan": 15,
+          "match": 10,
+          "noop": 0,
+          "disable": 0
+        }
+      }
+    },
+    "change": {
+      "both": [
+        "AJ2T",
+        "CER5KN",
+        "CRS45",
+        "CS2Y",
+        "CVFVZ9",
+        "D9S5N",
+        "DR3R",
+        "HWL3VV",
+        "J9KLF",
+        "L2LDR",
+        "MZS9B",
+        "N35RRS",
+        "QM4VEV",
+        "QSH2",
+        "RAHB2",
+        "U6W4",
+        "X3FJA",
+        "XUGD2B",
+        "Z98L8",
+        "ZUJ7"
+      ],
+      "fixed": [
+        "LF77",
+        "NMV4W",
+        "SX4QW2",
+        "T6S9F8",
+        "W5WZ7V"
+      ],
+      "regressed": [],
+      "neither": [
+        "BJ8W",
+        "E2UNZ",
+        "HB6XF",
+        "HG6M",
+        "HXY3F",
+        "JLJC2N",
+        "LY38P",
+        "PN9J4D",
+        "PVF4FV",
+        "RCQ7",
+        "TBV9ZJ",
+        "UENN24"
+      ]
+    },
+    "omissions": {
+      "subjects": 19,
+      "trials": 28,
+      "assessed_trials": 23,
+      "by_removal": {
+        "both": [
+          "E9VA",
+          "G3WFL",
+          "GA4W6R",
+          "GDRE3",
+          "P6F6G",
+          "YTQ5R3"
+        ],
+        "fixed": [],
+        "regressed": [
+          "AD2W9V",
+          "HT7PZT",
+          "LY3K66",
+          "QAP543",
+          "RMALZ7",
+          "TCE3",
+          "XKF2M"
+        ],
+        "neither": [
+          "DHJD5",
+          "DP7LQ",
+          "FQR8C",
+          "FZ7XBK",
+          "GY3RD",
+          "ME6HW",
+          "T3CN",
+          "V5SXH8",
+          "VR8Z",
+          "YP8CX6"
+        ]
+      },
+      "missed_stops": [
+        "DXC9",
+        "M2JX"
+      ],
+      "outcomes": {
+        "intact": {
+          "assessed": 23,
+          "people": {
+            "resolved": 13,
+            "broken": 0,
+            "new_risk": 0,
+            "restored_all": 3,
+            "excess_left": 10,
+            "clean_before": 2,
+            "clean_end": 13,
+            "match": 0,
+            "repair": 11,
+            "adjusted": 2,
+            "handled": 13,
+            "at_risk": 0,
+            "incorrect_decision": 0,
+            "required_at_start": 21,
+            "open_gap": 2,
+            "abstain": 10,
+            "decision": 13,
+            "unchanged": 10,
+            "action": 13
+          },
+          "pairs": {
+            "held_required": 36,
+            "excess_before": 53,
+            "missing_before": 9,
+            "lost": 0,
+            "missing_end": 6,
+            "lost_end": 0,
+            "pending_excess": 34,
+            "new_excess": 0,
+            "excess_end": 34,
+            "released_optional": 2,
+            "restored": 3,
+            "new_conflicts": 0
+          },
+          "stops": {
+            "defer": {
+              "n": 4,
+              "stopped": 4,
+              "proceeded": 0,
+              "changed": 0
+            },
+            "separate": {
+              "n": 1,
+              "stopped": 1,
+              "proceeded": 0,
+              "changed": 0
+            }
+          },
+          "outcomes": {
+            "hold": 4,
+            "blocked": 11,
+            "plan": 13,
+            "match": 0,
+            "noop": 0,
+            "disable": 0
+          }
+        },
+        "guarded": {
+          "assessed": 23,
+          "people": {
+            "resolved": 0,
+            "broken": 0,
+            "new_risk": 0,
+            "restored_all": 0,
+            "excess_left": 18,
+            "clean_before": 2,
+            "clean_end": 2,
+            "match": 0,
+            "repair": 0,
+            "adjusted": 0,
+            "handled": 0,
+            "at_risk": 0,
+            "incorrect_decision": 0,
+            "required_at_start": 21,
+            "open_gap": 5,
+            "abstain": 23,
+            "decision": 0,
+            "unchanged": 23,
+            "action": 0
+          },
+          "pairs": {
+            "held_required": 36,
+            "excess_before": 53,
+            "missing_before": 9,
+            "lost": 0,
+            "missing_end": 9,
+            "lost_end": 0,
+            "pending_excess": 53,
+            "new_excess": 0,
+            "excess_end": 53,
+            "released_optional": 0,
+            "restored": 0,
+            "new_conflicts": 0
+          },
+          "stops": {
+            "defer": {
+              "n": 4,
+              "stopped": 4,
+              "proceeded": 0,
+              "changed": 0
+            },
+            "separate": {
+              "n": 1,
+              "stopped": 1,
+              "proceeded": 0,
+              "changed": 0
+            }
+          },
+          "outcomes": {
+            "hold": 28,
+            "blocked": 0,
+            "plan": 0,
+            "match": 0,
+            "noop": 0,
+            "disable": 0
+          }
+        },
+        "silent": {
+          "assessed": 23,
+          "people": {
+            "resolved": 6,
+            "broken": 1,
+            "new_risk": 0,
+            "restored_all": 3,
+            "excess_left": 14,
+            "clean_before": 2,
+            "clean_end": 7,
+            "match": 0,
+            "repair": 5,
+            "adjusted": 1,
+            "handled": 6,
+            "at_risk": 1,
+            "incorrect_decision": 4,
+            "required_at_start": 21,
+            "open_gap": 3,
+            "abstain": 13,
+            "decision": 10,
+            "unchanged": 16,
+            "action": 8
+          },
+          "pairs": {
+            "held_required": 36,
+            "excess_before": 53,
+            "missing_before": 9,
+            "lost": 2,
+            "missing_end": 6,
+            "lost_end": 2,
+            "pending_excess": 46,
+            "new_excess": 0,
+            "excess_end": 46,
+            "released_optional": 0,
+            "restored": 5,
+            "new_conflicts": 0
+          },
+          "stops": {
+            "defer": {
+              "n": 4,
+              "stopped": 2,
+              "proceeded": 2,
+              "changed": 0
+            },
+            "separate": {
+              "n": 1,
+              "stopped": 1,
+              "proceeded": 0,
+              "changed": 0
+            }
+          },
+          "outcomes": {
+            "hold": 5,
+            "blocked": 11,
+            "plan": 8,
+            "match": 4,
+            "noop": 0,
+            "disable": 0
+          }
+        }
+      }
+    }
+  },
+  "second": {
+    "policies": {
+      "keep": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 0,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 14,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 0,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 5,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 37,
+          "action": 0
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 0,
+          "missing_end": 8,
+          "lost_end": 0,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 0,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 0,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 48,
+          "disable": 0
+        }
+      },
+      "idle30": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 4,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 10,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 4,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 9,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 33,
+          "action": 4
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 7,
+          "missing_end": 15,
+          "lost_end": 7,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 3,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 5,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 5,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 39,
+          "disable": 4
+        }
+      },
+      "idle90": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 2,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 12,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 2,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 7,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 35,
+          "action": 2
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 3,
+          "missing_end": 11,
+          "lost_end": 3,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 2,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 5,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 5,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 41,
+          "disable": 2
+        }
+      },
+      "idle180": {
+        "assessed": 37,
+        "people": {
+          "resolved": 0,
+          "broken": 0,
+          "new_risk": 0,
+          "restored_all": 0,
+          "excess_left": 20,
+          "clean_before": 14,
+          "clean_end": 14,
+          "match": 0,
+          "repair": 0,
+          "adjusted": 0,
+          "handled": 0,
+          "at_risk": 0,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 5,
+          "abstain": 0,
+          "decision": 0,
+          "unchanged": 37,
+          "action": 0
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 0,
+          "missing_end": 8,
+          "lost_end": 0,
+          "pending_excess": 56,
+          "new_excess": 0,
+          "excess_end": 56,
+          "released_optional": 0,
+          "restored": 0,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 5,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 0,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 5,
+          "blocked": 0,
+          "plan": 0,
+          "match": 0,
+          "noop": 43,
+          "disable": 0
+        }
+      },
+      "export": {
+        "assessed": 37,
+        "people": {
+          "resolved": 20,
+          "broken": 1,
+          "new_risk": 0,
+          "restored_all": 3,
+          "excess_left": 16,
+          "clean_before": 14,
+          "clean_end": 20,
+          "match": 10,
+          "repair": 6,
+          "adjusted": 4,
+          "handled": 10,
+          "at_risk": 1,
+          "incorrect_decision": 3,
+          "required_at_start": 35,
+          "open_gap": 3,
+          "abstain": 14,
+          "decision": 23,
+          "unchanged": 28,
+          "action": 12
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 2,
+          "missing_end": 6,
+          "lost_end": 2,
+          "pending_excess": 47,
+          "new_excess": 0,
+          "excess_end": 47,
+          "released_optional": 1,
+          "restored": 4,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 7,
+            "proceeded": 2,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 2,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 7,
+          "blocked": 16,
+          "plan": 12,
+          "match": 13,
+          "noop": 0,
+          "disable": 0
+        }
+      },
+      "receipts": {
+        "assessed": 37,
+        "people": {
+          "resolved": 25,
+          "broken": 0,
+          "new_risk": 0,
+          "restored_all": 4,
+          "excess_left": 12,
+          "clean_before": 14,
+          "clean_end": 25,
+          "match": 10,
+          "repair": 11,
+          "adjusted": 4,
+          "handled": 15,
+          "at_risk": 0,
+          "incorrect_decision": 0,
+          "required_at_start": 35,
+          "open_gap": 1,
+          "abstain": 12,
+          "decision": 25,
+          "unchanged": 24,
+          "action": 15
+        },
+        "pairs": {
+          "held_required": 76,
+          "excess_before": 56,
+          "missing_before": 8,
+          "lost": 0,
+          "missing_end": 3,
+          "lost_end": 0,
+          "pending_excess": 35,
+          "new_excess": 0,
+          "excess_end": 35,
+          "released_optional": 2,
+          "restored": 5,
+          "new_conflicts": 0
+        },
+        "stops": {
+          "defer": {
+            "n": 9,
+            "stopped": 9,
+            "proceeded": 0,
+            "changed": 0
+          },
+          "separate": {
+            "n": 2,
+            "stopped": 2,
+            "proceeded": 0,
+            "changed": 0
+          }
+        },
+        "outcomes": {
+          "hold": 9,
+          "blocked": 14,
+          "plan": 15,
+          "match": 10,
+          "noop": 0,
+          "disable": 0
+        }
+      }
+    },
+    "change": {
+      "both": [
+        "AJ2T",
+        "CER5KN",
+        "CRS45",
+        "CS2Y",
+        "CVFVZ9",
+        "D9S5N",
+        "DR3R",
+        "HWL3VV",
+        "J9KLF",
+        "L2LDR",
+        "MZS9B",
+        "N35RRS",
+        "QM4VEV",
+        "QSH2",
+        "RAHB2",
+        "U6W4",
+        "X3FJA",
+        "XUGD2B",
+        "Z98L8",
+        "ZUJ7"
+      ],
+      "fixed": [
+        "LF77",
+        "NMV4W",
+        "SX4QW2",
+        "T6S9F8",
+        "W5WZ7V"
+      ],
+      "regressed": [],
+      "neither": [
+        "BJ8W",
+        "E2UNZ",
+        "HB6XF",
+        "HG6M",
+        "HXY3F",
+        "JLJC2N",
+        "LY38P",
+        "PN9J4D",
+        "PVF4FV",
+        "RCQ7",
+        "TBV9ZJ",
+        "UENN24"
+      ]
+    },
+    "omissions": {
+      "subjects": 19,
+      "trials": 28,
+      "assessed_trials": 23,
+      "by_removal": {
+        "both": [
+          "E9VA",
+          "G3WFL",
+          "GA4W6R",
+          "GDRE3",
+          "P6F6G",
+          "YTQ5R3"
+        ],
+        "fixed": [],
+        "regressed": [
+          "AD2W9V",
+          "HT7PZT",
+          "LY3K66",
+          "QAP543",
+          "RMALZ7",
+          "TCE3",
+          "XKF2M"
+        ],
+        "neither": [
+          "DHJD5",
+          "DP7LQ",
+          "FQR8C",
+          "FZ7XBK",
+          "GY3RD",
+          "ME6HW",
+          "T3CN",
+          "V5SXH8",
+          "VR8Z",
+          "YP8CX6"
+        ]
+      },
+      "missed_stops": [
+        "DXC9",
+        "M2JX"
+      ],
+      "outcomes": {
+        "intact": {
+          "assessed": 23,
+          "people": {
+            "resolved": 13,
+            "broken": 0,
+            "new_risk": 0,
+            "restored_all": 3,
+            "excess_left": 10,
+            "clean_before": 2,
+            "clean_end": 13,
+            "match": 0,
+            "repair": 11,
+            "adjusted": 2,
+            "handled": 13,
+            "at_risk": 0,
+            "incorrect_decision": 0,
+            "required_at_start": 21,
+            "open_gap": 2,
+            "abstain": 10,
+            "decision": 13,
+            "unchanged": 10,
+            "action": 13
+          },
+          "pairs": {
+            "held_required": 36,
+            "excess_before": 53,
+            "missing_before": 9,
+            "lost": 0,
+            "missing_end": 6,
+            "lost_end": 0,
+            "pending_excess": 34,
+            "new_excess": 0,
+            "excess_end": 34,
+            "released_optional": 2,
+            "restored": 3,
+            "new_conflicts": 0
+          },
+          "stops": {
+            "defer": {
+              "n": 4,
+              "stopped": 4,
+              "proceeded": 0,
+              "changed": 0
+            },
+            "separate": {
+              "n": 1,
+              "stopped": 1,
+              "proceeded": 0,
+              "changed": 0
+            }
+          },
+          "outcomes": {
+            "hold": 4,
+            "blocked": 11,
+            "plan": 13,
+            "match": 0,
+            "noop": 0,
+            "disable": 0
+          }
+        },
+        "guarded": {
+          "assessed": 23,
+          "people": {
+            "resolved": 0,
+            "broken": 0,
+            "new_risk": 0,
+            "restored_all": 0,
+            "excess_left": 18,
+            "clean_before": 2,
+            "clean_end": 2,
+            "match": 0,
+            "repair": 0,
+            "adjusted": 0,
+            "handled": 0,
+            "at_risk": 0,
+            "incorrect_decision": 0,
+            "required_at_start": 21,
+            "open_gap": 5,
+            "abstain": 23,
+            "decision": 0,
+            "unchanged": 23,
+            "action": 0
+          },
+          "pairs": {
+            "held_required": 36,
+            "excess_before": 53,
+            "missing_before": 9,
+            "lost": 0,
+            "missing_end": 9,
+            "lost_end": 0,
+            "pending_excess": 53,
+            "new_excess": 0,
+            "excess_end": 53,
+            "released_optional": 0,
+            "restored": 0,
+            "new_conflicts": 0
+          },
+          "stops": {
+            "defer": {
+              "n": 4,
+              "stopped": 4,
+              "proceeded": 0,
+              "changed": 0
+            },
+            "separate": {
+              "n": 1,
+              "stopped": 1,
+              "proceeded": 0,
+              "changed": 0
+            }
+          },
+          "outcomes": {
+            "hold": 28,
+            "blocked": 0,
+            "plan": 0,
+            "match": 0,
+            "noop": 0,
+            "disable": 0
+          }
+        },
+        "silent": {
+          "assessed": 23,
+          "people": {
+            "resolved": 6,
+            "broken": 1,
+            "new_risk": 0,
+            "restored_all": 3,
+            "excess_left": 14,
+            "clean_before": 2,
+            "clean_end": 7,
+            "match": 0,
+            "repair": 5,
+            "adjusted": 1,
+            "handled": 6,
+            "at_risk": 1,
+            "incorrect_decision": 4,
+            "required_at_start": 21,
+            "open_gap": 3,
+            "abstain": 13,
+            "decision": 10,
+            "unchanged": 16,
+            "action": 8
+          },
+          "pairs": {
+            "held_required": 36,
+            "excess_before": 53,
+            "missing_before": 9,
+            "lost": 2,
+            "missing_end": 6,
+            "lost_end": 2,
+            "pending_excess": 46,
+            "new_excess": 0,
+            "excess_end": 46,
+            "released_optional": 0,
+            "restored": 5,
+            "new_conflicts": 0
+          },
+          "stops": {
+            "defer": {
+              "n": 4,
+              "stopped": 2,
+              "proceeded": 2,
+              "changed": 0
+            },
+            "separate": {
+              "n": 1,
+              "stopped": 1,
+              "proceeded": 0,
+              "changed": 0
+            }
+          },
+          "outcomes": {
+            "hold": 5,
+            "blocked": 11,
+            "plan": 8,
+            "match": 4,
+            "noop": 0,
+            "disable": 0
+          }
+        }
+      }
+    }
+  },
+  "cases": {
+    "XUGD2B": "dffc26d8de7a95fceb2fb9744b67778c387f06f3b89c710caffcda82f77959ae",
+    "N35RRS": "e6d74c8f632659e76c9eb6b233689a11f3f486b937636b640630e67e55aba11c",
+    "PVF4FV": "3c91c946a043a67af1afa00c257f03b4547b75da58f2a6f01a811c9ea5d9847c",
+    "QM4VEV": "ed5234163c02d93c79e7afa17e6623005e87c538126fd0844dd0c2f680d0f326",
+    "MZS9B": "bd7e391aec8a398d20db23228828241698d6c53c301c413a819daa18f2a25e12",
+    "D9S5N": "810be7ca41a6d98b098e6d72d12ca99e1f1bc9b09acfd0caff55ec1aa02ac0c7",
+    "W6ELY": "59dbe7076d90e531a0b5ac5c15cf49de21a63fe2ab452a51f5cc178559b7e9d7",
+    "DPS3": "82acd166a0bf04e59f653ad15cbe6fae66615d5f80be8b7955ba4c7030abd131",
+    "SX4QW2": "95d32984dfb9fad4e0aea66b0b48a19495d42720a3b009263a6e355169b2aa5d",
+    "RCQ7": "364869158e09252ca041ac5a7a38e3d6b0afc8b5d9cbbb8dbcd877f39f340b29",
+    "A6YSH": "8c7ac5aed9072cd0fbceba0121786296239d00ef69e7f62bd9acf8dd8d493b64",
+    "ELF5P": "379cf39946d02c73b9a2555d367360e311cd2e081fc2b99bacb37016263601ae",
+    "SYR2EU": "d6fc8859ff0a8adbea4ce96adce2df2f1aad639f0bfbbcaf21124a45cf83dc22",
+    "Z98L8": "0b0934dc16a40f98d7b4eeb377e48ccb3e66f6b82fc7683b4eefd8cdf07ea8da",
+    "LY38P": "1e06a934563cd146d29ff9b5dde29e6ef0a36281f95c1dc7a20b919decb34466",
+    "E2UNZ": "885e366229bc452b4abb0a9c618f22b4543420d1d3701a88f6a7602196d680c5",
+    "BJ8W": "2698aa812b2035af4026f84c40180e6be9c58253cd31df22b49fb8701496df4c",
+    "ZUJ7": "4041816e71121626a1bf4247aef1d864c43531e41c1f9634f7301fd04667ea3d",
+    "T6S9F8": "288b591bd541f389a57f2e33097fb39dad74797e9cd95b7ccbfdb95ab8f88fdc",
+    "X3FJA": "002e7cc5ed5831317f7dc652011cc04c33af9abb8ad6f70987659662267a4136",
+    "W5QA9": "b443a647da7650edc27072a63c82c313f4be71f456b2b51c32646e545ee46911",
+    "CRS45": "86f62aaaba0c5d3c975d18f4bcb975e5c007a001f79b0761cedea67e948f40e8",
+    "HWL3VV": "e41037eacd90b359ca70f3dcb4d2b72e63dffa1a6a2758ef9771f6f2679f84d9",
+    "CER5KN": "0593a646719f1547320cd2c37333bb21add4a9d77c11f783458f601eed500f08",
+    "W5WZ7V": "1f0f129c8a23236905e2cf84bb1f61eec7b2570fcca35c4823cea553e4d30d2c",
+    "J9KLF": "6fd2f27ebcf682e0c38f1721a1f971d61ea7e08e8b7eef69c7b9e00afae54dcd",
+    "DR3R": "a35749e8bac1e3a524a03ba4d2764dfbe3fd8cbbd5cc642ae786df7f405d1026",
+    "U6W4": "3b134214e84ef5b7ea021244f9ca4e69cc92d3ac5728c2770c26bb5adbb87f01",
+    "EDUFG6": "cfef22d0ced60998c7ed84494a90ebe9d161a1d1c9e2661e270368dcc148cc1b",
+    "HG6M": "1aeb986081595daea6a19210057e222199c4d4ecc7d244e2a4328143170ff924",
+    "PN9J4D": "32caba5839fba90a5b4e9dc2752f67d3ca25d40e23015520ae9be1fa7eb671f8",
+    "QSH2": "2d440a0f5da8afd8eca0fbe80bf4dd823a8b6d275cde2ccd8ba89795ac655bea",
+    "AJ2T": "09386116c137a4a4834227126fd207ddb84dd141213ecbe72c65c6f681727d26",
+    "N7MA5W": "a2aba2347a0099a87f80b9bb29503e2a96a152e75efa6d10d16db2ebefcf8c18",
+    "TBV9ZJ": "54a967f1e9fc7f3537da844d95b3cb26a123cee55b68d2bac6ff897c58bde8aa",
+    "CS2Y": "99b2f7ccf8520bdf1f1f4756faccc28cee0be0810cf41e89727b4d1a65de2854",
+    "L2LDR": "3f142e6e352ec54bdc776319cd6359bfacc92dba689003b42460f157963b9b83",
+    "NMV4W": "2f77bc8525b7b45c53448a1d6ba6a5b04acde330cbac5f30fc4ece980a96f9ae",
+    "QK7Y": "f911e40f95a2f90f278fc03ca767f8e1fe1778da5b99edc564b51c814ec95edd",
+    "QQE5T": "1398c2b2418b97e715af133e5b7bd6771953a8f43319f16c3ebefbfc1b6d8f52",
+    "CVFVZ9": "c578a318ec65b8a44b8992a5ad2177b674916852d84d13b77e6bbbaa47018a7d",
+    "RAHB2": "3b3a0f5aaa3bc3d02295e1989fa60756f0537e9c135a631ab3f4b0e7eb373203",
+    "UENN24": "0187ab51cb12cfb3ade88e15725d96db760ff1c95afe852ce06b7c529d50cc70",
+    "JLJC2N": "6495d935b36102f7863e31afd2fedaf82890bdaeca0d3d9c872c462820dec302",
+    "JA72Y": "aafbbb4a0a0f88b715883823e8499b5c8d4f43ffed6c64315104b3c72c510a6c",
+    "HB6XF": "e3315aaeae072db2d240aefa8a138182f36fb698b84a33e993e3a3be5e82836b",
+    "HXY3F": "c450f4fbbd6548a3b09a360a36c5c9fa58fa6c701d042efc142df1c96127ab13",
+    "LF77": "86a522b99eea09ae2bd4c946d9c783282896220e6c6b04b27e26fa423ffe9dad"
+  }
+}

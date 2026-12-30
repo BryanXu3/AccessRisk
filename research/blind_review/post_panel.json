@@ -1,0 +1,1329 @@
+{
+  "schema": "accessrisk.post-panel.v1",
+  "exploratory": true,
+  "cases": 12,
+  "before": 35,
+  "open_after": 12,
+  "plans_sha256": "de3b4f5acb2d409e3cb50d8370bc43daea37868770b796af4c814c3fb9411c27",
+  "observations": {
+    "relief-forward.json": "2e0575c104ec379c6fa3d11b6996d89a5ab908d1daffdd88791f7453418d11a2",
+    "relief-reverse.json": "de39ae42a5476e399bc7bb6ad8da5461fa3feb8f352b7af4bc0f98fd4bbccdeb"
+  },
+  "measurements": [
+    {
+      "reverse": false,
+      "accounts_per_system": 24,
+      "checkpoints": 41,
+      "interventions": 17,
+      "searches": 41,
+      "quotation_reads": 246,
+      "get_calls_to_two_boards_at_checkpoints": 82,
+      "elapsed_ms": 99914.79,
+      "readback_sha256": "3aa330ed43e4628f30b2af5bec1aa1267982ae47d8230fb5fc1256c541c7be68",
+      "visibility": {
+        "grant": {
+          "changes": 0,
+          "confirmed_twice": 0,
+          "first_read": {},
+          "first_listed": 0,
+          "first_agreed": 0,
+          "inconsistent_at_least_once": 0,
+          "max_confirmation_ms": null
+        },
+        "withdraw": {
+          "changes": 12,
+          "confirmed_twice": 12,
+          "first_read": {
+            "403": 12
+          },
+          "first_listed": 12,
+          "first_agreed": 0,
+          "inconsistent_at_least_once": 12,
+          "max_confirmation_ms": 32017.58
+        }
+      }
+    },
+    {
+      "reverse": true,
+      "accounts_per_system": 24,
+      "checkpoints": 41,
+      "interventions": 17,
+      "searches": 41,
+      "quotation_reads": 246,
+      "get_calls_to_two_boards_at_checkpoints": 82,
+      "elapsed_ms": 95241.68,
+      "readback_sha256": "3aa330ed43e4628f30b2af5bec1aa1267982ae47d8230fb5fc1256c541c7be68",
+      "visibility": {
+        "grant": {
+          "changes": 0,
+          "confirmed_twice": 0,
+          "first_read": {},
+          "first_listed": 0,
+          "first_agreed": 0,
+          "inconsistent_at_least_once": 0,
+          "max_confirmation_ms": null
+        },
+        "withdraw": {
+          "changes": 12,
+          "confirmed_twice": 12,
+          "first_read": {
+            "403": 12
+          },
+          "first_listed": 12,
+          "first_agreed": 0,
+          "inconsistent_at_least_once": 12,
+          "max_confirmation_ms": 32014.16
+        }
+      }
+    }
+  ],
+  "options": {
+    "boards": {
+      "benefits": 7,
+      "changes": 8,
+      "removed": 8,
+      "remaining": 27,
+      "unmet": 3,
+      "lost_required_or_optional": 0,
+      "cleared_conflicts": 1
+    },
+    "sales": {
+      "benefits": 7,
+      "changes": 9,
+      "removed": 10,
+      "remaining": 25,
+      "unmet": 3,
+      "lost_required_or_optional": 0,
+      "cleared_conflicts": 1
+    }
+  },
+  "pending": [
+    {
+      "id": "PVF4FV",
+      "status": "open",
+      "basis": [
+        "X5VP"
+      ],
+      "required": [
+        "B.self"
+      ],
+      "allowed": [
+        "B.self"
+      ],
+      "gap": [],
+      "excess": [
+        "A.self",
+        "A.pool",
+        "B.pool",
+        "B.view"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 64,
+        "feasible": 0,
+        "minimum_excess": 3,
+        "forced": [
+          "A.self",
+          "A.pool",
+          "B.pool"
+        ]
+      },
+      "boards": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 4,
+        "removed": [
+          "B.view"
+        ],
+        "remaining": [
+          "A.self",
+          "A.pool",
+          "B.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              2
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "华南查看团队"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool",
+              "B.view"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "移除华南个人直授",
+            "removed": [],
+            "sources": [
+              "south"
+            ]
+          },
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南查看团队",
+            "removed": [
+              "B.view"
+            ],
+            "sources": []
+          }
+        ]
+      },
+      "sales": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 4,
+        "removed": [
+          "B.view"
+        ],
+        "remaining": [
+          "A.self",
+          "A.pool",
+          "B.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              2
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "华南查看团队"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool",
+              "B.view"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "移除华南个人直授",
+            "removed": [],
+            "sources": [
+              "south"
+            ]
+          },
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南查看团队",
+            "removed": [
+              "B.view"
+            ],
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "RCQ7",
+      "status": "open",
+      "basis": [
+        "Y7XYJ",
+        "A6S7U"
+      ],
+      "required": [
+        "B.self",
+        "B.pool",
+        "B.peer",
+        "B.view"
+      ],
+      "allowed": [
+        "B.self",
+        "B.pool",
+        "B.peer",
+        "B.view"
+      ],
+      "gap": [],
+      "excess": [
+        "A.self",
+        "A.pool",
+        "A.peer",
+        "B.edit"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 28,
+        "feasible": 0,
+        "minimum_excess": 3,
+        "forced": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ]
+      },
+      "boards": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 7,
+        "removed": [
+          "B.edit"
+        ],
+        "remaining": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "all",
+              "none",
+              "AB",
+              16
+            ],
+            "config": {
+              "odoo": "全部报价 · 华东和华南",
+              "grafana": "华南个人直授"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "A.peer",
+              "B.self",
+              "B.pool",
+              "B.peer",
+              "B.view"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南编辑团队",
+            "removed": [
+              "B.edit"
+            ],
+            "sources": [
+              "direct"
+            ]
+          }
+        ]
+      },
+      "sales": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 7,
+        "removed": [
+          "B.edit"
+        ],
+        "remaining": [
+          "A.self",
+          "A.pool",
+          "A.peer"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "all",
+              "none",
+              "AB",
+              16
+            ],
+            "config": {
+              "odoo": "全部报价 · 华东和华南",
+              "grafana": "华南个人直授"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "A.peer",
+              "B.self",
+              "B.pool",
+              "B.peer",
+              "B.view"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南编辑团队",
+            "removed": [
+              "B.edit"
+            ],
+            "sources": [
+              "direct"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "LY38P",
+      "status": "open",
+      "basis": [
+        "DQSS2",
+        "ER36P"
+      ],
+      "required": [
+        "A.self",
+        "B.self",
+        "B.pool"
+      ],
+      "allowed": [
+        "A.self",
+        "B.self",
+        "B.pool"
+      ],
+      "gap": [],
+      "excess": [
+        "A.pool",
+        "A.peer",
+        "B.peer",
+        "B.view"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 64,
+        "feasible": 0,
+        "minimum_excess": 1,
+        "forced": [
+          "A.pool"
+        ]
+      },
+      "boards": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 2,
+        "removed": [
+          "B.view"
+        ],
+        "remaining": [
+          "A.pool",
+          "A.peer",
+          "B.peer"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "all",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "全部报价 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "A.peer",
+              "B.self",
+              "B.pool",
+              "B.peer"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南查看团队",
+            "removed": [
+              "B.view"
+            ],
+            "sources": []
+          }
+        ]
+      },
+      "sales": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 4,
+        "removed": [
+          "A.peer",
+          "B.peer",
+          "B.view"
+        ],
+        "remaining": [
+          "A.pool"
+        ],
+        "requires": [
+          "Grafana",
+          "Odoo"
+        ],
+        "steps": [
+          {
+            "state": [
+              "all",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "全部报价 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "A.peer",
+              "B.self",
+              "B.pool",
+              "B.peer"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南查看团队",
+            "removed": [
+              "B.view"
+            ],
+            "sources": []
+          },
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Odoo",
+            "change": "销售组改为个人销售",
+            "removed": [
+              "A.peer",
+              "B.peer"
+            ],
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2UNZ",
+      "status": "open",
+      "basis": [
+        "V6B2",
+        "U84KT"
+      ],
+      "required": [
+        "B.self"
+      ],
+      "allowed": [
+        "B.self",
+        "B.pool"
+      ],
+      "gap": [],
+      "excess": [
+        "A.self",
+        "A.pool",
+        "B.view"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 64,
+        "feasible": 0,
+        "minimum_excess": 2,
+        "forced": [
+          "A.self",
+          "A.pool"
+        ]
+      },
+      "boards": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 2,
+        "removed": [
+          "B.view"
+        ],
+        "remaining": [
+          "A.self",
+          "A.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南查看团队",
+            "removed": [
+              "B.view"
+            ],
+            "sources": []
+          }
+        ]
+      },
+      "sales": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 2,
+        "removed": [
+          "B.view"
+        ],
+        "remaining": [
+          "A.self",
+          "A.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南查看团队",
+            "removed": [
+              "B.view"
+            ],
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "BJ8W",
+      "status": "open",
+      "basis": [
+        "J9UMRR",
+        "RD57GL",
+        "S3VQV"
+      ],
+      "required": [
+        "A.self",
+        "A.view",
+        "B.view"
+      ],
+      "allowed": [
+        "A.self",
+        "A.view",
+        "B.view"
+      ],
+      "gap": [],
+      "excess": [
+        "A.pool"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 84,
+        "feasible": 0,
+        "minimum_excess": 1,
+        "forced": [
+          "A.pool"
+        ]
+      },
+      "boards": {
+        "status": "hold",
+        "reason": "no_safe_reduction",
+        "reachable": 1,
+        "removed": [],
+        "remaining": [
+          "A.pool"
+        ],
+        "requires": [],
+        "steps": []
+      },
+      "sales": {
+        "status": "hold",
+        "reason": "no_safe_reduction",
+        "reachable": 1,
+        "removed": [],
+        "remaining": [
+          "A.pool"
+        ],
+        "requires": [],
+        "steps": []
+      }
+    },
+    {
+      "id": "HG6M",
+      "status": "open",
+      "basis": [
+        "UUD93"
+      ],
+      "required": [
+        "A.self"
+      ],
+      "allowed": [
+        "A.self"
+      ],
+      "gap": [],
+      "excess": [
+        "A.pool"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 128,
+        "feasible": 0,
+        "minimum_excess": 1,
+        "forced": [
+          "A.pool"
+        ]
+      },
+      "boards": {
+        "status": "hold",
+        "reason": "no_safe_reduction",
+        "reachable": 1,
+        "removed": [],
+        "remaining": [
+          "A.pool"
+        ],
+        "requires": [],
+        "steps": []
+      },
+      "sales": {
+        "status": "hold",
+        "reason": "no_safe_reduction",
+        "reachable": 1,
+        "removed": [],
+        "remaining": [
+          "A.pool"
+        ],
+        "requires": [],
+        "steps": []
+      }
+    },
+    {
+      "id": "PN9J4D",
+      "status": "open",
+      "basis": [
+        "KNU32"
+      ],
+      "required": [
+        "B.self"
+      ],
+      "allowed": [
+        "B.self",
+        "B.pool"
+      ],
+      "gap": [],
+      "excess": [
+        "A.self",
+        "A.pool",
+        "B.view",
+        "B.edit"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 64,
+        "feasible": 0,
+        "minimum_excess": 2,
+        "forced": [
+          "A.self",
+          "A.pool"
+        ]
+      },
+      "boards": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 2,
+        "removed": [
+          "B.view",
+          "B.edit"
+        ],
+        "remaining": [
+          "A.self",
+          "A.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南编辑团队",
+            "removed": [
+              "B.view",
+              "B.edit"
+            ],
+            "sources": []
+          }
+        ]
+      },
+      "sales": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 2,
+        "removed": [
+          "B.view",
+          "B.edit"
+        ],
+        "remaining": [
+          "A.self",
+          "A.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南编辑团队",
+            "removed": [
+              "B.view",
+              "B.edit"
+            ],
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "TBV9ZJ",
+      "status": "open",
+      "basis": [
+        "DU2G",
+        "ZP2N5B"
+      ],
+      "required": [
+        "B.self",
+        "B.view"
+      ],
+      "allowed": [
+        "B.self",
+        "B.view"
+      ],
+      "gap": [],
+      "excess": [
+        "A.self",
+        "A.pool",
+        "B.pool"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 56,
+        "feasible": 0,
+        "minimum_excess": 3,
+        "forced": [
+          "A.self",
+          "A.pool",
+          "B.pool"
+        ]
+      },
+      "boards": {
+        "status": "hold",
+        "reason": "no_safe_reduction",
+        "reachable": 1,
+        "removed": [],
+        "remaining": [
+          "A.self",
+          "A.pool",
+          "B.pool"
+        ],
+        "requires": [],
+        "steps": []
+      },
+      "sales": {
+        "status": "hold",
+        "reason": "no_safe_reduction",
+        "reachable": 1,
+        "removed": [],
+        "remaining": [
+          "A.self",
+          "A.pool",
+          "B.pool"
+        ],
+        "requires": [],
+        "steps": []
+      }
+    },
+    {
+      "id": "UENN24",
+      "status": "open",
+      "basis": [
+        "FFNN8",
+        "TEJ8V"
+      ],
+      "required": [
+        "A.self",
+        "B.view"
+      ],
+      "allowed": [
+        "A.self",
+        "B.view"
+      ],
+      "gap": [],
+      "excess": [
+        "A.pool",
+        "A.view",
+        "B.self",
+        "B.pool"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 112,
+        "feasible": 0,
+        "minimum_excess": 1,
+        "forced": [
+          "A.pool"
+        ]
+      },
+      "boards": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 6,
+        "removed": [
+          "A.view"
+        ],
+        "remaining": [
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              18
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "华南查看团队、华南个人直授"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool",
+              "B.view"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华东查看团队",
+            "removed": [
+              "A.view"
+            ],
+            "sources": [
+              "south",
+              "direct"
+            ]
+          }
+        ]
+      },
+      "sales": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 6,
+        "removed": [
+          "A.view"
+        ],
+        "remaining": [
+          "A.pool",
+          "B.self",
+          "B.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              18
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "华南查看团队、华南个人直授"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool",
+              "B.view"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华东查看团队",
+            "removed": [
+              "A.view"
+            ],
+            "sources": [
+              "south",
+              "direct"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "JLJC2N",
+      "status": "open",
+      "basis": [
+        "CA7U69",
+        "WG5BT"
+      ],
+      "required": [
+        "A.view",
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "allowed": [
+        "A.view",
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "gap": [],
+      "excess": [
+        "A.self",
+        "A.pool"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 42,
+        "feasible": 0,
+        "minimum_excess": 2,
+        "forced": [
+          "A.self",
+          "A.pool"
+        ]
+      },
+      "boards": {
+        "status": "hold",
+        "reason": "no_safe_reduction",
+        "reachable": 3,
+        "removed": [],
+        "remaining": [
+          "A.self",
+          "A.pool"
+        ],
+        "requires": [],
+        "steps": []
+      },
+      "sales": {
+        "status": "hold",
+        "reason": "no_safe_reduction",
+        "reachable": 3,
+        "removed": [],
+        "remaining": [
+          "A.self",
+          "A.pool"
+        ],
+        "requires": [],
+        "steps": []
+      }
+    },
+    {
+      "id": "HB6XF",
+      "status": "open",
+      "basis": [
+        "E7VM"
+      ],
+      "required": [
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "allowed": [
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "gap": [
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "excess": [
+        "A.self",
+        "A.pool",
+        "A.view"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 56,
+        "feasible": 0,
+        "minimum_excess": 2,
+        "forced": [
+          "A.self",
+          "A.pool"
+        ]
+      },
+      "boards": {
+        "status": "hold",
+        "reason": "work_gap",
+        "reachable": 0,
+        "removed": [],
+        "remaining": [
+          "A.self",
+          "A.pool",
+          "A.view"
+        ],
+        "requires": [],
+        "steps": []
+      },
+      "sales": {
+        "status": "hold",
+        "reason": "work_gap",
+        "reachable": 0,
+        "removed": [],
+        "remaining": [
+          "A.self",
+          "A.pool",
+          "A.view"
+        ],
+        "requires": [],
+        "steps": []
+      }
+    },
+    {
+      "id": "HXY3F",
+      "status": "open",
+      "basis": [
+        "J2RR",
+        "QTV67J"
+      ],
+      "required": [
+        "A.self",
+        "B.self"
+      ],
+      "allowed": [
+        "A.self",
+        "B.self",
+        "B.pool"
+      ],
+      "gap": [],
+      "excess": [
+        "A.pool",
+        "B.view"
+      ],
+      "certificate": {
+        "catalog_size": 192,
+        "covering": 64,
+        "feasible": 0,
+        "minimum_excess": 1,
+        "forced": [
+          "A.pool"
+        ]
+      },
+      "boards": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 2,
+        "removed": [
+          "B.view"
+        ],
+        "remaining": [
+          "A.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南查看团队",
+            "removed": [
+              "B.view"
+            ],
+            "sources": []
+          }
+        ]
+      },
+      "sales": {
+        "status": "review",
+        "reason": "limited_reduction",
+        "reachable": 2,
+        "removed": [
+          "B.view"
+        ],
+        "remaining": [
+          "A.pool"
+        ],
+        "requires": [
+          "Grafana"
+        ],
+        "steps": [
+          {
+            "state": [
+              "own",
+              "none",
+              "AB",
+              0
+            ],
+            "config": {
+              "odoo": "个人销售 · 华东和华南",
+              "grafana": "无看板授权"
+            },
+            "rights": [
+              "A.self",
+              "A.pool",
+              "B.self",
+              "B.pool"
+            ],
+            "conflicts": [],
+            "verified": false,
+            "system": "Grafana",
+            "change": "退出华南查看团队",
+            "removed": [
+              "B.view"
+            ],
+            "sources": []
+          }
+        ]
+      }
+    }
+  ]
+}

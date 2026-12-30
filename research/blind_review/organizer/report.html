@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- WebKit uses text-overflow:inherit on its native select label. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src '${script_hash}'; style-src '${style_hash}'; style-src-attr 'unsafe-hashes' '${select_hash}'">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>东澜设备 · 盲评合卷 · 组织者专用</title>
+<style>${style}</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">东澜设备 <span>组织者专用</span></div>
+    <nav id="views" aria-label="合卷视图">
+      <button aria-controls="review" aria-pressed="true">逐单复议</button>
+      <button aria-controls="study" aria-pressed="false">方案对照</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请在允许执行 JavaScript 的浏览器中打开这份离线报告。</noscript>
+  <div class="title">
+    <h1>业务盲评合卷</h1>
+    <p>合成材料 · ${day} 上海营业开始时</p>
+  </div>
+  <p class="intro">本地答卷，身份未经核验。A、B 仅代表两份答卷，无法证明由两人独立作答。每名员工只计一次。</p>
+  <div class="metrics">
+    <div><span>待复议</span><b>${disputed}</b><small> / ${count}</small></div>
+    <div><span>处置相同</span><b>${matching}</b><small> / ${count}</small></div>
+    <div><span>完全一致</span><b>${exact}</b><small> / ${count}</small></div>
+    <div><span>一致可判定</span><b>${assessed}</b><small> 人</small></div>
+    <div><span>一致暂缓</span><b>${deferred}</b><small> 人</small></div>
+    <div><span>一致拆分</span><b>${separate}</b><small> 人</small></div>
+  </div>
+  <section id="review" aria-label="逐单复议">
+    <aside>
+      <div class="tools">
+        <select id="filter" aria-label="按判断筛选">
+          <option value="disputed">有分歧 · ${disputed}</option>
+          <option value="all">全部员工 · ${count}</option>
+          <option value="assess">一致可判定 · ${assessed}</option>
+          <option value="defer">一致暂缓 · ${deferred}</option>
+          <option value="separate">一致拆分 · ${separate}</option>
+        </select>
+        <input type="search" id="search" autocomplete="off" placeholder="编号、岗位或票号" aria-label="搜索编号、岗位、部门、工单或回执">
+      </div>
+      <nav id="people" aria-label="员工名单">${listing}</nav>
+    </aside>
+    <div class="paper">
+      <div class="step">
+        <span id="position" role="status"></span>
+        <button id="prev">上一单</button><button id="next">下一单</button>
+      </div>
+      <p id="none" hidden>当前没有匹配的员工。可清空搜索或切换筛选范围。</p>
+      ${reports}
+    </div>
+  </section>
+  <section id="study" hidden aria-label="方案对照">
+    <div class="paper">
+      <div class="overview">
+        <div>
+          <h2>安全解决数 / 可判定人数</h2>
+          <p>主分析只计处置、必需项和可选项全部一致且可核对范围的员工。忽略排列顺序和文字理由。暂缓与拆分单独检查。</p>
+          <p>分别按 A 卷和 B 卷重算，可观察分歧对结论的影响。分母为零时标为“不可用”。</p>
+        </div>
+        ${sensitivity}
+      </div>
+      ${agreement}
+    </div>
+    <div class="paper">
+      <div class="heading">
+        <h2>六种方案</h2>
+        <nav id="bases" aria-label="参照口径">${choices}</nav>
+      </div>
+      ${details}
+      <details>
+        <summary>如何理解安全解决与中断</summary>
+        <p>方案必须明确确认现状或提出变更。最终满足必需项、无多余权限和职责冲突，过程中不得中断原有必需项、引入新多余权限或新增冲突。</p>
+        <p>中断包括短暂失去后又恢复的必需项。保持原状和按应用闲置天数停用是机械对照，无法获得安全解决计数。</p>
+      </details>
+    </div>
+  </section>
+  <footer>组织者离线报告 · 仅在本批合成案例与固定权限目录内比较方案。结果不计入公开模拟，不授权实际变更。</footer>
+</main>
+<script>${script}</script>
+</body>
+</html>

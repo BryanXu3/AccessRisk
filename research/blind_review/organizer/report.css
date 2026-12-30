@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light;
+  --ink: #172f32;
+  --muted: #556e70;
+  --line: #dbe5e3;
+  --green: #11655b;
+  --tint: #e6f3ef;
+  --rust: #954120;
+  --amber: #fff4e7;
+  --page: #f4f7f6;
+  --pad: clamp(15px, 2vw, 26px);
+  color: var(--ink);
+  background: var(--page);
+  font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+.compact {display: none}
+body, h1, h2, h3, h4, p, dl, dd, ul {margin: 0}
+button, input, select {font: inherit; color: inherit; font-size: 14px; line-height: 1.4}
+button, select, summary {cursor: pointer}
+button, input, select {
+  background: white; border: 1px solid #cddad7; min-height: 38px; padding: 7px 12px; border-radius: 8px;
+}
+button:disabled {opacity: .45; cursor: default}
+button:enabled:hover, summary:hover {color: var(--green); background: var(--page)}
+:focus-visible {outline: 3px solid #41867f; outline-offset: 2px}
+.wrap {width: min(1200px, 94%); margin: auto}
+header {background: white; border-bottom: 1px solid var(--line)}
+.bar, .title, .heading, .step, #views, #bases {display: flex; align-items: center; gap: 9px; flex-wrap: wrap}
+.bar, .title, .heading {justify-content: space-between}
+.bar {padding: 12px 0}
+.brand {font-weight: 650; font-size: 18px}
+.brand span, article strong {display: inline-block; padding: 3px 10px; color: var(--green); background: var(--tint); border-radius: 6px; font-size: 13px}
+.brand span {margin-left: 8px; vertical-align: 2px}
+#views, #bases {border-radius: 9px; background: var(--page); padding: 3px; gap: 3px}
+#views button, #bases button {border: none; color: var(--muted); background: transparent; min-height: 34px; padding: 6px 16px}
+#views [aria-pressed=true], #bases [aria-pressed=true] {color: white; background: var(--green); font-weight: 550}
+.title {margin-top: 22px}
+h1 {font-size: 26px}
+h2 {font-size: 18px; line-height: 1.55}
+h3 {font-size: 16px}
+h4 {font-size: 14px; margin: 16px 0 5px}
+.title p, .hint, .intro, .metrics span, .metrics small, .step, footer {color: var(--muted); font-size: 14px}
+.intro {margin: 2px 0 18px}
+.metrics, .paper, aside {background: white; border: 1px solid var(--line); border-radius: 13px}
+.metrics {display: grid; grid-template-columns: repeat(6, 1fr); padding: 16px 0; margin-bottom: 18px}
+.metrics div {padding: 0 var(--pad); border-left: 1px solid var(--line)}
+.metrics div:first-child {border: none; color: var(--rust)}
+.metrics div:nth-child(4) {color: var(--green)}
+.metrics span {display: block; margin-bottom: 3px}
+.metrics b {font-size: 27px; line-height: 1.25}
+#review {display: grid; grid-template-columns: 255px minmax(0, 1fr); gap: 16px; align-items: start}
+aside {padding: 14px 8px 9px}
+.tools {display: grid; gap: 9px; padding: 0 6px 10px}
+.tools > * {width: 100%; min-width: 0}
+#people {max-height: 53vh; overflow: auto; scrollbar-width: thin; scrollbar-color: #c5d4d2 transparent; padding: 3px}
+#people button {width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 12px 8px; text-align: left; border: none}
+#people button + button {margin-top: 2px}
+#people b, h2 b {font-family: "SFMono-Regular", Consolas, monospace}
+#people b {display: block; font-size: 15px; margin-bottom: 3px; letter-spacing: .02em}
+#people button span {font-size: 13px}
+#people button[aria-current=true] {color: var(--green); background: var(--tint); box-shadow: inset 3px 0 var(--green)}
+#people small {font-size: 12px; color: var(--muted)}
+#people [data-kind=disputed] small {color: var(--rust)}
+.paper {padding: var(--pad); min-width: 0}
+.step {margin: -6px 0 17px; padding-bottom: 12px; border-bottom: 1px solid var(--line)}
+.step span {margin-right: auto}
+.step button {min-height: 34px; font-size: 13px}
+h2 b {font-size: 22px; margin-right: 11px}
+article .disputed {background: var(--amber); color: var(--rust)}
+.spread, .overview, .comparisons {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad)}
+.spread {margin-top: 20px}
+.evidence {padding-left: var(--pad); border-left: 1px solid var(--line); font-size: 14px}
+.stamp {color: var(--muted); margin: 10px 0; font-size: 13px}
+li {list-style: none; padding: 8px 0}
+li + li {border-top: 1px dashed var(--line)}
+ul {padding: 0}
+li:first-child {padding-top: 0}
+table {border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.5; text-align: center; margin: 10px 0}
+th, td {padding: 10px 6px; border-bottom: 1px solid #e9eeed}
+th {font-weight: 500}
+th:first-child {text-align: left; padding-left: 10px}
+thead th {background: var(--page); color: var(--muted); font-size: 13px}
+.choices {table-layout: fixed}
+.choices th:first-child {width: 44%}
+.choices .difference > * {background: var(--amber); color: var(--rust); font-weight: 600}
+.choices .difference th {box-shadow: inset 3px 0 #c6793e}
+.hint {font-size: 13px}
+.notice {margin-top: 18px; padding: 10px 13px; color: #2d514d; background: #eef6f4; border-radius: 8px; font-size: 14px}
+.hint + h3 {margin-top: 21px}
+.effects > div {display: grid; grid-template-columns: 66px 1fr; gap: 10px; font-size: 14px; margin-top: 10px}
+dt {color: var(--muted)}
+#study .paper + .paper {margin-top: 16px}
+.overview {align-items: center}
+.overview p, details p {font-size: 14px; margin-top: 8px; color: var(--muted)}
+.overview tbody tr:first-child > * {color: var(--green); background: var(--tint); font-weight: 600}
+details {border-top: 1px solid var(--line); margin-top: 18px; padding-top: 12px}
+summary {color: var(--green); font-size: 14px; font-weight: 550; padding: 4px 0}
+footer {padding: 17px 0 25px; font-size: 13px}
+@media (max-width: 1030px) {
+  .spread, .comparisons {grid-template-columns: 1fr}
+  .evidence {border: none; padding: 16px 0 0; border-top: 1px solid var(--line)}
+}
+@media (max-width: 760px) {
+  #review, .overview {grid-template-columns: minmax(0, 1fr)}
+  .metrics {grid-template-columns: repeat(3, 1fr); row-gap: 14px}
+  .metrics div:nth-child(4) {border: none}
+  .metrics b {font-size: 22px}
+  .tools {grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr)}
+  #people {max-height: 139px}
+  #people button {padding: 9px 10px}
+  #people b {display: inline-block; width: 70px; margin: 0}
+  .title {gap: 0; margin-top: 14px}
+  h1 {font-size: 23px}
+}
+@media (max-width: 510px) {
+  :root {--pad: 12px}
+  .bar {gap: 5px}
+  .brand {font-size: 16px}
+  .brand span {font-size: 12px; margin-left: 2px; padding: 3px 6px}
+  #views, #bases {gap: 0}
+  #views button, #bases button {font-size: 13px; padding: 6px 8px}
+  .title p, .intro, .metrics span, .metrics small, .step {font-size: 13px}
+  .metrics {padding: 12px 0; margin-bottom: 12px}
+  .metrics div {padding: 0 8px}
+  .metrics b {font-size: 20px}
+  .tools input, .tools select {padding: 8px 5px; font-size: 13px}
+  .step {margin: 0 0 12px; gap: 5px}
+  .step button {padding: 6px}
+  h2 {font-size: 16px}
+  h2 b {font-size: 18px; margin-right: 6px}
+  .spread {margin-top: 14px}
+  th, td, thead th, th:first-child {padding: 8px 3px; font-size: 13px}
+  .choices th:first-child {width: 45%; padding-left: 6px}
+  .comparisons th, .comparisons td {font-size: 12px}
+  .comparisons td {padding-inline: 2px}
+  .wide {display: none}
+  .compact {display: inline}
+  .comparisons td {white-space: nowrap; word-spacing: -.1em}
+  .comparisons td + td {border-left: 1px solid #e5ecea}
+  .comparisons th:first-child {white-space: nowrap}
+  .comparisons th {text-wrap: balance}
+}

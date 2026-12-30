@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no,email=no,address=no,date=no" />
+    <!-- WebKit applies text-overflow:inherit to the native select label. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-hashes' 'sha256-3oFxofzq3N//6J8H86e9ul4WT2OkJrtonB66gn/TLJw='; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>业务盲评 · AccessRisk</title>
+    <link rel="icon" href="access-risk.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="blind.css" />
+    <script defer src="blind-data.js"></script>
+    <script defer src="blind.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">跳至复核内容</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="governance.html#request/wide"
+          ><img src="access-risk.svg" alt="" width="29" height="29" />AccessRisk</a
+        >
+        <nav aria-label="研究视图">
+          <a href="#LF77" id="viewCases">逐单复核</a>
+          <a href="#study" id="viewStudy">对照结果</a>
+        </nav>
+        <div class="right links">
+          <a href="queue.html#T12">审核台</a>
+          <a
+            href="https://github.com/BryanXu3/AccessRisk/tree/main/research/blind_review"
+            target="_blank"
+            rel="noopener noreferrer"
+            >复现实验<span aria-hidden="true"> ↗</span></a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap" hidden>
+      <div class="headline">
+        <div>
+          <h1>跨系统权限盲评</h1>
+          <p id="basis"></p>
+        </div>
+        <div class="scope">
+          <span
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" /></svg
+            >合成业务 · 只读</span
+          >
+          <span>Odoo Sales <i>×</i> Grafana</span>
+        </div>
+      </div>
+      <section class="metrics" id="metrics" aria-label="只看工单与核对回执后的变化"></section>
+      <div id="workspace" tabindex="-1" class="workspace">
+        <aside id="directory">
+          <div class="directoryTop">
+            <h2>业务单 <span id="total"></span></h2>
+            <button id="reset" type="button">重置筛选</button>
+          </div>
+          <label class="query">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7.25" />
+              <path d="m16 16 5 5" />
+            </svg>
+            <input
+              type="text"
+              inputmode="search"
+              id="search"
+              autocomplete="off"
+              placeholder="员工、部门、票号或关键词"
+              aria-label="搜索员工、部门、工单或回执"
+            />
+          </label>
+          <label class="select">
+            <select id="filter" aria-label="筛选业务单"></select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </label>
+          <button id="drawer" type="button" aria-controls="list" aria-expanded="false">展开业务单</button>
+          <div id="list" role="navigation" aria-label="员工列表"></div>
+        </aside>
+        <article id="record" tabindex="-1"></article>
+      </div>
+      <section id="outcomeTable" tabindex="-1" hidden></section>
+      <footer>
+        <p>
+          两位模拟评审来自同一模型的独立上下文。封存前各自只收到规则和业务材料。数据仅支持本次限定目录下的判断。
+        </p>
+        <div class="links">
+          <a href="https://github.com/BryanXu3/AccessRisk/blob/main/research/blind_review/RUBRIC.md"
+            >业务规则 ↗</a
+          >
+          <a href="https://github.com/BryanXu3/AccessRisk/blob/main/research/blind_review/PROTOCOL.md"
+            >评测协议 ↗</a
+          >
+        </div>
+      </footer>
+    </main>
+    <p id="error" class="wrap">
+      正在核对本页的离线证据。若无法打开，请将本页与相邻的两个脚本和样式表保存在一起。
+    </p>
+    <div class="visually" role="status" id="announce"></div>
+  </body>
+</html>

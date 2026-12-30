@@ -54,6 +54,10 @@ For [LY38P](https://bryanxu3.github.io/AccessRisk/blind.html#LY38P/limit/sales),
 
 The alternatives overlap. Their reductions cannot be added. Even a partial change requires a separate owner decision about other functions, including creating and updating quotations.
 
+### What if the two business reviewers share a mistake?
+
+A shared error on a proposal that both conditions approved changes both scores equally. A shared error on one that only the export approved changes the gap by two. [Explore all 126 count combinations](https://bryanxu3.github.io/AccessRisk/blind.html#sign/reference/2/0) under equal error costs. A separate [six-ballot comparison](signoff/JOINT.md) lets new reviewers disagree without choosing the published panel as their answer key.
+
 ## Run a separate review
 
 Use Python 3.12 from the repository root. These commands use bundled evidence only. The first two print results, so keep them away from prospective reviewers.

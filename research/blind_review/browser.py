@@ -292,6 +292,79 @@ def verify_queue(page, url, *, grid=True):
     expect(page.locator("#noticeLoss")).to_have_value("")
 
 
+def verify_reference(page, url):
+    """Rescore all distinct shared-error counts with fixed dual signatures."""
+    page.goto(url + "#sign/report")
+    page.locator(".refInvite a").click()
+    expect(page.locator("#changedTruth")).to_have_value("2")
+    expect(page.locator("#refNet")).to_have_text("补看回执后，多判对 1 份")
+    page.locator("#changedTruth").select_option("3")
+    expect(page.locator("#refNet")).to_have_text("补看回执后，少判对 1 份")
+    page.locator("#steadyTruth").select_option("20")
+    expect(page).to_have_url(url + "#sign/reference/3/20")
+    expect(page.locator("#snapshotScore .countErrors")).to_have_text("误签 22 · 误拦 0")
+    expect(page.locator("#supplementedScore .countErrors")).to_have_text("误签 20 · 误拦 3")
+    page.reload()
+    expect(page.locator("#refNet")).to_have_text("补看回执后，少判对 1 份")
+    page.locator(".refExplain summary").click()
+    for width in (1440, 1024, 911, 910, 841, 751, 750, 480, 390, 360, 320):
+        page.set_viewport_size({"width": width, "height": 915})
+        assert page.evaluate(
+            """() => [...document.querySelectorAll(
+              'html, .refSettings label, .sheet, .scoreBand, .pairGrid, .pairGrid i, .refExplain details'
+            )].every(e=>e.scrollWidth<=e.clientWidth+1)"""
+        ), width
+    rows = page.evaluate("""() => {
+      const q=s=>document.querySelector(s), a=q('#changedTruth'), b=q('#steadyTruth'), checks=[];
+      const vector=sel=> {
+        const band=q(sel), cells=band.querySelectorAll("i");
+        return [[...cells].map(el=>el.textContent||".").join(""),
+                band.querySelector(".countErrors").textContent, band.querySelector(".decisions").textContent];
+      };
+      for (const x of a.options) {
+        a.value=x.value;
+        for (const y of b.options) {
+          b.value=y.value;
+          b.dispatchEvent(new Event("input"));
+          checks.push([q("#refNet").textContent,vector("#snapshotScore"),vector("#supplementedScore")]);
+        }
+      }
+      return checks;
+    }""")
+    assert len(rows) == 126
+    for x in range(6):
+        for y in range(21):
+            # The export passes every proposal. The supplement stops only the first five.
+            reference = [True] * x + [False] * (5 - x) + [False] * y + [True] * (20 - y)
+            expected = []
+            for decisions in [[True] * 25, [False] * 5 + [True] * 20]:
+                strip = "".join(
+                    "." if want == got else "−" if want else "×"
+                    for want, got in zip(reference, decisions, strict=True)
+                )
+                expected.append(
+                    [
+                        strip,
+                        f"误签 {strip.count('×')} · 误拦 {strip.count('−')}",
+                        f"{strip.count('.')} / 25",
+                    ]
+                )
+            delta = expected[1][0].count(".") - expected[0][0].count(".")
+            lead = f"补看回执后，{'多' if delta > 0 else '少'}判对 {abs(delta)} 份"
+            assert rows[21 * x + y] == [lead, *expected], (x, y)
+    page.locator(".refExamples a").first.click()
+    expect(page.locator("#refNet")).to_contain_text("多判对 5 份")
+    expect(page.locator(".caseRefs a")).to_have_count(5)
+    page.locator('.caseRefs a[href="#sign/LF77/open"]').click()
+    expect(page.locator(".signed")).to_be_visible()
+    page.go_back()
+    expect(page.locator("#refNet")).to_contain_text("多判对 5 份")
+    page.goto(url + "#sign/reference/0.3/21")
+    expect(page.locator("#changedTruth")).to_have_value("0")
+    expect(page.locator("#steadyTruth")).to_have_value("0")
+    print("126 paired reference settings matched, including shared errors", flush=True)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--browser", choices=("chromium", "webkit", "chrome"), default="chromium")
@@ -321,6 +394,7 @@ def main():
             .removesuffix(";\n")
         )
         assert actual == expected
+        verify_reference(page, url)
         verify_queue(page, url)
         for w in (1440, 390, 320):
             print(args.browser, w, validate_all(page, w), flush=True)

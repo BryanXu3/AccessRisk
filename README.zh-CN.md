@@ -16,6 +16,8 @@ AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角
 
 **只补查变更单，会漏掉什么？** 12 份变更全查完，仍有 3 份原样保留的提案会被误签。[试算不同的补查顺序](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9)或[漏掉一条提示](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9/LF77)。这是对已封存答卷的事后计算，按补查份数计量。
 
+**两位评审一起看错了呢？** [把两份参考答案改成可以签字](https://bryanxu3.github.io/AccessRisk/blind.html#sign/reference/2/0)，再改第三份。若误签和误拦代价相同，补看回执的优势就会反转。也可以用[六份新答卷](research/blind_review/signoff/JOINT.md)分别按两位业务评审的判断复算。
+
 [追查 12 人为何待审](https://bryanxu3.github.io/AccessRisk/blind.html#LY38P/limit/sales) · [试着漏掉续期回执](https://bryanxu3.github.io/AccessRisk/blind.html#LF77/missing/XKF2M) · [实验方法、边界与离线评审表](research/blind_review/README.md)
 
 ## 接单任务到期，两天后还得核数，哪些权限可以收回？

@@ -6,6 +6,8 @@ A dispatcher appears to have finished a shift in the South. The proposal removes
 
 The first [panel](../README.md) judged work requirements without seeing current entitlements or recommended changes. This **follow-up** asks a different question. Would a reviewer actually sign the old proposal? The designer had already seen the first results. All judgments use separate contexts of the same model family, with the same underlying business policy. No external employees, human reviewers or production data were involved.
 
+[Try a different answer key](https://bryanxu3.github.io/AccessRisk/blind.html#sign/reference/2/0) or [run a separate comparison from six new ballots](JOINT.md). These post-hoc checks keep the 25 proposals fixed and leave the original panel and its scoring rules intact.
+
 ## The same proposal with two evidence sets
 
 Take **every** ticket-export proposal that could be signed, including 12 changes and 13 confirmations. Exclude the 23 cases that already stopped. In each of two replications, one desk saw the original materials, another saw those materials plus any later receipts. The proposed changes and step-by-step abilities were held fixed. Only nine people had additional material. The 16 controls had the same business facts in both conditions.

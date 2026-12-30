@@ -16,6 +16,8 @@ Two isolated reviewers from the same model family judged 48 fictional employees 
 
 **Which approvals need another look?** Checking all 12 changes would miss three faulty confirmations. [Compare four queues](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9) or [remove one notification](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9/LF77) in a [post-hoc calculation](research/blind_review/signoff/QUEUE.md) on the same decisions.
 
+**What if both reviewers were wrong?** [Change two reference decisions](https://bryanxu3.github.io/AccessRisk/blind.html#sign/reference/2/0), then three. If three of the five intercepted proposals were actually eligible, the comparison reverses under equal error costs. [Rescore six new ballots](research/blind_review/signoff/JOINT.md) against each business reviewer separately.
+
 [Why 12 cases stayed open](https://bryanxu3.github.io/AccessRisk/blind.html#LY38P/limit/sales) · [Remove a receipt](https://bryanxu3.github.io/AccessRisk/blind.html#LF77/missing/XKF2M) · [Study, limitations and offline review forms](research/blind_review/README.md)
 
 ## One ticket expires. Which permissions should stay?

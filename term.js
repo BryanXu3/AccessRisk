@@ -16,6 +16,7 @@
     left: 'm15 6-6 6 6 6',
     right: 'm9 6 6 6-6 6',
     chart: 'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
+    fork: 'M12 21v-4c0-5-7-4-7-9V3m-3 3 3-3 3 3m4 11c0-5 7-4 7-9V3m-3 3 3-3 3 3',
     paper: 'M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 12h6m-6 4h4',
     info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.2',
     check: 'm4 12 5 5L20 6',
@@ -186,6 +187,9 @@
     return i ? '复核' : '起点';
   }
   function chooseCase() {
+    const queue = $('#queue-link');
+    queue.href = privateMode() ? 'governance.html#request/wide' : 'queue.html#' + item.id;
+    queue.lastElementChild.textContent = privateMode() ? '工作台' : '复核清单';
     const i = report.cases.indexOf(item);
     $('#case-picker').value = privateMode() ? String(i) : item.id;
     $$('[data-case]').forEach((link, j) => {
@@ -396,6 +400,73 @@
     const checked = state?.verified && !privateMode();
     return `<span class="verified ${checked ? 'match' : 'quiet'}">${icon(checked ? 'check' : 'info')}${measured(state)}</span>`;
   }
+  // Keep optional lab observations separate from the report and its import schema.
+  function handoff() {
+    const {guard, before, required, steps} = point;
+    if (privateMode() || !guard || !['T05','T06','T07'].includes(item.id)) return;
+    const h = window.TERM_HANDOFF?.[item.id];
+    if (!h || !before || h.decision !== guard.status || h.blind_attempts !== guard.old_steps.length ||
+        ![h.done, h.resumed, h.renewed].every(n => Number.isInteger(n) && n >= 0 && n <= 2) ||
+        h.resumed + h.renewed !== steps.length) return;
+    const observed = [h.revisit, h.guarded, h.blind, h.final];
+    if (![h.initial, ...observed].every(s => s && array(s.odoo, 3, 3) && array(s.grafana, 2, 1) &&
+        [1, 2].includes(s.revision) && [s.rights, s.required, s.missing, s.excess].every(rights) &&
+        same(s.missing, minus(s.required, s.rights)) && same(s.excess, minus(s.rights, s.required))) ||
+        !observed.every(s => same(s.required, required)) || !same(h.revisit.rights, before.rights) ||
+        !same(h.final.rights, target().rights) || h.final.missing.length || h.final.excess.length) return;
+
+    // Show the case narrative only when the associated difference was observed.
+    const partial = h.decision === 'partial';
+    let change, checked, blind;
+    if (partial) {
+      if (item.id !== 'T05' || h.lost !== 'hold' || h.done !== 1 || h.resumed !== 1 || h.renewed ||
+          h.initial.odoo[2] !== 'AB' || h.revisit.odoo[2] !== 'A' ||
+          ![h.guarded, h.blind].every(s => same(s.rights, h.final.rights))) return;
+      change = 'Odoo 公司范围已缩至华东，第一步回执缺失。';
+      checked = '先暂停。补齐回执后，只退出华南查看团队。';
+      blind = '重复尝试调整已经收窄的 Odoo 公司范围。';
+    } else {
+      if (h.decision !== 'stale' || h.lost !== null || h.done || h.resumed ||
+          !same(h.guarded.rights, h.revisit.rights)) return;
+      const extra = h.guarded.excess.length;
+      if (item.id === 'T06') {
+        if (h.initial.revision >= h.revisit.revision || !same(h.blind.missing, ['B.view']) ||
+            h.blind.excess.length || !point.active.includes('W63')) return;
+        change = `清单从第 ${h.initial.revision} 版更新到第 ${h.revisit.revision} 版，续单 W63 仍需华南看板。`;
+        checked = `暂停后保住看板，待批时多留 ${extra} 项华南报价权限。`;
+        blind = '误撤华南看板查看权，无法按续单 W63 核数。';
+      } else {
+        if (item.id !== 'T07' || !h.initial.grafana.includes('south') || !h.revisit.grafana.includes('direct') ||
+            !same(h.initial.rights, h.revisit.rights) || !same(h.blind.excess, ['B.view']) || h.blind.missing.length) return;
+        change = '华南看板由团队授权改为个人直授，可见范围没变。';
+        checked = `暂停待批时，华南报价和看板共多留 ${extra} 项权限。`;
+        blind = '退组无法撤掉个人直授，华南看板仍能打开。';
+      }
+    }
+    const paths = [
+      ['执行前重查', `${partial ? '接续' : '旧方案'} ${h.resumed} 步`, checked],
+      ['照旧执行', `尝试 ${h.blind_attempts} 步`, blind]
+    ];
+    const outcome = partial ? '两条路径最终权限相同' : `重查后另行模拟审批，执行 ${h.renewed} 步`;
+    const actions = partial ? '' : steps.map(s => s.change).join('，') + '。';
+    const end = `${actions}保留 ${h.final.rights.length} 项，所需权限齐全，无超额。`;
+    return {change, paths, outcome, end};
+  }
+  function guardDetails(guard) {
+    const plan = `<ol>${guard.old_steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+    const lab = handoff();
+    if (!lab) return `<details><summary>原步骤，仅供对照${icon('down')}</summary>${plan}</details>`;
+    return `<details id="handoff">
+      <summary>${icon('fork')}<span>交接实测 · 重查与照旧执行</span>${icon('down')}</summary>
+      <div class="comparison">
+        <div class="original"><b>旧方案</b>${plan}</div>
+        <p class="changed">${esc(lab.change)}</p>
+        <div class="paths">${lab.paths.map(([title, count, note]) =>
+          `<section><h4>${title}<span>${count}</span></h4><p>${esc(note)}</p></section>`).join('')}</div>
+        <div class="completed"><b>${icon('check')}${lab.outcome}</b>${esc(lab.end)}</div>
+        <small>两组独立合成账号从同一状态出发，仅在隔离环境中操作。</small>
+      </div></details>`;
+  }
   function drawPlan() {
     $('#plan-title').textContent = {match:'复核结论', blocked:'受阻原因', hold:'待核事项', plan:'整改建议'}[point.status];
     $('#status').textContent = point.steps.length ? point.steps.length + ' 步' : statuses[point.status];
@@ -404,8 +475,7 @@
     const {guard, before, steps, probe} = point;
     $('#guard').hidden = !guard;
     $('#guard').innerHTML = guard ? `<h3>${icon('warn')}${guards[guard.status]}</h3><p>${esc(guard.reason)}</p>
-      <details><summary>原步骤，仅供对照${icon('down')}</summary>
-      <ol>${guard.old_steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '';
+      ${guardDetails(guard)}` : '';
     const account = (system, id) => `<div><dt>${system} <code>${id}</code></dt>
       <dd>${esc(before ? before.config[system.toLowerCase()] : '配置待核')}</dd></div>`;
     $('#baseline').innerHTML = `<header><h3>起点配置</h3>${evidenceLabel(before)}</header>
@@ -470,6 +540,9 @@
     }
     if (guard) lines.push('', guards[guard.status], guard.reason,
       '以下为旧方案，仅供对照，请勿照单执行。', ...guard.old_steps.map(s => '旧步骤　' + s));
+    const lab = handoff();
+    if (lab) lines.push('', '交接实测 · 隔离环境中的两组独立合成账号', lab.change,
+      ...lab.paths.map(parts => parts.join('　')), lab.outcome, lab.end);
     lines.push('', '本节点配置与建议');
     [before, ...steps].forEach((s, i) => {
       if (!s) { lines.push('起点配置未知，暂不调整。'); return; }

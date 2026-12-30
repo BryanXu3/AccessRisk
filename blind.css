@@ -1960,3 +1960,426 @@ pre {
     break-inside: avoid;
   }
 }
+
+/* Disclosure order and the remaining wrong signatures */
+.capacity,
+.drillDown {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+.drillDown {
+  margin-top: 16px;
+}
+.queueControls {
+  display: grid;
+  grid-template-columns: 1.37fr 1fr auto;
+  gap: 34px;
+  align-items: center;
+  padding: 19px 22px;
+  margin-top: 20px;
+  background: #f5f8fc;
+  border: 1px solid #e6ecf3;
+  border-radius: 12px;
+}
+.queueControls label,
+.queueControls .queueSamples {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  gap: 7px;
+  min-width: 0;
+  font-weight: 550;
+  color: var(--text);
+  font-size: 13px;
+}
+.queueControls label span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  line-height: 1;
+}
+#quotaValue {
+  font-weight: 640;
+  font-size: 18px;
+  color: var(--blue);
+}
+.queueLimit {
+  min-width: 0;
+}
+.queueLimit label[for="quota"] {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+.slotButtons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.slotButtons button {
+  border: 1px solid #d4dfec;
+  background: white;
+  color: var(--blue);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+  font-family: system-ui;
+  flex: none;
+}
+.slotButtons button:disabled {
+  color: #98a5b6;
+  background: #f3f6fb;
+}
+#quota {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--blue);
+  height: 34px;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+#quota::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: #cdd9ed;
+}
+#quota::-webkit-slider-thumb {
+  appearance: none;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  margin-top: -7.5px;
+  box-shadow: 0 1px 4px #18326936;
+}
+#quota::-moz-range-track {
+  height: 5px;
+  border-radius: 5px;
+  background: #cdd9ed;
+}
+#quota::-moz-range-thumb {
+  border: 2px solid #fff;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+}
+.drillDown summary {
+  white-space: normal;
+}
+@media (max-width: 480px) {
+  .slotButtons button {
+    width: 38px;
+    height: 38px;
+  }
+}
+#noticeLoss {
+  min-width: 0;
+  appearance: auto;
+  padding-inline: 10px;
+  width: 100%;
+  background: #fff;
+}
+.queueControls .queueSamples {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 8px 15px;
+}
+.queueSamples span {
+  grid-column: 1/-1;
+}
+.queueSamples a {
+  white-space: nowrap;
+  line-height: 34px;
+}
+#queueSummary {
+  line-height: 1.8;
+  color: var(--text);
+  margin: 16px 0;
+}
+#queueSummary b {
+  color: var(--ink);
+}
+.queueHeading,
+.queueLine {
+  display: grid;
+  grid-template-columns: minmax(9em, 1.15fr) minmax(0, 2.2fr) minmax(6em, 0.85fr) minmax(8em, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--hair);
+}
+.queueHeading {
+  border-radius: 7px 7px 0 0;
+  background: #f4f6f9;
+  color: var(--muted);
+  font-size: 13px;
+  padding-block: 9px;
+}
+.queueLine small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+  line-height: 1.6;
+}
+.queueLine b {
+  font-size: 15px;
+  font-weight: 570;
+}
+.queueHeading span:nth-child(2) {
+  text-align: center;
+}
+.queueHeading span:nth-child(n + 3),
+.meanLabel,
+.oddsLabel {
+  text-align: right;
+}
+.meanLabel strong,
+.oddsLabel b {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  font-weight: 590;
+}
+.queueLine:first-child {
+  background: #f3faf8;
+}
+.queueLine:first-child b,
+.queueLine:first-child strong {
+  color: var(--teal);
+}
+.queueLine:first-child .riskAxis {
+  color: var(--teal);
+}
+.riskAxis {
+  min-width: 0;
+  color: #4771b1;
+}
+.riskAxis svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 325px;
+  margin: auto;
+}
+.riskAxis path {
+  fill: none;
+  stroke-linecap: round;
+}
+.scaleTick {
+  stroke: #bdcbd9;
+  stroke-width: 1;
+}
+.scaleTrack {
+  stroke: #dce5ee;
+  stroke-width: 2;
+}
+.scaleRange {
+  stroke: currentColor;
+  stroke-width: 3.5;
+  opacity: 0.55;
+}
+.riskAxis circle {
+  fill: currentColor;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.capacity .keyPlot {
+  font-size: 13px;
+  margin-top: 14px;
+}
+.keyPlot i {
+  display: inline-block;
+  margin: 0 6px 1px 0;
+  width: 8px;
+  height: 8px;
+  background: #4771b1;
+  border-radius: 50%;
+}
+.drillDown p {
+  color: var(--text);
+  line-height: 1.85;
+  margin-top: 10px;
+}
+.drillDown details {
+  border-radius: 9px;
+  padding: 14px 17px;
+  margin: 15px 0;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.drillDown details summary {
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 570;
+}
+.drillDown table th,
+.drillDown table td {
+  white-space: nowrap;
+  text-align: right;
+}
+.drillDown table th:first-child {
+  text-align: left;
+}
+.drillDown .tablewrap {
+  margin-top: 9px;
+}
+.drillDown .endlinks {
+  padding-top: 9px;
+}
+.docket .queueInvite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--wash);
+  border-radius: 9px;
+  color: var(--text);
+  padding: 14px 18px;
+  margin: 22px 0;
+}
+@media (max-width: 930px) {
+  .queueControls {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 28px;
+  }
+  .queueControls .queueSamples {
+    grid-column: 1/-1;
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .queueSamples a {
+    line-height: 27px;
+  }
+}
+@media (max-width: 720px) {
+  .queueHeading {
+    display: none;
+  }
+  .queueLine {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 1px 15px;
+    padding: 11px 12px;
+  }
+  .queueLine:first-child {
+    border-radius: 8px 8px 0 0;
+  }
+  .queueLine .riskAxis {
+    grid-row: 2;
+    grid-column: 1/-1;
+    margin-top: 1px;
+  }
+  .queueLine .riskAxis svg {
+    max-width: 275px;
+  }
+  .queueLine .oddsLabel small {
+    display: block;
+  }
+  .queueLine .oddsLabel b {
+    font-size: 16px;
+  }
+  .meanLabel strong {
+    font-size: 16px;
+  }
+  .meanLabel strong::before {
+    content: "平均 ";
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .capacity .keyPlot {
+    font-size: 12px;
+  }
+}
+@media (min-width: 721px) {
+  .queueLine .oddsLabel small {
+    display: none;
+  }
+}
+@media (max-width: 570px) {
+  .queueControls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 15px;
+    margin-top: 16px;
+  }
+  .queueControls .queueSamples {
+    gap: 0 14px;
+  }
+  .queueSamples span {
+    display: none;
+  }
+  .queueControls label[for="noticeLoss"] {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .queueLine {
+    padding: 12px 5px 6px;
+    gap: 1px 10px;
+  }
+  .queueLine b {
+    font-size: 14px;
+  }
+  .queueLine small {
+    font-size: 11px;
+  }
+  .queueLine .riskAxis svg {
+    max-width: 255px;
+  }
+  .drillDown details {
+    padding: 13px;
+  }
+  .capacity .signline {
+    gap: 8px;
+  }
+}
+@media (max-width: 382px) {
+  .queueLine {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    padding: 12px 9px 7px;
+  }
+  .queueLine .riskAxis {
+    grid-row: 3;
+  }
+  .queueLine .oddsLabel {
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 6px;
+  }
+  .queueLine .oddsLabel b {
+    font-size: 14px;
+  }
+  .queueLine .oddsLabel small {
+    font-size: 12px;
+  }
+  .queueLine small {
+    font-size: 12px;
+  }
+  .queueControls .queueSamples {
+    justify-content: space-between;
+    gap: 0 5px;
+  }
+  .queueControls label[for="noticeLoss"] {
+    gap: 7px;
+  }
+}

@@ -97,10 +97,25 @@ def verify(browser, width):
     expect(page.locator(".identity")).to_contain_text("LF77")
     page.locator('.tabs a[href$="/missing"]').click()
     expect(page.locator(".quote")).to_contain_text("XKF2M")
+    page.goto(BASE + "blind.html#HB6XF/limit/sales")
+    page.locator('a[href="scope.html#HB6XF/fixed"]').click()
+    expect(page.locator("#person")).to_have_text("HB6XF")
+    expect(page.locator(".hold")).to_be_visible()
+    page.locator("#assumption a").click()
+    expect(page.locator(".duties [data-check=bounded]")).to_contain_text("符合原范围")
+    page.locator("a.renewal").click()
+    expect(page.locator("#cells td.closed")).to_have_count(3)
+    page.locator("#contrast").click()
+    expect(page.locator("#cells td.stale")).to_have_count(3)
     page.close()
     expected = {p.name for p in WEB.glob("*-data.js")}
     expected.update(
         {
+            "scope-contacts.js",
+            "scope.js",
+            "scope.css",
+            "shift-end.js",
+            "shift-end.css",
             "blind.js",
             "blind.css",
             "split.js",

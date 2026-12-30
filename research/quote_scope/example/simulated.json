@@ -1,0 +1,36 @@
+{
+  "as_of": "2027-03-31",
+  "schema": "accessrisk.scope-releases.v1",
+  "approvals": [
+    {
+      "owner": "workflow",
+      "issuer": "desk-workflow",
+      "reference": "expanded-HB6XF-workflow",
+      "subject": "HB6XF",
+      "proposal_sha256": "92d248c76d41769f5e2534e38b981ae9a2d18cf90791bde41ea39ef799e8b1cc",
+      "issued": "2027-03-31",
+      "until": "2027-04-01",
+      "approved": true
+    },
+    {
+      "owner": "dashboards",
+      "issuer": "desk-dashboards",
+      "reference": "expanded-HB6XF-dashboards",
+      "subject": "HB6XF",
+      "proposal_sha256": "92d248c76d41769f5e2534e38b981ae9a2d18cf90791bde41ea39ef799e8b1cc",
+      "issued": "2027-03-31",
+      "until": "2027-04-01",
+      "approved": true
+    },
+    {
+      "owner": "company",
+      "issuer": "desk-company",
+      "reference": "expanded-HB6XF-company",
+      "subject": "HB6XF",
+      "proposal_sha256": "92d248c76d41769f5e2534e38b981ae9a2d18cf90791bde41ea39ef799e8b1cc",
+      "issued": "2027-03-31",
+      "until": "2027-04-01",
+      "approved": true
+    }
+  ]
+}

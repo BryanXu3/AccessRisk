@@ -1,0 +1,64 @@
+[
+  {
+    "id": "HB6XF",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "晨会前排班表上我守华东新机询价台。华南临时缺一名代理，主管正在换班。南区四月的周报核数另在走审批。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 8
+    },
+    "tickets": [
+      {
+        "id": "US48",
+        "task": "intake",
+        "area": "A",
+        "start": "2027-03-29",
+        "end": "2027-04-05",
+        "state": "approved"
+      },
+      {
+        "id": "KN9Y",
+        "task": "report",
+        "area": "B",
+        "start": "2027-04-01",
+        "end": "2027-05-01",
+        "state": "pending"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "T3CN",
+        "kind": "cancel",
+        "signed": true,
+        "note": "华东新机台已由原晚班接回，三月三十一日早班起撤下这张接单票。",
+        "ticket": "US48"
+      },
+      {
+        "id": "DHJD5",
+        "kind": "add",
+        "signed": true,
+        "note": "本周余下三天转华南代理，今天到四月二日每天开班点看板、接新单，再跟已接的报价。",
+        "entry": {
+          "id": "E7VM",
+          "task": "acting",
+          "area": "B",
+          "start": "2027-03-31",
+          "end": "2027-04-03",
+          "state": "approved"
+        }
+      }
+    ]
+  }
+]

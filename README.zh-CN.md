@@ -2,9 +2,23 @@
 
 AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角色可读、可导出的字段和区域。复核时，试撤已有授权，查看谁会失去工作所需的权限。演示使用模拟组织，不会变更真实权限。
 
-[业务盲评](https://bryanxu3.github.io/AccessRisk/blind.html#LF77) · [权限复核清单](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [复核临时授权](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [试排两张工单](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [跨系统调岗](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [本机复算](#本机复算) · [English](README.md)
+[审查最后一名调岗员工](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/fixed) · [核对兼岗](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/contacts) · [代理到期](https://bryanxu3.github.io/AccessRisk/shift-end.html#refresh) · [开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [本机复算](#本机复算) · [English](README.md)
+
+## 12 人的报价权限，为什么换了角色还要核对联系人？
+
+HB6XF 从华东调往华南。员工需要接手本人和待分配的报价，还要看华南看板。旧的个人销售组会把两个区域的队列一起打开。把两个区域拆开后，华东关掉，华南保留两类报价。**工单能说明工作需要，增加华南公司资格还要单独审批。**
+
+[![HB6XF 在公司变更获批后的三个步骤与六项实际权限变化](docs/images/scope.png)](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded)
+
+[原目录里无解的 12 人](research/quote_scope/README.md)，在业务方确认只读足够、看板调整获批的模拟条件下，保持公司范围可解决 **11 人**。最后一人另获公司批准后，35 项超额和 3 项缺口清零。Odoo Sales 和 Grafana 正反两轮各核对 105 个状态，原有 24 项必需权限在各检查点都还可用。这是开卷后的追加实验，沿用原有合成工单和判定。
+
+[给每个人再加一项联系人维护工作](research/quote_scope/contacts/README.md)，整套重置会丢掉 21 项编辑权限。只改销售组会让一人多读、多改华南联系人。再给通讯录限定区域，两个目标才同时满足。[到期时恢复旧配置](https://bryanxu3.github.io/AccessRisk/shift-end.html#restore)又会重开三项没有在期依据的权限。
+
+[试用离线审核命令](research/quote_scope/README.md#run-without-a-service) · [已有直授与团队授权如何互相影响](https://bryanxu3.github.io/AccessRisk/scope.html#RCQ7/expanded/1) · [从盲评开始](https://bryanxu3.github.io/AccessRisk/blind.html#LF77)
 
 ## 昨天到期的授权，今天上班前能撤吗？
+
+[权限复核清单](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [复核临时授权](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [试排两张工单](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [跨系统调岗](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0)
 
 [区域调度 LF77](https://bryanxu3.github.io/AccessRisk/blind.html#LF77) 的华南接单任务在导出的工单里已经到期。照单缩小公司范围，员工会失去本人和待分配两类报价。查到续期回执后，两项都要留。真正该撤的是华东看板查看组。
 

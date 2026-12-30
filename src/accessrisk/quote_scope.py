@@ -160,7 +160,8 @@ def proposals(rows, manifest, model, *, as_of, optionals="strict"):
     check(optionals in POLICIES, "Choose strict minimum or retain held optional rights")
     reviewed = review_batch(rows, manifest, model, as_of=as_of)
     index = {x["id"]: x for x in rows}
-    blocked = {x["id"]: x for x in triage(reviewed, model)}
+    sales_only = [item for item in reviewed if item["before"]["state"][1] == "none"]
+    blocked = {x["id"]: x for x in triage(sales_only, model)}
     result = {"proposals": [], "outside": []}
     for decision in reviewed:
         uid = decision["id"]
@@ -168,6 +169,7 @@ def proposals(rows, manifest, model, *, as_of, optionals="strict"):
         if (
             uid in blocked
             and initial[0] in ("own", "all")
+            and initial[1] == "none"
             and not blocked[uid]["certificate"]["feasible"]
         ):
             proposal = _proposal(index[uid], blocked[uid], initial, model, optionals)

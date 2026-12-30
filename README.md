@@ -2,9 +2,23 @@
 
 AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. See who can read or export a field, find a smaller grant and test removals in a simulated organization. No live permissions change.
 
-[Compare two reviews](https://bryanxu3.github.io/AccessRisk/blind.html#LF77) · [Open the review queue](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [Review an expiry](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Try a schedule](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Audit a transfer](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Run locally](#run-locally) · [中文](README.zh-CN.md)
+[Review the last transfer](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/fixed) · [Check a second duty](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/contacts) · [End the shift](https://bryanxu3.github.io/AccessRisk/shift-end.html#refresh) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Run locally](#run-locally) · [中文](README.zh-CN.md)
+
+## Can a sales transfer quietly expand the customer directory?
+
+A dispatcher moves from East to South. The employee needs assigned and unassigned South quotations and one dashboard. Their old Sales role would open both regions. The new reader selects each region separately. **The work order justifies the job. Adding a company takes another approval.**
+
+[![Three committed changes replace three East abilities with the required South reads](docs/images/scope.png)](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded)
+
+The [twelve unresolved reviews](research/quote_scope/README.md) reused the original synthetic duties and judgments. Assuming owners approved read-only work and dashboard changes, **11 of 12** reached their targets without changing company membership. A separate company approval resolved the last one. Across two runs of Odoo Sales and Grafana with 105 checkpoints each, all 35 excess abilities and three gaps were removed. The 24 required abilities already held remained available at every measured step.
+
+[Add a second job](research/quote_scope/contacts/README.md) and resetting groups breaks 21 directory edits. Keeping unrelated groups grants one person extra access to South contacts. A separate regional limit preserves both duties. [Restoring the old snapshot](https://bryanxu3.github.io/AccessRisk/shift-end.html#restore) at expiry would bring back three unsupported East permissions.
+
+[Try the offline intake](research/quote_scope/README.md#run-without-a-service) · [Trace a direct viewer grant](https://bryanxu3.github.io/AccessRisk/scope.html#RCQ7/expanded/1) · [Start with the original review](https://bryanxu3.github.io/AccessRisk/blind.html#LF77)
 
 ## Would withdrawing yesterday’s access break this morning’s shift?
+
+[Open the review queue](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [Review an expiry](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Try a schedule](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Audit a transfer](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0)
 
 [LF77](https://bryanxu3.github.io/AccessRisk/blind.html#LF77) appears to have finished covering the South. A signed extension arrived after the export. Closing the region removes two quotation reads the employee still needs. The corrected plan keeps both and removes an unrelated dashboard membership.
 

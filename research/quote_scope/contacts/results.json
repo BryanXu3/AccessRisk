@@ -1,0 +1,538 @@
+{
+  "schema": "accessrisk.directory-results.v1",
+  "synthetic_duties": true,
+  "summary": {
+    "employees": 12,
+    "accounts": 36,
+    "checkpoints": 72,
+    "directory_reads": 144,
+    "edit_attempts": 144,
+    "arms": {
+      "reset": {
+        "people": 12,
+        "start_regions": 21,
+        "quotes_exact": 12,
+        "both_exact": 0,
+        "missing_read": 0,
+        "excess_read": 1,
+        "missing_edit": 21,
+        "excess_edit": 0
+      },
+      "patch": {
+        "people": 12,
+        "start_regions": 21,
+        "quotes_exact": 12,
+        "both_exact": 11,
+        "missing_read": 0,
+        "excess_read": 1,
+        "missing_edit": 0,
+        "excess_edit": 1
+      },
+      "bounded": {
+        "people": 12,
+        "start_regions": 21,
+        "quotes_exact": 12,
+        "both_exact": 12,
+        "missing_read": 0,
+        "excess_read": 0,
+        "missing_edit": 0,
+        "excess_edit": 0
+      }
+    },
+    "semantic_sha256": "b9f6e6f11e4f3188c18848cd0250668d727489166be793d3d7ba3a89978a3200"
+  },
+  "people": {
+    "PVF4FV": {
+      "was": [
+        "A",
+        "B"
+      ],
+      "goal": [
+        "B.self"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "RCQ7": {
+      "was": [
+        "A",
+        "B"
+      ],
+      "goal": [
+        "B.self",
+        "B.pool",
+        "B.peer"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "LY38P": {
+      "was": [
+        "A",
+        "B"
+      ],
+      "goal": [
+        "A.self",
+        "B.self",
+        "B.pool"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "E2UNZ": {
+      "was": [
+        "A",
+        "B"
+      ],
+      "goal": [
+        "B.self"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "BJ8W": {
+      "was": [
+        "A"
+      ],
+      "goal": [
+        "A.self"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A"
+          ],
+          "edit": [
+            "A"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A"
+          ],
+          "edit": [
+            "A"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "HG6M": {
+      "was": [
+        "A"
+      ],
+      "goal": [
+        "A.self"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A"
+          ],
+          "edit": [
+            "A"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A"
+          ],
+          "edit": [
+            "A"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "PN9J4D": {
+      "was": [
+        "A",
+        "B"
+      ],
+      "goal": [
+        "B.self"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "TBV9ZJ": {
+      "was": [
+        "A",
+        "B"
+      ],
+      "goal": [
+        "B.self"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "UENN24": {
+      "was": [
+        "A",
+        "B"
+      ],
+      "goal": [
+        "A.self"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "JLJC2N": {
+      "was": [
+        "A",
+        "B"
+      ],
+      "goal": [
+        "B.self",
+        "B.pool"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        }
+      }
+    },
+    "HB6XF": {
+      "was": [
+        "A"
+      ],
+      "goal": [
+        "B.self",
+        "B.pool"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A"
+          ],
+          "edit": [
+            "A"
+          ],
+          "ceiling": true
+        }
+      }
+    },
+    "HXY3F": {
+      "was": [
+        "A",
+        "B"
+      ],
+      "goal": [
+        "A.self",
+        "B.self"
+      ],
+      "arms": {
+        "reset": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [],
+          "ceiling": false
+        },
+        "patch": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        },
+        "bounded": {
+          "read": [
+            "A",
+            "B"
+          ],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "ceiling": false
+        }
+      }
+    }
+  },
+  "milliseconds": [
+    41547.15,
+    42090.36
+  ],
+  "captures": [
+    "d0621be1b6e0d148bfc6e99e71af76baf404e4d749c520d19e5b61dc62589c4d",
+    "fb768b08b07573b5b34072253245884663633bd8c65c081aeb9ee148cc9d44fd"
+  ]
+}

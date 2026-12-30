@@ -1,0 +1,10 @@
+{
+  "schema": "accessrisk.receipts.v1",
+  "as_of": "2027-03-31",
+  "subjects": {
+    "HB6XF": {
+      "count": 2,
+      "sha256": "6701374f575149ecb7bf3def0faa2c14ea3e099b1e5e244df0a67e35d649d703"
+    }
+  }
+}

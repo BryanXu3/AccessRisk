@@ -1,0 +1,813 @@
+{
+  "schema": "accessrisk.cover-results.v1",
+  "summary": {
+    "branches": 10,
+    "done": 7,
+    "points": 23,
+    "control": 1,
+    "hold": 2,
+    "resumed": 3,
+    "readback_visits": 26,
+    "header_reads": 156,
+    "line_reads": 156,
+    "visibility_changes": 5,
+    "semantic_sha256": "29e783d3aa67d6b82c5ac125f6c03a0ccf187254a0b2334290e2f03fa7a22492"
+  },
+  "paths": {
+    "before": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        }
+      ],
+      "retry": null,
+      "decision": "done",
+      "why": "active"
+    },
+    "closed": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "Odoo"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 0
+          },
+          "sources": [],
+          "dashboards": [],
+          "system": "Grafana"
+        }
+      ],
+      "retry": null,
+      "decision": "done",
+      "why": "verified"
+    },
+    "restore": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        },
+        {
+          "orders": {
+            "list": [
+              "A.self",
+              "A.pool"
+            ],
+            "read": [
+              "A.self",
+              "A.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "A.self",
+              "A.pool"
+            ],
+            "read": [
+              "A.self",
+              "A.pool"
+            ]
+          },
+          "config": {
+            "sales": "own",
+            "companies": "A",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "Odoo"
+        },
+        {
+          "orders": {
+            "list": [
+              "A.self",
+              "A.pool"
+            ],
+            "read": [
+              "A.self",
+              "A.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "A.self",
+              "A.pool"
+            ],
+            "read": [
+              "A.self",
+              "A.pool"
+            ]
+          },
+          "config": {
+            "sales": "own",
+            "companies": "A",
+            "mask": 0
+          },
+          "sources": [],
+          "dashboards": [],
+          "system": "Grafana"
+        },
+        {
+          "orders": {
+            "list": [
+              "A.self",
+              "A.pool"
+            ],
+            "read": [
+              "A.self",
+              "A.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "A.self",
+              "A.pool"
+            ],
+            "read": [
+              "A.self",
+              "A.pool"
+            ]
+          },
+          "config": {
+            "sales": "own",
+            "companies": "A",
+            "mask": 1
+          },
+          "sources": [
+            "east"
+          ],
+          "dashboards": [
+            "A.view"
+          ],
+          "system": "Grafana"
+        }
+      ],
+      "retry": null,
+      "decision": "control",
+      "why": "restore"
+    },
+    "renewed": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        }
+      ],
+      "retry": null,
+      "decision": "done",
+      "why": "active"
+    },
+    "report": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "Odoo"
+        }
+      ],
+      "retry": null,
+      "decision": "done",
+      "why": "verified"
+    },
+    "other": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "Odoo"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "AB",
+            "mask": 0
+          },
+          "sources": [],
+          "dashboards": [],
+          "system": "Grafana"
+        }
+      ],
+      "retry": null,
+      "decision": "done",
+      "why": "verified"
+    },
+    "incomplete": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        }
+      ],
+      "retry": null,
+      "decision": "hold",
+      "why": "approval"
+    },
+    "resume": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "Odoo"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 0
+          },
+          "sources": [],
+          "dashboards": [],
+          "system": "Grafana"
+        }
+      ],
+      "retry": {
+        "readback": {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "dashboards": [
+            "B.view"
+          ],
+          "sources": [
+            "south"
+          ],
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 2
+          }
+        },
+        "authorized": true
+      },
+      "decision": "done",
+      "why": "verified"
+    },
+    "refresh": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "Odoo"
+        }
+      ],
+      "retry": {
+        "readback": {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "dashboards": [
+            "B.view"
+          ],
+          "sources": [
+            "south"
+          ],
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 2
+          }
+        },
+        "authorized": false
+      },
+      "decision": "done",
+      "why": "verified"
+    },
+    "drift": {
+      "track": [
+        {
+          "orders": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "lines": {
+            "list": [
+              "B.self",
+              "B.pool"
+            ],
+            "read": [
+              "B.self",
+              "B.pool"
+            ]
+          },
+          "config": {
+            "sales": "02",
+            "companies": "AB",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "start"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 2
+          },
+          "sources": [
+            "south"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "Odoo"
+        },
+        {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 18
+          },
+          "sources": [
+            "south",
+            "direct"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "system": "outside"
+        }
+      ],
+      "retry": {
+        "readback": {
+          "orders": {
+            "list": [],
+            "read": []
+          },
+          "lines": {
+            "list": [],
+            "read": []
+          },
+          "dashboards": [
+            "B.view"
+          ],
+          "sources": [
+            "south",
+            "direct"
+          ],
+          "config": {
+            "sales": "00",
+            "companies": "A",
+            "mask": 18
+          }
+        },
+        "authorized": false
+      },
+      "decision": "hold",
+      "why": "drift"
+    }
+  },
+  "milliseconds": [
+    87967.35,
+    88440.83
+  ],
+  "captures": [
+    "f4877a4ea6f5181484b0427e3346e3b5028a4c2bd4dd4faaa50ec492dc12f7aa",
+    "12691ed7bca493a23827f5a2286dbd25f83613f174304e3397e59e52cb394a85"
+  ]
+}

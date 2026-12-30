@@ -5,6 +5,8 @@ the state named on it. This module has no Odoo/Grafana write or credential inter
 A local digest detects changes. It is neither a signature nor a cross-service lock.
 """
 
+import re
+
 from .quote_scope import fingerprint
 from .term_review import check, day, identifier, keys, sequence
 
@@ -17,6 +19,10 @@ def _facts(grant, sheet, today):
     keys(grant, "subject ticket start until plan_sha256")
     identifier(grant["subject"])
     identifier(grant["ticket"])
+    check(
+        type(grant["plan_sha256"]) is str and re.fullmatch("[a-f0-9]{64}", grant["plan_sha256"]),
+        "Expected the digest of an approved package",
+    )
     check(day(grant["start"]) < day(grant["until"]), "Invalid temporary grant")
     keys(sheet, "as_of subject grant_sha256 revision membership confirmed tickets")
     check(type(sheet["revision"]) is int and sheet["revision"] > 0, "Expected a revision")
@@ -41,6 +47,7 @@ def _facts(grant, sheet, today):
         code = identifier(entry["id"])
         check(code not in seen, "Duplicate purpose")
         seen.add(code)
+        identifier(entry["task"])
         check(entry["area"] in ("A", "B"), "Unknown region")
         check(
             entry["state"] in ("cancelled", "declined", "pending", "approved"),
@@ -80,7 +87,12 @@ def next_step(grant, sheet, state, *, today, previous=None):
     reason, required = _facts(grant, sheet, today)
     keys(state, "sales companies mask")
     check(type(state["mask"]) is int and 0 <= state["mask"] < 32, "Invalid source inventory")
-    descriptor = {"revision": sheet["revision"], "facts": fingerprint(sheet), "before": dict(state)}
+    descriptor = {
+        "grant": fingerprint(grant),
+        "revision": sheet["revision"],
+        "facts": fingerprint(sheet),
+        "before": dict(state),
+    }
 
     def reply(status, why, *, system=None, target=None):
         return {**descriptor, "status": status, "why": why, "system": system, "after": target}
@@ -88,11 +100,15 @@ def next_step(grant, sheet, state, *, today, previous=None):
     if reason:
         return reply("hold", reason)
     if previous is not None:
+        keys(previous, "grant revision facts before status why system after")
+        check(type(previous["revision"]) is int and previous["revision"] > 0, "Invalid journal")
+        if previous["grant"] != descriptor["grant"] or previous["status"] != "step":
+            return reply("hold", "journal")
         if previous["revision"] > sheet["revision"] or (
             previous["revision"] == sheet["revision"] and previous["facts"] != descriptor["facts"]
         ):
             return reply("hold", "revision")
-        if previous["after"] != state:
+        if fingerprint(previous["after"]) != fingerprint(state):
             return reply("hold", "drift")
     quotes = "B.self" in required
     target = account(
@@ -107,6 +123,8 @@ def next_step(grant, sheet, state, *, today, previous=None):
     if state == start and start != middle:
         return reply("step", "scope", system="Odoo", target=middle)
     if state == middle and middle != target:
+        if middle != start and previous is None:
+            return reply("hold", "journal")
         return reply("step", "viewer", system="Grafana", target=target)
     return reply("hold", "drift")
 
@@ -114,6 +132,8 @@ def next_step(grant, sheet, state, *, today, previous=None):
 def still_current(instruction, grant, sheet, state, *, today, previous=None):
     """Re-evaluate immediately before dispatch. Never retry a stale pending step."""
     return (
-        instruction["status"] == "step"
-        and next_step(grant, sheet, state, today=today, previous=previous) == instruction
+        type(instruction) is dict
+        and instruction.get("status") == "step"
+        and fingerprint(next_step(grant, sheet, state, today=today, previous=previous))
+        == fingerprint(instruction)
     )

@@ -4,9 +4,14 @@ LAB_PYTHON ?= .venv/bin/python
 
 verify: verify-studies
 	"$(LAB_PYTHON)" -m pytest -q -rs
-	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation research/role_transition research/transition_review research/odoo_sales research/paired_review research/term_review research/role_split research/blind_review
+	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation research/role_transition research/transition_review research/odoo_sales research/paired_review research/term_review research/role_split research/blind_review research/quote_scope
 
 verify-studies:
+	"$(LAB_PYTHON)" -I -S -B research/quote_scope/independent/assess.py . --check research/quote_scope/independent/summary.json
+	"$(LAB_PYTHON)" -I -S -B research/quote_scope/independent/checks.py .
+	"$(LAB_PYTHON)" -I -S -B research/quote_scope/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/quote_scope/end/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/quote_scope/contacts/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/blind_review/signoff/joint.py --check
 	"$(LAB_PYTHON)" -I -S -B research/blind_review/signoff/queue_study.py --check
 	"$(LAB_PYTHON)" -I -S -B research/blind_review/signoff/run.py --check
@@ -81,6 +86,8 @@ verify-public:
 	"$(LAB_PYTHON)" -B scripts/study_iam_replay.py --check
 
 verify-browser:
+	"$(LAB_PYTHON)" -B research/quote_scope/browser.py --browser chromium
+	"$(LAB_PYTHON)" -B research/quote_scope/end/browser.py --browser chromium
 	"$(LAB_PYTHON)" -B research/blind_review/browser.py --browser chromium
 	"$(LAB_PYTHON)" -B research/role_split/verify_web.py --browser chromium
 	"$(LAB_PYTHON)" -B research/term_review/desk/verify_queue_web.py

@@ -25,7 +25,8 @@ An item is one person and one regional ability. The initial 62 comprise 24 requi
 2. [RCQ7](https://bryanxu3.github.io/AccessRisk/scope.html#RCQ7/expanded/1). Remove the South editor first. An existing direct viewer keeps the dashboard open. The ERP replacement follows. [PVF4FV](https://bryanxu3.github.io/AccessRisk/scope.html#PVF4FV/expanded) needs both viewing sources removed. No proposal adds a direct grant.
 3. [HB6XF](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded). Only a separate company decision admits the transfer. Switch company scope and quotation profile `02` in one Odoo transaction. Add the South viewing team before leaving the East team. The two systems commit separately.
 4. [Second duty](contacts/README.md). All three ERP implementations reached the quotation target. Only the bounded change preserved contact maintenance for all twelve without silently expanding it.
-5. [End of cover](end/README.md). An old snapshot restores three unsupported East abilities. A new reporting approval between commits can make a pending dashboard removal obsolete.
+5. [Run all three checks on the same account](combined/README.md). [Delay the directory limit](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/late/1) by one commit. Does the earlier contact edit survive after the permissions match?
+6. [End of cover](end/README.md). An old snapshot restores three unsupported East abilities. A new reporting approval between commits can make a pending dashboard removal obsolete.
 
 [The planner](../../src/accessrisk/quote_scope.py) reconstructs work from the roster and a separate receipt manifest. It minimizes the effective source count, then the number of source changes, preferring teams on a tie. It searches orders of one ERP replacement and single-source dashboard steps. It rejects a new excess, a new conflict and the loss of a held requirement. It minimizes accumulated conflicts, missing rights and excess, in that order. [Independent enumeration](independent/summary.json) can reach the strict goal with four reusable regional selectors (A1, B1, B2, B3). Minimizing source toggles alone would use ten changes. The measured plan uses twelve. There is no universal minimum for all objectives.
 
@@ -42,6 +43,7 @@ python3.12 -ISB "$d/run.py" --check
 python3.12 -ISB "$d/run.py" --case RCQ7
 python3.12 -ISB "$d/contacts/run.py" --check
 python3.12 -ISB "$d/end/run.py" --check
+python3.12 -ISB "$d/combined_view.py" --check
 python3.12 -ISB "$d/independent/assess.py" . --check "$d/independent/summary.json"
 python3.12 -ISB "$d/independent/audit_capture.py" . "$d/forward.json" "$d/reverse.json"
 ~~~

@@ -235,7 +235,7 @@ def main():
                 )
         page.locator("#contactReview summary").press("Enter")
         expect(page.locator(".duties")).not_to_be_visible()
-        page.locator("#assumption a").click()
+        page.locator('#assumption a[href$="/contacts"]').click()
         expect(page.locator(".duties")).to_be_visible()
         check_widths(page)
         interact(page, out)

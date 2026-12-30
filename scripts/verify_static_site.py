@@ -101,8 +101,15 @@ def verify(browser, width):
     page.locator('a[href="scope.html#HB6XF/fixed"]').click()
     expect(page.locator("#person")).to_have_text("HB6XF")
     expect(page.locator(".hold")).to_be_visible()
-    page.locator("#assumption a").click()
+    page.locator('#assumption a[href$="/contacts"]').click()
     expect(page.locator(".duties [data-check=bounded]")).to_contain_text("符合原范围")
+    page.locator("#compareOrder").click()
+    expect(page.locator("#combined")).to_have_attribute("data-path", "late")
+    expect(page.locator("#southRef strong")).to_have_text("已被修改")
+    page.locator("#pairSteps a").last.click()
+    expect(page.locator("#southRef strong")).to_have_text("仍留有修改")
+    page.locator("#combined .renewal").click()
+    expect(page.locator("#contactReview .duties")).to_be_visible()
     page.locator("a.renewal").click()
     expect(page.locator("#cells td.closed")).to_have_count(3)
     page.locator("#contrast").click()
@@ -113,6 +120,7 @@ def verify(browser, width):
         {
             "scope-contacts.js",
             "scope.js",
+            "scope-combined.js",
             "scope.css",
             "shift-end.js",
             "shift-end.css",

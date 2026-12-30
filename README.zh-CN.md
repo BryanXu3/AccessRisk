@@ -2,7 +2,7 @@
 
 AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角色可读、可导出的字段和区域。复核时，试撤已有授权，查看谁会失去工作所需的权限。演示使用模拟组织，不会变更真实权限。
 
-[审查最后一名调岗员工](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/fixed) · [核对兼岗](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/contacts) · [代理到期](https://bryanxu3.github.io/AccessRisk/shift-end.html#refresh) · [开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [本机复算](#本机复算) · [English](README.md)
+[审查最后一名调岗员工](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/fixed) · [对比扩区顺序](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/late/1) · [代理到期](https://bryanxu3.github.io/AccessRisk/shift-end.html#refresh) · [开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [本机复算](#本机复算) · [English](README.md)
 
 ## 12 人的报价权限，为什么换了角色还要核对联系人？
 
@@ -12,7 +12,9 @@ HB6XF 从华东调往华南。员工需要接手本人和待分配的报价，�
 
 [原目录里无解的 12 人](research/quote_scope/README.md)，在业务方确认只读足够、看板调整获批的模拟条件下，保持公司范围可解决 **11 人**。最后一人另获公司批准后，35 项超额和 3 项缺口清零。Odoo Sales 和 Grafana 正反两轮各核对 105 个状态，原有 24 项必需权限在各检查点都还可用。这是开卷后的追加实验，沿用原有合成工单和判定。
 
-[给每个人再加一项联系人维护工作](research/quote_scope/contacts/README.md)，整套重置会丢掉 21 项编辑权限。只改销售组会让一人多读、多改华南联系人。再给通讯录限定区域，两个目标才同时满足。[到期时恢复旧配置](https://bryanxu3.github.io/AccessRisk/shift-end.html#restore)又会重开三项没有在期依据的权限。
+[加入联系人维护职责](research/quote_scope/contacts/README.md)后，按报价模板重置账号会丢掉 21 项联系人编辑能力。保留联系人组又会在扩区时多开华南联系人的读写。公司与销售组调整时，通讯录需要独立的范围限制。
+
+**权限收回了，改过的编号还在。** [晚一步加限制](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/late/1)时，普通账号能修改华南联系人。下一笔提交阻止了继续读写，[最后复查](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/late/4)仍能从数据库确认这次修改。[同时限制](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/safe/1)保住了原有 21 项联系人读写范围，该账号未多开南区联系人读写。[同一账号逐次核对](research/quote_scope/combined/README.md)覆盖 12 人、36 个检查点，另有一组 5 个检查点的对照。两条路径最终权限相同。
 
 [试用离线审核命令](research/quote_scope/README.md#run-without-a-service) · [已有直授与团队授权如何互相影响](https://bryanxu3.github.io/AccessRisk/scope.html#RCQ7/expanded/1) · [从盲评开始](https://bryanxu3.github.io/AccessRisk/blind.html#LF77)
 

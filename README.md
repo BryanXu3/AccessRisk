@@ -2,7 +2,7 @@
 
 AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. See who can read or export a field, find a smaller grant and test removals in a simulated organization. No live permissions change.
 
-[Review the last transfer](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/fixed) · [Check a second duty](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/contacts) · [End the shift](https://bryanxu3.github.io/AccessRisk/shift-end.html#refresh) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Run locally](#run-locally) · [中文](README.zh-CN.md)
+[Review the last transfer](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/fixed) · [Compare the two sequences](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/late/1) · [End the shift](https://bryanxu3.github.io/AccessRisk/shift-end.html#refresh) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Run locally](#run-locally) · [中文](README.zh-CN.md)
 
 ## Can a sales transfer quietly expand the customer directory?
 
@@ -12,7 +12,9 @@ A dispatcher moves from East to South. The employee needs assigned and unassigne
 
 The [twelve unresolved reviews](research/quote_scope/README.md) reused the original synthetic duties and judgments. Assuming owners approved read-only work and dashboard changes, **11 of 12** reached their targets without changing company membership. A separate company approval resolved the last one. Across two runs of Odoo Sales and Grafana with 105 checkpoints each, all 35 excess abilities and three gaps were removed. The 24 required abilities already held remained available at every measured step.
 
-[Add a second job](research/quote_scope/contacts/README.md) and resetting groups breaks 21 directory edits. Keeping unrelated groups grants one person extra access to South contacts. A separate regional limit preserves both duties. [Restoring the old snapshot](https://bryanxu3.github.io/AccessRisk/shift-end.html#restore) at expiry would bring back three unsupported East permissions.
+[Add a second job](research/quote_scope/contacts/README.md) and resetting the account removes 21 directory editing rights. Keeping the directory group while adding a company lets one employee edit South contacts beyond the original assignment.
+
+**Revoking the grant left the edit in place.** In the [delayed control](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/late/1), the dispatcher could change a South contact before the directory restriction took effect. The [last database read](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/late/4) still showed the change. [Applying the limit in the same transaction](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/safe/1) prevented the extra access and preserved all 21 original employee-region pairs. The [paired replay](research/quote_scope/combined/README.md) followed 12 employees through 36 checkpoints, plus five checkpoints on the separate control pair. Both sequences finished with identical permissions.
 
 [Try the offline intake](research/quote_scope/README.md#run-without-a-service) · [Trace a direct viewer grant](https://bryanxu3.github.io/AccessRisk/scope.html#RCQ7/expanded/1) · [Start with the original review](https://bryanxu3.github.io/AccessRisk/blind.html#LF77)
 

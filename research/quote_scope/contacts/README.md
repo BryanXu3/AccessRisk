@@ -7,10 +7,12 @@ The main study starts with clean Sales accounts. Here every employee also mainta
 | Change to the account | Quotation target | Missing contact edits | Extra contact reads / edits | Both duties exact |
 | --- | ---: | ---: | ---: | ---: |
 | Reset all groups to the clean fixture | 12/12 | 21 | 1 / 0 | 0/12 |
-| Replace Sales memberships only | 12/12 | 0 | 1 / 1 | 11/12 |
+| Retain directory group at company change | 12/12 | 0 | 1 / 1 | 11/12 |
 | Also constrain the company-specific directory | 12/12 | 0 | 0 / 0 | 12/12 |
 
 Nine employees originally had two companies and three had one, for 21 employee-region pairs. The reset removes the manager role and every observed directory edit. The targeted change preserves it. But when **HB6XF** joins company B to read quotations, the retained role now includes an extra South contact. This account can both read and change that record. In the last condition an independently approved conditional record rule limits this one account to its original East directory. The existing South quotation duty still works.
+
+[Repeat on the same paired accounts](../combined/README.md) to check every step, including the dashboard changes. The [delayed condition](https://bryanxu3.github.io/AccessRisk/scope.html#HB6XF/expanded/combined/late/1) shows why matching final permissions can conceal a past edit.
 
 The [driver](native.py) provisions a separate account for each employee and arm. It seeds one synthetic external contact per region per account. On both sides of the change an ordinary user searches, reads and attempts an update of the reference field. A separate database check verifies the stored value even after a denial. Each run covers 36 accounts, 72 checkpoints, 144 contact reads and 144 attempted edits. Headers and lines are checked against the same strict regional plan. Only expected Odoo access faults count as denials.
 

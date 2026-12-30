@@ -12,6 +12,7 @@ verify-studies:
 	"$(LAB_PYTHON)" -I -S -B research/quote_scope/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/quote_scope/end/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/quote_scope/contacts/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/quote_scope/combined_view.py --check
 	"$(LAB_PYTHON)" -I -S -B research/blind_review/signoff/joint.py --check
 	"$(LAB_PYTHON)" -I -S -B research/blind_review/signoff/queue_study.py --check
 	"$(LAB_PYTHON)" -I -S -B research/blind_review/signoff/run.py --check
@@ -87,6 +88,7 @@ verify-public:
 
 verify-browser:
 	"$(LAB_PYTHON)" -B research/quote_scope/browser.py --browser chromium
+	"$(LAB_PYTHON)" -B research/quote_scope/combined_browser.py --browser chromium
 	"$(LAB_PYTHON)" -B research/quote_scope/end/browser.py --browser chromium
 	"$(LAB_PYTHON)" -B research/blind_review/browser.py --browser chromium
 	"$(LAB_PYTHON)" -B research/role_split/verify_web.py --browser chromium

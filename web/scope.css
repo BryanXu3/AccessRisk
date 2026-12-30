@@ -447,3 +447,125 @@ footer a { flex: none; }
   #matrix, .evidence, .hold, .printNote { break-inside: avoid; }
   .hold { display: flex; }
 }
+
+/* Paired account evidence */
+#pairAccess {
+  display: flex; align-items: center; gap: 9px 18px; justify-content: space-between;
+  margin: 16px 0 9px; border: 1px solid #dae6fa; border-radius: 9px; padding: 12px 15px;
+  font-size: 13px; color: #234882; background: linear-gradient(106deg, #f1f6ff, #fbfcff);
+}
+#pairAccess:hover { text-decoration: none; border-color: #9fbcee; }
+#pairAccess span { color: var(--blue); font-weight: 570; flex: none; }
+#pairAccess small { display: block; margin-top: 2px; color: #465d7d; }
+.paired-title, #pathSwitch, #pairSteps a, .paired-state {
+  display: flex; align-items: center;
+}
+.paired-title { flex-wrap: wrap; gap: 8px; margin: 2px 0 12px; }
+.paired-title h3 { font-size: 15px; }
+#pathSwitch {
+  gap: 2px; background: #edf1f6; padding: 3px; border-radius: 8px;
+}
+#pathSwitch a { font-size: 13px; font-weight: 540; padding: 6px 15px; color: #41536e; border-radius: 6px; }
+#pathSwitch a[aria-current] { background: white; color: var(--blue); box-shadow: 0 1px 4px #26395324; }
+#pathSwitch a:hover, #pairSteps a:hover { text-decoration: none; color: var(--blue); }
+#pairSteps {
+  display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; align-items: stretch;
+  border: 1px solid var(--line); border-radius: 8px; background: #f9fafc;
+}
+#pairSteps a { gap: 7px; padding: 11px 4px; justify-content: center; color: #46576c; text-align: left;
+  font-size: 12px; font-weight: 540; border-bottom: 2px solid transparent; }
+#pairSteps a:first-child { border-radius: 8px 0 0 8px; }
+#pairSteps a:last-child { border-radius: 0 8px 8px 0; }
+#pairSteps a+a { border-left: 1px solid var(--fine); }
+#pairSteps b {
+  flex: none; display: grid; place-items: center; width: 21px; height: 21px;
+  border-radius: 50%; background: white; box-shadow: inset 0 0 0 1px #d6dee9; font-weight: 560;
+}
+#pairSteps [aria-current] { background: var(--sky); color: #1b4ea4; border-bottom-color: var(--blue); }
+#pairSteps [aria-current] b { color: white; background: var(--blue); box-shadow: none; }
+#pairSteps .attention { color: #964010; }
+#pairSteps .attention b { background: #ffe9d9; color: #8f3710; box-shadow: none; }
+#pairSteps .attention[aria-current] { background: #fff4ed; border-bottom-color: #b4531e; }
+#combinedDecision { margin: 17px 0; padding: 0 0 0 13px; border-left: 3px solid #95adcc; }
+#combinedDecision strong { font-size: 15px; }
+#combinedDecision p { font-size: 13px; line-height: 1.75; margin-top: 3px; }
+#combinedDecision[data-tone=bad] { border-color: #d16c3e; color: #a03c18; }
+#combinedDecision[data-tone=warn] { border-color: #d99031; color: var(--amber); }
+#combinedDecision[data-tone=ok] { border-color: #26947f; color: var(--green); }
+.paired-state { flex-wrap: wrap; gap: 3px 14px; margin: 14px 0 9px; font-size: 12px; color: var(--muted); }
+.paired-state b { font-size: 13px; color: var(--ink); }
+#permissionRows { border: 1px solid var(--line); width: 100%; font-size: 13px;
+  text-align: left; border-collapse: separate; border-spacing: 0; border-radius: 9px; overflow: hidden;
+  table-layout: fixed; overflow-wrap: anywhere; }
+#permissionRows caption { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+#permissionRows th, #permissionRows td { padding: 10px 12px; font-weight: 430; text-align: left;
+  line-height: 1.6; color: var(--text); }
+#permissionRows thead th { background: var(--paper); font-size: 12px; font-weight: 560; color: #4e627c; }
+#permissionRows tbody th { color: var(--ink); font-weight: 560; }
+#permissionRows tr>*:first-child { width: 17%; }
+#permissionRows tbody tr>* { border-top: 1px solid var(--fine); }
+#permissionRows tr>*:last-child { width: 16%; text-align: right; }
+#permissionRows td span { font-weight: 550; font-size: 12px; color: var(--green); }
+#permissionRows [data-state=bad] td:last-child, #permissionRows [data-state=bad] td:nth-child(3) { background: #fff4ed; color: #973d15; }
+#permissionRows [data-state=bad] td span { color: #973d15; }
+#permissionRows [data-state=diff] td span { color: var(--amber); }
+.paired-note { margin: 9px 0 14px; line-height: 1.7; font-size: 12px; color: #586b82; }
+.pairTotals { display: grid; grid-template-columns: repeat(3,1fr); background: var(--paper); padding: 14px 4px; border-radius: 9px; }
+.pairTotals div { text-align: center; }
+.pairTotals div + div { border-left: 1px solid #dee6f1; }
+.pairTotals span { font-size: 12px; color: var(--muted); }
+.pairTotals b { display: block; font-size: 17px; margin-top: 2px; }
+#pairedProof pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; color: var(--text); }
+@media (min-width: 861px) and (max-width: 1110px), (max-width: 740px) {
+  #pairSteps a { flex-direction: column; gap: 5px; text-align: center; padding: 9px 3px; font-size: 12px; }
+  #permissionRows th, #permissionRows td { padding: 9px 7px; }
+  #permissionRows tr>*:first-child { width: 19%; }
+}
+@media (max-width: 600px) {
+  #pairAccess { align-items: flex-start; flex-direction: column; gap: 4px; padding: 11px 12px; }
+  .paired-title h3 { font-size: 14px; }
+  #pathSwitch a { padding: 6px 10px; font-size: 12px; }
+  #pairSteps a { justify-content: flex-start; gap: 4px; padding: 7px 2px; font-size: 11px; }
+  #pairSteps a span { text-wrap: balance; }
+  #pairSteps b { width: 19px; height: 19px; }
+  #combinedDecision { padding-left: 10px; }
+  #combinedDecision p { font-size: 12px; }
+  #permissionRows, #permissionRows tbody { display: block; }
+  #permissionRows thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  #permissionRows tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 8px 9px; }
+  #permissionRows tbody tr+tr { border-top: 1px solid var(--fine); }
+  #permissionRows tbody tr>* { border: none; }
+  #permissionRows tbody tr > :is(th,td):nth-child(n) { width: auto; padding: 2px 4px; font-size: 12px; }
+  #permissionRows tbody tr th:first-child { font-size: 13px; }
+  #permissionRows tbody tr:first-child th { border: none; }
+  #permissionRows tbody tr td:last-child { grid-row: 1; grid-column: 2; }
+  #permissionRows tbody td:nth-child(2)::before,#permissionRows tbody td:nth-child(3)::before { display: block; color: var(--muted); font-size: 11px; }
+  #permissionRows tbody td:nth-child(2)::before { content: "最终目标"; }
+  #permissionRows tbody td:nth-child(3)::before { content: "此步实测"; }
+  .pairTotals b { font-size: 14px; }
+  .pairTotals span { font-size: 11px; }
+}
+@media print {
+  #pairAccess, #pathSwitch a:not([aria-current]) { display: none; }
+  #permissionRows { break-inside: avoid; }
+  #permissionRows th, #permissionRows td { padding: 6px 7px; font-size: 12px; }
+  #combinedDecision p { font-size: 12px; }
+  .pairTotals { padding: 8px 3px; }
+}
+
+
+.reference { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; background: var(--paper); padding: 10px 13px;
+  font-size: 12px; margin: 9px 0 14px; border-radius: 8px; color: var(--text); }
+.reference code { font-size: 12px; color: var(--ink); }
+.reference strong { margin-left: auto; font-weight: 570; color: var(--green); }
+[data-path=late]:not([data-step="0"]) .reference strong { color: #9f4217; }
+@media(max-width:530px) {
+  .reference { padding: 9px; gap: 3px 6px; }
+  .reference span:first-child { flex-basis: 100%; }
+  .reference code { font-size: 11px; }
+}
+
+#assumption #compareOrder { margin-inline-start: 12px; font-weight: 560; }
+@media(max-width:600px){ #assumption #compareOrder { display:inline-block; margin-inline: 4px 0; } }
+#assumption a { display: inline-block; white-space: nowrap; }
+@media print { #assumption a { display: none; } }

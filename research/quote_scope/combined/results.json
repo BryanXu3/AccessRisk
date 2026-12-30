@@ -1,0 +1,2164 @@
+{
+  "schema": "accessrisk.combined-results.v1",
+  "synthetic_owner_decisions": true,
+  "summary": {
+    "employees": 12,
+    "accounts_per_system": 13,
+    "bounded_checkpoints": 36,
+    "control_checkpoints": 5,
+    "actions": 24,
+    "erp_changes": 12,
+    "board_changes": 12,
+    "start_regions": 21,
+    "retained_regions": 21,
+    "terminal_exact": 12,
+    "path_exact": 12,
+    "held": 0,
+    "lost_required": 0,
+    "missing_read": 0,
+    "missing_edit": 0,
+    "excess_read": 0,
+    "excess_edit": 0,
+    "matched_quote_paths": 12,
+    "matched_contact_endpoints": 12,
+    "checkpoints": 41,
+    "header_reads": 246,
+    "line_reads": 246,
+    "denied_updates": 54,
+    "directory_reads": 82,
+    "edit_attempts": 82,
+    "dashboard_gets": 82,
+    "dashboard_saves_attempted": 43,
+    "visible_changes": 10,
+    "semantic_sha256": "a4765d0dd0497bda622106e40a001397556f8cf7d5f44d496772b52a2387cfc5"
+  },
+  "people": {
+    "PVF4FV": {
+      "id": "PVF4FV",
+      "arm": "bounded",
+      "erp": "OBPVF4FV",
+      "board": "GBPVF4FV",
+      "required": [
+        "B.self"
+      ],
+      "allowed": [
+        "B.self"
+      ],
+      "directory": [
+        "A",
+        "B"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "AB",
+          "sources": [
+            "south",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBPVF4FV-0",
+            "B": "OBPVF4FV-0"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.self",
+            "A.pool",
+            "B.pool",
+            "B.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "01",
+          "companies": "AB",
+          "sources": [
+            "south",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBPVF4FV-1",
+            "B": "OBPVF4FV-1"
+          },
+          "lines": [
+            "B.self"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "B.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 2,
+          "system": "Grafana",
+          "sales": "01",
+          "companies": "AB",
+          "sources": [
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBPVF4FV-2",
+            "B": "OBPVF4FV-2"
+          },
+          "lines": [
+            "B.self"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "B.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 3,
+          "system": "Grafana",
+          "sales": "01",
+          "companies": "AB",
+          "sources": [],
+          "ceiling": false,
+          "orders": [
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBPVF4FV-3",
+            "B": "OBPVF4FV-3"
+          },
+          "lines": [
+            "B.self"
+          ],
+          "dashboards": [],
+          "confirmed": true,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "RCQ7": {
+      "id": "RCQ7",
+      "arm": "bounded",
+      "erp": "OBRCQ7",
+      "board": "GBRCQ7",
+      "required": [
+        "B.self",
+        "B.pool",
+        "B.peer",
+        "B.view"
+      ],
+      "allowed": [
+        "B.self",
+        "B.pool",
+        "B.peer",
+        "B.view"
+      ],
+      "directory": [
+        "A",
+        "B"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "all",
+          "companies": "AB",
+          "sources": [
+            "south_edit",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "A.peer",
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ],
+          "refs": {
+            "A": "OBRCQ7-0",
+            "B": "OBRCQ7-0"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "A.peer",
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ],
+          "dashboards": [
+            "B.view",
+            "B.edit"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.self",
+            "A.pool",
+            "A.peer",
+            "B.edit"
+          ],
+          "conflicts": 1,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Grafana",
+          "sales": "all",
+          "companies": "AB",
+          "sources": [
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "A.peer",
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ],
+          "refs": {
+            "A": "OBRCQ7-1",
+            "B": "OBRCQ7-1"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "A.peer",
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.self",
+            "A.pool",
+            "A.peer"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 2,
+          "system": "Odoo",
+          "sales": "03",
+          "companies": "AB",
+          "sources": [
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ],
+          "refs": {
+            "A": "OBRCQ7-2",
+            "B": "OBRCQ7-2"
+          },
+          "lines": [
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "LY38P": {
+      "id": "LY38P",
+      "arm": "bounded",
+      "erp": "OBLY38P",
+      "board": "GBLY38P",
+      "required": [
+        "A.self",
+        "B.self",
+        "B.pool"
+      ],
+      "allowed": [
+        "A.self",
+        "B.self",
+        "B.pool"
+      ],
+      "directory": [
+        "A",
+        "B"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "all",
+          "companies": "AB",
+          "sources": [
+            "south"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "A.peer",
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ],
+          "refs": {
+            "A": "OBLY38P-0",
+            "B": "OBLY38P-0"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "A.peer",
+            "B.self",
+            "B.pool",
+            "B.peer"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.pool",
+            "A.peer",
+            "B.peer",
+            "B.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "12",
+          "companies": "AB",
+          "sources": [
+            "south"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBLY38P-1",
+            "B": "OBLY38P-1"
+          },
+          "lines": [
+            "A.self",
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "B.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 2,
+          "system": "Grafana",
+          "sales": "12",
+          "companies": "AB",
+          "sources": [],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBLY38P-2",
+            "B": "OBLY38P-2"
+          },
+          "lines": [
+            "A.self",
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [],
+          "confirmed": true,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "E2UNZ": {
+      "id": "E2UNZ",
+      "arm": "bounded",
+      "erp": "OBE2UNZ",
+      "board": "GBE2UNZ",
+      "required": [
+        "B.self"
+      ],
+      "allowed": [
+        "B.self",
+        "B.pool"
+      ],
+      "directory": [
+        "A",
+        "B"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "AB",
+          "sources": [
+            "south"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBE2UNZ-0",
+            "B": "OBE2UNZ-0"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.self",
+            "A.pool",
+            "B.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "01",
+          "companies": "AB",
+          "sources": [
+            "south"
+          ],
+          "ceiling": false,
+          "orders": [
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBE2UNZ-1",
+            "B": "OBE2UNZ-1"
+          },
+          "lines": [
+            "B.self"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "B.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 2,
+          "system": "Grafana",
+          "sales": "01",
+          "companies": "AB",
+          "sources": [],
+          "ceiling": false,
+          "orders": [
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBE2UNZ-2",
+            "B": "OBE2UNZ-2"
+          },
+          "lines": [
+            "B.self"
+          ],
+          "dashboards": [],
+          "confirmed": true,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "BJ8W": {
+      "id": "BJ8W",
+      "arm": "bounded",
+      "erp": "OBBJ8W",
+      "board": "GBBJ8W",
+      "required": [
+        "A.self",
+        "A.view",
+        "B.view"
+      ],
+      "allowed": [
+        "A.self",
+        "A.view",
+        "B.view"
+      ],
+      "directory": [
+        "A"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "A",
+          "sources": [
+            "east",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool"
+          ],
+          "refs": {
+            "A": "OBBJ8W-0",
+            "B": "initial"
+          },
+          "lines": [
+            "A.self",
+            "A.pool"
+          ],
+          "dashboards": [
+            "A.view",
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.pool"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "10",
+          "companies": "A",
+          "sources": [
+            "east",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self"
+          ],
+          "refs": {
+            "A": "OBBJ8W-1",
+            "B": "initial"
+          },
+          "lines": [
+            "A.self"
+          ],
+          "dashboards": [
+            "A.view",
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "HG6M": {
+      "id": "HG6M",
+      "arm": "bounded",
+      "erp": "OBHG6M",
+      "board": "GBHG6M",
+      "required": [
+        "A.self"
+      ],
+      "allowed": [
+        "A.self"
+      ],
+      "directory": [
+        "A"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "A",
+          "sources": [],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool"
+          ],
+          "refs": {
+            "A": "OBHG6M-0",
+            "B": "initial"
+          },
+          "lines": [
+            "A.self",
+            "A.pool"
+          ],
+          "dashboards": [],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.pool"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "10",
+          "companies": "A",
+          "sources": [],
+          "ceiling": false,
+          "orders": [
+            "A.self"
+          ],
+          "refs": {
+            "A": "OBHG6M-1",
+            "B": "initial"
+          },
+          "lines": [
+            "A.self"
+          ],
+          "dashboards": [],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "PN9J4D": {
+      "id": "PN9J4D",
+      "arm": "bounded",
+      "erp": "OBPN9J4D",
+      "board": "GBPN9J4D",
+      "required": [
+        "B.self"
+      ],
+      "allowed": [
+        "B.self",
+        "B.pool"
+      ],
+      "directory": [
+        "A",
+        "B"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "AB",
+          "sources": [
+            "south_edit"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBPN9J4D-0",
+            "B": "OBPN9J4D-0"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "B.view",
+            "B.edit"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.self",
+            "A.pool",
+            "B.view",
+            "B.edit"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "01",
+          "companies": "AB",
+          "sources": [
+            "south_edit"
+          ],
+          "ceiling": false,
+          "orders": [
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBPN9J4D-1",
+            "B": "OBPN9J4D-1"
+          },
+          "lines": [
+            "B.self"
+          ],
+          "dashboards": [
+            "B.view",
+            "B.edit"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "B.view",
+            "B.edit"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 2,
+          "system": "Grafana",
+          "sales": "01",
+          "companies": "AB",
+          "sources": [],
+          "ceiling": false,
+          "orders": [
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBPN9J4D-2",
+            "B": "OBPN9J4D-2"
+          },
+          "lines": [
+            "B.self"
+          ],
+          "dashboards": [],
+          "confirmed": true,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "TBV9ZJ": {
+      "id": "TBV9ZJ",
+      "arm": "bounded",
+      "erp": "OBTBV9ZJ",
+      "board": "GBTBV9ZJ",
+      "required": [
+        "B.self",
+        "B.view"
+      ],
+      "allowed": [
+        "B.self",
+        "B.view"
+      ],
+      "directory": [
+        "A",
+        "B"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "AB",
+          "sources": [
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBTBV9ZJ-0",
+            "B": "OBTBV9ZJ-0"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.self",
+            "A.pool",
+            "B.pool"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "01",
+          "companies": "AB",
+          "sources": [
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBTBV9ZJ-1",
+            "B": "OBTBV9ZJ-1"
+          },
+          "lines": [
+            "B.self"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "UENN24": {
+      "id": "UENN24",
+      "arm": "bounded",
+      "erp": "OBUENN24",
+      "board": "GBUENN24",
+      "required": [
+        "A.self",
+        "B.view"
+      ],
+      "allowed": [
+        "A.self",
+        "B.view"
+      ],
+      "directory": [
+        "A",
+        "B"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "AB",
+          "sources": [
+            "east",
+            "south",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBUENN24-0",
+            "B": "OBUENN24-0"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "A.view",
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.pool",
+            "A.view",
+            "B.self",
+            "B.pool"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "10",
+          "companies": "AB",
+          "sources": [
+            "east",
+            "south",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self"
+          ],
+          "refs": {
+            "A": "OBUENN24-1",
+            "B": "OBUENN24-1"
+          },
+          "lines": [
+            "A.self"
+          ],
+          "dashboards": [
+            "A.view",
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 2,
+          "system": "Grafana",
+          "sales": "10",
+          "companies": "AB",
+          "sources": [
+            "south",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self"
+          ],
+          "refs": {
+            "A": "OBUENN24-2",
+            "B": "OBUENN24-2"
+          },
+          "lines": [
+            "A.self"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": true,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 3,
+          "system": "Grafana",
+          "sales": "10",
+          "companies": "AB",
+          "sources": [
+            "south"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self"
+          ],
+          "refs": {
+            "A": "OBUENN24-3",
+            "B": "OBUENN24-3"
+          },
+          "lines": [
+            "A.self"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "JLJC2N": {
+      "id": "JLJC2N",
+      "arm": "bounded",
+      "erp": "OBJLJC2N",
+      "board": "GBJLJC2N",
+      "required": [
+        "A.view",
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "allowed": [
+        "A.view",
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "directory": [
+        "A",
+        "B"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "AB",
+          "sources": [
+            "east",
+            "south",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBJLJC2N-0",
+            "B": "OBJLJC2N-0"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "A.view",
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.self",
+            "A.pool"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "02",
+          "companies": "AB",
+          "sources": [
+            "east",
+            "south",
+            "direct"
+          ],
+          "ceiling": false,
+          "orders": [
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBJLJC2N-1",
+            "B": "OBJLJC2N-1"
+          },
+          "lines": [
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "A.view",
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 2,
+          "system": "Grafana",
+          "sales": "02",
+          "companies": "AB",
+          "sources": [
+            "east",
+            "south"
+          ],
+          "ceiling": false,
+          "orders": [
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBJLJC2N-2",
+            "B": "OBJLJC2N-2"
+          },
+          "lines": [
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "A.view",
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "HB6XF": {
+      "id": "HB6XF",
+      "arm": "bounded",
+      "erp": "OBHB6XF",
+      "board": "GBHB6XF",
+      "required": [
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "allowed": [
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "directory": [
+        "A"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "A",
+          "sources": [
+            "east"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool"
+          ],
+          "refs": {
+            "A": "OBHB6XF-0",
+            "B": "initial"
+          },
+          "lines": [
+            "A.self",
+            "A.pool"
+          ],
+          "dashboards": [
+            "A.view"
+          ],
+          "confirmed": null,
+          "gaps": [
+            "B.self",
+            "B.pool",
+            "B.view"
+          ],
+          "excess": [
+            "A.self",
+            "A.pool",
+            "A.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "02",
+          "companies": "AB",
+          "sources": [
+            "east"
+          ],
+          "ceiling": true,
+          "orders": [
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBHB6XF-1",
+            "B": "initial"
+          },
+          "lines": [
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "A.view"
+          ],
+          "confirmed": null,
+          "gaps": [
+            "B.view"
+          ],
+          "excess": [
+            "A.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 2,
+          "system": "Grafana",
+          "sales": "02",
+          "companies": "AB",
+          "sources": [
+            "east",
+            "south"
+          ],
+          "ceiling": true,
+          "orders": [
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBHB6XF-2",
+            "B": "initial"
+          },
+          "lines": [
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "A.view",
+            "B.view"
+          ],
+          "confirmed": true,
+          "gaps": [],
+          "excess": [
+            "A.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 3,
+          "system": "Grafana",
+          "sales": "02",
+          "companies": "AB",
+          "sources": [
+            "south"
+          ],
+          "ceiling": true,
+          "orders": [
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBHB6XF-3",
+            "B": "initial"
+          },
+          "lines": [
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": true,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    },
+    "HXY3F": {
+      "id": "HXY3F",
+      "arm": "bounded",
+      "erp": "OBHXY3F",
+      "board": "GBHXY3F",
+      "required": [
+        "A.self",
+        "B.self"
+      ],
+      "allowed": [
+        "A.self",
+        "B.self",
+        "B.pool"
+      ],
+      "directory": [
+        "A",
+        "B"
+      ],
+      "held": false,
+      "terminal_exact": true,
+      "path_exact": true,
+      "lost_required": 0,
+      "steps": [
+        {
+          "step": 0,
+          "system": "start",
+          "sales": "own",
+          "companies": "AB",
+          "sources": [
+            "south"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "refs": {
+            "A": "OBHXY3F-0",
+            "B": "OBHXY3F-0"
+          },
+          "lines": [
+            "A.self",
+            "A.pool",
+            "B.self",
+            "B.pool"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "A.pool",
+            "B.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 1,
+          "system": "Odoo",
+          "sales": "11",
+          "companies": "AB",
+          "sources": [
+            "south"
+          ],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBHXY3F-1",
+            "B": "OBHXY3F-1"
+          },
+          "lines": [
+            "A.self",
+            "B.self"
+          ],
+          "dashboards": [
+            "B.view"
+          ],
+          "confirmed": null,
+          "gaps": [],
+          "excess": [
+            "B.view"
+          ],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        },
+        {
+          "step": 2,
+          "system": "Grafana",
+          "sales": "11",
+          "companies": "AB",
+          "sources": [],
+          "ceiling": false,
+          "orders": [
+            "A.self",
+            "B.self"
+          ],
+          "refs": {
+            "A": "OBHXY3F-2",
+            "B": "OBHXY3F-2"
+          },
+          "lines": [
+            "A.self",
+            "B.self"
+          ],
+          "dashboards": [],
+          "confirmed": true,
+          "gaps": [],
+          "excess": [],
+          "conflicts": 0,
+          "read": [
+            "A",
+            "B"
+          ],
+          "missing_read": [],
+          "excess_read": [],
+          "edit": [
+            "A",
+            "B"
+          ],
+          "missing_edit": [],
+          "excess_edit": []
+        }
+      ]
+    }
+  },
+  "control": {
+    "id": "HB6XF",
+    "arm": "delayed",
+    "erp": "ODHB6XF",
+    "board": "GDHB6XF",
+    "required": [
+      "B.self",
+      "B.pool",
+      "B.view"
+    ],
+    "allowed": [
+      "B.self",
+      "B.pool",
+      "B.view"
+    ],
+    "directory": [
+      "A"
+    ],
+    "held": false,
+    "terminal_exact": true,
+    "path_exact": false,
+    "lost_required": 0,
+    "steps": [
+      {
+        "step": 0,
+        "system": "start",
+        "sales": "own",
+        "companies": "A",
+        "sources": [
+          "east"
+        ],
+        "ceiling": false,
+        "orders": [
+          "A.self",
+          "A.pool"
+        ],
+        "refs": {
+          "A": "ODHB6XF-0",
+          "B": "initial"
+        },
+        "lines": [
+          "A.self",
+          "A.pool"
+        ],
+        "dashboards": [
+          "A.view"
+        ],
+        "confirmed": null,
+        "gaps": [
+          "B.self",
+          "B.pool",
+          "B.view"
+        ],
+        "excess": [
+          "A.self",
+          "A.pool",
+          "A.view"
+        ],
+        "conflicts": 0,
+        "read": [
+          "A"
+        ],
+        "missing_read": [],
+        "excess_read": [],
+        "edit": [
+          "A"
+        ],
+        "missing_edit": [],
+        "excess_edit": []
+      },
+      {
+        "step": 1,
+        "system": "Odoo",
+        "sales": "02",
+        "companies": "AB",
+        "sources": [
+          "east"
+        ],
+        "ceiling": false,
+        "orders": [
+          "B.self",
+          "B.pool"
+        ],
+        "refs": {
+          "A": "ODHB6XF-1",
+          "B": "ODHB6XF-1"
+        },
+        "lines": [
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "A.view"
+        ],
+        "confirmed": null,
+        "gaps": [
+          "B.view"
+        ],
+        "excess": [
+          "A.view"
+        ],
+        "conflicts": 0,
+        "read": [
+          "A",
+          "B"
+        ],
+        "missing_read": [],
+        "excess_read": [
+          "B"
+        ],
+        "edit": [
+          "A",
+          "B"
+        ],
+        "missing_edit": [],
+        "excess_edit": [
+          "B"
+        ]
+      },
+      {
+        "step": 2,
+        "system": "Odoo",
+        "sales": "02",
+        "companies": "AB",
+        "sources": [
+          "east"
+        ],
+        "ceiling": true,
+        "orders": [
+          "B.self",
+          "B.pool"
+        ],
+        "refs": {
+          "A": "ODHB6XF-2",
+          "B": "ODHB6XF-1"
+        },
+        "lines": [
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "A.view"
+        ],
+        "confirmed": null,
+        "gaps": [
+          "B.view"
+        ],
+        "excess": [
+          "A.view"
+        ],
+        "conflicts": 0,
+        "read": [
+          "A"
+        ],
+        "missing_read": [],
+        "excess_read": [],
+        "edit": [
+          "A"
+        ],
+        "missing_edit": [],
+        "excess_edit": []
+      },
+      {
+        "step": 3,
+        "system": "Grafana",
+        "sales": "02",
+        "companies": "AB",
+        "sources": [
+          "east",
+          "south"
+        ],
+        "ceiling": true,
+        "orders": [
+          "B.self",
+          "B.pool"
+        ],
+        "refs": {
+          "A": "ODHB6XF-3",
+          "B": "ODHB6XF-1"
+        },
+        "lines": [
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "A.view",
+          "B.view"
+        ],
+        "confirmed": true,
+        "gaps": [],
+        "excess": [
+          "A.view"
+        ],
+        "conflicts": 0,
+        "read": [
+          "A"
+        ],
+        "missing_read": [],
+        "excess_read": [],
+        "edit": [
+          "A"
+        ],
+        "missing_edit": [],
+        "excess_edit": []
+      },
+      {
+        "step": 4,
+        "system": "Grafana",
+        "sales": "02",
+        "companies": "AB",
+        "sources": [
+          "south"
+        ],
+        "ceiling": true,
+        "orders": [
+          "B.self",
+          "B.pool"
+        ],
+        "refs": {
+          "A": "ODHB6XF-4",
+          "B": "ODHB6XF-1"
+        },
+        "lines": [
+          "B.self",
+          "B.pool"
+        ],
+        "dashboards": [
+          "B.view"
+        ],
+        "confirmed": true,
+        "gaps": [],
+        "excess": [],
+        "conflicts": 0,
+        "read": [
+          "A"
+        ],
+        "missing_read": [],
+        "excess_read": [],
+        "edit": [
+          "A"
+        ],
+        "missing_edit": [],
+        "excess_edit": []
+      }
+    ]
+  },
+  "timings": [
+    {
+      "reverse": false,
+      "total_ms": 129694.9,
+      "grafana_calls": 808,
+      "first_disagreements": 10,
+      "slowest_confirmation_ms": 35030.32
+    },
+    {
+      "reverse": true,
+      "total_ms": 126370.66,
+      "grafana_calls": 811,
+      "first_disagreements": 10,
+      "slowest_confirmation_ms": 35022.76
+    }
+  ],
+  "captures": [
+    "0bef0d4cc617901eadf77e803d230e632a17c163ed3156f7b41c7c7882124b1b",
+    "842289074d648c4bf27936be95707cedaa853a8546b8cb9c8b94feb388a8a0f7"
+  ]
+}

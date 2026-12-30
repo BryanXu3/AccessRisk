@@ -25,6 +25,18 @@ python3.12 -ISB research/term_review/handoff_lab/run.py --case T06
 
 [本机练习](research/term_review/README.md#reproduce-without-any-services)使用四张规范化 CSV 和一份独立核对清单。把两张任务单改成同日到期，观察建议如何合并。实验只改隔离实例里的合成账号。工具不写入企业系统，也不根据最后一张工单到期推断员工离岗。
 
+## 同一个销售组，要给三个人一起换角色吗？
+
+[T12 客户代表](https://bryanxu3.github.io/AccessRisk/queue.html#T12)只需要本人报价，旧组还允许看 3 张待分配报价。把三人[一起换到实验新增的本人只读组](https://bryanxu3.github.io/AccessRisk/split.html#bulk/1)，T12 的超额消失了，T13 却无法接单。T14 失去的是可选权限，两人都超出这次申请范围。
+
+只改 T12 时，[先加新组](https://bryanxu3.github.io/AccessRisk/split.html#add/1)仍能看到 4 张，[先退旧组](https://bryanxu3.github.io/AccessRisk/split.html#drop/1)会暂时连本人报价也读不到。[一次提交完成替换](https://bryanxu3.github.io/AccessRisk/split.html#replace/1)后，T12 只读到本人 1 张，另外两人各保留 4 张。模型层的创建和写入许可也随之消失，所以必须单独确认岗位是否允许只读。
+
+[复跑与修改合成输入](research/role_split/README.md) · [18 张报价的逐条记录](research/role_split/observed.json) · [一次回滚的对照](https://bryanxu3.github.io/AccessRisk/split.html#rollback/1)
+
+```sh
+python3.12 -ISB research/role_split/run.py --check
+```
+
 ## 调岗后，旧区域的销售看板还能打开吗？
 
 华东接单员已经看不到华南报价。[撤掉个人直授](https://bryanxu3.github.io/AccessRisk/pair.html#E01/2)后，团队依然允许查看华南看板。[再退出团队](https://bryanxu3.github.io/AccessRisk/pair.html#E01/3)，搜索里一度还有标题，但用本人账号打开已返回 403。

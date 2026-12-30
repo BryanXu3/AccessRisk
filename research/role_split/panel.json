@@ -1,0 +1,64 @@
+{
+  "schema": "accessrisk.sales-panel.v1",
+  "as_of": "2026-12-30",
+  "members": [
+    {
+      "id": "T12",
+      "erp": "S32",
+      "revision": 1,
+      "in_scope": true,
+      "read_only_confirmed": true,
+      "department": "渠道销售部",
+      "job": "客户代表",
+      "tickets": [
+        "W121"
+      ],
+      "required": [
+        "A.self"
+      ],
+      "allowed": [
+        "A.self"
+      ]
+    },
+    {
+      "id": "T13",
+      "erp": "S33",
+      "revision": 1,
+      "in_scope": false,
+      "read_only_confirmed": false,
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "tickets": [
+        "W131"
+      ],
+      "required": [
+        "A.self",
+        "A.pool"
+      ],
+      "allowed": [
+        "A.self",
+        "A.pool"
+      ]
+    },
+    {
+      "id": "T14",
+      "erp": "S34",
+      "revision": 1,
+      "in_scope": false,
+      "read_only_confirmed": false,
+      "department": "渠道销售部",
+      "job": "小组接单员",
+      "tickets": [
+        "W141",
+        "W142"
+      ],
+      "required": [
+        "A.self"
+      ],
+      "allowed": [
+        "A.self",
+        "A.pool"
+      ]
+    }
+  ]
+}

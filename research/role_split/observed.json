@@ -1,0 +1,1133 @@
+{
+  "schema": "accessrisk.sales-split.v1",
+  "source": {
+    "odoo": "18.0-20261229",
+    "ir_rules.xml": "2e994c38c667ee63223b817ec9bc6b811a87626523622c746de5ce103986e455",
+    "ir.model.access.csv": "659a80b65932f51519455beea6fb635d8a2d082206c4bf3e185e035d0c5c405f",
+    "postgres": "postgres (PostgreSQL) 17.12"
+  },
+  "inventory": [
+    {
+      "row": 1,
+      "company": "A",
+      "owner": "T12"
+    },
+    {
+      "row": 2,
+      "company": "A",
+      "owner": "pool"
+    },
+    {
+      "row": 3,
+      "company": "A",
+      "owner": "peer"
+    },
+    {
+      "row": 4,
+      "company": "B",
+      "owner": "T12"
+    },
+    {
+      "row": 5,
+      "company": "B",
+      "owner": "pool"
+    },
+    {
+      "row": 6,
+      "company": "B",
+      "owner": "peer"
+    },
+    {
+      "row": 7,
+      "company": "A",
+      "owner": "T13"
+    },
+    {
+      "row": 8,
+      "company": "A",
+      "owner": "pool"
+    },
+    {
+      "row": 9,
+      "company": "A",
+      "owner": "peer"
+    },
+    {
+      "row": 10,
+      "company": "B",
+      "owner": "T13"
+    },
+    {
+      "row": 11,
+      "company": "B",
+      "owner": "pool"
+    },
+    {
+      "row": 12,
+      "company": "B",
+      "owner": "peer"
+    },
+    {
+      "row": 13,
+      "company": "A",
+      "owner": "T14"
+    },
+    {
+      "row": 14,
+      "company": "A",
+      "owner": "pool"
+    },
+    {
+      "row": 15,
+      "company": "A",
+      "owner": "peer"
+    },
+    {
+      "row": 16,
+      "company": "B",
+      "owner": "T14"
+    },
+    {
+      "row": 17,
+      "company": "B",
+      "owner": "pool"
+    },
+    {
+      "row": 18,
+      "company": "B",
+      "owner": "peer"
+    }
+  ],
+  "states": [
+    {
+      "stage": "base",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "read_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "bulk",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "narrow"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1
+          ],
+          "read_ids": [
+            1
+          ],
+          "search": [
+            "A.self"
+          ],
+          "read": [
+            "A.self"
+          ],
+          "operations": [
+            "read"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "narrow"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            7
+          ],
+          "read_ids": [
+            7
+          ],
+          "search": [
+            "A.self"
+          ],
+          "read": [
+            "A.self"
+          ],
+          "operations": [
+            "read"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "narrow"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            13
+          ],
+          "read_ids": [
+            13
+          ],
+          "search": [
+            "A.self"
+          ],
+          "read": [
+            "A.self"
+          ],
+          "operations": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "restored",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "read_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "add",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "sales",
+            "narrow"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "read_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "finish_add",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "narrow"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1
+          ],
+          "read_ids": [
+            1
+          ],
+          "search": [
+            "A.self"
+          ],
+          "read": [
+            "A.self"
+          ],
+          "operations": [
+            "read"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "reset",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "read_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "drop",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [],
+          "search_status": "model_denied",
+          "search_ids": [],
+          "read_ids": [],
+          "search": [],
+          "read": [],
+          "operations": []
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "finish_drop",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "narrow"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1
+          ],
+          "read_ids": [
+            1
+          ],
+          "search": [
+            "A.self"
+          ],
+          "read": [
+            "A.self"
+          ],
+          "operations": [
+            "read"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "reset_again",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "read_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "rolled_back",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "read_ids": [
+            1,
+            2,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "replace",
+      "people": [
+        {
+          "id": "T12",
+          "groups": [
+            "narrow"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            1
+          ],
+          "read_ids": [
+            1
+          ],
+          "search": [
+            "A.self"
+          ],
+          "read": [
+            "A.self"
+          ],
+          "operations": [
+            "read"
+          ]
+        },
+        {
+          "id": "T13",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "read_ids": [
+            2,
+            7,
+            8,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        },
+        {
+          "id": "T14",
+          "groups": [
+            "sales"
+          ],
+          "search_status": "ok",
+          "search_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "read_ids": [
+            2,
+            8,
+            13,
+            14
+          ],
+          "search": [
+            "A.self",
+            "A.pool"
+          ],
+          "read": [
+            "A.self",
+            "A.pool"
+          ],
+          "operations": [
+            "read",
+            "write",
+            "create"
+          ]
+        }
+      ]
+    }
+  ]
+}

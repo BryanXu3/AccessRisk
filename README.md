@@ -21,6 +21,16 @@ python3.12 -ISB research/term_review/handoff_lab/run.py --case T06
 
 The [offline queue](research/term_review/desk/README.md) groups current proposals by department, role and approval status. Follow the five excess grants still held by the two employees awaiting reapproval. [Try the four-file import](research/term_review/README.md#reproduce-without-any-services) with a separate control manifest. The tool proposes changes for review. Only the isolated experiment modifies its own fixtures.
 
+## Should three people switch roles to fix one excess grant?
+
+[T12](https://bryanxu3.github.io/AccessRisk/queue.html#T12) only needs assigned quotations. The current group also reveals three unassigned drafts. [Moving everyone to a new read-only group](https://bryanxu3.github.io/AccessRisk/split.html#bulk/1) interrupts T13's intake and changes T14's optional access. Changing T12 alone keeps both colleagues' reads intact.
+
+[Adding before removing](https://bryanxu3.github.io/AccessRisk/split.html#add/1) preserves the excess for one step. [Removing first](https://bryanxu3.github.io/AccessRisk/split.html#drop/1) interrupts the required read. [One committed replacement](https://bryanxu3.github.io/AccessRisk/split.html#replace/1) leaves exactly the assigned draft visible. The model-level create and write grants also disappear, so the [review tool](research/role_split/README.md) requires separate confirmation that read-only access is sufficient.
+
+```sh
+python3.12 -ISB research/role_split/run.py --check
+```
+
 ## Can a reviewer keep working through a transfer?
 
 A sales worker loses access to South quotations but can still open the old dashboard. [Retire the direct grant](https://bryanxu3.github.io/AccessRisk/pair.html#E01/2) and the team still grants access. [Remove the team too](https://bryanxu3.github.io/AccessRisk/pair.html#E01/3) and the dashboard title still appears in the immediate search, while the worker's GET returns 403.

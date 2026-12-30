@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>角色拆分 · Access Risk</title>
+  <link rel="icon" href="access-risk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="split.css">
+  <script defer src="split-data.js"></script>
+  <script defer src="split.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="governance.html#request/wide" aria-label="Access Risk 治理工作台">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>
+        Access Risk
+      </a>
+      <strong>角色拆分</strong>
+      <span class="mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></svg>
+        合成案例 · 只读
+      </span>
+      <a href="queue.html#T12" class="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-7 7 7 7M2 12h20"/></svg>
+        复核清单
+      </a>
+    </div>
+  </header>
+  <main hidden>
+    <nav id="paths" aria-label="比较换组方式">
+      <h2>调整三人</h2>
+      <a href="#bulk/1" data-path="bulk">整组替换<small>三人都换到新组</small></a>
+      <h2>只调整 T12</h2>
+      <a href="#add/1" data-path="add">先加后退<small>先加入新组，再退出原组</small></a>
+      <a href="#drop/1" data-path="drop">先退后加<small>先退出原组，再加入新组</small></a>
+      <a href="#replace/1" data-path="replace">一次替换<small>进组和退组一起提交</small></a>
+      <a href="#rollback/1" data-path="rollback">回滚对照<small>撤销这次替换，不提交</small></a>
+    </nav>
+    <article>
+      <header class="intro">
+        <p class="meta">Odoo Sales <span>华东</span><time id="day"></time></p>
+        <h1><span>为了收回 T12 的多余权限，</span><span>三人都要换组吗？</span></h1>
+        <p>客户代表 T12 只该读本人报价。三人所在的「个人销售」组还能读待分配报价。实验新增「本人只读」组。</p>
+      </header>
+      <section class="chart" aria-labelledby="title">
+        <header>
+          <h2 id="title"></h2>
+          <nav id="steps" aria-label="选择复核步骤"></nav>
+        </header>
+        <div class="key">
+          <span>每格 1 张报价</span><span class="can">可读</span><span class="cannot">不可读</span>
+        </div>
+        <div class="row labels" aria-hidden="true">
+          <span>员工与报价工单</span><span>待分配报价</span><span>原先可读</span><span></span><span>此时可读</span><span>对工作的影响</span>
+        </div>
+        <ul id="people" aria-label="调整前后可读的报价"></ul>
+        <div class="finding">
+          <div role="status" aria-atomic="true">
+            <h3 id="headline"></h3>
+            <p id="reason"></p>
+          </div>
+          <a id="compare"></a>
+        </div>
+      </section>
+      <details id="evidence">
+        <summary>核对 Odoo 实测记录
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p>在开源 Odoo Sales 空库中加入合成人员和 18 张报价单。每步用三个账号分别搜索，再逐张核对。按华东、华南两地的本人、同事、待分配报价分成六类。图中三人查看的是同一批待分配报价，下表的编号对应这批合成单据。</p>
+        <div class="log labels" aria-hidden="true">
+          <span>员工与账号</span><span>搜索结果</span><span>逐张读取</span><span>模型级权限（ACL）</span>
+        </div>
+        <ul id="records" aria-label="当前步骤的实测记录"></ul>
+        <p>实验另建组并调整成员，未修改内置权限。模型级权限只检查 <code>sale.order</code> 的操作许可，未用员工账号实际修改、新建或删除报价。换组前还要确认员工是否需要这些操作。</p>
+        <p>结论限于这三人的报价读取和各次事务结束后的观察，不能据此判断并发访问时的表现，或整个系统是否达到了最小权限。</p>
+      </details>
+      <footer>
+        <p>只回放合成案例，不连接生产系统或执行变更。新组仅用于实验，T12 仍需人工处理。</p>
+        <a href="term.html#T12/0">查看 T12 原工单
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+        </a>
+      </footer>
+    </article>
+  </main>
+  <p id="unavailable" role="alert" hidden>角色拆分记录缺失或不一致，请检查同目录下的 split-data.js。</p>
+  <noscript>请启用 JavaScript 查看角色拆分记录。</noscript>
+</body>
+</html>

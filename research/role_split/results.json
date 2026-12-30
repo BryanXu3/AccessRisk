@@ -1,0 +1,177 @@
+{
+  "checkpoints": 11,
+  "searches": 33,
+  "individual_reads": 594,
+  "returned": 110,
+  "model_acl_checks": 132,
+  "joint_controls": {
+    "assignments": 13824,
+    "bulk_feasible": 8,
+    "feasible": 125,
+    "hold": 91,
+    "panels": 216,
+    "replace_all_in_scope_feasible": 64,
+    "review": 98,
+    "unchanged": 27
+  },
+  "panel_plan": {
+    "schema": "accessrisk.sales-proposal.v1",
+    "as_of": "2026-12-30",
+    "scope": "sale.order.read",
+    "people": [
+      {
+        "id": "T12",
+        "erp": "S32",
+        "department": "渠道销售部",
+        "job": "客户代表",
+        "revision": 1,
+        "tickets": [
+          "W121"
+        ],
+        "required": [
+          "A.self"
+        ],
+        "allowed": [
+          "A.self"
+        ],
+        "in_scope": true,
+        "read_only_confirmed": true
+      },
+      {
+        "id": "T13",
+        "erp": "S33",
+        "department": "销售运营部",
+        "job": "跨区接单员",
+        "revision": 1,
+        "tickets": [
+          "W131"
+        ],
+        "required": [
+          "A.self",
+          "A.pool"
+        ],
+        "allowed": [
+          "A.self",
+          "A.pool"
+        ],
+        "in_scope": false,
+        "read_only_confirmed": false
+      },
+      {
+        "id": "T14",
+        "erp": "S34",
+        "department": "渠道销售部",
+        "job": "小组接单员",
+        "revision": 1,
+        "tickets": [
+          "W141",
+          "W142"
+        ],
+        "required": [
+          "A.self"
+        ],
+        "allowed": [
+          "A.self",
+          "A.pool"
+        ],
+        "in_scope": false,
+        "read_only_confirmed": false
+      }
+    ],
+    "status": "review",
+    "issues": [],
+    "proposals": [
+      {
+        "id": "T12",
+        "erp": "S32",
+        "from": [
+          "sales"
+        ],
+        "to": [
+          "narrow"
+        ],
+        "method": "replace_membership_in_one_commit",
+        "model_acl_lost": [
+          "write",
+          "create"
+        ],
+        "verify_reads": [
+          "A.self"
+        ],
+        "verify_denials": [
+          "A.pool",
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "kept": [
+          "A.self"
+        ],
+        "removed": [
+          "A.pool"
+        ],
+        "added": [],
+        "optional_removed": []
+      },
+      {
+        "id": "T13",
+        "erp": "S33",
+        "from": [
+          "sales"
+        ],
+        "to": [
+          "sales"
+        ],
+        "method": "keep",
+        "model_acl_lost": [],
+        "verify_reads": [
+          "A.self",
+          "A.pool"
+        ],
+        "verify_denials": [
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "kept": [
+          "A.self",
+          "A.pool"
+        ],
+        "removed": [],
+        "added": [],
+        "optional_removed": []
+      },
+      {
+        "id": "T14",
+        "erp": "S34",
+        "from": [
+          "sales"
+        ],
+        "to": [
+          "sales"
+        ],
+        "method": "keep",
+        "model_acl_lost": [],
+        "verify_reads": [
+          "A.self",
+          "A.pool"
+        ],
+        "verify_denials": [
+          "A.peer",
+          "B.self",
+          "B.pool",
+          "B.peer"
+        ],
+        "kept": [
+          "A.self",
+          "A.pool"
+        ],
+        "removed": [],
+        "added": [],
+        "optional_removed": []
+      }
+    ]
+  }
+}

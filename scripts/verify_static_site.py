@@ -84,10 +84,19 @@ def verify(browser, width):
     expect(page.locator("#readout")).to_contain_text("403")
     page.locator("#to-days").click()
     expect(page.locator("#day-info")).to_contain_text("误撤了查看看板")
+    page.goto(BASE + "queue.html#T12")
+    page.locator("#role-study a").click()
+    expect(page).to_have_url(BASE + "split.html#bulk/1")
+    expect(page.locator("#steps [aria-current=step]")).to_have_attribute("href", "#bulk/1")
+    page.locator('a[href="term.html#T12/0"]').click()
+    expect(page.locator("#role-study a")).to_have_attribute("href", "split.html#bulk/1")
     page.close()
     expected = {p.name for p in WEB.glob("*-data.js")}
     expected.update(
         {
+            "split.js",
+            "split.css",
+            "queue.html",
             "term-evidence.js",
             "term.js",
             "settle.js",

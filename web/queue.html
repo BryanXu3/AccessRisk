@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
   <!-- WebKit's native select sets only the hashed attribute text-overflow:inherit. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-lOf9wkhGLrDKWy9QabXHSDDitdkEbnfIFpuu4V3ME78='; style-src 'sha256-mRixUJUP6dM2Wh7tD3qgTTlgtXSHaXuc/BB8hKppXtw='; style-src-attr 'unsafe-hashes' 'sha256-3oFxofzq3N//6J8H86e9ul4WT2OkJrtonB66gn/TLJw='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-1qjGeP1AlFxJFOmdqsWFCxn3Fmatgm3nPM7Z+uB2I7U='; style-src 'sha256-xtHEp/4ko9dKHIdDFJycbbPFagJmbYeqbABQicRjBA8='; style-src-attr 'unsafe-hashes' 'sha256-3oFxofzq3N//6J8H86e9ul4WT2OkJrtonB66gn/TLJw='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23142338%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%2376e3ce%22%20d%3D%22M16%204%2029%2011%2016%2018%203%2011Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%2335b7b1%22%20d%3D%22m3%2016%203-1.6L16%2020l10-5.6%203%201.6-13%207Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23e2faf6%22%20d%3D%22m3%2021%203-1.6L16%2025l10-5.6%203%201.6-13%207Z%22%2F%3E%0A%3C%2Fsvg%3E">
   <title>权限复核清单 · Access Risk</title>
   <style>:root {
@@ -173,6 +173,8 @@ tbody tr:hover > * { background: var(--pale) }
 #steps p { color: var(--text); font-size: 13px; line-height: 1.75; text-wrap: pretty }
 #receipts h4 { color: var(--green); font-weight: 570 }
 #done { margin-top: 5px; padding-left: 1.25em; color: var(--text); font-size: 13px }
+#role-study a { display: inline-block; margin-top: 10px; padding-block: 5px; color: var(--blue); font-weight: 600; text-underline-offset: 4px }
+#role-study a:hover { text-decoration: underline }
 #more a, #clear { color: var(--blue); font-weight: 540 }
 .facts { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 20px; font-size: 13px; margin-top: 12px }
 .facts dl > div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: baseline }
@@ -272,7 +274,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 @page { margin: 15mm }
 @media print {
   :root { --gutter: 0; --pad: 0; --height: auto; font-size: 10pt }
-  aside, .pager, #more, .method, #empty, .sr-only { display: none !important }
+  aside, .pager, #more, #role-study, .method, #empty, .sr-only { display: none !important }
   main, .review, .facts { display: block; min-height: 0 }
   .bar { display: flex; flex-wrap: wrap; gap: 8pt 14pt; padding: 0 0 8pt }
   .date { margin-left: auto }
@@ -374,6 +376,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
             <span id="limit"></span>
           </div>
           <p id="advice"></p>
+          <div id="role-study"></div>
           <ol id="steps" aria-label="建议复核顺序"></ol>
           <section id="receipts" hidden>
             <h4>已完成并核实</h4>
@@ -619,7 +622,15 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
     $('revision').textContent = '第 ' + row.revision + ' 版';
     for (const key of ['erp', 'board']) $(key).textContent = row[key];
     for (const key of ['odoo', 'grafana']) $(key).textContent = hold ? '待核' : row.config[key];
-    if (demo) $('more').firstChild.href = 'term.html#' + row.id + '/0';
+    if (demo) {
+      $('more').firstChild.href = 'term.html#' + row.id + '/0';
+      $('role-study').replaceChildren();
+      if (row.id === 'T12' && row.status === 'manual') {
+        const link = element('a', '对比三人的角色拆分 →');
+        link.href = 'split.html#bulk/1';
+        $('role-study').append(link);
+      }
+    }
   }
 
   function select(row, historyMode) {

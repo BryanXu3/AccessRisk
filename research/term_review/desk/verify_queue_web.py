@@ -135,6 +135,11 @@ def demo(page, url):
         expect(page.locator("#identity")).to_have_text(key)
         expect(active).to_contain_text(row["cue"])
         expect(page.locator("#more a")).to_have_attribute("href", f"term.html#{key}/0")
+        link = page.locator("#role-study a")
+        if key == "T12":
+            expect(link).to_have_attribute("href", "split.html#bulk/1")
+        else:
+            expect(link).to_have_count(0)
         expect(page.locator("#reason")).to_have_text(row["reason"])
         expect(page.locator("#advice")).to_have_text(row["advice"])
         if row["status"] == "hold":

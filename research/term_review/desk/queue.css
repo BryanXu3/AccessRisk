@@ -161,6 +161,8 @@ tbody tr:hover > * { background: var(--pale) }
 #steps p { color: var(--text); font-size: 13px; line-height: 1.75; text-wrap: pretty }
 #receipts h4 { color: var(--green); font-weight: 570 }
 #done { margin-top: 5px; padding-left: 1.25em; color: var(--text); font-size: 13px }
+#role-study a { display: inline-block; margin-top: 10px; padding-block: 5px; color: var(--blue); font-weight: 600; text-underline-offset: 4px }
+#role-study a:hover { text-decoration: underline }
 #more a, #clear { color: var(--blue); font-weight: 540 }
 .facts { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 20px; font-size: 13px; margin-top: 12px }
 .facts dl > div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: baseline }
@@ -260,7 +262,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 @page { margin: 15mm }
 @media print {
   :root { --gutter: 0; --pad: 0; --height: auto; font-size: 10pt }
-  aside, .pager, #more, .method, #empty, .sr-only { display: none !important }
+  aside, .pager, #more, #role-study, .method, #empty, .sr-only { display: none !important }
   main, .review, .facts { display: block; min-height: 0 }
   .bar { display: flex; flex-wrap: wrap; gap: 8pt 14pt; padding: 0 0 8pt }
   .date { margin-left: auto }

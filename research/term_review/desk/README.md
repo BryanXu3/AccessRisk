@@ -19,6 +19,8 @@ The sample covers 14 synthetic employees on the first day of the [expiry study](
 
 Five of the seven excess pairs belong to the two people awaiting reapproval. A pending recommendation does not remove access. The [separate measured comparison](../handoff_lab/README.md) tests the effects of blindly executing the old sheet on matched accounts.
 
+T12 remains a manual review in this catalog. The separate [role design study](../../role_split/README.md) replays three people on a clean Odoo database with an experimental group, including the two colleagues outside the request. The private report contains no link to that public example.
+
 ## Create a local report
 
 Use Python 3.12 from the repository root. Only the standard library and this checkout are needed. No server, package installation or credentials are required.

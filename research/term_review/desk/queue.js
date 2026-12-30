@@ -207,7 +207,15 @@
     $('revision').textContent = '第 ' + row.revision + ' 版';
     for (const key of ['erp', 'board']) $(key).textContent = row[key];
     for (const key of ['odoo', 'grafana']) $(key).textContent = hold ? '待核' : row.config[key];
-    if (demo) $('more').firstChild.href = 'term.html#' + row.id + '/0';
+    if (demo) {
+      $('more').firstChild.href = 'term.html#' + row.id + '/0';
+      $('role-study').replaceChildren();
+      if (row.id === 'T12' && row.status === 'manual') {
+        const link = element('a', '对比三人的角色拆分 →');
+        link.href = 'split.html#bulk/1';
+        $('role-study').append(link);
+      }
+    }
   }
 
   function select(row, historyMode) {

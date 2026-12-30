@@ -40,6 +40,8 @@ jobs:
           node --check web/settle-data.js
           node --check research/term_review/desk/queue.js
           node --check web/handoff-data.js
+          node --check web/split.js
+          node --check web/split-data.js
           node --check web/term.js
           node --check web/term-evidence.js
           node --check web/governance-joint.js

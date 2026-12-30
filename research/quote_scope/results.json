@@ -1,0 +1,211 @@
+{
+  "schema": "accessrisk.quotation-results.v1",
+  "exploratory": true,
+  "synthetic_owner_decisions": true,
+  "employees": 12,
+  "summary": {
+    "arms": {
+      "fixed": {
+        "resolved": 11,
+        "held": 1,
+        "excess_before": 35,
+        "gap_before": 3,
+        "conflicts_before": 1,
+        "held_required": 24,
+        "held_optional": 3,
+        "excess": 3,
+        "gap": 3,
+        "optional": 0,
+        "conflicts": 0,
+        "interruptions": 0,
+        "actions": 21,
+        "erp_changes": 11,
+        "board_changes": 10
+      },
+      "expanded": {
+        "resolved": 12,
+        "held": 0,
+        "excess_before": 35,
+        "gap_before": 3,
+        "conflicts_before": 1,
+        "held_required": 24,
+        "held_optional": 3,
+        "excess": 0,
+        "gap": 0,
+        "optional": 0,
+        "conflicts": 0,
+        "interruptions": 0,
+        "actions": 24,
+        "erp_changes": 12,
+        "board_changes": 12
+      },
+      "keep": {
+        "resolved": 12,
+        "held": 0,
+        "excess_before": 35,
+        "gap_before": 3,
+        "conflicts_before": 1,
+        "held_required": 24,
+        "held_optional": 3,
+        "excess": 0,
+        "gap": 0,
+        "optional": 3,
+        "conflicts": 0,
+        "interruptions": 0,
+        "actions": 24,
+        "erp_changes": 12,
+        "board_changes": 12
+      }
+    },
+    "review_accounts_per_system": 36,
+    "checkpoints": 105,
+    "header_reads": 630,
+    "line_reads": 630,
+    "denied_updates": 132,
+    "dashboard_gets": 210,
+    "dashboard_saves_attempted": 107,
+    "visible_changes": 22,
+    "semantic_sha256": "890803b4223f86366e16fa59cce9c6030fc3330e188a05e46c769570a6235ea2"
+  },
+  "timings": [
+    {
+      "reverse": false,
+      "total_ms": 121640.84,
+      "grafana_calls": 1871,
+      "first_disagreements": 22,
+      "slowest_confirmation_ms": 35020.41
+    },
+    {
+      "reverse": true,
+      "total_ms": 125255.4,
+      "grafana_calls": 1883,
+      "first_disagreements": 22,
+      "slowest_confirmation_ms": 35030.93
+    }
+  ],
+  "templates_sha256": "eb73202b7e21ba7487e80c6231db070e1f3224b8a4b77439c8a1cc084a6d8dca",
+  "independent": {
+    "schema": "accessrisk.independent-capture-audit.v1",
+    "matched_both_directions": true,
+    "captures": [
+      {
+        "reverse": false,
+        "tracks": 36,
+        "arms": {
+          "fixed": {
+            "accounts_per_system": 12,
+            "checkpoints": 33,
+            "changed_to_read_only": 11,
+            "unchanged": [
+              "HB6XF"
+            ],
+            "company_expansions": [],
+            "board_source_changes": 10,
+            "reported_update_denials": 40,
+            "end_required_held": 24,
+            "end_optional_held": 0,
+            "end_gaps": 3,
+            "end_excess": 3,
+            "end_conflicts": 0
+          },
+          "expanded": {
+            "accounts_per_system": 12,
+            "checkpoints": 36,
+            "changed_to_read_only": 12,
+            "unchanged": [],
+            "company_expansions": [
+              "HB6XF"
+            ],
+            "board_source_changes": 12,
+            "reported_update_denials": 46,
+            "end_required_held": 27,
+            "end_optional_held": 0,
+            "end_gaps": 0,
+            "end_excess": 0,
+            "end_conflicts": 0
+          },
+          "keep": {
+            "accounts_per_system": 12,
+            "checkpoints": 36,
+            "changed_to_read_only": 12,
+            "unchanged": [],
+            "company_expansions": [
+              "HB6XF"
+            ],
+            "board_source_changes": 12,
+            "reported_update_denials": 46,
+            "end_required_held": 27,
+            "end_optional_held": 3,
+            "end_gaps": 0,
+            "end_excess": 0,
+            "end_conflicts": 0
+          }
+        },
+        "semantic_trace_sha256": "43423461f115a3055b8789aa1470acdcc5961572c2f6901664abf8da05997bd9",
+        "input_sha256": "0eccacd24c11e85a7a18a9dd5b680520b85b37c52c897a1d8c466e646bdbfa9e"
+      },
+      {
+        "reverse": true,
+        "tracks": 36,
+        "arms": {
+          "fixed": {
+            "accounts_per_system": 12,
+            "checkpoints": 33,
+            "changed_to_read_only": 11,
+            "unchanged": [
+              "HB6XF"
+            ],
+            "company_expansions": [],
+            "board_source_changes": 10,
+            "reported_update_denials": 40,
+            "end_required_held": 24,
+            "end_optional_held": 0,
+            "end_gaps": 3,
+            "end_excess": 3,
+            "end_conflicts": 0
+          },
+          "expanded": {
+            "accounts_per_system": 12,
+            "checkpoints": 36,
+            "changed_to_read_only": 12,
+            "unchanged": [],
+            "company_expansions": [
+              "HB6XF"
+            ],
+            "board_source_changes": 12,
+            "reported_update_denials": 46,
+            "end_required_held": 27,
+            "end_optional_held": 0,
+            "end_gaps": 0,
+            "end_excess": 0,
+            "end_conflicts": 0
+          },
+          "keep": {
+            "accounts_per_system": 12,
+            "checkpoints": 36,
+            "changed_to_read_only": 12,
+            "unchanged": [],
+            "company_expansions": [
+              "HB6XF"
+            ],
+            "board_source_changes": 12,
+            "reported_update_denials": 46,
+            "end_required_held": 27,
+            "end_optional_held": 3,
+            "end_gaps": 0,
+            "end_excess": 0,
+            "end_conflicts": 0
+          }
+        },
+        "semantic_trace_sha256": "43423461f115a3055b8789aa1470acdcc5961572c2f6901664abf8da05997bd9",
+        "input_sha256": "0a1029b94db5a100b08c94dc987811786105e70a5caf0c2eacd459be70ee02cb"
+      }
+    ],
+    "scope": [
+      "Checks the recorded observations against the pinned synthetic business review.",
+      "Assumes a single atomic sales replacement and single-source board changes.",
+      "Reconciles each ordered track. Cross-run comparison ignores aliases and inter-track ordering.",
+      "Does not authenticate the capture, inspect controls or prove complete write isolation."
+    ]
+  }
+}

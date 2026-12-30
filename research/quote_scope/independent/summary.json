@@ -1,0 +1,1087 @@
+{
+  "basis": {
+    "before": {
+      "conflicts": 1,
+      "excess": 35,
+      "gaps": 3,
+      "held_optional": 3,
+      "held_required": 24
+    },
+    "date": "2027-03-31",
+    "input_files_sha256": {
+      "blind_review/RUBRIC.md": "54b463141fae33a5e9b7dd5624b32e5898f380e9f91423a6696e276fe7028e6d",
+      "blind_review/book.json": "c5154f1b2e71a88b5357c089ecf8562fb77e2301a990e48c1c4a11e6b2724a5b",
+      "blind_review/panel/A.json": "d12eaca12c06214d1a2100c42e88a3725226930788a924eb560ba1c922737dc0",
+      "blind_review/panel/B.json": "6fda736883f82c81db5319cb60754eb904b0451cbb3c6277279dc8c4acfd468a",
+      "blind_review/panel/record.json": "b684272d69d8aa91f307ab163280e6b9857142ef162e0856e91774a26da85f77",
+      "blind_review/post_panel.json": "5c8a55e3e614f4a56a235d901de9330718b36adea56f551c16ced303d03e7e4b",
+      "blind_review/receipts.json": "4414b5ff7f0890f91b2a702d13472409bd02d05e42fd61e5d0880631b8816ce2",
+      "blind_review/results.json": "d8db06ad0a1d553e2eee71ed36f7f9487aedf9c18fb64262cf1da7fdf4c97655",
+      "paired_review/results.json": "dcd1009a362d5dfaad58bf2596ef5d82b0ed07c2384cee9c946ee177ffcb8339"
+    },
+    "old_catalog": 192,
+    "old_catalog_note": "Three sales groups, A or AB, and all calibrated board masks.",
+    "old_unsatisfiable": 12,
+    "paired_readbacks": {
+      "board_source_combinations": 32,
+      "erp_first_rows": 4,
+      "excluded_finance_rows": 1,
+      "nonfinance_quote_checks": {
+        "all/A": 5,
+        "none/A": 3,
+        "own/A": 13,
+        "own/AB": 5
+      },
+      "observed_rows": 23,
+      "unobserved_nonfinance_states_in_paired_rows": [
+        "all/AB",
+        "none/AB"
+      ]
+    },
+    "panel": "Two separate contexts of the same model family, simulated business review",
+    "pinned_reference": "0ea5d90",
+    "published_assessed": 37,
+    "published_receipts_policy_resolved": 25,
+    "rubric_matches_both_ballots": {
+      "assess": 37,
+      "defer": 9,
+      "separate": 2
+    }
+  },
+  "cases": [
+    {
+      "active_tickets": [
+        "J9UMRR",
+        "RD57GL",
+        "S3VQV"
+      ],
+      "conflict_areas": [],
+      "current_companies": "A",
+      "current_sources": [
+        "direct",
+        "east"
+      ],
+      "excess": [
+        "A.pool"
+      ],
+      "gap": [],
+      "held_optional": [],
+      "id": "BJ8W",
+      "may": [],
+      "must": [
+        "A.self",
+        "A.view",
+        "B.view"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self",
+        "A.view",
+        "B.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "U84KT",
+        "V6B2"
+      ],
+      "conflict_areas": [],
+      "current_companies": "AB",
+      "current_sources": [
+        "south"
+      ],
+      "excess": [
+        "A.pool",
+        "A.self",
+        "B.view"
+      ],
+      "gap": [],
+      "held_optional": [
+        "B.pool"
+      ],
+      "id": "E2UNZ",
+      "may": [
+        "B.pool"
+      ],
+      "must": [
+        "B.self"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "E7VM"
+      ],
+      "conflict_areas": [],
+      "current_companies": "A",
+      "current_sources": [
+        "east"
+      ],
+      "excess": [
+        "A.pool",
+        "A.self",
+        "A.view"
+      ],
+      "gap": [
+        "B.pool",
+        "B.self",
+        "B.view"
+      ],
+      "held_optional": [],
+      "id": "HB6XF",
+      "may": [],
+      "must": [
+        "B.pool",
+        "B.self",
+        "B.view"
+      ],
+      "needs_company_approval": [
+        "B"
+      ],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self",
+        "A.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "UUD93"
+      ],
+      "conflict_areas": [],
+      "current_companies": "A",
+      "current_sources": [],
+      "excess": [
+        "A.pool"
+      ],
+      "gap": [],
+      "held_optional": [],
+      "id": "HG6M",
+      "may": [],
+      "must": [
+        "A.self"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self"
+      ]
+    },
+    {
+      "active_tickets": [
+        "J2RR",
+        "QTV67J"
+      ],
+      "conflict_areas": [],
+      "current_companies": "AB",
+      "current_sources": [
+        "south"
+      ],
+      "excess": [
+        "A.pool",
+        "B.view"
+      ],
+      "gap": [],
+      "held_optional": [
+        "B.pool"
+      ],
+      "id": "HXY3F",
+      "may": [
+        "B.pool"
+      ],
+      "must": [
+        "A.self",
+        "B.self"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "CA7U69",
+        "WG5BT"
+      ],
+      "conflict_areas": [],
+      "current_companies": "AB",
+      "current_sources": [
+        "direct",
+        "east",
+        "south"
+      ],
+      "excess": [
+        "A.pool",
+        "A.self"
+      ],
+      "gap": [],
+      "held_optional": [],
+      "id": "JLJC2N",
+      "may": [],
+      "must": [
+        "A.view",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self",
+        "A.view",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "DQSS2",
+        "ER36P"
+      ],
+      "conflict_areas": [],
+      "current_companies": "AB",
+      "current_sources": [
+        "south"
+      ],
+      "excess": [
+        "A.peer",
+        "A.pool",
+        "B.peer",
+        "B.view"
+      ],
+      "gap": [],
+      "held_optional": [],
+      "id": "LY38P",
+      "may": [],
+      "must": [
+        "A.self",
+        "B.pool",
+        "B.self"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.peer",
+        "A.pool",
+        "A.self",
+        "B.peer",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "KNU32"
+      ],
+      "conflict_areas": [],
+      "current_companies": "AB",
+      "current_sources": [
+        "south_edit"
+      ],
+      "excess": [
+        "A.pool",
+        "A.self",
+        "B.edit",
+        "B.view"
+      ],
+      "gap": [],
+      "held_optional": [
+        "B.pool"
+      ],
+      "id": "PN9J4D",
+      "may": [
+        "B.pool"
+      ],
+      "must": [
+        "B.self"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self",
+        "B.edit",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "X5VP"
+      ],
+      "conflict_areas": [],
+      "current_companies": "AB",
+      "current_sources": [
+        "direct",
+        "south"
+      ],
+      "excess": [
+        "A.pool",
+        "A.self",
+        "B.pool",
+        "B.view"
+      ],
+      "gap": [],
+      "held_optional": [],
+      "id": "PVF4FV",
+      "may": [],
+      "must": [
+        "B.self"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "A6S7U",
+        "Y7XYJ"
+      ],
+      "conflict_areas": [
+        "B"
+      ],
+      "current_companies": "AB",
+      "current_sources": [
+        "direct",
+        "south_edit"
+      ],
+      "excess": [
+        "A.peer",
+        "A.pool",
+        "A.self",
+        "B.edit"
+      ],
+      "gap": [],
+      "held_optional": [],
+      "id": "RCQ7",
+      "may": [],
+      "must": [
+        "B.peer",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.peer",
+        "A.pool",
+        "A.self",
+        "B.edit",
+        "B.peer",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "DU2G",
+        "ZP2N5B"
+      ],
+      "conflict_areas": [],
+      "current_companies": "AB",
+      "current_sources": [
+        "direct"
+      ],
+      "excess": [
+        "A.pool",
+        "A.self",
+        "B.pool"
+      ],
+      "gap": [],
+      "held_optional": [],
+      "id": "TBV9ZJ",
+      "may": [],
+      "must": [
+        "B.self",
+        "B.view"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ]
+    },
+    {
+      "active_tickets": [
+        "FFNN8",
+        "TEJ8V"
+      ],
+      "conflict_areas": [],
+      "current_companies": "AB",
+      "current_sources": [
+        "direct",
+        "east",
+        "south"
+      ],
+      "excess": [
+        "A.pool",
+        "A.view",
+        "B.pool",
+        "B.self"
+      ],
+      "gap": [],
+      "held_optional": [],
+      "id": "UENN24",
+      "may": [],
+      "must": [
+        "A.self",
+        "B.view"
+      ],
+      "needs_company_approval": [],
+      "reconstructed_before": [
+        "A.pool",
+        "A.self",
+        "A.view",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ]
+    }
+  ],
+  "conditional_plans": {
+    "company_membership_unchanged": {
+      "flexible": {
+        "coverage": {
+          "add_self_only_but_share_tier": 3,
+          "shared_legacy_tiers": 0,
+          "split_both": 11,
+          "split_regions_but_still_bundle_pool": 4
+        },
+        "covered": 11,
+        "example": {
+          "all_residual_cases_after": {
+            "conflicts": 0,
+            "excess": 3,
+            "gaps": 3,
+            "new_conflicts": 0,
+            "new_excess": 0,
+            "optional_retained": 1,
+            "previously_held_required_lost": 0
+          },
+          "area_level_templates": 4,
+          "effective_rights_sets": 8,
+          "groups": {
+            "A/10/-": [
+              "HG6M"
+            ],
+            "A/10/direct+east": [
+              "BJ8W"
+            ],
+            "AB/01/-": [
+              "E2UNZ",
+              "PN9J4D",
+              "PVF4FV"
+            ],
+            "AB/01/direct": [
+              "TBV9ZJ"
+            ],
+            "AB/02/direct+east+south": [
+              "JLJC2N"
+            ],
+            "AB/03/direct": [
+              "RCQ7"
+            ],
+            "AB/10/direct+south": [
+              "UENN24"
+            ],
+            "AB/12/-": [
+              "HXY3F",
+              "LY38P"
+            ]
+          },
+          "joint_configurations": 8,
+          "level_pairs": 5,
+          "odoo_configurations": 6,
+          "source_toggles": 8
+        },
+        "hold_unchanged": [
+          "HB6XF"
+        ],
+        "joint_assignments_examined": 1944,
+        "mandatory_templates": {
+          "A/1": [
+            "BJ8W",
+            "HG6M",
+            "HXY3F",
+            "LY38P",
+            "UENN24"
+          ],
+          "B/1": [
+            "PVF4FV",
+            "TBV9ZJ"
+          ],
+          "B/2": [
+            "JLJC2N",
+            "LY38P"
+          ],
+          "B/3": [
+            "RCQ7"
+          ]
+        },
+        "max_covered_by_template_budget_0_to_6": [
+          0,
+          4,
+          8,
+          10,
+          11,
+          11,
+          11
+        ],
+        "separate_minima_for_covered_only": {
+          "area_level_templates": 4,
+          "effective_rights_sets": 8,
+          "joint_configurations": 8,
+          "level_pairs": 5,
+          "odoo_configurations": 6,
+          "source_toggles": 8
+        }
+      },
+      "retain": {
+        "coverage": {
+          "add_self_only_but_share_tier": 2,
+          "shared_legacy_tiers": 0,
+          "split_both": 11,
+          "split_regions_but_still_bundle_pool": 4
+        },
+        "covered": 11,
+        "example": {
+          "all_residual_cases_after": {
+            "conflicts": 0,
+            "excess": 3,
+            "gaps": 3,
+            "new_conflicts": 0,
+            "new_excess": 0,
+            "optional_retained": 3,
+            "previously_held_required_lost": 0
+          },
+          "area_level_templates": 4,
+          "effective_rights_sets": 9,
+          "groups": {
+            "A/10/-": [
+              "HG6M"
+            ],
+            "A/10/direct+east": [
+              "BJ8W"
+            ],
+            "AB/01/-": [
+              "PVF4FV"
+            ],
+            "AB/01/direct": [
+              "TBV9ZJ"
+            ],
+            "AB/02/-": [
+              "E2UNZ",
+              "PN9J4D"
+            ],
+            "AB/02/direct+east+south": [
+              "JLJC2N"
+            ],
+            "AB/03/direct": [
+              "RCQ7"
+            ],
+            "AB/10/direct+south": [
+              "UENN24"
+            ],
+            "AB/12/-": [
+              "HXY3F",
+              "LY38P"
+            ]
+          },
+          "joint_configurations": 9,
+          "level_pairs": 5,
+          "odoo_configurations": 6,
+          "source_toggles": 8
+        },
+        "hold_unchanged": [
+          "HB6XF"
+        ],
+        "joint_assignments_examined": 243,
+        "mandatory_templates": {
+          "A/1": [
+            "BJ8W",
+            "HG6M",
+            "HXY3F",
+            "LY38P",
+            "UENN24"
+          ],
+          "B/1": [
+            "PVF4FV",
+            "TBV9ZJ"
+          ],
+          "B/2": [
+            "E2UNZ",
+            "HXY3F",
+            "JLJC2N",
+            "LY38P",
+            "PN9J4D"
+          ],
+          "B/3": [
+            "RCQ7"
+          ]
+        },
+        "max_covered_by_template_budget_0_to_6": [
+          0,
+          3,
+          8,
+          10,
+          11,
+          11,
+          11
+        ],
+        "separate_minima_for_covered_only": {
+          "area_level_templates": 4,
+          "effective_rights_sets": 9,
+          "joint_configurations": 9,
+          "level_pairs": 5,
+          "odoo_configurations": 6,
+          "source_toggles": 8
+        }
+      },
+      "strict": {
+        "coverage": {
+          "add_self_only_but_share_tier": 3,
+          "shared_legacy_tiers": 0,
+          "split_both": 11,
+          "split_regions_but_still_bundle_pool": 2
+        },
+        "covered": 11,
+        "example": {
+          "all_residual_cases_after": {
+            "conflicts": 0,
+            "excess": 3,
+            "gaps": 3,
+            "new_conflicts": 0,
+            "new_excess": 0,
+            "optional_retained": 0,
+            "previously_held_required_lost": 0
+          },
+          "area_level_templates": 4,
+          "effective_rights_sets": 9,
+          "groups": {
+            "A/10/-": [
+              "HG6M"
+            ],
+            "A/10/direct+east": [
+              "BJ8W"
+            ],
+            "AB/01/-": [
+              "E2UNZ",
+              "PN9J4D",
+              "PVF4FV"
+            ],
+            "AB/01/direct": [
+              "TBV9ZJ"
+            ],
+            "AB/02/direct+east+south": [
+              "JLJC2N"
+            ],
+            "AB/03/direct": [
+              "RCQ7"
+            ],
+            "AB/10/direct+south": [
+              "UENN24"
+            ],
+            "AB/11/-": [
+              "HXY3F"
+            ],
+            "AB/12/-": [
+              "LY38P"
+            ]
+          },
+          "joint_configurations": 9,
+          "level_pairs": 6,
+          "odoo_configurations": 7,
+          "source_toggles": 8
+        },
+        "hold_unchanged": [
+          "HB6XF"
+        ],
+        "joint_assignments_examined": 243,
+        "mandatory_templates": {
+          "A/1": [
+            "BJ8W",
+            "HG6M",
+            "HXY3F",
+            "LY38P",
+            "UENN24"
+          ],
+          "B/1": [
+            "E2UNZ",
+            "HXY3F",
+            "PN9J4D",
+            "PVF4FV",
+            "TBV9ZJ"
+          ],
+          "B/2": [
+            "JLJC2N",
+            "LY38P"
+          ],
+          "B/3": [
+            "RCQ7"
+          ]
+        },
+        "max_covered_by_template_budget_0_to_6": [
+          0,
+          4,
+          8,
+          10,
+          11,
+          11,
+          11
+        ],
+        "separate_minima_for_covered_only": {
+          "area_level_templates": 4,
+          "effective_rights_sets": 9,
+          "joint_configurations": 9,
+          "level_pairs": 6,
+          "odoo_configurations": 7,
+          "source_toggles": 8
+        }
+      }
+    },
+    "if_missing_company_approved": {
+      "flexible": {
+        "coverage": {
+          "add_self_only_but_share_tier": 3,
+          "shared_legacy_tiers": 0,
+          "split_both": 12,
+          "split_regions_but_still_bundle_pool": 5
+        },
+        "covered": 12,
+        "example": {
+          "all_residual_cases_after": {
+            "conflicts": 0,
+            "excess": 0,
+            "gaps": 0,
+            "new_conflicts": 0,
+            "new_excess": 0,
+            "optional_retained": 1,
+            "previously_held_required_lost": 0
+          },
+          "area_level_templates": 4,
+          "effective_rights_sets": 9,
+          "groups": {
+            "A/10/-": [
+              "HG6M"
+            ],
+            "A/10/direct+east": [
+              "BJ8W"
+            ],
+            "AB/01/-": [
+              "E2UNZ",
+              "PN9J4D",
+              "PVF4FV"
+            ],
+            "AB/01/direct": [
+              "TBV9ZJ"
+            ],
+            "AB/02/direct+east+south": [
+              "JLJC2N"
+            ],
+            "AB/02/south": [
+              "HB6XF"
+            ],
+            "AB/03/direct": [
+              "RCQ7"
+            ],
+            "AB/10/direct+south": [
+              "UENN24"
+            ],
+            "AB/12/-": [
+              "HXY3F",
+              "LY38P"
+            ]
+          },
+          "joint_configurations": 9,
+          "level_pairs": 5,
+          "odoo_configurations": 6,
+          "source_toggles": 10
+        },
+        "hold_unchanged": [],
+        "joint_assignments_examined": 1944,
+        "mandatory_templates": {
+          "A/1": [
+            "BJ8W",
+            "HG6M",
+            "HXY3F",
+            "LY38P",
+            "UENN24"
+          ],
+          "B/1": [
+            "PVF4FV",
+            "TBV9ZJ"
+          ],
+          "B/2": [
+            "HB6XF",
+            "JLJC2N",
+            "LY38P"
+          ],
+          "B/3": [
+            "RCQ7"
+          ]
+        },
+        "max_covered_by_template_budget_0_to_6": [
+          0,
+          4,
+          9,
+          11,
+          12,
+          12,
+          12
+        ],
+        "separate_minima_for_covered_only": {
+          "area_level_templates": 4,
+          "effective_rights_sets": 9,
+          "joint_configurations": 9,
+          "level_pairs": 5,
+          "odoo_configurations": 6,
+          "source_toggles": 10
+        }
+      },
+      "retain": {
+        "coverage": {
+          "add_self_only_but_share_tier": 2,
+          "shared_legacy_tiers": 0,
+          "split_both": 12,
+          "split_regions_but_still_bundle_pool": 5
+        },
+        "covered": 12,
+        "example": {
+          "all_residual_cases_after": {
+            "conflicts": 0,
+            "excess": 0,
+            "gaps": 0,
+            "new_conflicts": 0,
+            "new_excess": 0,
+            "optional_retained": 3,
+            "previously_held_required_lost": 0
+          },
+          "area_level_templates": 4,
+          "effective_rights_sets": 10,
+          "groups": {
+            "A/10/-": [
+              "HG6M"
+            ],
+            "A/10/direct+east": [
+              "BJ8W"
+            ],
+            "AB/01/-": [
+              "PVF4FV"
+            ],
+            "AB/01/direct": [
+              "TBV9ZJ"
+            ],
+            "AB/02/-": [
+              "E2UNZ",
+              "PN9J4D"
+            ],
+            "AB/02/direct+east+south": [
+              "JLJC2N"
+            ],
+            "AB/02/south": [
+              "HB6XF"
+            ],
+            "AB/03/direct": [
+              "RCQ7"
+            ],
+            "AB/10/direct+south": [
+              "UENN24"
+            ],
+            "AB/12/-": [
+              "HXY3F",
+              "LY38P"
+            ]
+          },
+          "joint_configurations": 10,
+          "level_pairs": 5,
+          "odoo_configurations": 6,
+          "source_toggles": 10
+        },
+        "hold_unchanged": [],
+        "joint_assignments_examined": 243,
+        "mandatory_templates": {
+          "A/1": [
+            "BJ8W",
+            "HG6M",
+            "HXY3F",
+            "LY38P",
+            "UENN24"
+          ],
+          "B/1": [
+            "PVF4FV",
+            "TBV9ZJ"
+          ],
+          "B/2": [
+            "E2UNZ",
+            "HB6XF",
+            "HXY3F",
+            "JLJC2N",
+            "LY38P",
+            "PN9J4D"
+          ],
+          "B/3": [
+            "RCQ7"
+          ]
+        },
+        "max_covered_by_template_budget_0_to_6": [
+          0,
+          4,
+          9,
+          11,
+          12,
+          12,
+          12
+        ],
+        "separate_minima_for_covered_only": {
+          "area_level_templates": 4,
+          "effective_rights_sets": 10,
+          "joint_configurations": 10,
+          "level_pairs": 5,
+          "odoo_configurations": 6,
+          "source_toggles": 10
+        }
+      },
+      "strict": {
+        "coverage": {
+          "add_self_only_but_share_tier": 3,
+          "shared_legacy_tiers": 0,
+          "split_both": 12,
+          "split_regions_but_still_bundle_pool": 3
+        },
+        "covered": 12,
+        "example": {
+          "all_residual_cases_after": {
+            "conflicts": 0,
+            "excess": 0,
+            "gaps": 0,
+            "new_conflicts": 0,
+            "new_excess": 0,
+            "optional_retained": 0,
+            "previously_held_required_lost": 0
+          },
+          "area_level_templates": 4,
+          "effective_rights_sets": 10,
+          "groups": {
+            "A/10/-": [
+              "HG6M"
+            ],
+            "A/10/direct+east": [
+              "BJ8W"
+            ],
+            "AB/01/-": [
+              "E2UNZ",
+              "PN9J4D",
+              "PVF4FV"
+            ],
+            "AB/01/direct": [
+              "TBV9ZJ"
+            ],
+            "AB/02/direct+east+south": [
+              "JLJC2N"
+            ],
+            "AB/02/south": [
+              "HB6XF"
+            ],
+            "AB/03/direct": [
+              "RCQ7"
+            ],
+            "AB/10/direct+south": [
+              "UENN24"
+            ],
+            "AB/11/-": [
+              "HXY3F"
+            ],
+            "AB/12/-": [
+              "LY38P"
+            ]
+          },
+          "joint_configurations": 10,
+          "level_pairs": 6,
+          "odoo_configurations": 7,
+          "source_toggles": 10
+        },
+        "hold_unchanged": [],
+        "joint_assignments_examined": 243,
+        "mandatory_templates": {
+          "A/1": [
+            "BJ8W",
+            "HG6M",
+            "HXY3F",
+            "LY38P",
+            "UENN24"
+          ],
+          "B/1": [
+            "E2UNZ",
+            "HXY3F",
+            "PN9J4D",
+            "PVF4FV",
+            "TBV9ZJ"
+          ],
+          "B/2": [
+            "HB6XF",
+            "JLJC2N",
+            "LY38P"
+          ],
+          "B/3": [
+            "RCQ7"
+          ]
+        },
+        "max_covered_by_template_budget_0_to_6": [
+          0,
+          4,
+          8,
+          11,
+          12,
+          12,
+          12
+        ],
+        "separate_minima_for_covered_only": {
+          "area_level_templates": 4,
+          "effective_rights_sets": 10,
+          "joint_configurations": 10,
+          "level_pairs": 6,
+          "odoo_configurations": 7,
+          "source_toggles": 10
+        }
+      }
+    }
+  },
+  "reading": [
+    "Synthetic post-panel analysis. Cases use reconstructed rights cross-checked against frozen reports.",
+    "Paired readbacks are historical observations. No proposed endpoint has been tested by this script.",
+    "All replacements require business confirmation that old sales editing and other group powers can be removed.",
+    "An approved job ticket does not expand company membership. Uncovered cases are held unchanged.",
+    "No new personal grants. Existing personal grants may remain. Board teams can be reassigned independently.",
+    "Strict keeps only required rights. Retain keeps all held optional rights. Flexible allows any subset of those extras.",
+    "Each example key is company set / A and B tier digits / board sources. A dash means no sources.",
+    "Levels 0..3 read no quotations, self, self plus unassigned, or all three categories in that region.",
+    "One template grants one nonzero tier in one region. The two regions compose independently.",
+    "Count only covered cases in configuration minima. Joint configurations include company membership and source identity.",
+    "Each example minimizes joint configurations, then board source toggles, then optional rights, then lexical order.",
+    "No loss of held requirements, new excess or new conflict in abstract paths. A same-company group swap is atomic.",
+    "The model excludes other applications, writes, transient propagation, external approval and transaction guarantees."
+  ],
+  "schema": "accessrisk.independent-endpoints.v1"
+}

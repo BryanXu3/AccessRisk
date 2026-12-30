@@ -6,6 +6,10 @@ from research.odoo_sales import native as sales
 from research.quote_scope import roles
 
 
+class _CancelChange(Exception):
+    """Cancel the sandbox transaction through the normal registry rollback path."""
+
+
 class Fixture:
     def __init__(self, odoo, registry, cards):
         from werkzeug.test import Client
@@ -15,7 +19,7 @@ class Fixture:
         self.clients = {}
         self.counts = {}
         self.lines = {}
-        with self.db.cursor() as cr:
+        with self.db.manage_changes(), self.db.cursor() as cr:
             env = self.env(cr)
             self.groups = roles.install(env, self.co)
             product = env["product.product"].create(
@@ -37,7 +41,6 @@ class Fixture:
                         )
                     )
                     self.lines[code][key] = line.id
-            cr.commit()
         for name, (uid, pwd, _) in self.users.items():
             client = Client(odoo.http.root, use_cookies=False)
             check(
@@ -76,26 +79,28 @@ class Fixture:
                 )
 
     def swap(self, code, profile, firms, *, original=None, rollback=False):
-        with self.db.cursor() as cr:
-            env = self.env(cr)
-            account = self.user(env, code)
-            if original is not None:
-                roles.verify_role(
-                    env, account, self.groups, self.co, original["sales"], original["companies"]
-                )
-            roles.replace(env, account, self.groups, self.co, profile, firms)
-            roles.verify_role(env, account, self.groups, self.co, profile, firms)
-            if rollback:
-                cr.rollback()
-            else:
-                cr.commit()
+        # A fixture owns its transaction. Supply the registry lifecycle a normal
+        # request would provide, including on cancellation. Re-read after exit.
+        try:
+            with self.db.manage_changes(), self.db.cursor() as cr:
+                env = self.env(cr)
+                account = self.user(env, code)
+                if original is not None:
+                    roles.verify_role(
+                        env, account, self.groups, self.co, original["sales"], original["companies"]
+                    )
+                roles.replace(env, account, self.groups, self.co, profile, firms)
+                roles.verify_role(env, account, self.groups, self.co, profile, firms)
+                if rollback:
+                    raise _CancelChange
+        except _CancelChange:
+            check(rollback, "Unexpected cancellation")
 
     def append(self, code, group):
-        with self.db.cursor() as cr:
+        with self.db.manage_changes(), self.db.cursor() as cr:
             env = self.env(cr)
             key = self.groups[group] if group in self.groups else env.ref(group).id
             self.user(env, code).write({"groups_id": [(4, key)]})
-            cr.commit()
 
     def execute(self, code, firms, model, method, args):
         uid, pw, _ = self.users[code]

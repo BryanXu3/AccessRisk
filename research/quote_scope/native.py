@@ -16,6 +16,7 @@ from research.paired_review.grafana import VERSION, sandbox
 from research.quote_scope import controls
 from research.quote_scope.design import SCHEMA, identity, points, quotes, schedule
 from research.quote_scope.fixture import Fixture
+from research.quote_scope.measure import controls as verify_controls
 from research.term_review.native import collect
 from research.term_review.observations import SCHEDULE, settled, task
 
@@ -65,6 +66,7 @@ def run(odoo, registry, lab, rows, reverse):
         lab.configure(r["board"], initial["sources"])
     fixture = Fixture(odoo, registry, cards + controls.CARDS)
     experiments = controls.exercise(fixture, reverse)
+    verify_controls(experiments)
     counters = fixture.counts.copy()
     fixture.counts.clear()
     checkpoints = []

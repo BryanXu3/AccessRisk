@@ -569,3 +569,9 @@ footer a { flex: none; }
 @media(max-width:600px){ #assumption #compareOrder { display:inline-block; margin-inline: 4px 0; } }
 #assumption a { display: inline-block; white-space: nowrap; }
 @media print { #assumption a { display: none; } }
+
+@media (max-width: 540px) {
+  .mast .wrap { flex-wrap:wrap; gap:0; padding-top:12px; }
+  .mast .repo { display:flex; font-size:12px; margin-left:auto; }
+  .mast nav { width:100%; order:1; justify-content:space-between; font-size:12px; height:42px; gap:6px; }
+}

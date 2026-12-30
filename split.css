@@ -1,0 +1,188 @@
+:root {
+  --ink: #152d4b;
+  --text: #425873;
+  --muted: #5a6e88;
+  --blue: #2058c7;
+  --pale: #f7f9fd;
+  --rule: #dce4ef;
+  --active: #e6efff;
+  --mark: #4178d8;
+  --pad: clamp(22px, 2.65vw, 43px);
+  --inner: clamp(18px, 1.8vw, 28px);
+  color: var(--ink);
+  background: #fff;
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; min-width: 0 }
+body, h1, h2, h3, p, ul { margin: 0 }
+ul { padding: 0; list-style: none }
+[hidden] { display: none !important }
+a, summary { color: var(--blue); cursor: pointer; font-weight: 540; text-decoration: none }
+.bar a:not(.brand):hover, #compare:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+small { font-size: 12px }
+code { font: 550 13px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace }
+svg { flex: none }
+svg:not(.brand svg) { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8 }
+.sr-only, .context { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#unavailable, noscript { display: block; margin: 50px 6%; color: #ab3f29 }
+.top { border-bottom: 1px solid var(--rule) }
+.bar, main { max-width: 1536px; margin: 0 auto; overflow-wrap: anywhere }
+.bar, .bar a, .mode, .meta, .chart header, #steps, .key, .key span, .identity, .finding, summary, footer, footer a {
+  display: flex;
+  align-items: center;
+}
+.bar { min-height: 62px; padding-inline: 26px var(--pad); gap: 23px; font-size: 13px }
+.bar a, .mode { gap: 6px }
+.bar .brand { color: var(--ink); gap: 9px; font-size: 18px; font-weight: 680; letter-spacing: -.55px }
+.bar strong { border-left: 1px solid var(--rule); padding-left: 22px; font-size: 15px; font-weight: 590 }
+.mode { margin-left: auto; color: var(--muted) }
+.mode svg { width: 15px }
+
+main { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: calc(100vh - 63px) }
+#paths { padding: 24px 12px; border-right: 1px solid var(--rule); background: var(--pale) }
+#paths h2 { padding: 0 12px 9px; color: var(--text); font-size: 13px; font-weight: 590 }
+#paths h2:not(:first-child) { margin-top: 21px }
+#paths a { display: block; margin-bottom: 4px; padding: 10px 12px; border-radius: 8px; color: var(--ink); font-weight: 570 }
+#paths a:hover { background: #eef3fa }
+#paths small { display: block; color: var(--muted); font-weight: 450; margin-top: 2px }
+#paths [aria-current=page] { background: var(--active); color: var(--blue); box-shadow: inset 3px 0 var(--blue) }
+#paths [aria-current=page] small { color: inherit }
+article { padding: 24px var(--pad) 36px }
+.intro { margin-bottom: 21px; color: var(--text) }
+.meta { color: var(--text); font-size: 13px; font-weight: 510 }
+.meta > ::before { content: "/"; margin-inline: 9px; color: #96a7c0 }
+h1 span { display: inline-block }
+h1 { color: var(--ink); font-weight: 660; font-size: clamp(24px, 2.12vw, 32px); line-height: 1.4; text-wrap: balance; margin: 8px 0 7px; letter-spacing: -.025em }
+
+.chart { border: 1px solid #d5dfed; border-radius: 14px; box-shadow: 0 4px 14px #26467006 }
+.chart header { padding: 16px var(--inner) 4px; gap: 16px; justify-content: space-between }
+.chart h2 { font-size: 18px; font-weight: 620; letter-spacing: -.02em }
+#steps { border-radius: 9px; background: #f0f4fa; padding: 3px; font-size: 13px }
+#steps a { min-width: 102px; padding: 7px 14px; color: var(--text); text-align: center; border-radius: 7px }
+#steps a:hover { background: #e5edfb; color: var(--blue) }
+#steps [aria-current=step] { background: var(--blue); color: white; box-shadow: 0 2px 4px #153b7b1a }
+.key { gap: 14px; margin: 0 var(--inner) 13px; font-size: 12px; color: var(--muted) }
+.key span { gap: 6px }
+.key .can::before, .key .cannot::before { content: ""; width: 16px; height: 9px; box-sizing: border-box }
+.row, .log { display: grid; align-items: center; column-gap: 12px }
+.row { grid-template-columns: 1.05fr .85fr 1.25fr 36px 1.25fr .93fr; margin: 0 var(--inner) }
+.labels { border-bottom: 1px solid var(--rule); font-size: 12px; font-weight: 480; color: var(--muted); padding-block: 8px }
+.row.labels > :nth-child(3), .row.labels > :nth-child(5) { text-align: center }
+.row.labels > :last-child { text-align: right }
+li.row { padding-block: 15px }
+li + li { border-top: 1px solid #e4eaf3 }
+.identity { gap: 3px 8px; flex-wrap: wrap }
+.identity strong { font-weight: 590 }
+.identity small { width: 100%; color: var(--muted); font-variant-numeric: tabular-nums }
+.need, .reading, .effect { font-size: 13px; color: var(--text) }
+.reading { text-align: center; font-weight: 510 }
+.pair { display: grid; grid-template-columns: minmax(40px, 1fr) 3fr; gap: 7px; color: var(--ink) }
+.pair > span { white-space: nowrap }
+.pair .off, .reading small { color: var(--muted); font-weight: 450 }
+.marks { display: flex; gap: 4px; margin: 4px 0 5px }
+.marks i, .key .can::before, .key .cannot::before { background: var(--mark); border-radius: 3px }
+.marks i { flex: 1; height: 11px }
+.off i, .key .cannot::before { background: white; border: 1px solid #a9bbd1 }
+.arrow { height: 1px; background: #92a6c2; position: relative }
+.arrow::after { content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border: solid #92a6c2; border-width: 1px 1px 0 0; transform: rotate(45deg) }
+.effect { justify-self: end; font-weight: 560; border-radius: 5px; padding: 3px 8px; text-align: center }
+.good { color: #086b5d; background: #e4f6ef }
+.bad { color: #aa392f; background: #ffedeb }
+.optional { color: #915000; background: #fff2db }
+.same { color: var(--muted); background: #eef2f7 }
+.finding { justify-content: space-between; gap: 18px; padding: 17px var(--inner); border-top: 1px solid var(--rule); background: var(--pale); border-radius: 0 0 14px 14px }
+h3 { font-size: 16px; font-weight: 610 }
+.finding p { color: var(--text); margin-top: 4px; font-size: 13px }
+#compare { flex: none; font-size: 13px }
+#compare::after { content: " →"; font-size: 16px }
+
+details { margin-block: 8px 2px; font-size: 13px; color: var(--text) }
+summary { list-style: none; gap: 8px; min-height: 44px; width: fit-content; color: var(--text) }
+summary::-webkit-details-marker { display: none }
+summary:hover { color: var(--blue) }
+details[open] summary svg { transform: rotate(180deg) }
+details[open] { margin-bottom: 16px }
+details p + p { margin-top: 6px }
+.log { grid-template-columns: .8fr 1.1fr 1.1fr 1fr; padding-block: 9px }
+.log.labels { margin-top: 7px }
+.ids { display: block; margin-top: 2px; color: var(--muted); font-size: 12px }
+.account { color: var(--ink); font-weight: 540 }
+#records { margin-bottom: 12px; border-bottom: 1px solid var(--rule) }
+footer { justify-content: space-between; gap: 20px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12px }
+footer a { flex: none; gap: 4px; font-size: 13px }
+
+@media (max-width: 1160px) {
+  .row { column-gap: 9px; grid-template-columns: 126px 88px 1fr 25px 1fr 94px }
+  .effect { padding-inline: 6px }
+  .identity, .need, .effect, .reading { font-size: 12px }
+}
+@media (max-width: 1020px) {
+  main { display: block }
+  #paths { display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px var(--pad); gap: 5px; border-right: 0; border-bottom: 1px solid var(--rule) }
+  #paths h2, #paths small { display: none }
+  #paths a { margin: 0; padding: 10px 0; text-align: center }
+  #paths [aria-current=page] { box-shadow: inset 0 -2px 0 var(--blue); border-radius: 5px }
+  article { padding-top: 18px }
+  .bar { padding-left: var(--pad) }
+}
+@media (max-width: 770px) {
+  :root { --pad: 16px; --inner: 16px }
+  h1 { font-size: 22px }
+  .intro { margin-bottom: 15px; font-size: 13px }
+  .row.labels { display: none }
+  .key { margin-top: 6px }
+  #people { border-top: 1px solid var(--rule) }
+  .row { grid-template-columns: 1fr 38px 1fr; gap: 10px 18px; max-width: 535px; margin-inline: auto; padding-inline: var(--inner) }
+  .identity, .need, .effect, .reading { font-size: 13px }
+  .identity { grid-column: 1 / 3 }
+  .identity small { width: auto }
+  .effect { grid-area: 1 / 3 }
+  .need { grid-area: 2 / 1 / 3 / -1; font-size: 12px; margin-top: -8px; color: var(--muted) }
+  .context { position: static; clip-path: none; width: auto; height: auto }
+  .need .context::after { content: " · " }
+  .pair { gap: 6px }
+  .marks i { height: 9px }
+  .finding { align-items: flex-start; flex-direction: column; gap: 7px }
+  .log.labels { display: none }
+  #records { margin-top: 10px; border-top: 1px solid var(--rule) }
+  .log { grid-template-columns: 1fr 1fr; row-gap: 6px }
+  .log > span { display: grid; grid-template-columns: 80px 1fr }
+  .ids { grid-column: 2; margin-top: 0 }
+  .log small { color: var(--muted) }
+  footer { flex-direction: column; align-items: flex-start; gap: 8px }
+}
+@media (max-width: 620px) {
+  :root { --pad: 13px; --inner: 13px }
+  .bar { min-height: 55px; gap: 11px }
+  .bar .brand { font-size: 15px; gap: 5px }
+  .brand svg { width: 24px; height: 24px }
+  .bar strong { font-size: 13px; padding-left: 11px }
+  .mode { display: none }
+  .bar .back { margin-left: auto; font-size: 12px }
+  #paths { gap: 2px; padding-block: 5px; font-size: 13px }
+  article { padding-top: 13px }
+  h1 { font-size: 21px; margin: 6px 0 7px }
+  .meta { font-size: 12px }
+  .meta::after { content: "合成案例 · 只读"; color: var(--muted); margin-left: auto }
+  .chart header { display: block; padding-top: 12px }
+  .chart h2 { font-size: 16px; margin-bottom: 7px }
+  #steps a { flex: 1; min-width: 0; padding: 8px 2px }
+  .key { margin-bottom: 10px }
+  .row { grid-template-columns: 1fr 23px 1fr; column-gap: 12px }
+  li.row { padding-block: 12px }
+  .reading, .effect { font-size: 12px }
+  .finding { padding-block: 13px }
+  .log { grid-template-columns: 1fr; gap: 3px }
+}
+@media (max-width: 380px) {
+  :root { --pad: 10px; --inner: 10px }
+  .row { grid-template-columns: 1fr 16px 1fr; column-gap: 8px }
+  .identity { gap: 2px 5px }
+  .identity, .identity code, #paths a, #steps a { font-size: 12px }
+  .meta > ::before { margin-inline: 6px }
+  .marks { gap: 3px }
+  h1 { font-size: 19px }
+}

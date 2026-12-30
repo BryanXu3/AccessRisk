@@ -166,6 +166,11 @@ tbody th { font-weight: 530; color: var(--ink) }
 #scope summary, #guard summary { justify-content: space-between; font-weight: 530; min-height: 28px }
 #scope p, #guard p, footer details p { margin-top: 7px; line-height: 1.75 }
 .proposal { border-left: 1px solid var(--rule); background: #f8fafe; font-size: 13px }
+@media screen {
+  #role-study a { display: inline-block; padding: 10px 0 4px; color: var(--blue); font-weight: 570; text-underline-offset: 4px }
+  #role-study a:hover { text-decoration: underline }
+}
+@media print { #role-study { display:none } }
 #reason { margin-top: 9px; color: var(--text); line-height: 1.75; text-wrap: pretty }
 #guard { margin-top: 14px; padding: 12px 14px 9px; border-radius: 8px; background: #fff3dd; color: #814900 }
 #guard h3 { gap: 6px }

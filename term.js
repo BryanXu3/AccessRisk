@@ -472,6 +472,13 @@
     $('#status').textContent = point.steps.length ? point.steps.length + ' 步' : statuses[point.status];
     $('#status').className = point.status;
     $('#reason').textContent = point.reason;
+    $('#role-study').replaceChildren();
+    if (!privateMode() && item.id === 'T12' && point.status === 'blocked') {
+      const link = document.createElement('a');
+      link.href = 'split.html#bulk/1';
+      link.textContent = '在隔离环境比较角色拆分 →';
+      $('#role-study').append(link);
+    }
     const {guard, before, steps, probe} = point;
     $('#guard').hidden = !guard;
     $('#guard').innerHTML = guard ? `<h3>${icon('warn')}${guards[guard.status]}</h3><p>${esc(guard.reason)}</p>

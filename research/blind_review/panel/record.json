@@ -1,0 +1,20 @@
+{
+  "schema": "accessrisk.simulated-panel.v1",
+  "proposal_commit": "aad8ec2794195858f997ef1047d96bcb5b078e28",
+  "lock_sha256": "d9798e5cdb5cb2d4be04ec16b9da7997888ca934b700d85793669546bf0f3d14",
+  "scorer_commit": "1199af576bc6fb449c3f549e04a9299b1ebdd6cf",
+  "score_sha256": "e8213d183a0e924b4d0e62d9f2dca96a368a763e473734f87130b08204cb2cb0",
+  "design": "Two separate contexts of the same model family, simulated business review",
+  "ballots": {
+    "A": {
+      "answers_sha256": "d12eaca12c06214d1a2100c42e88a3725226930788a924eb560ba1c922737dc0",
+      "packet_sha256": "f9298d6ab4640d8d66f40a65abf1e3f2bcdac83b9c6ec98d5b58b4a58b85a703",
+      "count": 48
+    },
+    "B": {
+      "answers_sha256": "6fda736883f82c81db5319cb60754eb904b0451cbb3c6277279dc8c4acfd468a",
+      "packet_sha256": "28c42f7cb4e503f9411746f57cc85afc8b406ac33f47a2cc617a4752dc579096",
+      "count": 48
+    }
+  }
+}

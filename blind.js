@@ -874,6 +874,110 @@
     if (window.scrollY > host.offsetTop) window.scrollTo({ top: 0 });
   }
 
+  // In this sealed cohort dual approval changes in just one direction.
+  // A shared error in a stable case changes both scores equally.
+  function referencePage(args) {
+    const turned = queueRows.filter((r) => !r.approved("supplemented"));
+    const stable = queueRows.filter((r) => r.approved("supplemented"));
+    require(
+      queueRows.every((r) => r.approved("snapshot") && r.risky !== r.approved("supplemented")) &&
+        turned.length === 5 &&
+        stable.length === 20,
+    );
+    const count = (v, limit) => (/^(0|[1-9]\d?)$/.test(v) && Number(v) <= limit ? Number(v) : 0);
+    const x = count(args[0], turned.length);
+    const y = count(args[1], stable.length);
+    const host = q("#signoff");
+    const path = (a, b) => `sign/reference/${a}/${b}`;
+    const selector = (id, limit, value, title) =>
+      `<label for="${id}">${title}<select id="${id}">${Array.from({ length: limit + 1 }, (_, n) =>
+        option(n, n + " 份", value === n),
+      ).join("")}</select></label>`;
+    const labels = (arm) => `<div class="scoreBand" id="${arm}Score">
+      <b>${reviewSections[arm]}</b><div class="pairGrid" aria-hidden="true"></div>
+      <span class="countErrors"></span><strong class="decisions"></strong></div>`;
+    document.title = "共同误判试算 · AccessRisk";
+    q("h1").textContent = "两位评审都看错了呢？";
+    q("#basis").textContent = "固定 25 份提案和四人的签字记录，只改变我们用来评分的业务判断。";
+    q("#viewSign").href = "#sign/LF77";
+    host.innerHTML = `<section class="sheet capacity refCheck">
+      <div class="signline"><h2>补看回执的优势会反转吗？</h2>${link("sign/report", "回到原会签 →")}</div>
+      <p class="fine">首轮两位模拟评审完全一致，仍可能一起看错。把一次误签和一次误拦看得同样重，试着改动参考答案。</p>
+      <div class="refSettings">
+        ${selector("changedTruth", turned.length, x, "5 份被拦下的提案里，其实有几份该签？")}
+        ${selector("steadyTruth", stable.length, y, "20 份两次都签的提案里，其实有几份该拦？")}
+      </div>
+      <div class="refExamples"><span>对照</span>${link(path(0, 0), "原判断")}${link(path(2, 0), "改两份")}${link(path(3, 0), "改三份")}${link(path(0, 5), "双方都漏五份")}</div>
+      <div class="refLead"><div><h3 id="refNet" aria-live="polite" aria-atomic="true"></h3><p id="refReason"></p></div>
+        <div class="refKey"><span><i></i>判对</span><span><i class="mistake">×</i>误签</span><span><i class="delay">−</i>误拦</span></div>
+      </div>
+      <div class="refPlot">
+        <div class="refLegend" aria-hidden="true"><span>会签材料</span><div><b>改变的 5 份</b><b>同样签字的 20 份</b></div><span>两类错误</span><span>判对</span></div>
+        ${labels("snapshot")}${labels("supplemented")}
+      </div>
+      <p class="fine">上下同一列代表同一份提案。左侧五份从签字变为拦下，右侧二十份两次都签字。位置只示意数量，不指认哪位员工的原判断有错。</p>
+      </section>
+      <section class="sheet drillDown refExplain">
+        <h3>为什么改三份就会反转？</h3>
+        <p>按原判断，补看回执后能少错五份。左侧每改一份，原单少一次误签，补看回执却多一次误拦。两边的差距会缩小两份。改两份仍多判对一份，改三份就少判对一份。</p>
+        <p>右侧若有漏判，两边会一起多错。即使胜负没变，也要追查这些共同遗漏。打开封存材料，核对当时被拦下的五份提案。</p>
+        <div class="caseRefs">${turned.map((r) => trialLink(byId.get(r.id), "open")).join("")}</div>
+        <details><summary>独立复核时，怎样处理业务分歧？</summary>
+          <p>两位业务评审各自给出需要的权限，另外四人独立决定是否签字。用两份需求分别判分，保留范围分歧、处置分歧和是否可签的分歧。某项权限有争议，未必会改变签字结论。</p>
+          <p>上面是对已公开模拟判断的事后试算，未新增答卷。按签字或拦下算对错，未对误签和误拦的实际损失定价。试算不能给出评审出错的概率。</p>
+        </details>
+        <div class="endlinks">${link("sign/queue/9/LF77", "如果丢掉一条回执提示 →")}<a href="${repo}signoff/JOINT.md" target="_blank" rel="noreferrer">用六份新答卷复核 ↗</a></div>
+      </section>`;
+    const changed = q("#changedTruth"),
+      common = q("#steadyTruth");
+    const band = (arm, left, right) => {
+      const cell = (s) => (s === "hit" ? "<i></i>" : `<i class="${s}">${s === "mistake" ? "×" : "−"}</i>`);
+      const row = q("#" + arm + "Score");
+      const entries = [...left, ...right];
+      const n = (v) => entries.filter((c) => c === v).length;
+      row.querySelector(".pairGrid").innerHTML = [left, right]
+        .map((set) => `<div>${set.map(cell).join("")}</div>`)
+        .join("");
+      row.querySelector(".countErrors").textContent = `误签 ${n("mistake")} · 误拦 ${n("delay")}`;
+      row.querySelector(".decisions").textContent = `${n("hit")} / ${entries.length}`;
+      return n("hit");
+    };
+    const refresh = (sync) => {
+      const m = Number(changed.value),
+        n = Number(common.value);
+      const same = stable.map((_, i) => (i < n ? "mistake" : "hit"));
+      const before = band(
+        "snapshot",
+        turned.map((_, i) => (i < m ? "hit" : "mistake")),
+        same,
+      );
+      const after = band(
+        "supplemented",
+        turned.map((_, i) => (i < m ? "delay" : "hit")),
+        same,
+      );
+      const gain = after - before;
+      q("#refNet").textContent = `补看回执后，${gain > 0 ? "多" : "少"}判对 ${Math.abs(gain)} 份`;
+      q("#refNet").classList.toggle("loss", gain < 0);
+      q("#refReason").textContent =
+        `少误签 ${turned.length - m} 份，多误拦 ${m} 份。${n ? "双方还共同误签了 " + n + " 份。" : "其余二十份双方都判对。"}`;
+      for (const a of host.querySelectorAll(".refExamples a"))
+        a.setAttribute("aria-current", a.hash === "#" + path(m, n) ? "true" : "false");
+      if (sync) {
+        try {
+          history.replaceState(null, "", "#" + path(m, n));
+        } catch (error) {
+          if (error.name !== "SecurityError") throw error;
+          say("试算已更新，浏览器限制了地址栏同步。");
+        }
+      }
+    };
+    changed.oninput = common.oninput = () => refresh(false);
+    changed.onchange = common.onchange = () => refresh(true);
+    refresh(false);
+    if (window.scrollY > host.offsetTop) window.scrollTo({ top: 0 });
+  }
+
   function signReport() {
     const table = Object.entries(desks.replications)
       .map(([pair, rep]) =>
@@ -904,6 +1008,7 @@
     <div class="tablewrap"><table><thead><tr><th>评审组</th><th>材料</th><th>错签</th><th>误拦</th><th>处置相符</th></tr></thead><tbody>${table}</tbody></table></div>
     <p>三种处置按原业务盲评和实测权限路径核对。两轮在两种条件下都未出现分歧。要求同一条件下两位评审都同意才能签字，原单仍有 5 份错签。补齐回执，3 份退回修改，2 份暂停核实。两轮都使用同样的 25 位员工。16 份没有回执的对照均可签，只能观察误拦，无法估计错签率。</p>
     <div class="queueInvite"><b>如果今天只能补查 9 份，应该先查谁？</b>${link("sign/queue/9", "试算四种顺序 →")}</div>
+    <div class="refInvite"><b>两位业务评审意见一致，仍可能一起看错。</b>${link("sign/reference/2/0", "改两份参考答案试试 →")}</div>
     <h3>新增解决 5 人，拦下 5 份错签，是同一批人吗？</h3>
     <p>首轮重算方案后，新增安全处理的是 ${names(panel.change.fixed.filter((id) => keys.includes(id)))}，以及 ${panel.change.fixed
       .filter((id) => !keys.includes(id))
@@ -972,7 +1077,8 @@
         view === "report"
           ? "在同一批送审方案上，比较两个证据条件。"
           : "固定送审方案，试着更换材料。只评估已列出的能力。";
-      if (view === "queue") queuePage(args);
+      if (view === "reference") referencePage(args);
+      else if (view === "queue") queuePage(args);
       else showDesk(view, args[0]);
       return;
     }

@@ -2383,3 +2383,313 @@ pre {
     gap: 7px;
   }
 }
+
+/* How much can a shared reference error change the signing comparison? */
+.docket .refInvite {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding: 0 17px 18px;
+  margin: -3px 0 19px;
+  color: var(--text);
+}
+.refSettings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 21px;
+  background: #f5f8fc;
+  border: 1px solid #e6ecf3;
+  border-radius: 12px;
+  padding: 17px 21px;
+}
+.refSettings label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--text);
+  font-weight: 560;
+  margin: 0;
+}
+.refSettings label + label {
+  border-left: 1px solid var(--line);
+  padding-left: 23px;
+}
+.refSettings select {
+  width: 85px;
+  height: 40px;
+  padding: 0 12px;
+  color: var(--blue);
+  background: white;
+  font-weight: 630;
+  font-size: 16px;
+  appearance: auto;
+  flex: none;
+}
+.refExamples,
+.refLead,
+.refKey,
+.refKey span,
+.caseRefs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 14px;
+}
+.refExamples {
+  font-size: 13px;
+  margin: 13px 0 32px;
+  color: var(--muted);
+  gap: 6px;
+}
+.refExamples span {
+  padding-right: 4px;
+}
+.refExamples a {
+  padding: 5px 11px;
+  border-radius: 7px;
+}
+.refCheck .refExamples a[aria-current="true"] {
+  background: var(--wash);
+  color: var(--blue);
+}
+.refLead {
+  justify-content: space-between;
+  margin-bottom: 21px;
+}
+#refNet {
+  font-size: clamp(18px, 1.7vw, 23px);
+  letter-spacing: -0.025em;
+  color: var(--teal);
+  margin: 0 0 4px;
+}
+#refNet.loss {
+  color: var(--amber);
+}
+#refReason {
+  color: var(--text);
+}
+.refKey span {
+  gap: 6px;
+}
+.refKey,
+.refLegend,
+.refPlot + .fine {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.refLegend,
+.scoreBand {
+  display: grid;
+  grid-template-columns: 6.3em minmax(0, 1fr) 9em 5em;
+  align-items: center;
+  column-gap: clamp(12px, 1.8vw, 24px);
+  text-align: right;
+}
+.refLegend {
+  font-size: 13px;
+  padding-bottom: 7px;
+}
+.refLegend > span:first-child,
+.scoreBand b {
+  text-align: left;
+}
+.refLegend > div,
+.pairGrid {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  gap: 14px;
+}
+.refLegend b {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 550;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 5px;
+}
+.scoreBand {
+  font-size: 13px;
+  padding: 12px 0;
+}
+.scoreBand b {
+  font-size: 14px;
+  font-weight: 580;
+}
+.scoreBand strong {
+  font-size: 16px;
+  font-weight: 640;
+}
+.scoreBand + .scoreBand {
+  border-top: 1px solid var(--hair);
+}
+.pairGrid > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+}
+.pairGrid > div + div {
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+}
+.refKey i,
+.pairGrid i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  border-radius: 4px;
+  background: #dceeea;
+  border: 1px solid #bfded7;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 700;
+  height: 24px;
+}
+.refKey i {
+  width: 17px;
+  height: 17px;
+  font-size: 13px;
+}
+.refCheck .mistake {
+  background: #ffe4da;
+  border-color: #f6cabc;
+  color: #9b341b;
+}
+.refCheck .delay {
+  background: #e2e8fe;
+  border-color: #c1cefb;
+  color: #3249a8;
+}
+.refPlot + .fine {
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+.caseRefs {
+  gap: 6px 23px;
+  margin: 13px 0 20px;
+}
+@media (max-width: 910px) {
+  .refSettings {
+    gap: 16px;
+  }
+  .refSettings label + label {
+    padding-left: 15px;
+  }
+  .refLegend,
+  .scoreBand {
+    grid-template-columns: 5em minmax(0, 1fr) 9em 4.3em;
+    column-gap: 12px;
+  }
+  .pairGrid > div {
+    gap: 2px;
+  }
+  .pairGrid i {
+    font-size: 12px;
+    border-radius: 3px;
+  }
+  .refLegend > div,
+  .pairGrid {
+    gap: 9px;
+  }
+}
+@media (max-width: 750px) {
+  .refSettings {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 15px;
+  }
+  .refSettings label + label {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 12px 0 0;
+  }
+  .refLegend {
+    display: none;
+  }
+  .scoreBand {
+    grid-template-columns: 1fr auto auto;
+    gap: 6px 15px;
+  }
+  .pairGrid {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .refLead {
+    margin-bottom: 7px;
+  }
+  .refExamples {
+    margin-bottom: 19px;
+  }
+  .refExamples a {
+    padding: 5px 7px;
+  }
+}
+@media (max-width: 480px) {
+  .refSettings label {
+    font-size: 13px;
+  }
+  .refSettings select {
+    width: 76px;
+    padding: 0 8px;
+  }
+  .pairGrid > div {
+    gap: 1.5px;
+  }
+  .pairGrid i {
+    font-size: 11px;
+    height: 20px;
+    border: 0;
+  }
+  .scoreBand {
+    gap: 6px;
+  }
+  .scoreBand b,
+  .scoreBand strong {
+    font-size: 13px;
+  }
+  .countErrors {
+    font-size: 12px;
+  }
+  .refCheck .signline {
+    gap: 5px;
+  }
+  .refExamples span {
+    display: none;
+  }
+  .docket .refInvite {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+}
+@media (max-width: 365px) {
+  .refCheck {
+    padding: 13px;
+  }
+  .refCheck .signline h2 {
+    font-size: 17px;
+  }
+  .refExamples {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .refExamples a {
+    padding-inline: 4px;
+  }
+  .pairGrid i {
+    font-size: 10px;
+  }
+}
+@media print {
+  .refCheck,
+  .refExplain {
+    break-inside: avoid;
+  }
+  .refKey i,
+  .pairGrid i {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

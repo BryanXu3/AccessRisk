@@ -7,6 +7,8 @@ verify: verify-studies
 	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation research/role_transition research/transition_review research/odoo_sales research/paired_review research/term_review research/role_split research/blind_review
 
 verify-studies:
+	"$(LAB_PYTHON)" -I -S -B research/blind_review/signoff/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/blind_review/signoff/audit.py
 	"$(LAB_PYTHON)" -I -S -B research/blind_review/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/role_split/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/term_review/desk/run.py --check

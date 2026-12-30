@@ -12,6 +12,8 @@ AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角
 
 48 份合成业务材料由两个隔离的同系列模型分别评审，评审时看不到现有授权和系统建议。[对比两种方案](https://bryanxu3.github.io/AccessRisk/blind.html#study)，37 人可判断，安全处理从 **20 人增至 25 人**，其中 11 人修正了原有问题。另 11 人需要补证或拆分职责。两轮隔离运行 Odoo 和 Grafana，每轮 136 个检查点，稳定后的实测结果一致。
 
+**多一个人签字会更安全吗？** [先自己签一单](https://bryanxu3.github.io/AccessRisk/blind.html#sign/LF77)，再看[会签对照](research/blind_review/signoff/README.md)。另用四个隔离上下文模拟会签，固定 25 份原方案。只给原导出，即使要求两人同意，5 份不合格提案仍然都获签。补齐回执后，3 份退回修改，2 份暂停核实，另外 20 份均正常通过。
+
 [追查 12 人为何待审](https://bryanxu3.github.io/AccessRisk/blind.html#LY38P/limit/sales) · [试着漏掉续期回执](https://bryanxu3.github.io/AccessRisk/blind.html#LF77/missing/XKF2M) · [实验方法、边界与离线评审表](research/blind_review/README.md)
 
 ## 接单任务到期，两天后还得核数，哪些权限可以收回？

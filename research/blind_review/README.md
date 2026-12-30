@@ -6,6 +6,8 @@ A regional dispatcher has a renewal in one system and a cancellation in another.
 
 This is a simulated business panel and a real software replay. It uses fictional people, quotes, approvals and dashboards. Two reviewers from the **same model family** worked in separate contexts. No human panel or live company took part. The results describe this casebook only.
 
+**Would a second signature catch the error?** [Try signing the original proposal](https://bryanxu3.github.io/AccessRisk/blind.html#sign/LF77) with and without the later evidence. In a [separate simulated exercise](signoff/README.md), two signatures on the same export still let all five faulty proposals through. Supplying receipts led to three returns and two holds. No additional employees were introduced.
+
 ## How the comparison was kept separate
 
 | Before opening the scores | Public record |

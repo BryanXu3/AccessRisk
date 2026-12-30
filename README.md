@@ -12,6 +12,8 @@ AccessRisk is a least-privilege workbench for reviewing access requests and exis
 
 Two isolated reviewers from the same model family judged 48 fictional employees without seeing grants or recommendations. [Reconciling receipts](https://bryanxu3.github.io/AccessRisk/blind.html#study) raised safe resolutions from **20 to 25 of 37** assessable cases, including **11 actual repairs**. The other 11 people needed evidence or a division of duties. Both runs on disposable Odoo and Grafana instances agreed at 136 checkpoints each.
 
+**Would another signature help?** [Review the original proposal](https://bryanxu3.github.io/AccessRisk/blind.html#sign/LF77) before seeing the answers. In a [separate signing exercise](research/blind_review/signoff/README.md), two approvals on the same ticket export still admitted all five faulty proposals. When the desks saw the receipts, three proposals were returned and two were held. The 20 acceptable proposals remained approved.
+
 [Why 12 cases stayed open](https://bryanxu3.github.io/AccessRisk/blind.html#LY38P/limit/sales) · [Remove a receipt](https://bryanxu3.github.io/AccessRisk/blind.html#LF77/missing/XKF2M) · [Study, limitations and offline review forms](research/blind_review/README.md)
 
 ## One ticket expires. Which permissions should stay?

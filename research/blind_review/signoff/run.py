@@ -19,22 +19,26 @@ PUBLISHED = HOME / "comparison.json"
 SUBMISSIONS = HOME / "submissions"
 
 
-def load_files(files, layout):
+def load_files(files, layout, *, archived=False):
     check(len(files) == len(SEATS), "Submit all four packets in K, L, M, N order")
     ballots = {}
     binding = {}
     for s, file in zip(SEATS, files, strict=True):
-        raw = file.read_bytes()
+        raw = file.read_bytes() if archived else None
         ballot = strict_json(file)
-        check(file.read_bytes() == raw, "Submission changed while reading")
+        if archived:
+            check(file.read_bytes() == raw, "Submission changed while reading")
         votes(layout["seats"][s], ballot)
         ballots[s] = ballot
-        binding[s] = {"packet": layout["packets"][s], "ballot": digest(raw)}
+        if archived:
+            binding[s] = {"packet": layout["packets"][s], "ballot": digest(raw)}
     return ballots, binding
 
 
 def seal(layout):
-    ballots, binding = load_files([SUBMISSIONS / (s + ".json") for s in SEATS], layout)
+    ballots, binding = load_files(
+        [SUBMISSIONS / (s + ".json") for s in SEATS], layout, archived=True
+    )
     return ballots, {
         "schema": "accessrisk.signoff-seal.v1",
         "collection": "Separate simulated reviewer contexts from the same model family",

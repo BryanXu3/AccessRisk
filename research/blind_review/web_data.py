@@ -6,6 +6,7 @@ from accessrisk.cross_review import CATALOG
 from research.blind_review.assessment import matrix
 from research.blind_review.design import ARMS, ROOT, work_order
 from research.blind_review.panel import original
+from research.blind_review.signoff.run import verified as verified_signatures
 
 WEB = ROOT / "web/blind-data.js"
 
@@ -95,6 +96,7 @@ def build(rows, cards, captures, report, post):
         "review": report["common"],
         "traces": report["measurements"],
         "extra": post["options"],
+        "signoff": verified_signatures(),
         "source": report["source"],
         "cases": [per_case(*triple) for triple in zip(rows, cards, outcomes, strict=True)],
     }

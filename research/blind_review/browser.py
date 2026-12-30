@@ -74,6 +74,103 @@ def validate_all(page, width):
     return stats
 
 
+def check_signing(page, width):
+    page.set_viewport_size({"width": width, "height": 890})
+    stats = page.evaluate(
+        """async () => {
+        const q = s => document.querySelector(s);
+        const data = window.BLIND_REVIEW;
+        const pace = navigator.userAgent.includes('AppleWebKit') && !navigator.userAgent.includes('Chrome/');
+        const tick = async key => {
+          if(pace) await new Promise(resolve=>setTimeout(resolve,125));
+          history.replaceState(null, '', '#sign/'+key);
+          dispatchEvent(new HashChangeEvent('hashchange'));
+          fit();
+        };
+        function check(v,why) {
+          if(!v) throw new Error(location.hash+' '+why);
+        }
+        function fit(){
+          check(!q('main').hidden && !q('#signoff').hidden && q('#workspace').hidden && q('#metrics').hidden,'view');
+          for(const e of [document.documentElement,...document.querySelectorAll('#signoff,.sheet,.votes,.reader,.decisionSheet,.voteBar,.signNav,.tablewrap')]) {
+            check(e.scrollWidth<=e.clientWidth+1,'horizontal overflow '+e.className);
+          }
+        }
+        const labels={sign:"同意签字",hold:"暂停核实",return:"退回修改"};
+        const metrics={dossiers:0,reasons:0,choices:0,receipts:0};
+        for(const [uid,card] of Object.entries(data.signoff.cases)){
+          const r=data.cases.find(ch=>ch.id===uid);
+          await tick(uid);
+          check(!q('.signed')&&!q('.later')&&!q('.reader')&&q('#signPick').value===uid,'early disclosure');
+          check(!q('#signoff').textContent.includes('错签'),'leaked verdict');
+          check(q('.quote').textContent===r.memo,'memo');
+          check(q('.stageList').querySelectorAll('li').length===1+r.plans.export.steps.length,'path');
+          check(r.tickets.every(t=>q('.orderedDocs').textContent.includes(t)),'tickets');
+          const details=q('.taskHelp');
+          details.open=true;
+          fit();
+          details.open=false;
+          for(const item of q('.voteBar').querySelectorAll('button')){
+            item.click();
+            check(q('.signed > p b').textContent===labels[item.dataset.vote],'selection');
+            check(q('.signed .signline .tag').textContent===labels[card.reference],'reference');
+            check(q('.signed').querySelectorAll('.reader').length===4,'vote count');
+            metrics.choices++;
+          }
+          for(const [key,v] of Object.entries(card.votes)){
+            const col=[...q('.votesGrid').children][v.arm==='snapshot'?0:1];
+            const which=[...col.querySelectorAll('.reader')].find(el=>el.querySelector('span').textContent==='评审 '+key);
+            check(which?.querySelector('p').textContent===v.reason,'reason');
+            check(which.querySelector('.tag').textContent===labels[v.decision],'decision');
+            metrics.reasons++;
+          }
+          fit();
+          await tick(uid+'/full');
+          check(!q('.signed')&&!q('.reader'),'stale reasons');
+          check(document.querySelectorAll('.orderedDocs .later').length===r.receipts.length,'extra evidence');
+          check(r.receipts.every(t=>q('.orderedDocs').textContent.includes(t)),'receipt content');
+          check(q('#reveal').textContent.includes('四份'),'reveal');
+          q('#reveal').click();
+          check(q('.signed') && !q('.signed>p b'),'simulate no answer');
+          metrics.dossiers++;
+          metrics.receipts+=r.receipts.length;
+          fit();
+        }
+        await tick('report');
+        check(document.querySelectorAll('.indexCards a').length===25,'index');
+        check(document.querySelectorAll('.docket table tbody tr').length===4,'matrix');
+        check(q('.reviewTotal strong').textContent==='5 → 0','dual');
+        return metrics;
+        }"""
+    )
+    assert stats == {"dossiers": 25, "reasons": 100, "choices": 75, "receipts": 14}, stats
+    return stats
+
+
+def navigate_desk(page, url):
+    page.goto(url + "#LF77")
+    page.locator("#viewSign").click()
+    expect(page.locator("#signPick")).to_have_value("LF77")
+    page.locator(".docToggle a").last.click()
+    expect(page.locator(".orderedDocs .later")).to_have_count(3)
+    page.locator('[data-vote="return"]').press("Enter")
+    expect(page.locator(".signed")).to_be_focused()
+    page.locator("#signPick").select_option("T6S9F8")
+    expect(page).to_have_url(url + "#sign/T6S9F8")
+    expect(page.locator(".signed")).to_have_count(0)
+    page.locator('.signNav a[href="#sign/report"]').click()
+    expect(page.locator(".indexCards a")).to_have_count(25)
+    page.locator('.indexCards a[href="#sign/SYR2EU/open"]').click()
+    expect(page.locator(".signed .signline .tag")).to_have_text("暂停核实")
+    page.go_back()
+    expect(page.locator(".indexCards a")).to_have_count(25)
+    page.locator("#viewStudy").click()
+    expect(page.locator("#metrics")).to_be_visible()
+    page.locator("#viewCases").click()
+    expect(page.locator("#workspace")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+
+
 def interact(page, url, width):
     page.set_viewport_size({"width": width, "height": 840})
     page.goto(url + "#LF77")
@@ -144,8 +241,10 @@ def main():
         assert actual == expected
         for w in (1440, 390, 320):
             print(args.browser, w, validate_all(page, w), flush=True)
+            print(args.browser, w, check_signing(page, w), flush=True)
         for w in (1440, 1024, 841, 840, 680, 540, 390, 320):
             interact(page, url, w)
+            navigate_desk(page, url)
         browser.close()
     assert not failures, failures[:8]
     print("All case views, filters, search and history checks passed.")

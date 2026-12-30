@@ -1,0 +1,1400 @@
+{
+  "measurements": [
+    {
+      "stage": "initial",
+      "id": "T05",
+      "accounts": [
+        "S25",
+        "G25"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "initial",
+      "id": "T06",
+      "accounts": [
+        "S26",
+        "G26"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "initial",
+      "id": "T07",
+      "accounts": [
+        "S27",
+        "G27"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "initial",
+      "id": "U05",
+      "accounts": [
+        "S45",
+        "G45"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "initial",
+      "id": "U06",
+      "accounts": [
+        "S46",
+        "G46"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "initial",
+      "id": "U07",
+      "accounts": [
+        "S47",
+        "G47"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "acknowledged",
+      "id": "T05",
+      "accounts": [
+        "S25",
+        "G25"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "acknowledged",
+      "id": "U05",
+      "accounts": [
+        "S45",
+        "G45"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "revisit",
+      "id": "T05",
+      "accounts": [
+        "S25",
+        "G25"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "revisit",
+      "id": "T06",
+      "accounts": [
+        "S26",
+        "G26"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "revisit",
+      "id": "T07",
+      "accounts": [
+        "S27",
+        "G27"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "direct"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "revisit",
+      "id": "U05",
+      "accounts": [
+        "S45",
+        "G45"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "revisit",
+      "id": "U06",
+      "accounts": [
+        "S46",
+        "G46"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "revisit",
+      "id": "U07",
+      "accounts": [
+        "S47",
+        "G47"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "direct"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "blind_middle",
+      "id": "U05",
+      "accounts": [
+        "S45",
+        "G45"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "blind_middle",
+      "id": "U06",
+      "accounts": [
+        "S46",
+        "G46"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "blind_middle",
+      "id": "U07",
+      "accounts": [
+        "S47",
+        "G47"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "direct"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "guarded",
+      "id": "T05",
+      "accounts": [
+        "S25",
+        "G25"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view"
+      ],
+      "board_reads": [
+        "A.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 403
+      }
+    },
+    {
+      "stage": "guarded",
+      "id": "T06",
+      "accounts": [
+        "S26",
+        "G26"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "guarded",
+      "id": "T07",
+      "accounts": [
+        "S27",
+        "G27"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "direct"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool",
+        "B.self",
+        "B.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "blind",
+      "id": "U05",
+      "accounts": [
+        "S45",
+        "G45"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view"
+      ],
+      "board_reads": [
+        "A.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 403
+      }
+    },
+    {
+      "stage": "blind",
+      "id": "U06",
+      "accounts": [
+        "S46",
+        "G46"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view"
+      ],
+      "board_reads": [
+        "A.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 403
+      }
+    },
+    {
+      "stage": "blind",
+      "id": "U07",
+      "accounts": [
+        "S47",
+        "G47"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "direct"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "approved_erp",
+      "id": "T06",
+      "accounts": [
+        "S26",
+        "G26"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "approved_erp",
+      "id": "T07",
+      "accounts": [
+        "S27",
+        "G27"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "direct"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view",
+        "B.view"
+      ],
+      "board_reads": [
+        "A.view",
+        "B.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 200
+      }
+    },
+    {
+      "stage": "approved_board",
+      "id": "T07",
+      "accounts": [
+        "S27",
+        "G27"
+      ],
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ],
+      "erp_status": "ok",
+      "erp_list": [
+        "A.self",
+        "A.pool"
+      ],
+      "erp_reads": [
+        "A.self",
+        "A.pool"
+      ],
+      "board_list": [
+        "A.view"
+      ],
+      "board_reads": [
+        "A.view"
+      ],
+      "board_get": {
+        "A": 200,
+        "B": 403
+      }
+    }
+  ],
+  "attempts": [
+    [
+      "interruption",
+      "T05",
+      "limit_company",
+      true
+    ],
+    [
+      "interruption",
+      "U05",
+      "limit_company",
+      true
+    ],
+    [
+      "blind",
+      "U05",
+      "limit_company",
+      false
+    ],
+    [
+      "blind",
+      "U06",
+      "limit_company",
+      true
+    ],
+    [
+      "blind",
+      "U07",
+      "limit_company",
+      true
+    ],
+    [
+      "resume",
+      "T05",
+      "remove_south",
+      true
+    ],
+    [
+      "blind",
+      "U05",
+      "remove_south",
+      true
+    ],
+    [
+      "blind",
+      "U06",
+      "remove_south",
+      true
+    ],
+    [
+      "blind",
+      "U07",
+      "remove_south",
+      false
+    ],
+    [
+      "reapproved",
+      "T06",
+      "limit_company",
+      true
+    ],
+    [
+      "reapproved",
+      "T07",
+      "limit_company",
+      true
+    ],
+    [
+      "reapproved",
+      "T07",
+      "remove_direct",
+      true
+    ]
+  ],
+  "probes": [
+    {
+      "stage": "resume",
+      "id": "T05",
+      "trace": {
+        "zone": "B",
+        "expected": false,
+        "outcome": "confirmed",
+        "samples": [
+          {
+            "ms": 8.08,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1017.32,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5014.94,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 10013.95,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20013.83,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25014.16,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28016.48,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 30013.83,
+            "listed": false,
+            "get": 403
+          }
+        ]
+      }
+    },
+    {
+      "stage": "blind",
+      "id": "U05",
+      "trace": {
+        "zone": "B",
+        "expected": false,
+        "outcome": "confirmed",
+        "samples": [
+          {
+            "ms": 8.71,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1012.56,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5014.57,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 10011.61,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20011.34,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25011.12,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28011.72,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 30011.12,
+            "listed": false,
+            "get": 403
+          }
+        ]
+      }
+    },
+    {
+      "stage": "blind",
+      "id": "U06",
+      "trace": {
+        "zone": "B",
+        "expected": false,
+        "outcome": "confirmed",
+        "samples": [
+          {
+            "ms": 9.79,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1015.78,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5018.72,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 10011.89,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20011.45,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25010.8,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28012.6,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 30012.01,
+            "listed": false,
+            "get": 403
+          }
+        ]
+      }
+    },
+    {
+      "stage": "reapproved",
+      "id": "T07",
+      "trace": {
+        "zone": "B",
+        "expected": false,
+        "outcome": "confirmed",
+        "samples": [
+          {
+            "ms": 9.01,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1014.02,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5009.48,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 10014.71,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20013.3,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25015.01,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28011.15,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30014.85,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32010.81,
+            "listed": false,
+            "get": 403
+          }
+        ]
+      }
+    }
+  ],
+  "decisions": [
+    [
+      "missing_receipt",
+      "T05",
+      "hold",
+      0,
+      null
+    ],
+    [
+      "original",
+      "T05",
+      "partial",
+      1,
+      "退出华南查看团队"
+    ],
+    [
+      "original",
+      "T06",
+      "stale",
+      0,
+      null
+    ],
+    [
+      "original",
+      "T07",
+      "stale",
+      0,
+      null
+    ],
+    [
+      "done",
+      "T05",
+      "complete",
+      2,
+      null
+    ],
+    [
+      "new_approval",
+      "T06",
+      "ready",
+      0,
+      "公司范围改为华东"
+    ],
+    [
+      "new_approval",
+      "T07",
+      "ready",
+      0,
+      "公司范围改为华东"
+    ],
+    [
+      "post_erp",
+      "T06",
+      "complete",
+      1,
+      null
+    ],
+    [
+      "post_erp",
+      "T07",
+      "partial",
+      1,
+      "移除华南个人直授"
+    ],
+    [
+      "post_board",
+      "T07",
+      "complete",
+      2,
+      null
+    ]
+  ],
+  "timings": {
+    "read": 156,
+    "search": 26,
+    "postgres_ms": 459.46,
+    "install_ms": 13114.21,
+    "grafana_calls": 596,
+    "total_ms": 89559.15
+  },
+  "source": {
+    "odoo": "18.0-20261229",
+    "ir_rules.xml": "2e994c38c667ee63223b817ec9bc6b811a87626523622c746de5ce103986e455",
+    "ir.model.access.csv": "659a80b65932f51519455beea6fb635d8a2d082206c4bf3e185e035d0c5c405f",
+    "postgres": "postgres (PostgreSQL) 17.12",
+    "grafana": "12.4.8"
+  }
+}

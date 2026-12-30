@@ -1,0 +1,100 @@
+{
+  "T06": {
+    "confirmed": true,
+    "on": "2026-12-30",
+    "id": "T06",
+    "erp": "S26",
+    "board": "G26",
+    "revision": 2,
+    "job": "跨区接单员",
+    "department": "销售运营部",
+    "tickets": [
+      {
+        "id": "W61",
+        "owner": "T06",
+        "task": "east",
+        "start": "2026-12-16",
+        "end": "2027-01-29",
+        "approved": true
+      },
+      {
+        "id": "W62",
+        "owner": "T06",
+        "task": "support",
+        "start": "2026-12-25",
+        "end": "2026-12-30",
+        "approved": true
+      },
+      {
+        "id": "W63",
+        "owner": "T06",
+        "task": "south_board",
+        "start": "2026-12-30",
+        "end": "2027-01-08",
+        "approved": true
+      }
+    ],
+    "route": [
+      [
+        "own",
+        "none",
+        "AB",
+        3
+      ],
+      [
+        "own",
+        "none",
+        "A",
+        3
+      ]
+    ]
+  },
+  "T07": {
+    "confirmed": true,
+    "on": "2026-12-30",
+    "id": "T07",
+    "erp": "S27",
+    "board": "G27",
+    "revision": 1,
+    "job": "跨区接单员",
+    "department": "销售运营部",
+    "tickets": [
+      {
+        "id": "W71",
+        "owner": "T07",
+        "task": "east",
+        "start": "2026-12-16",
+        "end": "2027-01-29",
+        "approved": true
+      },
+      {
+        "id": "W72",
+        "owner": "T07",
+        "task": "support",
+        "start": "2026-12-25",
+        "end": "2026-12-30",
+        "approved": true
+      }
+    ],
+    "route": [
+      [
+        "own",
+        "none",
+        "AB",
+        17
+      ],
+      [
+        "own",
+        "none",
+        "A",
+        17
+      ],
+      [
+        "own",
+        "none",
+        "A",
+        1
+      ]
+    ]
+  }
+}

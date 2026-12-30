@@ -13,11 +13,12 @@ AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角
 | 复核环节 | 具体发现 |
 | --- | --- |
 | [工单到期](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) | 在 3,570 种限定排期中，到期即撤有 1,372 种会误撤。等到当天没有任何华南工单才清空，有 1,008 种会多留。按在期任务重算与逐日参照一致。 |
-| [交接续办](https://bryanxu3.github.io/AccessRisk/term.html#T05/0) | 对照原审批、执行回读和当前授权。已完成的步骤不再建议执行。遇到[续单](https://bryanxu3.github.io/AccessRisk/term.html#T06/0)或[改成个人直授](https://bryanxu3.github.io/AccessRisk/term.html#T07/0)，先重新送审。 |
+| [交接续办](https://bryanxu3.github.io/AccessRisk/term.html#T05/0) | [三组配对实测](research/term_review/handoff_lab/README.md)。照旧单继续，可能重复操作、误撤[已续期的看板](https://bryanxu3.github.io/AccessRisk/term.html#T06/0)，也可能漏掉[个人直授](https://bryanxu3.github.io/AccessRisk/term.html#T07/0)。后两人停下待审时仍多留两项、三项权限。重新模拟审批并逐步复核后，三人均符合任务要求。 |
 | [实际回读](https://bryanxu3.github.io/AccessRisk/settle.html#probe/remove_team/0/0) | 两次独立启动 Odoo Sales 和 Grafana，48 个检查点结果一致。另做 36 个账号样本的看板实验，撤权的 12 个样本首次搜索仍有结果，但点开都已返回 403。 |
 
 ```sh
 python3.12 -ISB research/term_review/run.py --case T01
+python3.12 -ISB research/term_review/handoff_lab/run.py --case T06
 ```
 
 [本机练习](research/term_review/README.md#reproduce-without-any-services)使用四张规范化 CSV 和一份独立核对清单。把两张任务单改成同日到期，观察建议如何合并。实验只改隔离实例里的合成账号。工具不写入企业系统，也不根据最后一张工单到期推断员工离岗。

@@ -171,6 +171,26 @@ tbody th { font-weight: 530; color: var(--ink) }
 #guard h3 { gap: 6px }
 #guard summary { margin-top: 6px }
 #guard ol { padding: 4px 18px; font-size: 12px }
+#handoff { margin: 10px -14px -9px; border-radius: 0 0 8px 8px; background: white; color: var(--text); box-shadow: inset 0 0 0 1px #d6e2f3 }
+#handoff summary { gap: 7px; padding: 9px 13px; color: var(--blue); min-height: 40px; font-weight: 570 }
+#handoff summary:hover { background: #eef5ff; border-radius: inherit }
+#handoff summary span { margin-right: auto }
+#handoff summary svg:first-child { color: inherit; width: 17px }
+.comparison { padding: 0 14px 13px; text-wrap: pretty }
+.original { border-top: 1px solid var(--rule); padding-top: 10px; display: flex; gap: 11px; font-size: 12px }
+.original b { flex: none; font-weight: 550; color: var(--muted) }
+#handoff ol { padding: 0; list-style-position: inside; line-height: 1.7 }
+#handoff .changed { margin: 8px 0 12px; color: var(--ink) }
+.paths { display: grid; gap: 12px }
+.paths section { --accent: var(--blue); border-left: 3px solid #81aaf1; padding-left: 10px }
+.paths section:nth-child(2) { --accent: #924521; border-color: #eca777 }
+.paths h4 { color: var(--accent); font-size: 13px; font-weight: 600; margin: 0; display: flex; justify-content: space-between; gap: 7px }
+.paths h4 span { color: var(--text); font-size: 12px; font-weight: 500; white-space: nowrap }
+#handoff .paths p { margin-top: 3px; line-height: 1.65 }
+.completed { border-radius: 6px; background: #eef9f5; color: var(--green); margin: 12px 0 9px; padding: 9px 10px; font-size: 12px; line-height: 1.7 }
+.completed b { display: flex; align-items: flex-start; gap: 5px; font-size: 13px; font-weight: 570; margin-bottom: 3px }
+.completed svg { margin-top: 2px; width: 15px }
+.comparison small { display: block; color: var(--muted) }
 #baseline, #probe, #steps { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 13px }
 .verified { gap: 5px; font-size: 12px; font-weight: 510 }
 .verified svg { width: 15px; height: 15px; stroke-width: 2 }

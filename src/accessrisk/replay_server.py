@@ -56,6 +56,7 @@ REVIEW_ASSETS = {
     "/settle.css": "text/css",
     "/term.html": "text/html",
     "/term.js": "text/javascript",
+    "/handoff-data.js": "text/javascript",
     "/term-evidence.js": "text/javascript",
     "/term.css": "text/css",
     "/pair.html": "text/html",

@@ -18,6 +18,7 @@ Run from the repository root with Python 3.12. These checks use only the standar
 
 ```sh
 python3.12 -ISB research/term_review/run.py --check
+python3.12 -ISB research/term_review/handoff_lab/run.py --check
 python3.12 -ISB research/term_review/calendar_grid.py --check
 python3.12 -ISB research/term_review/routes.py --check
 python3.12 -ISB research/term_review/settling.py --check
@@ -81,7 +82,7 @@ python3.12 -ISB research/term_review/run.py --input research/term_review/exports
 | [T06](handoffs/T06.json) | stale | A new task requires the South dashboard. Seek fresh approval. |
 | [T07](handoffs/T07.json) | stale | Effective access is unchanged but its source differs. Rebuild the route. |
 
-The host has to retain the original approved policy and authenticate each inventory and receipt. Steps are checked against the supplied data. The CLI cannot lock either service, prevent concurrent changes or attest the real author of a record. The handoff examples are independent of the native replay.
+The host has to retain the original approved policy and authenticate each inventory and receipt. Steps are checked against the supplied data. The CLI cannot lock either service, prevent concurrent changes or attest the real author of a record. The [paired handoff experiment](handoff_lab/README.md) reconstructs these three trails from real lab observations. Its 26 checkpoints are separate from the calendar’s 48. Replaying both old steps on matched controls caused one repeated company change, one missing dashboard and one retained direct grant. Pausing left two and three excess capabilities on the changed cases until separate synthetic approvals arrived.
 
 ## What the experiments measure
 

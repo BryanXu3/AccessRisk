@@ -12,10 +12,11 @@ An employee stops selling in the South on December 31. Their separate reporting 
 
 - **Planning.** In [3,570 two-ticket schedules](research/term_review/calendar.json), removing every expiring permission caused gaps in 1,372. Keeping grants until the last duty ended left excess access in 1,008. Recomputing active duties matched the daily reference for this bounded model.
 - **Verification.** Two isolated Odoo Sales and Grafana runs agreed at [48 checkpoints](research/term_review/README.md) on synthetic accounts. In a [separate control](https://bryanxu3.github.io/AccessRisk/settle.html#probe/remove_team/0/0), 12 of 12 removals still listed the dashboard on the first search while opening it returned 403.
-- **Handoff.** When an approved change has partly landed, compare each receipt with the fresh inventory. [A renewal](https://bryanxu3.github.io/AccessRisk/term.html#T06/0) or [a different grant source](https://bryanxu3.github.io/AccessRisk/term.html#T07/0) can invalidate the remaining steps.
+- **Handoff.** On [three matched pairs](research/term_review/handoff_lab/README.md), replaying the old steps repeated a change, removed a [renewed dashboard](https://bryanxu3.github.io/AccessRisk/term.html#T06/0) and left a [direct grant](https://bryanxu3.github.io/AccessRisk/term.html#T07/0). Pausing the latter two cases left two and three excess permissions respectively. Separate synthetic approvals resolved both.
 
 ```sh
 python3.12 -ISB research/term_review/run.py --case T01
+python3.12 -ISB research/term_review/handoff_lab/run.py --case T06
 ```
 
 [Try the four-file import](research/term_review/README.md#reproduce-without-any-services) with a separate control manifest. The tool proposes changes for review. Only the isolated experiment modifies its own fixtures.

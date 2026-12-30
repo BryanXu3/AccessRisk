@@ -2,6 +2,8 @@
 
 The [ticket expiry review](research/term_review/README.md) reads pseudonymous controls and CSVs or one reconciled roster in a trusted local directory. Never publish inputs, handoff files, aliases or generated reports. Control totals and file validation cannot authenticate sources, prove completeness or lock an external service. Recheck dependencies in other applications, the current grant source and the entire approval before any manual change. Native replays provision only disposable synthetic accounts and blank dashboards. The static site has no file intake. The offline viewer accepts generated projections as data, never as a record of verified access.
 
+The [handoff exercise](research/term_review/handoff_lab/README.md) uses separate synthetic approval fixtures. A pause leaves a real decision for an operator. Any excess access persists while the decision is pending. Only the disposable replay changes lab memberships. The regular recheck command never resumes a write, authenticates an approver or establishes that an external change occurred exactly once.
+
 The public demo replays synthetic grants and aggregate study results. The local workbench models a directory and its readers. Keep it on loopback. Do not load live employee records, company access logs, database credentials or identity-provider tokens.
 
 The local server writes state under `runs/`. Use a fresh test directory for each trial. Treat exports, audit checkpoints and screenshots as sensitive if you change the supplied fixtures.

@@ -10,6 +10,7 @@
   <link rel="icon" href="access-risk.svg" type="image/svg+xml">
   <link rel="stylesheet" href="term.css">
   <script defer src="term-evidence.js"></script>
+  <script defer src="handoff-data.js"></script>
   <script defer src="term.js"></script>
 </head>
 <body>
@@ -83,7 +84,7 @@
         <section class="proposal" aria-labelledby="plan-title">
           <header><h2 id="plan-title"></h2><span id="status"></span></header>
           <p id="reason"></p>
-          <section id="guard" hidden></section>
+          <section id="guard" aria-label="旧审批交接复核" hidden></section>
           <section id="baseline" aria-label="起点账号与配置"></section>
           <ol id="steps" aria-label="本节点整改建议"></ol>
           <section id="probe" hidden></section>

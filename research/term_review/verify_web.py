@@ -230,7 +230,14 @@ def entry_links(page):
 
 def public_origin(browser, errors):
     # Keep the network offline. Fulfil only the static, same-origin demo assets.
-    allowed = {"term.html", "term.css", "term.js", "term-evidence.js", "access-risk.svg"}
+    allowed = {
+        "term.html",
+        "term.css",
+        "term.js",
+        "term-evidence.js",
+        "handoff-data.js",
+        "access-risk.svg",
+    }
 
     def respond(route):
         url = route.request.url

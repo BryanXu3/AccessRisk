@@ -1,0 +1,22 @@
+# Does a second signature help when the second desk sees the same export?
+
+This is a follow-up on the **same** public casebook as the [simulated panel](../README.md) at [90c0525](https://github.com/BryanXu3/AccessRisk/commit/90c052589a8a0d358f87c9de60f3f2ab29a25a38). The designer has already seen those outcomes. The earlier evaluation and applications will remain frozen. Fix the following comparison and all four packets before collecting new judgments.
+
+## A decision an approver could actually face
+
+Use every ticket-export proposal that could be signed as-is on the review day. This selects 13 confirmations and 12 changes. The other 23 employees were already stopped and do not enter the signing desk. In nine files additional receipts exist. In 16, both versions are identical apart from a desk alias and the order of the files.
+
+For each employee keep the **same original proposal** in both conditions. Show the job, statement, approved and pending tickets, completeness and co-review flags, current abilities and the abilities after each committed operation reconstructed from the two archived ordinary-account runs. Include no predicted requirements, system verdict, provenance of the proposal, activity age, answer key, reviewer prose, measure of success or other side's packet. Include the later receipts for the **supplemented** condition only. The **snapshot** condition receives the original export. Do not announce an omission or mark the condition on a card. An actual receipt is visible by design. This cannot be double-blind.
+
+Use two replications (desks K/L and M/N). Each pair assigns one desk per employee per condition, alternating within the strata with and without receipts after a deterministic shuffle. Flip the first seat for the second replication. Each desk receives one packet with all 25 proposals, once each, separately aliased and permuted. No desk sees two versions of one employee. This balances position within each pair without claiming random sampling from a population.
+
+Four fresh contexts from the same model family must judge the Chinese files without code, prior ballots, repositories or discussion. Collect a signed-off decision, a request for correction or a hold for missing authority, with a short, grounded reason. Reviewers receive identical instructions. Retain all valid decisions. Reject incomplete, invalid, duplicate or out-of-order submissions. Seal all four before reporting outcomes. Context and instruction separation is procedural. It cannot verify the independence of human judgment. The names of the seats are arbitrary.
+
+## Outcomes fixed before collection
+
+The reference is the **earlier** agreed requirement and disposition scored against the original measured route. A safe resolution is eligible for signature. An assessable, unsafe proposal needs correction. A previous deferral or a required separation of duties requires escalation. A new review cannot override the original reference. This new question asks whether a desk can intercept a known bad proposal given the evidence it sees. The original labels can contain shared errors.
+
+* For each replication and condition count unsafe proposals signed, acceptable proposals delayed and exact three-way decisions. Report numerators and denominators, including zeroes. A return and a hold both prevent signing. Only the correct one earns the more specific decision. Show how many approved changes would interrupt held work and how many unchanged approvals would bypass a required stop.
+* Compare the two versions of each case within each replication. List newly intercepted errors, newly signed errors, newly delayed good proposals and newly released good proposals. Report the nine supplemented cases separately from the 16 unchanged controls. Record within-condition agreement between replications, including disagreements.
+* Two signatures required is a separate sensitivity check. Block if either desk with that evidence would withhold approval. Never turn a prevented signature into a successful repair. Report affected people once for this rule. Do not combine replications into 50 or 100 new people or pool these results with the original 48.
+* No human agreement, real-world error rate, processing time or labor savings can be inferred. The packet experiment performs no grant changes. The baseline defects, selection and scoring criteria were known to the designer before this follow-up.

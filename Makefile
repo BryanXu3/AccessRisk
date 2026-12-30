@@ -7,6 +7,8 @@ verify: verify-studies
 	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation research/role_transition research/transition_review research/odoo_sales research/paired_review research/term_review
 
 verify-studies:
+	"$(LAB_PYTHON)" -I -S -B research/term_review/desk/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/term_review/desk/controls.py --check
 	"$(LAB_PYTHON)" -I -S -B research/term_review/handoff_lab/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/term_review/handoff_lab/run.py --compare research/term_review/handoff_lab/repeat.json
 	"$(LAB_PYTHON)" -I -S -B research/term_review/routes.py --check
@@ -73,6 +75,7 @@ verify-public:
 	"$(LAB_PYTHON)" -B scripts/study_iam_replay.py --check
 
 verify-browser:
+	"$(LAB_PYTHON)" -B research/term_review/desk/verify_queue_web.py
 	"$(LAB_PYTHON)" -B research/term_review/verify_handoff_web.py
 	"$(LAB_PYTHON)" -B research/term_review/verify_controls.py
 	"$(LAB_PYTHON)" -B research/term_review/verify_web.py

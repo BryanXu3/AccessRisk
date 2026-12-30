@@ -187,6 +187,9 @@
     return i ? '复核' : '起点';
   }
   function chooseCase() {
+    const queue = $('#queue-link');
+    queue.href = privateMode() ? 'governance.html#request/wide' : 'queue.html#' + item.id;
+    queue.lastElementChild.textContent = privateMode() ? '工作台' : '复核清单';
     const i = report.cases.indexOf(item);
     $('#case-picker').value = privateMode() ? String(i) : item.id;
     $$('[data-case]').forEach((link, j) => {

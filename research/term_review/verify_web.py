@@ -197,6 +197,7 @@ def local_files(page):
     expect(page.locator("#local-banner")).to_be_visible()
     expect(page.locator("#title")).to_have_text(data["cases"][0]["title"])
     assert not page.evaluate("Boolean(window.bad || document.querySelector('img'))")
+    expect(page.locator("#queue-link")).to_have_attribute("href", "governance.html#request/wide")
     assert not page.locator("#cases a, #dates a, #probe a").count()
     page.locator('[data-point="1"]').click()
     expect(page.locator("#baseline")).to_contain_text("推演待核")
@@ -226,6 +227,7 @@ def entry_links(page):
         page.locator('a[href="term.html#T01/1"]').first.click()
         expect(page.locator("#title")).to_be_visible()
         expect(page).to_have_url(URL + "#T01/1")
+        expect(page.locator("#queue-link")).to_have_attribute("href", "queue.html#T01")
 
 
 def public_origin(browser, errors):

@@ -2,7 +2,7 @@
 
 AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角色可读、可导出的字段和区域。复核时，试撤已有授权，查看谁会失去工作所需的权限。演示使用模拟组织，不会变更真实权限。
 
-[复核临时授权](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [试排两张工单](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [跨系统调岗](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [本机复算](#本机复算) · [English](README.md)
+[权限复核清单](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [复核临时授权](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [试排两张工单](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [跨系统调岗](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [本机复算](#本机复算) · [English](README.md)
 
 ## 接单任务到期，两天后还得核数，哪些权限可以收回？
 
@@ -20,6 +20,8 @@ AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角
 python3.12 -ISB research/term_review/run.py --case T01
 python3.12 -ISB research/term_review/handoff_lab/run.py --case T06
 ```
+
+从[复核清单](research/term_review/desk/README.md)按部门、岗位和状态筛选。14 人中 13 人可比较，1 人缺资料。以“员工和权限项”配对计数，7 项超额中有 5 项仍在等重审。
 
 [本机练习](research/term_review/README.md#reproduce-without-any-services)使用四张规范化 CSV 和一份独立核对清单。把两张任务单改成同日到期，观察建议如何合并。实验只改隔离实例里的合成账号。工具不写入企业系统，也不根据最后一张工单到期推断员工离岗。
 

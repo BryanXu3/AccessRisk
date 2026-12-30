@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+  <!-- WebKit's native select sets only the hashed attribute text-overflow:inherit. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-lOf9wkhGLrDKWy9QabXHSDDitdkEbnfIFpuu4V3ME78='; style-src 'sha256-mRixUJUP6dM2Wh7tD3qgTTlgtXSHaXuc/BB8hKppXtw='; style-src-attr 'unsafe-hashes' 'sha256-3oFxofzq3N//6J8H86e9ul4WT2OkJrtonB66gn/TLJw='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23142338%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%2376e3ce%22%20d%3D%22M16%204%2029%2011%2016%2018%203%2011Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%2335b7b1%22%20d%3D%22m3%2016%203-1.6L16%2020l10-5.6%203%201.6-13%207Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23e2faf6%22%20d%3D%22m3%2021%203-1.6L16%2025l10-5.6%203%201.6-13%207Z%22%2F%3E%0A%3C%2Fsvg%3E">
+  <title>权限复核清单 · Access Risk</title>
+  <style>:root {
+  --ink: #152d4b;
+  --text: #405775;
+  --muted: #5a6e88;
+  --blue: #1e57bb;
+  --green: #0a6d60;
+  --orange: #92500c;
+  --red: #ab3f29;
+  --rule: #dbe4f0;
+  --pale: #f7f9fd;
+  --pad: clamp(22px, 2.65vw, 42px);
+  --side: clamp(334px, 28vw, 406px);
+  --gutter: clamp(16px, 1.65vw, 25px);
+  --height: 64px;
+  color: var(--ink);
+  background: white;
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; min-width: 0 }
+body, h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0 }
+[hidden] { display: none !important }
+button, input, select, a { color: inherit; font: inherit }
+button, select, a { cursor: pointer }
+button { background: none; padding: 0; border: 0 }
+button:disabled { color: #78889e; cursor: default }
+a { text-decoration: none }
+code { font: 550 14px/1.45 ui-monospace, "SFMono-Regular", Consolas, monospace }
+svg { flex: none; vertical-align: middle }
+svg:not(.brand svg) { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#error, noscript { display: block; margin: 50px 6%; color: var(--red) }
+.renew, #waiting { color: var(--orange) }
+.resume, .submit, .change { color: var(--blue) }
+.closed, .match { color: var(--green) }
+.manual, .alert { color: var(--red) }
+.hold { color: var(--text) }
+
+.top { border-bottom: 1px solid var(--rule) }
+.bar, main { max-width: 1536px; margin: 0 auto; overflow-wrap: anywhere }
+.bar, .bar span, .toolbar, #toggle, .profile, #person, .pager, .section-title, .accounts dt {
+  display: flex;
+  align-items: center;
+}
+.bar { min-height: var(--height); padding-inline: var(--gutter) var(--pad); gap: 22px; font-size: 13px }
+.brand { gap: 9px; font-size: 18px; font-weight: 680; letter-spacing: -.55px }
+h1 { padding-left: 22px; border-left: 1px solid var(--rule); font-size: 16px; font-weight: 610 }
+.date { gap: 9px; margin-left: auto; color: var(--text) }
+.date time { font-weight: 550 }
+.mode { gap: 5px; color: var(--muted) }
+
+main { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: calc(100vh - var(--height) - 1px) }
+aside { background: var(--pale); border-right: 1px solid var(--rule) }
+.overview { padding: 22px var(--gutter) 15px; color: var(--text); font-size: 13px }
+.toolbar { gap: 11px; margin-bottom: 6px }
+.toolbar h2 { color: var(--ink); font-weight: 640; font-size: 19px; letter-spacing: -.02em }
+#size { color: var(--muted) }
+#toggle, .pager { display: none }
+#waiting { margin-top: 3px; font-weight: 530 }
+.filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 9px; padding: 0 var(--gutter) 18px }
+select, input {
+  width: 100%;
+  height: 39px;
+  background: white;
+  border: 1px solid #cbd8e8;
+  border-radius: 8px;
+  padding-inline: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+select:hover, input:hover { border-color: #8aaddd }
+.search { grid-column: span 2; position: relative }
+.search svg { position: absolute; top: 11px; left: 10px; color: var(--muted); pointer-events: none }
+input[type="search"] { appearance: none; padding-inline: 32px 7px }
+input::placeholder { color: #657891; opacity: 1 }
+#status { width: 94px }
+#reset { font-size: 13px; color: var(--blue); font-weight: 540 }
+#reset:disabled { color: var(--muted); font-weight: 450 }
+#reset:enabled:hover, #more a:hover { text-decoration: underline; text-underline-offset: 4px }
+#people { scrollbar-width: thin; overflow: auto; padding: 8px calc(var(--gutter) / 2) 14px; border-top: 1px solid var(--rule) }
+.person {
+  display: grid;
+  grid-template-columns: minmax(4ch, 14%) minmax(0, 1fr) minmax(5em, auto);
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 9px calc(var(--gutter) / 2);
+  font-weight: 560;
+  border-radius: 8px;
+  line-height: 1.45;
+}
+.person + .person { margin-top: 2px }
+.person:hover { background: #eaf0fa }
+.person[aria-current] { background: #e3edfe; box-shadow: inset 3px 0 var(--blue) }
+.person[aria-current] code { color: var(--blue) }
+.person:focus-visible { outline-offset: -2px }
+.person small { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); font-weight: 450 }
+.person > span:not(.state) { text-wrap: pretty }
+.state { font-size: 13px; text-align: right; max-width: 9em }
+@media screen and (min-width: 801px) and (min-height: 540px) {
+  aside {
+    position: sticky;
+    top: calc(var(--height) + 1px);
+    height: calc(100dvh - var(--height) - 1px);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  main { align-items: start }
+  #picker { display: grid; grid-template-rows: auto minmax(0, 1fr) }
+  #people { overscroll-behavior: contain }
+  .top { position: sticky; top: 0; background: white; z-index: 1 }
+}
+
+article { padding: 26px var(--pad) 28px }
+.profile { justify-content: space-between; gap: 12px }
+#person { gap: 4px 10px; flex-wrap: wrap; font-size: 14px; color: var(--text); font-weight: 500 }
+#identity { color: var(--blue); font-size: 16px; font-weight: 630; margin-right: 2px }
+#position::before { content: "/"; color: #91a3bc; margin-right: 10px }
+#headline { margin: 10px 0 7px; font-size: clamp(23px, 2.05vw, 31px); letter-spacing: -.025em; line-height: 1.4; font-weight: 660; text-wrap: balance }
+#reason, #advice, #unknown { color: var(--text); line-height: 1.8; text-wrap: pretty }
+.review { display: grid; grid-template-columns: minmax(0, 1fr) 41%; margin-block: 22px 25px; border: 1px solid #d5e0ef; border-radius: 14px }
+.scope, .plan { padding: 19px var(--gutter) 21px }
+.section-title { gap: 5px 14px; flex-wrap: wrap; font-size: 13px; color: var(--text) }
+.section-title h3 { font-size: 18px; margin-right: auto; font-weight: 620; color: var(--ink); letter-spacing: -.02em }
+.section-title .alert { background: #fff0e9; padding: 2px 9px; border-radius: 5px; font-weight: 570 }
+#unknown, #advice { margin-top: 10px }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; color: var(--text); margin-top: 8px }
+th, td { padding: 10px 0; border-bottom: 1px solid #e5ebf4; text-align: center; vertical-align: middle }
+th:first-child { text-align: left; width: 41%; padding-right: 8px }
+td:last-child, thead th:last-child, thead th:has(+ [hidden]) { text-align: right }
+thead th { color: var(--muted); font-weight: 480; font-size: 12px; padding: 7px 0 }
+tbody th { font-weight: 520; color: var(--ink) }
+tbody .alert, tbody .change { font-weight: 580 }
+tbody tr:last-child > * { border-bottom: 0 }
+tbody tr:hover > * { background: var(--pale) }
+.plan { background: #f7faff; border-left: 1px solid var(--rule); border-radius: 0 14px 14px 0 }
+#limit { font-size: 12px; color: var(--muted) }
+#steps, #receipts { border-top: 1px solid var(--rule); margin-top: 15px; padding-top: 15px }
+#steps { list-style: none; counter-reset: action; padding-left: 0 }
+#steps li { position: relative; padding-left: 35px; counter-increment: action }
+#steps li + li { margin-top: 18px }
+#steps li::before {
+  content: counter(action);
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e1ecff;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 620;
+  display: grid;
+  place-items: center;
+}
+#steps small { color: var(--blue); font-size: 13px; font-weight: 550 }
+#steps strong { margin-block: 2px 4px; display: block; font-size: 15px; font-weight: 600 }
+#steps p { color: var(--text); font-size: 13px; line-height: 1.75; text-wrap: pretty }
+#receipts h4 { color: var(--green); font-weight: 570 }
+#done { margin-top: 5px; padding-left: 1.25em; color: var(--text); font-size: 13px }
+#more a, #clear { color: var(--blue); font-weight: 540 }
+.facts { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 20px; font-size: 13px; margin-top: 12px }
+.facts dl > div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: baseline }
+.facts dl > div + div { margin-top: 9px }
+.facts dt { color: var(--muted) }
+.facts .accounts > div { grid-template-columns: minmax(118px, 27%) 1fr; gap: 16px }
+.accounts dt { align-items: baseline; justify-content: space-between; gap: 8px }
+.accounts code { font-size: 13px; color: var(--text); font-weight: 500 }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 22px; padding-top: 15px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted) }
+#empty { padding: 13vh 22px; text-align: center }
+#empty h2 { font-size: 21px; font-weight: 620 }
+#empty p { margin-block: 6px 16px; color: var(--muted) }
+
+@media (max-width: 1210px) {
+  :root { --pad: 22px; --gutter: 17px }
+  .overview { font-size: 12.5px }
+  .person { font-size: 13px; gap: 8px }
+  .section-title { gap: 4px 10px }
+  .section-title h3 { font-size: 17px }
+  .review { grid-template-columns: minmax(0, 1fr) 40% }
+  #advice { font-size: 13px }
+  .facts { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 15px }
+}
+@media (max-width: 1040px) {
+  .review { grid-template-columns: 1fr }
+  .plan { border: 0; border-top: 1px solid var(--rule); border-radius: 0 0 14px 14px }
+  .scope, .plan { padding-block: 15px }
+  th, td { padding-block: 8px }
+  .facts { grid-template-columns: 1fr; gap: 9px }
+  .facts dl > div, .facts .accounts > div { grid-template-columns: 124px 1fr; gap: 16px }
+}
+@media (max-width: 800px) {
+  :root { --pad: clamp(15px, 4.5vw, 30px); --gutter: var(--pad); --height: 58px }
+  main { display: block }
+  .bar { gap: 10px 16px }
+  h1 { padding-left: 16px }
+  aside { border: 0; border-bottom: 1px solid var(--rule) }
+  .overview { padding-block: 11px 13px; font-size: 13px }
+  .toolbar { margin-bottom: 2px; gap: 9px }
+  .toolbar h2 { font-size: 16px }
+  #toggle { display: flex; color: var(--blue); margin-left: auto; gap: 3px; min-height: 38px; font-weight: 550 }
+  #toggle[aria-expanded=true] svg { transform: rotate(180deg) }
+  #people { max-height: 46dvh }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)) 104px; padding-bottom: 13px }
+  #status { width: 100% }
+  input, select { height: 42px; font-size: 16px }
+  .search svg { top: 13px }
+  #reset { font-size: 14px }
+  .person { grid-template-columns: minmax(5ch, 15%) minmax(0, 1fr) minmax(6em, auto) }
+  article { padding-block: 14px 24px }
+  .pager { display: flex; flex: none; gap: 6px }
+  .pager button { width: 38px; height: 38px; color: var(--blue); border: 1px solid #cedcef; border-radius: 8px }
+  .pager button:disabled { color: #9cacbf; border-color: var(--rule) }
+  #headline { margin-top: 7px; scroll-margin-top: 65px }
+  .review { margin-block: 17px 20px }
+  #advice { font-size: 14px }
+}
+@media (max-width: 620px) {
+  .bar { display: grid; grid-template-columns: auto 1fr; gap: 5px 13px; padding-block: 10px; font-size: 12px }
+  .brand { font-size: 16px; gap: 7px }
+  .brand svg { width: 25px; height: 25px }
+  h1 { padding-left: 13px; font-size: 15px }
+  .date { margin: 0; gap: 6px }
+  .mode { justify-self: end }
+  .overview { font-size: 12.5px }
+  #person { gap: 2px 6px; font-size: 13px }
+  #identity { font-size: 15px }
+  #position::before { margin-right: 6px }
+  #headline { font-size: 22px }
+  #reason { font-size: 13px }
+  .scope, .plan { padding-inline: 14px }
+  .section-title { font-size: 12px; gap: 4px 8px }
+  .section-title h3 { font-size: 16px }
+  table { font-size: 12.5px }
+  th:first-child { width: 42%; padding-right: 4px }
+  .facts dl > div { grid-template-columns: 90px 1fr; gap: 10px }
+  .facts .accounts > div { grid-template-columns: 103px 1fr; gap: 11px }
+  .facts .accounts { padding-top: 11px; margin-top: 3px; border-top: 1px solid var(--rule) }
+  footer { margin-top: 17px; padding-top: 12px }
+}
+@media (max-width: 409px) {
+  .filters { grid-template-columns: 1fr 1fr }
+  .search { grid-column: span 2 }
+  #reset { grid-row: 3; grid-column: 2 }
+  #status { grid-row: 3; grid-column: 1 }
+  .section-title .alert { padding: 2px 5px }
+  .section-title { gap: 3px 6px }
+  th:first-child { width: 40% }
+  #person { display: grid; grid-template-columns: auto 1fr }
+  #identity { grid-row: span 2 }
+  #position::before { display: none }
+  .person { grid-template-columns: minmax(4ch, 17%) minmax(0, 1fr) minmax(5em, auto) }
+}
+@media (max-width: 365px) {
+  .unit { display: none }
+}
+@page { margin: 15mm }
+@media print {
+  :root { --gutter: 0; --pad: 0; --height: auto; font-size: 10pt }
+  aside, .pager, #more, .method, #empty, .sr-only { display: none !important }
+  main, .review, .facts { display: block; min-height: 0 }
+  .bar { display: flex; flex-wrap: wrap; gap: 8pt 14pt; padding: 0 0 8pt }
+  .date { margin-left: auto }
+  article { padding-block: 10pt }
+  #person { display: flex }
+  #position::before { display: inline }
+  #headline { font-size: 17pt }
+  .review, .plan { background: white; border: none; margin: 0 }
+  .scope, .plan, .evidence { border-top: 1px solid var(--rule); padding: 8pt 0 0; margin-top: 10pt }
+  tr, li, dl > div, #receipts { break-inside: avoid }
+  .section-title, h2, h3, h4 { break-after: avoid }
+  th, td { padding-block: 3pt }
+  .facts .accounts { margin-top: 5pt; padding-top: 0; border: 0 }
+  .facts dl > div, .facts .accounts > div { grid-template-columns: 120px 1fr; gap: 16px }
+  .facts dl > div + div, #advice, #steps li + li { margin-top: 5pt }
+  #steps, #receipts { margin-top: 6pt; padding-top: 6pt }
+  #steps li { padding-left: 26px }
+  #steps li::before { border: 1px solid currentColor; height: 18px; width: 18px }
+}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <span class="brand">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>
+        Access Risk
+      </span>
+      <h1>权限复核清单</h1>
+      <span class="date">复核日 <time id="day"></time></span>
+      <span class="mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+        <span id="mode"></span>
+      </span>
+    </div>
+  </header>
+  <main hidden>
+    <aside aria-label="人员清单">
+      <div class="overview">
+        <div class="toolbar">
+          <h2 id="workload"></h2>
+          <span id="size"></span>
+          <button id="toggle" type="button" aria-expanded="false" aria-controls="picker">
+            筛选与选人
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p id="coverage"></p>
+        <p id="waiting" hidden></p>
+      </div>
+      <div id="picker">
+        <div class="filters" role="search" aria-label="筛选复核人员">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input type="search" id="query" aria-label="搜索人员、账号或有效工单编号" placeholder="人员、账号或工单编号" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="80">
+          </label>
+          <select id="status" aria-label="复核状态" autocomplete="off"></select>
+          <select id="department" aria-label="部门" autocomplete="off"></select>
+          <select id="job" aria-label="岗位" autocomplete="off"></select>
+          <button id="reset" type="button">重置筛选</button>
+        </div>
+        <p class="sr-only" id="keys">在列表内可用上下方向键切换人员，Home 和 End 选择首尾。</p>
+        <div id="people" role="group" aria-label="选择复核人员" aria-describedby="keys"></div>
+      </div>
+    </aside>
+    <article id="detail" aria-labelledby="headline">
+      <header class="intro">
+        <div class="profile">
+          <p id="person"><code id="identity"></code><span id="office"></span><span id="position"></span></p>
+          <div class="pager">
+            <button id="prev" type="button" aria-label="上一人"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button id="next" type="button" aria-label="下一人"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <h2 id="headline" tabindex="-1"></h2>
+        <p id="reason"></p>
+      </header>
+      <div class="review">
+        <section class="scope" aria-labelledby="scope-title">
+          <div class="section-title">
+            <h3 id="scope-title"></h3>
+            <span id="extra"></span><span id="missing"></span>
+          </div>
+          <p id="unknown" hidden>权限与工单依据尚待确认，暂无法判断超额或缺失。</p>
+          <table aria-label="对照有效工单逐项核对权限">
+            <thead>
+              <tr><th scope="col">权限项</th><th scope="col">工单范围</th><th scope="col">当前</th><th scope="col" id="outcome">建议</th></tr>
+            </thead>
+            <tbody id="rights"></tbody>
+          </table>
+        </section>
+        <section class="plan" aria-labelledby="plan-title">
+          <div class="section-title">
+            <h3 id="plan-title">今日建议</h3>
+            <span id="limit"></span>
+          </div>
+          <p id="advice"></p>
+          <ol id="steps" aria-label="建议复核顺序"></ol>
+          <section id="receipts" hidden>
+            <h4>已完成并核实</h4>
+            <ul id="done"></ul>
+          </section>
+        </section>
+      </div>
+      <section class="evidence" aria-labelledby="evidence-title">
+        <div class="section-title">
+          <h3 id="evidence-title">复核依据</h3>
+          <span id="more"></span>
+        </div>
+        <div class="facts">
+          <dl>
+            <div><dt>有效工单</dt><dd id="tickets"></dd></div>
+            <div><dt>下次工单变化</dt><dd id="boundary"></dd></div>
+            <div><dt>清单版本</dt><dd id="revision"></dd></div>
+          </dl>
+          <dl class="accounts">
+            <div><dt>Odoo <code id="erp"></code></dt><dd id="odoo"></dd></div>
+            <div><dt>Grafana <code id="board"></code></dt><dd id="grafana"></dd></div>
+          </dl>
+        </div>
+      </section>
+      <footer><p id="notice"></p><p class="method">超额和缺失按每人的权限项累计，不含待补证人员。</p></footer>
+    </article>
+    <section id="empty" hidden>
+      <h2>没有符合条件的人员</h2>
+      <p>请核对编号或放宽筛选条件。</p>
+      <button id="clear" type="button">显示全部人员</button>
+    </section>
+    <p class="sr-only" id="notice-change" role="status" aria-atomic="true"></p>
+  </main>
+  <noscript>请启用 JavaScript 查看权限复核清单。</noscript>
+  <p id="error" role="alert" hidden>清单数据不完整，无法用于复核。请重新生成报告。</p>
+  <script type="application/json" id="source">{"schema":"accessrisk.queue.v1","demo":true,"as_of":"2026-12-30","through":"2027-01-03","catalog":{"A.self":"华东 · 本人报价","A.pool":"华东 · 待分配报价","A.peer":"华东 · 同事报价","A.view":"华东 · 查看看板","A.edit":"华东 · 编辑看板","B.self":"华南 · 本人报价","B.pool":"华南 · 待分配报价","B.peer":"华南 · 同事报价","B.view":"华南 · 查看看板","B.edit":"华南 · 编辑看板"},"rows":[{"id":"T01","department":"销售运营部","job":"跨区接单员","erp":"S21","board":"G21","revision":1,"status":"match","reason":"本次清单中的实际授权符合有效任务。下一次任务变化时再复核。","advice":"当前权限覆盖有效工单，未发现需要调整的授权来源。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":"2026-12-31","config":{"odoo":"个人销售 · 华东和华南","grafana":"华东查看团队、华南查看团队"},"active":["W11","W12","W13"],"required":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"allowed":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"current":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"extra":[],"missing":[],"cue":"支援分两次到期"},{"id":"T02","department":"销售运营部","job":"跨区接单员","erp":"S22","board":"G22","revision":1,"status":"match","reason":"本次清单中的实际授权符合有效任务。下一次任务变化时再复核。","advice":"当前权限覆盖有效工单，未发现需要调整的授权来源。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":"2026-12-31","config":{"odoo":"个人销售 · 华东和华南","grafana":"华东查看团队、华南查看团队"},"active":["W21","W22"],"required":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"allowed":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"current":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"extra":[],"missing":[],"cue":"原单与续单同日交接"},{"id":"T03","department":"销售运营部","job":"跨区接单员","erp":"S23","board":"G23","revision":1,"status":"submit","reason":"有新的整改建议。先核准业务范围和变更顺序，再由负责人送审。","advice":"仍有其他授权路径覆盖任务。移除冗余来源，实际可见范围保持不变。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[{"system":"Grafana","change":"移除华南个人直授","rights":["A.self","A.pool","A.view","B.self","B.pool","B.view"]}],"next_date":"2026-12-31","config":{"odoo":"个人销售 · 华东和华南","grafana":"华东查看团队、华南查看团队、华南个人直授"},"active":["W31","W32","W33"],"required":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"allowed":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"current":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"extra":[],"missing":[],"cue":"两张单共用一块看板"},{"id":"T04","department":"销售运营部","job":"跨区接单员","erp":"S24","board":"G24","revision":1,"status":"match","reason":"本次清单中的实际授权符合有效任务。下一次任务变化时再复核。","advice":"当前权限覆盖有效工单，未发现需要调整的授权来源。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":"2026-12-31","config":{"odoo":"个人销售 · 华东和华南","grafana":"华东查看团队、华南查看团队"},"active":["W41","W42"],"required":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"allowed":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"current":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"extra":[],"missing":[],"cue":"下一张任务还没开始"},{"id":"T05","department":"销售运营部","job":"跨区接单员","erp":"S25","board":"G25","revision":1,"status":"resume","reason":"已核对前 1 步，保留已确认的结果。只复核剩余步骤。","advice":"华南看板已无有效用途，移除相应来源。保留其他当班任务。","proof":"partial","done":1,"next":"退出华南查看团队","acknowledged":["公司范围改为华东"],"steps":[{"system":"Grafana","change":"退出华南查看团队","rights":["A.self","A.pool","A.view"]}],"next_date":null,"config":{"odoo":"个人销售 · 华东","grafana":"华东查看团队、华南查看团队"},"active":["W51"],"required":["A.self","A.pool","A.view"],"allowed":["A.self","A.pool","A.view"],"current":["A.self","A.pool","A.view","B.view"],"extra":["B.view"],"missing":[],"cue":"报价已收，看板待收"},{"id":"T06","department":"销售运营部","job":"跨区接单员","erp":"S26","board":"G26","revision":2,"status":"renew","reason":"清单由第 1 版变为第 2 版，新增工单 W63。按旧单的目标配置将缺少华南 · 查看看板。旧审批失效，请按当前任务和授权来源重审。","advice":"华南接单已结束，核数仍需看板。收回华南报价，保留独立查看权限。","proof":"stale","done":0,"next":null,"acknowledged":[],"steps":[{"system":"Odoo","change":"公司范围改为华东","rights":["A.self","A.pool","A.view","B.view"]}],"next_date":null,"config":{"odoo":"个人销售 · 华东和华南","grafana":"华东查看团队、华南查看团队"},"active":["W61","W63"],"required":["A.self","A.pool","A.view","B.view"],"allowed":["A.self","A.pool","A.view","B.view"],"current":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"extra":["B.self","B.pool"],"missing":[],"cue":"审批后补了一张续单"},{"id":"T07","department":"销售运营部","job":"跨区接单员","erp":"S27","board":"G27","revision":1,"status":"renew","reason":"已无华南查看团队，另有华南个人直授。旧审批失效，请按当前任务和授权来源重审。","advice":"华南报价和看板均无在期工单支持。移除华南公司范围和看板来源，保留华东当班权限。","proof":"stale","done":0,"next":null,"acknowledged":[],"steps":[{"system":"Odoo","change":"公司范围改为华东","rights":["A.self","A.pool","A.view","B.view"]},{"system":"Grafana","change":"移除华南个人直授","rights":["A.self","A.pool","A.view"]}],"next_date":null,"config":{"odoo":"个人销售 · 华东和华南","grafana":"华东查看团队、华南个人直授"},"active":["W71"],"required":["A.self","A.pool","A.view"],"allowed":["A.self","A.pool","A.view"],"current":["A.self","A.pool","A.view","B.self","B.pool","B.view"],"extra":["B.self","B.pool","B.view"],"missing":[],"cue":"团队授权改成了直授"},{"id":"T08","department":"销售内控部","job":"报价复核员","erp":"S28","board":"G28","revision":1,"status":"match","reason":"本次清单中的实际授权符合有效任务。下一次任务变化时再复核。","advice":"当前权限覆盖有效工单，未发现需要调整的授权来源。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":"2026-12-31","config":{"odoo":"全部报价 · 华东","grafana":"华东查看团队"},"active":["W81"],"required":["A.self","A.pool","A.peer","A.view"],"allowed":["A.self","A.pool","A.peer","A.view"],"current":["A.self","A.pool","A.peer","A.view"],"extra":[],"missing":[],"cue":"职责短暂重叠"},{"id":"T09","department":"销售运营部","job":"跨区接单员","erp":"S29","board":"G29","revision":1,"status":"match","reason":"本次清单中的实际授权符合有效任务。下一次任务变化时再复核。","advice":"当前权限覆盖有效工单，未发现需要调整的授权来源。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":"2027-01-01","config":{"odoo":"个人销售 · 华东","grafana":"华东查看团队"},"active":["W91"],"required":["A.self","A.pool","A.view"],"allowed":["A.self","A.pool","A.view"],"current":["A.self","A.pool","A.view"],"extra":[],"missing":[],"cue":"最后一张工单到期"},{"id":"T10","department":"销售运营部","job":"跨区接单员","erp":"S30","board":"G30","revision":1,"status":"hold","reason":"资料不足，保留原状。核对在期职责、身份和授权来源。","advice":"工单清单不完整或快照未在当天确认。补齐证据后再审核，暂不变更。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":null,"config":null,"active":null,"required":null,"allowed":null,"current":null,"extra":null,"missing":null,"cue":"工单清单缺页"},{"id":"T11","department":"销售内控部","job":"报价复核员","erp":"S31","board":"G31","revision":1,"status":"match","reason":"本次清单中的实际授权符合有效任务。下一次任务变化时再复核。","advice":"当前权限覆盖有效工单，未发现需要调整的授权来源。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":"2026-12-31","config":{"odoo":"无销售组 · 华东","grafana":"华东编辑团队"},"active":["W111"],"required":["A.view","A.edit"],"allowed":["A.view","A.edit"],"current":["A.view","A.edit"],"extra":[],"missing":[],"cue":"从维护转为复核"},{"id":"T12","department":"渠道销售部","job":"客户代表","erp":"S32","board":"G32","revision":1,"status":"manual","reason":"当前授权目录内没有可行方案。需人工拆分任务或调整角色设计。","advice":"个人销售还可读取待分配报价。没有只允许本人报价的合规角色。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":"2027-01-03","config":{"odoo":"个人销售 · 华东","grafana":"无看板授权"},"active":["W121"],"required":["A.self"],"allowed":["A.self"],"current":["A.self","A.pool"],"extra":["A.pool"],"missing":[],"cue":"现有角色粒度不足"},{"id":"T13","department":"销售运营部","job":"跨区接单员","erp":"S33","board":"G33","revision":1,"status":"match","reason":"本次清单中的实际授权符合有效任务。下一次任务变化时再复核。","advice":"当前权限覆盖有效工单，未发现需要调整的授权来源。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":"2026-12-31","config":{"odoo":"个人销售 · 华东","grafana":"华东查看团队"},"active":["W131"],"required":["A.self","A.pool","A.view"],"allowed":["A.self","A.pool","A.view"],"current":["A.self","A.pool","A.view"],"extra":[],"missing":[],"cue":"明天开始华南核数"},{"id":"T14","department":"渠道销售部","job":"小组接单员","erp":"S34","board":"G34","revision":1,"status":"match","reason":"本次清单中的实际授权符合有效任务。下一次任务变化时再复核。","advice":"现有角色还包含审批明确允许的附带权限，在当前目录中无法再缩小。","proof":"none","done":0,"next":null,"acknowledged":[],"steps":[],"next_date":"2027-01-01","config":{"odoo":"个人销售 · 华东","grafana":"华东查看团队"},"active":["W142","W141"],"required":["A.self","A.view"],"allowed":["A.self","A.pool","A.view"],"current":["A.self","A.pool","A.view"],"extra":[],"missing":[],"cue":"审批明确允许待分配"}],"summary":{"people":14,"known":13,"by_status":{"resume":1,"renew":2,"submit":1,"manual":1,"hold":1,"match":8,"closed":0},"extra":7,"missing":0,"pending_extra":5}}</script>
+  <script>(function reviewQueue() {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  // The list groups decisions, keeping the original order within each group.
+  const labels = {
+    renew: '待重审', resume: '可接续', submit: '待申请', manual: '人工处理',
+    hold: '待补证', match: '无需变更', closed: '已完结'
+  };
+  const titles = {
+    renew: '旧审批已失效，需重新送审',
+    resume: '可接续原审批，只复核下一步',
+    submit: '有新的调整建议，需申请审批',
+    manual: '现有授权无法满足要求，转人工处理',
+    hold: '先补齐证据，暂缓变更',
+    match: '符合当前工单，无需变更',
+    closed: '已核对最终权限，无需重复处理'
+  };
+  const limits = {
+    renew: '重审通过后再调整', resume: '仅核对下一步', submit: '待审批',
+    manual: '需人工判断', hold: '待补证', match: '', closed: ''
+  };
+  const order = Object.keys(labels);
+  const actionable = row => !['match', 'closed'].includes(row.status);
+  const difference = (left, right) => left.filter(key => !right.includes(key));
+  const unique = items => [...new Set(items)];
+  const same = (items, expected) => items.length === expected.length &&
+    items.every(key => expected.includes(key));
+
+  function check(data) {
+    if (data.schema !== 'accessrisk.queue.v1' || typeof data.demo !== 'boolean' ||
+        !Array.isArray(data.rows) || !data.rows.length || data.rows.length > 100 ||
+        unique(data.rows.map(r => r.id)).length !== data.rows.length) return false;
+    const validRights = items => Array.isArray(items) && unique(items).length === items.length &&
+      items.every(key => Object.hasOwn(data.catalog, key));
+    return data.rows.every(r => {
+      if (!order.includes(r.status) || !/^[A-Za-z0-9_-]{1,32}$/.test(r.id) ||
+          ![r.id, r.department, r.job, r.erp, r.board, r.advice, r.reason].every(
+            value => typeof value === 'string' && value.length
+          ) || !Array.isArray(r.acknowledged) || !Array.isArray(r.steps) ||
+          r.steps.some(s => !validRights(s.rights) || !['Odoo', 'Grafana'].includes(s.system)) ||
+          (r.status === 'resume' && (!r.next || r.steps[0]?.change !== r.next))) return false;
+      const fields = [r.current, r.required, r.allowed, r.extra, r.missing];
+      if (r.status === 'hold') return [...fields, r.active, r.config].every(v => v === null);
+      return fields.every(validRights) && Array.isArray(r.active) && r.config &&
+        same(r.extra, difference(r.current, r.allowed)) &&
+        same(r.missing, difference(r.required, r.current));
+    });
+  }
+
+  let data;
+  try {
+    data = JSON.parse($('source').textContent);
+    if (!check(data)) throw new Error('Invalid review data');
+  } catch {
+    $('error').hidden = false;
+    return;
+  }
+  const demo = data.demo === true;
+  const rows = data.rows.slice().sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+  const compact = matchMedia('(max-width: 800px)');
+  let view = [], current = null;
+
+  function options(select, entries) {
+    select.replaceChildren(...entries.map(([value, label]) => {
+      const option = element('option', label);
+      option.value = value;
+      return option;
+    }));
+  }
+
+  function jobs() {
+    const department = $('department').value;
+    const matching = rows.filter(r => !department || department === r.department);
+    options($('job'), [['', '全部岗位'], ...unique(matching.map(r => r.job)).map(job => [job, job])]);
+  }
+
+  // A held review has no trustworthy denominator. Never turn an unknown set into an empty one.
+  function overview() {
+    const known = view.filter(r => r.status !== 'hold');
+    const waiting = view.filter(r => r.status === 'renew');
+    const total = (group, field) => group.reduce((n, r) => n + r[field].length, 0);
+    const pending = view.filter(actionable).length;
+    const unknown = view.length - known.length;
+    $('workload').textContent = view.length ? pending + ' 人需处理' : '没有匹配人员';
+    $('size').textContent = (filtered() ? '筛选后 ' : '共 ') + view.length + ' 人';
+    const scope = '已核 ' + known.length + ' 人' + (unknown ? '，' + unknown + ' 人待补证' : '');
+    const delta = '超额 ' + total(known, 'extra') + ' 项，缺失 ' + total(known, 'missing') + ' 项';
+    $('coverage').textContent = known.length ? scope + ' · ' + delta :
+      unknown ? unknown + ' 人待补证，超额和缺失均待核' : '请核对编号或放宽筛选条件。';
+    $('waiting').hidden = !waiting.length;
+    $('waiting').textContent = waiting.length ?
+      waiting.length + ' 人待重审，等待期间超额 ' + total(waiting, 'extra') + ' 项' : '';
+    $('reset').disabled = !filtered();
+  }
+
+  function entry(row) {
+    const item = element(demo ? 'a' : 'button', null, 'person');
+    if (demo) item.href = '#' + row.id;
+    else item.type = 'button';
+    const details = element('span');
+    if (demo && row.cue) {
+      const profile = element('small');
+      profile.append(element('span', row.department + ' · ', 'unit'), row.job);
+      details.append(element('span', row.cue), profile);
+    } else details.append(element('span', row.department), element('small', row.job));
+    const status = element('span', null, 'state');
+    status.append(element('span', labels[row.status], row.status));
+    if (row.status === 'hold') status.append(element('small', '权限待核'));
+    else {
+      const delta = [];
+      if (row.extra.length) delta.push('超额 ' + row.extra.length + ' 项');
+      if (row.missing.length) delta.push('缺失 ' + row.missing.length + ' 项');
+      if (delta.length) status.append(element('small', delta.join(' · ')));
+    }
+    item.append(element('code', row.id), details, status);
+    item.addEventListener('click', event => {
+      if (demo && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+      event.preventDefault();
+      select(row, 'push');
+      if (compact.matches) {
+        fold(true);
+        $('headline').focus();
+      }
+    });
+    return item;
+  }
+
+  function permissions(row, steps) {
+    const unknown = row.status === 'hold';
+    $('scope-title').textContent = row.status === 'renew' ? '等待重审期间' : '当前权限';
+    for (const [field, label] of [['extra', '超额'], ['missing', '缺失']]) {
+      const target = $(field);
+      target.textContent = label + (unknown ? '待核' : ' ' + row[field].length + ' 项');
+      target.classList.toggle('alert', !unknown && row[field].length > 0);
+    }
+    $('unknown').hidden = !unknown;
+    document.querySelector('table').hidden = unknown;
+    $('rights').replaceChildren();
+    if (unknown) return;
+    $('outcome').hidden = !steps.length;
+    $('outcome').textContent = row.status === 'resume' ? '下一步后' : '建议';
+    const final = steps.at(-1)?.rights;
+    // Put exceptions before unchanged requirements and explicitly allowed optional rights.
+    for (const key of unique([...row.extra, ...row.missing, ...row.required, ...row.allowed])) {
+      const present = row.current.includes(key);
+      const extra = row.extra.includes(key), missing = row.missing.includes(key);
+      const scope = row.required.includes(key) ? '必需' : row.allowed.includes(key) ? '可附带' : '范围外';
+      const actual = extra ? '超额' : missing ? '缺失' : present ? '已有' : '未持有';
+      const tr = element('tr');
+      const name = element('th', data.catalog[key]);
+      name.scope = 'row';
+      tr.append(name, element('td', scope), element('td', actual, extra || missing ? 'alert' : ''));
+      if (final) {
+        const keep = final.includes(key);
+        const unresolved = (extra && keep) || (missing && !keep);
+        const effect = unresolved ? (extra ? '仍超额' : '仍缺失') :
+          present ? (keep ? '保留' : '收回') : (keep ? '补齐' : '不授予');
+        tr.append(element('td', effect, unresolved ? 'alert' : keep !== present ? 'change' : ''));
+      }
+      $('rights').append(tr);
+    }
+  }
+
+  function proposal(row, steps) {
+    $('limit').textContent = limits[row.status];
+    $('advice').textContent = row.advice;
+    $('steps').replaceChildren();
+    $('steps').hidden = !steps.length;
+    let before = row.current;
+    for (const step of steps) {
+      const item = element('li');
+      const target = step.system === 'Odoo' ? row.erp : row.board;
+      const after = step.rights;
+      const delta = [];
+      for (const [label, keys] of [['收回', difference(before, after)], ['补齐', difference(after, before)]]) {
+        if (keys.length) delta.push(label + ' ' + keys.length + ' 项（' + keys.map(k => data.catalog[k]).join('、') + '）');
+      }
+      item.append(element('small', step.system + ' · ' + target), element('strong', step.change),
+        element('p', delta.length ? '预计' + delta.join('，') : '预计可用权限不变。'));
+      $('steps').append(item);
+      before = after;
+    }
+    $('receipts').hidden = !row.acknowledged.length;
+    $('done').replaceChildren(...row.acknowledged.map(text => element('li', text)));
+  }
+
+  function detail(row) {
+    const hold = row.status === 'hold';
+    const steps = row.status === 'resume' ? row.steps.slice(0, 1) :
+      ['submit', 'renew'].includes(row.status) ? row.steps : [];
+    $('identity').textContent = row.id;
+    $('office').textContent = row.department;
+    $('position').textContent = row.job;
+    $('headline').textContent = titles[row.status];
+    $('reason').textContent = row.reason;
+    permissions(row, steps);
+    proposal(row, steps);
+    $('tickets').textContent = hold ? '待核' : row.active.join('、') || '无';
+    $('boundary').textContent = hold ? '待核' : row.next_date || '至 ' + data.through + ' 无变化';
+    $('revision').textContent = '第 ' + row.revision + ' 版';
+    for (const key of ['erp', 'board']) $(key).textContent = row[key];
+    for (const key of ['odoo', 'grafana']) $(key).textContent = hold ? '待核' : row.config[key];
+    if (demo) $('more').firstChild.href = 'term.html#' + row.id + '/0';
+  }
+
+  function select(row, historyMode) {
+    current = row;
+    $('empty').hidden = !!row;
+    $('detail').hidden = !row;
+    $('notice-change').textContent = $('size').textContent + (row ? '，' + row.id + '，' +
+      titles[row.status] : '，没有匹配人员');
+    if (!row) return;
+    const index = view.indexOf(row);
+    const items = $('people').children;
+    for (const item of items) {
+      item.tabIndex = -1;
+      item.removeAttribute('aria-current');
+    }
+    const selected = items[index];
+    selected.tabIndex = 0;
+    selected.setAttribute('aria-current', 'true');
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === view.length - 1;
+    detail(row);
+    const box = selected.getBoundingClientRect(), list = $('people').getBoundingClientRect();
+    if (box.top < list.top) $('people').scrollTop += box.top - list.top;
+    else if (box.bottom > list.bottom) $('people').scrollTop += box.bottom - list.bottom;
+    if (demo && location.hash !== '#' + row.id) {
+      if (historyMode === 'push') location.hash = row.id;
+      else history.replaceState(null, '', '#' + row.id);
+    }
+  }
+
+  function filtered() {
+    return ['department', 'job', 'status', 'query'].some(id => $(id).value);
+  }
+
+  function filter(preferred = current) {
+    const status = $('status').value, department = $('department').value, job = $('job').value;
+    const query = $('query').value.trim().toLowerCase();
+    view = rows.filter(row =>
+      (!department || department === row.department) && (!job || row.job === job) &&
+      (!status || (status === 'pending' ? actionable(row) : status === row.status)) &&
+      (!query || [row.id, row.erp, row.board, ...(row.active || [])].some(
+        id => id.toLowerCase().includes(query)
+      ))
+    );
+    overview();
+    $('people').replaceChildren(...view.map(entry));
+    select(view.includes(preferred) ? preferred : view[0]);
+  }
+
+  function reset(preferred = current) {
+    for (const id of ['department', 'status', 'query']) $(id).value = '';
+    jobs();
+    filter(preferred);
+  }
+
+  function fold(closed) {
+    $('toggle').setAttribute('aria-expanded', String(!closed));
+    $('picker').hidden = compact.matches && closed;
+    if (!$('picker').hidden && current) select(current);
+  }
+
+  $('department').addEventListener('change', () => { jobs(); filter(); });
+  for (const id of ['job', 'status']) $(id).addEventListener('change', () => filter());
+  $('query').addEventListener('input', () => filter());
+  for (const id of ['reset', 'clear']) $(id).addEventListener('click', () => {
+    reset();
+    if ($('picker').hidden) $('toggle').focus();
+    else $('query').focus();
+  });
+  $('people').addEventListener('keydown', event => {
+    const index = view.indexOf(current);
+    const targets = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: view.length - 1 };
+    if (!Object.hasOwn(targets, event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const target = targets[event.key];
+    if (view[target]) {
+      select(view[target]);
+      $('people').children[target].focus();
+    }
+  });
+  $('toggle').addEventListener('click', () => fold(!$('picker').hidden));
+  $('picker').addEventListener('keydown', event => {
+    if (compact.matches && event.key === 'Escape' && !$('query').value) {
+      fold(true);
+      $('toggle').focus();
+    }
+  });
+  compact.addEventListener('change', () => fold(true));
+  for (const [id, offset] of [['prev', -1], ['next', 1]]) {
+    $(id).addEventListener('click', () => select(view[view.indexOf(current) + offset], 'push'));
+  }
+
+  $('mode').textContent = demo ? '合成案例 · 只读' : '本机报告 · 只读';
+  $('day').textContent = data.as_of;
+  $('notice').textContent = demo ? '合成案例 · 仅供复核，不执行变更。' :
+    '本机推演，未经现场核查。请勿外传，页面不执行变更。';
+  options($('department'), [['', '全部部门'], ...unique(rows.map(r => r.department)).map(d => [d, d])]);
+  options($('status'), [['', '全部状态'], ['pending', '需处理'], ...Object.entries(labels)]);
+  document.querySelector('main').hidden = false;
+  fold(true);
+  if (demo) {
+    $('more').append(element('a', '查看工单明细 ↗'));
+    const landing = () => rows.find(row => '#' + row.id === location.hash.replace(/\/0$/, '')) ||
+      rows.find(row => row.id === 'T06') || rows[0];
+    window.addEventListener('hashchange', () => {
+      const row = landing();
+      if (row === current) return;
+      if (!view.includes(row)) reset(row);
+      else select(row);
+    });
+    reset(landing());
+  } else reset(rows[0]);
+})();
+</script>
+</body>
+</html>

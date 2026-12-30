@@ -1,6 +1,6 @@
 # What expires when two tickets share a permission?
 
-[Review an employee](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Change the dates](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Inspect a readback](https://bryanxu3.github.io/AccessRisk/settle.html#probe/remove_team/0/0) · [中文入口](../../README.zh-CN.md)
+[Review the queue](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [Review an employee](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Change the dates](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Inspect a readback](https://bryanxu3.github.io/AccessRisk/settle.html#probe/remove_team/0/0) · [中文入口](../../README.zh-CN.md)
 
 An East sales operator covers South quotations until December 31 and checks the South dashboard until January 2. Both dates are exclusive. Closing the quotation ticket should remove two South reads. Removing the dashboard team at the same time interrupts a separate, approved duty. Waiting for both tickets retains the extra quotation reads for two days.
 
@@ -11,6 +11,8 @@ An East sales operator covers South quotations until December 31 and checks the 
 | [Jan 2](https://bryanxu3.github.io/AccessRisk/term.html#T01/2) | W11 | Leave the South view team and check both systems again |
 
 This question also arises in [Entra access packages](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-resources), where a second current assignment can retain membership. Here the inputs are synthetic tickets. The two lab applications are Odoo Community Sales and Grafana OSS. See [Odoo access rights and record rules](https://www.odoo.com/documentation/18.0/developer/tutorials/restrict_data_access.html) and [Grafana permission inheritance](https://grafana.com/docs/learning-hub/plan-your-access-model/05-scope/02-folder-permissions-beat-dashboard-permissions/) for the underlying product concepts.
+
+For a handover across departments, the [offline queue](desk/README.md) compares each current employee with the outstanding approvals. It keeps excess access while waiting visible, omits incomplete comparisons from the denominator and separates a new proposal from the approved next step.
 
 ## Reproduce without any services
 

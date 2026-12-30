@@ -2,7 +2,7 @@
 
 AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. See who can read or export a field, find a smaller grant and test removals in a simulated organization. No live permissions change.
 
-[Review an expiry](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Try a schedule](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Audit a transfer](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Run locally](#run-locally) · [中文](README.zh-CN.md)
+[Open the review queue](https://bryanxu3.github.io/AccessRisk/queue.html#T06) · [Review an expiry](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Try a schedule](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Audit a transfer](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Run locally](#run-locally) · [中文](README.zh-CN.md)
 
 ## One ticket expires. Which permissions should stay?
 
@@ -19,7 +19,7 @@ python3.12 -ISB research/term_review/run.py --case T01
 python3.12 -ISB research/term_review/handoff_lab/run.py --case T06
 ```
 
-[Try the four-file import](research/term_review/README.md#reproduce-without-any-services) with a separate control manifest. The tool proposes changes for review. Only the isolated experiment modifies its own fixtures.
+The [offline queue](research/term_review/desk/README.md) groups current proposals by department, role and approval status. Follow the five excess grants still held by the two employees awaiting reapproval. [Try the four-file import](research/term_review/README.md#reproduce-without-any-services) with a separate control manifest. The tool proposes changes for review. Only the isolated experiment modifies its own fixtures.
 
 ## Can a reviewer keep working through a transfer?
 

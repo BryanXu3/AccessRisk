@@ -38,6 +38,7 @@ jobs:
           node --check web/governance-transition.js
           node --check web/settle.js
           node --check web/settle-data.js
+          node --check research/term_review/desk/queue.js
           node --check web/handoff-data.js
           node --check web/term.js
           node --check web/term-evidence.js

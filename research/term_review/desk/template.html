@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+  <!-- WebKit's native select sets only the hashed attribute text-overflow:inherit. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; __QUEUE_IMG__script-src 'sha256-__QUEUE_JS_SHA256__'; style-src 'sha256-__QUEUE_CSS_SHA256__'; style-src-attr 'unsafe-hashes' 'sha256-3oFxofzq3N//6J8H86e9ul4WT2OkJrtonB66gn/TLJw='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+__QUEUE_FAVICON__  <title>权限复核清单 · Access Risk</title>
+  <style>/*QUEUE_CSS*/</style>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <span class="brand">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>
+        Access Risk
+      </span>
+      <h1>权限复核清单</h1>
+      <span class="date">复核日 <time id="day"></time></span>
+      <span class="mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+        <span id="mode"></span>
+      </span>
+    </div>
+  </header>
+  <main hidden>
+    <aside aria-label="人员清单">
+      <div class="overview">
+        <div class="toolbar">
+          <h2 id="workload"></h2>
+          <span id="size"></span>
+          <button id="toggle" type="button" aria-expanded="false" aria-controls="picker">
+            筛选与选人
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p id="coverage"></p>
+        <p id="waiting" hidden></p>
+      </div>
+      <div id="picker">
+        <div class="filters" role="search" aria-label="筛选复核人员">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input type="search" id="query" aria-label="搜索人员、账号或有效工单编号" placeholder="人员、账号或工单编号" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="80">
+          </label>
+          <select id="status" aria-label="复核状态" autocomplete="off"></select>
+          <select id="department" aria-label="部门" autocomplete="off"></select>
+          <select id="job" aria-label="岗位" autocomplete="off"></select>
+          <button id="reset" type="button">重置筛选</button>
+        </div>
+        <p class="sr-only" id="keys">在列表内可用上下方向键切换人员，Home 和 End 选择首尾。</p>
+        <div id="people" role="group" aria-label="选择复核人员" aria-describedby="keys"></div>
+      </div>
+    </aside>
+    <article id="detail" aria-labelledby="headline">
+      <header class="intro">
+        <div class="profile">
+          <p id="person"><code id="identity"></code><span id="office"></span><span id="position"></span></p>
+          <div class="pager">
+            <button id="prev" type="button" aria-label="上一人"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button id="next" type="button" aria-label="下一人"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <h2 id="headline" tabindex="-1"></h2>
+        <p id="reason"></p>
+      </header>
+      <div class="review">
+        <section class="scope" aria-labelledby="scope-title">
+          <div class="section-title">
+            <h3 id="scope-title"></h3>
+            <span id="extra"></span><span id="missing"></span>
+          </div>
+          <p id="unknown" hidden>权限与工单依据尚待确认，暂无法判断超额或缺失。</p>
+          <table aria-label="对照有效工单逐项核对权限">
+            <thead>
+              <tr><th scope="col">权限项</th><th scope="col">工单范围</th><th scope="col">当前</th><th scope="col" id="outcome">建议</th></tr>
+            </thead>
+            <tbody id="rights"></tbody>
+          </table>
+        </section>
+        <section class="plan" aria-labelledby="plan-title">
+          <div class="section-title">
+            <h3 id="plan-title">今日建议</h3>
+            <span id="limit"></span>
+          </div>
+          <p id="advice"></p>
+          <ol id="steps" aria-label="建议复核顺序"></ol>
+          <section id="receipts" hidden>
+            <h4>已完成并核实</h4>
+            <ul id="done"></ul>
+          </section>
+        </section>
+      </div>
+      <section class="evidence" aria-labelledby="evidence-title">
+        <div class="section-title">
+          <h3 id="evidence-title">复核依据</h3>
+          <span id="more"></span>
+        </div>
+        <div class="facts">
+          <dl>
+            <div><dt>有效工单</dt><dd id="tickets"></dd></div>
+            <div><dt>下次工单变化</dt><dd id="boundary"></dd></div>
+            <div><dt>清单版本</dt><dd id="revision"></dd></div>
+          </dl>
+          <dl class="accounts">
+            <div><dt>Odoo <code id="erp"></code></dt><dd id="odoo"></dd></div>
+            <div><dt>Grafana <code id="board"></code></dt><dd id="grafana"></dd></div>
+          </dl>
+        </div>
+      </section>
+      <footer><p id="notice"></p><p class="method">超额和缺失按每人的权限项累计，不含待补证人员。</p></footer>
+    </article>
+    <section id="empty" hidden>
+      <h2>没有符合条件的人员</h2>
+      <p>请核对编号或放宽筛选条件。</p>
+      <button id="clear" type="button">显示全部人员</button>
+    </section>
+    <p class="sr-only" id="notice-change" role="status" aria-atomic="true"></p>
+  </main>
+  <noscript>请启用 JavaScript 查看权限复核清单。</noscript>
+  <p id="error" role="alert" hidden>清单数据不完整，无法用于复核。请重新生成报告。</p>
+  <script type="application/json" id="source">__QUEUE_JSON__</script>
+  <script>/*QUEUE_JS*/</script>
+</body>
+</html>

@@ -470,6 +470,7 @@
     <dl><dt>收回后仍多开</dt><dd>${chips(v.remaining, "amber")}</dd><dt>审批涉及</dt><dd>${join(v.requires) || "原单留待复核"}</dd></dl>
     ${foot("这两种范围是彼此独立的模拟选择。保持公司和财务范围，不扩大访问，也不碰已持有的必需或可选权限。未验证薪酬、建单或其他系统依赖。")}
     ${foot("所有部分整改都保持待审。变更前需单独确认业务影响并取得审批。")}
+    <div class="steps"><a href="scope.html#${r.id}/fixed">查看 ${r.id} 的新报价范围与实测 →</a></div>
     <p class="fine"><a href="${repo}post_panel.json" target="_blank" rel="noreferrer">核对完整实验记录 ↗</a></p>`;
   }
   function study() {

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>代理到期 · AccessRisk</title>
+  <link rel="icon" href="access-risk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shift-end.css">
+  <script defer src="shift-end-data.js"></script>
+  <script defer src="shift-end.js"></script>
+</head>
+<body>
+  <a class="skip" href="#story">跳至当前情形</a>
+  <header>
+    <div class="frame head">
+      <a class="brand" href="governance.html#request/wide"><img src="access-risk.svg" alt="" width="26" height="26">AccessRisk</a>
+      <nav aria-label="复核流程">
+        <a href="blind.html#HB6XF/limit/sales">业务盲评</a>
+        <a href="scope.html#HB6XF/expanded">报价整改</a>
+        <a href="#closed" aria-current="page">代理到期</a>
+      </nav>
+      <a class="source" href="https://github.com/BryanXu3/AccessRisk/tree/main/research/quote_scope/end" target="_blank" rel="noopener noreferrer">实测记录 ↗</a>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="lead" aria-labelledby="question">
+      <div>
+        <p class="eyebrow">销售运营部<span>区域调度</span><code>HB6XF</code></p>
+        <h1 id="question">华南代理到期，要恢复原角色吗？</h1>
+        <p>华东接单已撤销，华南代理到 4 月 2 日结束。另有一张核数单，获批后仍需查看华南看板。</p>
+      </div>
+      <a class="back" href="scope.html#HB6XF/expanded">查看调岗时的权限 <span>↗</span></a>
+    </section>
+    <p id="fallback">加载本地观测需要同目录的两个脚本。<a href="https://github.com/BryanXu3/AccessRisk/tree/main/research/quote_scope/end">查阅实测记录</a></p>
+    <div id="app" hidden>
+      <div class="desk">
+        <aside aria-label="情形切换">
+          <h2>到期时的业务单</h2>
+          <div id="work"></div>
+          <h2>中断后再处理</h2>
+          <div id="resume-group"></div>
+        </aside>
+        <section id="story" tabindex="-1" aria-labelledby="result">
+          <div class="summary"><span id="when"></span><b id="flag"></b></div>
+          <h2 id="result" aria-live="polite"></h2>
+          <p id="explain"></p>
+          <div class="ledger">
+            <div><p>华东接单 <code>US48</code></p><strong>已撤销</strong></div>
+            <div><p>华南代理 <code>E7VM</code></p><strong id="cover"></strong></div>
+            <div><p>华南核数 <code>KN9Y</code></p><strong id="other"></strong></div>
+          </div>
+          <div class="row">
+            <h3>普通账号能看到什么</h3>
+            <span class="small" id="progress"></span>
+          </div>
+          <nav id="steps" aria-label="选择已提交的步骤"></nav>
+          <div class="matrix">
+            <table>
+              <caption class="sr">每个区域分三类报价和一张看板，显示当前步骤的实际读取结果</caption>
+              <thead><tr><th scope="col">区域</th><th scope="col">本人报价</th><th scope="col">待分配</th><th scope="col">同事报价</th><th scope="col">看板</th></tr></thead>
+              <tbody id="cells"></tbody>
+            </table>
+            <p id="observation" aria-live="polite"></p>
+          </div>
+          <small id="legend"></small>
+          <div id="decision-note"></div>
+          <div class="row tools"><a id="contrast"></a><button type="button" id="print">打印复核单</button></div>
+        </section>
+      </div>
+      <details id="evidence">
+        <summary>逐项核对读回证据 <small>Odoo Sales · Grafana</small></summary>
+        <div id="raw"></div>
+      </details>
+      <details>
+        <summary>这次实验能说明什么</summary>
+        <div class="method">
+          <p>使用同一名虚构员工的 10 种业务分支，两个空库按正序和逆序各跑一遍。每轮 23 个步骤观测，另有 3 次中断重读。每次检查 6 张报价和对应明细，核对两个区域的看板。各个分支互相独立。</p>
+          <p>工单以复核日生效，截止日不计入。新任务、续期、额外直授和各项审批均为合成条件。模拟在两个系统的提交之间暂停，再读取当前状态。没有模拟网络故障，也无法保证两个系统同时生效。</p>
+          <p>“完成”只表示本轮对照的报价读取、看板权限和公司范围与目标一致。暂缓时已有权限可能继续可用。管理人员还要单独核对其他模型、编辑工作和公司成员资格的影响。</p>
+          <a href="https://github.com/BryanXu3/AccessRisk/blob/main/research/quote_scope/end/PROTOCOL.md">实验设计与限制 ↗</a>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="frame"><span>合成工单 · 本机实测回放，操作不会改变系统权限</span><a href="scope.html#HB6XF/fixed">返回 12 人整改清单 →</a></footer>
+</body>
+</html>

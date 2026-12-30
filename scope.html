@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no,email=no,address=no,date=no" />
+    <!-- Only the native WebKit select label needs the hash for text-overflow:inherit. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-hashes' 'sha256-3oFxofzq3N//6J8H86e9ul4WT2OkJrtonB66gn/TLJw='; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>报价权限整改 · AccessRisk</title>
+    <link rel="icon" href="access-risk.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="scope.css" />
+    <script defer src="scope-data.js"></script>
+    <script defer src="scope-contacts.js"></script>
+    <script defer src="scope.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#review">跳至当前员工</a>
+    <header class="mast">
+      <div class="wrap">
+        <a class="brand" href="governance.html#request/wide">
+          <img src="access-risk.svg" alt="" width="26" height="26" />AccessRisk
+        </a>
+        <nav aria-label="复核流程">
+          <a id="origin" href="blind.html#HB6XF/limit/sales">业务盲评</a>
+          <a id="home" href="#HB6XF/fixed" aria-current="page">报价整改</a>
+          <a href="shift-end.html#closed">代理到期</a>
+        </nav>
+        <a class="repo" href="https://github.com/BryanXu3/AccessRisk/tree/main/research/quote_scope"
+           target="_blank" rel="noopener noreferrer">复现实验 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <p class="wrap" id="fallback">正在读取本地证据。请将本页、样式表及三个相邻脚本保存在一起。</p>
+    <main class="wrap" hidden>
+      <div class="intro">
+        <div>
+          <h1>报价权限整改</h1>
+          <p id="introText"></p>
+        </div>
+        <nav id="arms" aria-label="审批与可选权限条件"></nav>
+      </div>
+      <section class="totals" aria-label="整组终态">
+        <div id="numbers"></div>
+        <button type="button" id="compare" aria-expanded="false" aria-controls="comparison">
+          条件对比 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+        </button>
+        <div id="comparison" hidden></div>
+      </section>
+      <p id="assumption"></p>
+      <div class="workspace">
+        <aside>
+          <div class="directoryBar">
+            <h2>复核名单 <span id="count"></span></h2>
+            <button type="button" id="reset" hidden>清除</button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.7" /><path d="m12.5 12.5 5 5" />
+            </svg>
+            <input id="search" type="search" autocomplete="off" aria-label="搜索编号、岗位、部门或工单"
+                   placeholder="编号、岗位或工单" />
+          </label>
+          <nav id="people" aria-label="逐人复核"></nav>
+        </aside>
+        <div id="picker">
+          <button type="button" id="previous" aria-label="上一位员工">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg>
+          </button>
+          <select id="selectPerson" aria-label="选择员工"></select>
+          <button type="button" id="next" aria-label="下一位员工">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
+          </button>
+        </div>
+        <article id="review" tabindex="-1" aria-label="员工复核"></article>
+      </div>
+      <details id="study">
+        <summary>实验与配置依据 <span>16 种报价组合、复用模板和回滚对照</span></summary>
+        <div id="studyBody"></div>
+      </details>
+      <footer>
+        <p>沿用原盲评的合成工单与判断，未进行新一轮盲评。页面仅回放隔离环境记录，不连接生产系统。</p>
+        <a href="https://github.com/BryanXu3/AccessRisk/tree/main/research/quote_scope"
+           target="_blank" rel="noopener noreferrer">实验协议与代码 ↗</a>
+      </footer>
+    </main>
+    <div id="announce" class="sr" role="status"></div>
+  </body>
+</html>

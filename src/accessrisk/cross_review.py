@@ -84,7 +84,7 @@ def strength(state):
     return int(s != "none") + int(f != "none") + int(c == "AB") + m.bit_count()
 
 
-def search(model, start, required, allowed, release_finance=False):
+def search(model, start, required, allowed, release_finance=False, *, keep_company=False):
     """Keep every acquired requirement and shrink excess & conflicts monotonically."""
     scores = {start: (0, 0, 0, 0)}
     previous = {start: None}
@@ -101,6 +101,8 @@ def search(model, start, required, allowed, release_finance=False):
             if best is None or candidate < best:
                 best = candidate
         for nxt in adjacent(here, release_finance):
+            if keep_company and nxt[2] != start[2]:
+                continue
             new = model[nxt]
             if not (required & now <= new and new - allowed <= now - allowed):
                 continue

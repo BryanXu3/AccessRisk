@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>临时授权到期 · Access Risk</title>
+  <link rel="icon" href="access-risk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="term.css">
+  <script defer src="term-evidence.js"></script>
+  <script defer src="term.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="governance.html#request/wide" aria-label="Access Risk 治理工作台">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z"/>
+          <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z"/>
+          <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z"/>
+        </svg>
+        Access Risk
+      </a>
+      <strong>临时授权到期</strong>
+      <span class="mode"><span data-icon="lock"></span><span id="mode">合成案例 · 只读</span><span id="brief-mode">合成案例</span></span>
+      <a class="pair" href="pair.html#E01/0">跨系统权限复核<span data-icon="out"></span></a>
+      <a class="back" href="governance.html#request/wide"><span data-icon="back"></span>工作台</a>
+    </div>
+  </header>
+  <main class="layout" hidden>
+    <aside>
+      <div class="rail">
+        <h2>到期复核<span id="count"></span></h2>
+        <nav id="cases" aria-label="选择复核场景"></nav>
+        <p><span data-icon="lock"></span>仅供人工复核。不会连接业务系统或更改账号权限。</p>
+      </div>
+    </aside>
+    <article>
+      <header class="intro">
+        <div class="profile">
+          <p id="person"></p>
+          <select id="case-picker" aria-label="选择复核场景" autocomplete="off"></select>
+          <button id="export" type="button"><span data-icon="download"></span>导出建议单</button>
+        </div>
+        <p id="local-banner" hidden>本机报告 · 仅推演，未经现场核查。<button id="clear" type="button">清除并返回示例</button></p>
+        <h1 id="title"></h1>
+        <div id="verdict" aria-live="polite"></div>
+        <p id="notice" class="sr-only" role="status"></p>
+      </header>
+      <section class="timeline" aria-labelledby="timeline-title">
+        <header>
+          <h2 id="timeline-title"><span data-icon="calendar"></span>工单时间轴</h2>
+          <nav id="dates" aria-label="切换复核日期"></nav>
+          <div id="date-control" hidden>
+            <button id="previous" type="button" aria-label="上一节点"><span data-icon="left"></span></button>
+            <select id="date-picker" aria-label="选择复核日期" autocomplete="off"></select>
+            <button id="next" type="button" aria-label="下一节点"><span data-icon="right"></span></button>
+          </div>
+          <p>不含到期日</p>
+        </header>
+        <div id="tickets"></div>
+      </section>
+      <div class="desk">
+        <section class="sources" aria-labelledby="rights-title">
+          <header>
+            <h2 id="rights-title">权限与工单依据</h2>
+            <button id="all" type="button" aria-pressed="false" aria-controls="rights">全部 10 项</button>
+          </header>
+          <table aria-label="逐项展开查看工单与权限变化">
+            <thead><tr><th scope="col">权限项</th><th scope="col">工单依据</th><th scope="col">调整前</th><th scope="col">建议</th></tr></thead>
+            <tbody id="rights"></tbody>
+          </table>
+          <details id="scope">
+            <summary>核对任务与授权上限<span data-icon="down"></span></summary>
+            <p id="position"></p>
+            <p id="required"></p>
+            <p id="allowed"></p>
+            <p>同一人不得同时读取同区同事的报价并编辑该区看板。</p>
+          </details>
+        </section>
+        <section class="proposal" aria-labelledby="plan-title">
+          <header><h2 id="plan-title"></h2><span id="status"></span></header>
+          <p id="reason"></p>
+          <section id="guard" hidden></section>
+          <section id="baseline" aria-label="起点账号与配置"></section>
+          <ol id="steps" aria-label="本节点整改建议"></ol>
+          <section id="probe" hidden></section>
+        </section>
+      </div>
+      <footer>
+        <details id="method">
+          <summary><span data-icon="info"></span>如何复核到期授权<span data-icon="down"></span></summary>
+          <p>时间轴按复核节点等距排列。按自然日判断工单是否生效，含生效日、不含到期日。合并所有有效工单，保留仍有任务需要的权限。清单不全时应先核实剩余职责。</p>
+          <p>展开工单查看任务范围，展开权限项追踪来源。逐步核对 Odoo 报价和 Grafana 看板。每步都应保住所需权限，不增加越界权限或职责冲突。</p>
+          <p>各节点单独复核。后续起点可能沿用上次建议的终点，或已发生其他变动。执行前应复查工单、账号和当前配置，执行后按账号逐项回读。</p>
+          <p id="evidence-note"></p>
+        </details>
+        <details id="local" hidden>
+          <summary><span data-icon="upload"></span>打开本机报告<span data-icon="down"></span></summary>
+          <p>仅接受本机命令行生成的脱敏 JSON 报告，最大 3 MiB。请勿选择员工原始文件。报告只在当前页显示，不上传、不保存。页面无法验证报告来源，导出后请妥善保管建议单。</p>
+          <button id="choose" type="button">选择 JSON 报告</button>
+          <p id="error" role="alert" hidden></p>
+        </details>
+        <p class="boundary"><a href="pair.html#E01/0">跨系统权限复核 ↗</a><span id="boundary">合成数据 · 仅供复核，不执行变更</span></p>
+      </footer>
+    </article>
+  </main>
+  <p id="unavailable" role="alert" hidden>复核报告缺失或格式不完整。请检查同目录下的 term-evidence.js。</p>
+  <noscript>请启用 JavaScript 查看授权到期复核记录。</noscript>
+</body>
+</html>

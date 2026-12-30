@@ -120,6 +120,11 @@ class Boards:
             data = response.read()
             if status_only:
                 require(response.status in {200, 403, 404}, "Unexpected immediate response")
+                if response.status == 200:
+                    require(
+                        json.loads(data)["dashboard"]["uid"] == path.rsplit("/", 1)[-1],
+                        "Unexpected dashboard in immediate read",
+                    )
                 return response.status
             if negative and response.status == 403:
                 return None

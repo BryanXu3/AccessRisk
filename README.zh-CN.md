@@ -2,7 +2,25 @@
 
 AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角色可读、可导出的字段和区域。复核时，试撤已有授权，查看谁会失去工作所需的权限。演示使用模拟组织，不会变更真实权限。
 
-[跨系统权限复核](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [审一张 Odoo 报价单](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/observed/B.pool) · [审一张调岗单](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [回放共享组调整](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [审核开通申请](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [English](README.md) · [本机复算](#本机复算)
+[复核临时授权](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [试排两张工单](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [跨系统调岗](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [开通前审核](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [本机复算](#本机复算) · [English](README.md)
+
+## 接单任务到期，两天后还得核数，哪些权限可以收回？
+
+一名华东员工临时支援华南。12 月 31 日起，他不再接华南的订单，但仍需看两天报表。[先收回华南报价](https://bryanxu3.github.io/AccessRisk/term.html#T01/1)，[1 月 2 日再撤看板](https://bryanxu3.github.io/AccessRisk/term.html#T01/2)。点开每一项权限可以追到支持它的工单。
+
+[![三张工单对齐生效日期，右侧展示需要调整的系统、权限和实测结果](docs/images/term.png)](https://bryanxu3.github.io/AccessRisk/term.html#T01/1)
+
+| 复核环节 | 具体发现 |
+| --- | --- |
+| [工单到期](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) | 在 3,570 种限定排期中，到期即撤有 1,372 种会误撤。等到当天没有任何华南工单才清空，有 1,008 种会多留。按在期任务重算与逐日参照一致。 |
+| [交接续办](https://bryanxu3.github.io/AccessRisk/term.html#T05/0) | 对照原审批、执行回读和当前授权。已完成的步骤不再建议执行。遇到[续单](https://bryanxu3.github.io/AccessRisk/term.html#T06/0)或[改成个人直授](https://bryanxu3.github.io/AccessRisk/term.html#T07/0)，先重新送审。 |
+| [实际回读](https://bryanxu3.github.io/AccessRisk/settle.html#probe/remove_team/0/0) | 两次独立启动 Odoo Sales 和 Grafana，48 个检查点结果一致。另做 36 个账号样本的看板实验，撤权的 12 个样本首次搜索仍有结果，但点开都已返回 403。 |
+
+```sh
+python3.12 -ISB research/term_review/run.py --case T01
+```
+
+[本机练习](research/term_review/README.md#reproduce-without-any-services)使用四张规范化 CSV 和一份独立核对清单。把两张任务单改成同日到期，观察建议如何合并。实验只改隔离实例里的合成账号。工具不写入企业系统，也不根据最后一张工单到期推断员工离岗。
 
 ## 调岗后，旧区域的销售看板还能打开吗？
 

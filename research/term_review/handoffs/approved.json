@@ -1,0 +1,273 @@
+{
+  "schema": "accessrisk.roster.v1",
+  "as_of": "2026-12-30",
+  "through": "2027-01-03",
+  "jobs": [
+    {
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "eligible": [
+        "east",
+        "south_sales",
+        "south_board",
+        "support",
+        "archive"
+      ],
+      "ceiling": [
+        "A.self",
+        "A.pool",
+        "A.view",
+        "B.self",
+        "B.pool",
+        "B.view"
+      ]
+    },
+    {
+      "department": "销售内控部",
+      "job": "报价复核员",
+      "eligible": [
+        "maintenance",
+        "review"
+      ],
+      "ceiling": [
+        "A.view",
+        "A.edit",
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ]
+    },
+    {
+      "department": "渠道销售部",
+      "job": "客户代表",
+      "eligible": [
+        "personal"
+      ],
+      "ceiling": [
+        "A.self"
+      ]
+    },
+    {
+      "department": "渠道销售部",
+      "job": "小组接单员",
+      "eligible": [
+        "assigned",
+        "east_board"
+      ],
+      "ceiling": [
+        "A.view",
+        "A.self",
+        "A.pool"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "code": "east",
+      "label": "华东当班",
+      "rights": [
+        "A.self",
+        "A.pool",
+        "A.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "south_sales",
+      "label": "华南接单",
+      "rights": [
+        "B.self",
+        "B.pool"
+      ],
+      "optional": []
+    },
+    {
+      "code": "south_board",
+      "label": "华南看板核数",
+      "rights": [
+        "B.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "support",
+      "label": "华南支援",
+      "rights": [
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "archive",
+      "label": "华南月末复盘",
+      "rights": [
+        "B.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "maintenance",
+      "label": "维护华东看板",
+      "rights": [
+        "A.view",
+        "A.edit"
+      ],
+      "optional": []
+    },
+    {
+      "code": "review",
+      "label": "复核华东报价",
+      "rights": [
+        "A.self",
+        "A.pool",
+        "A.peer",
+        "A.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "personal",
+      "label": "只跟进本人",
+      "rights": [
+        "A.self"
+      ],
+      "optional": []
+    },
+    {
+      "code": "east_board",
+      "label": "华东看板核数",
+      "rights": [
+        "A.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "assigned",
+      "label": "跟进本组报价",
+      "rights": [
+        "A.self"
+      ],
+      "optional": [
+        "A.pool"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "T05",
+      "title": "报价已收，看板待收",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S25",
+      "board": "G25",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "tickets": [
+        {
+          "id": "W51",
+          "owner": "T05",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W52",
+          "owner": "T05",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-30",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "审批后补了一张续单",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S26",
+      "board": "G26",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "tickets": [
+        {
+          "id": "W61",
+          "owner": "T06",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W62",
+          "owner": "T06",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-30",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "团队授权改成了直授",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S27",
+      "board": "G27",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "tickets": [
+        {
+          "id": "W71",
+          "owner": "T07",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W72",
+          "owner": "T07",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-30",
+          "approved": true
+        }
+      ]
+    }
+  ]
+}

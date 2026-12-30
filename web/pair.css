@@ -42,7 +42,8 @@ svg { flex: none; width: 17px; height: 17px; vertical-align: -3px }
 .snapshot { margin-left: auto; color: var(--muted); gap: 6px }
 .snapshot time { margin-left: 3px }
 .snapshot svg { width: 15px }
-.odoo-link, .back { color: var(--blue) }
+.related { display: flex; gap: inherit }
+.related, .back { color: var(--blue) }
 .top a:not(.brand):hover { text-decoration: underline; text-underline-offset: 4px }
 
 .layout { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); min-height: calc(100vh - 63px) }
@@ -70,7 +71,7 @@ article { min-width: 0; padding: 26px var(--pad) 56px }
 .profile { justify-content: space-between; gap: 10px; position: relative }
 #export { position: absolute; right: 0; top: 9px; border: 1px solid #c6d6ec; border-radius: 8px; background: #fff; color: var(--blue); font-size: 13px; font-weight: 570; padding: 8px 13px; gap: 7px; box-shadow: 0 2px 3px #203a6908 }
 #export:hover { background: #f4f8ff; border-color: #92b0df }
-#case-picker, .mobile-dept, .mobile-steps, .mobile-odoo { display: none }
+#case-picker, .mobile-dept, .mobile-steps { display: none }
 h1 { font-size: clamp(24px, 2.07vw, 31px); font-weight: 660; line-height: 1.4; letter-spacing: -.025em; margin: 9px 135px 7px 0; text-wrap: balance }
 h2 { font-size: 19px; font-weight: 630; letter-spacing: -.02em }
 h3 { font-size: 14px; font-weight: 610 }
@@ -190,18 +191,20 @@ details p { margin-top: 10px; max-width: 86ch; line-height: 1.8 }
   .mobile-steps button { height: 40px; color: var(--blue); background: #f1f5fc; border-radius: 8px }
   #step-picker { width: 100%; font-weight: 540 }
   .snapshot { display: none }
-  .odoo-link { margin-left: auto }
+  .related { margin-left: auto }
   .inspect { padding-block: 17px }
+}
+@media (max-width: 740px) {
+  .top-inner { flex-wrap: wrap; row-gap: 0; padding-top: 14px }
+  .related { order: 1; width: 100%; gap: 18px; font-size: 13px; min-height: 42px }
+  .back { margin-left: auto }
 }
 @media (max-width: 640px) {
   :root { --pad: 14px; --inner: 14px }
-  .top-inner { min-height: 56px; gap: 10px }
+  .top-inner { min-height: 56px; column-gap: 10px }
   .top .brand { font-size: 15px; gap: 5px }
   .brand svg { width: 24px; height: 24px }
   .top strong { padding-left: 10px; font-size: 13px }
-  .top .odoo-link { display: none }
-  .mobile-odoo { display: block; width: fit-content; margin-bottom: 10px; font-size: 13px; color: var(--blue) }
-  .back { margin-left: auto }
   .top a { gap: 4px }
   .top a:not(.brand) { font-size: 12px }
   article { padding-top: 15px }
@@ -254,7 +257,7 @@ details p { margin-top: 10px; max-width: 86ch; line-height: 1.8 }
 }
 @media (max-width: 375px) {
   :root { --pad: 10px; --inner: 10px }
-  .top-inner { gap: 7px }
+  .top-inner { column-gap: 7px }
   .top strong { padding-left: 7px }
   .back [data-icon], #export [data-icon] { display: none }
   #export { padding-inline: 7px }

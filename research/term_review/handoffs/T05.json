@@ -1,0 +1,101 @@
+{
+  "schema": "accessrisk.handoff.v1",
+  "approval": {
+    "id": "T05",
+    "confirmed": true,
+    "revision": 1,
+    "on": "2026-12-30",
+    "route": [
+      [
+        "own",
+        "none",
+        "AB",
+        3
+      ],
+      [
+        "own",
+        "none",
+        "A",
+        3
+      ],
+      [
+        "own",
+        "none",
+        "A",
+        1
+      ]
+    ],
+    "erp": "S25",
+    "board": "G25",
+    "department": "销售运营部",
+    "job": "跨区接单员",
+    "tickets": [
+      {
+        "id": "W51",
+        "owner": "T05",
+        "task": "east",
+        "start": "2026-12-16",
+        "end": "2027-01-29",
+        "approved": true
+      },
+      {
+        "id": "W52",
+        "owner": "T05",
+        "task": "support",
+        "start": "2026-12-25",
+        "end": "2026-12-30",
+        "approved": true
+      }
+    ]
+  },
+  "history": [
+    {
+      "id": "T05",
+      "erp": "S25",
+      "board": "G25",
+      "on": "2026-12-30",
+      "revision": 1,
+      "step": 1,
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "rights": [
+        "A.self",
+        "A.pool",
+        "A.view",
+        "B.view"
+      ]
+    }
+  ],
+  "current": {
+    "id": "T05",
+    "erp": "S25",
+    "board": "G25",
+    "on": "2026-12-30",
+    "revision": 1,
+    "step": 1,
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east",
+      "south"
+    ],
+    "rights": [
+      "A.self",
+      "A.pool",
+      "A.view",
+      "B.view"
+    ]
+  }
+}

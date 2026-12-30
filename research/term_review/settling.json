@@ -1,0 +1,2580 @@
+{
+  "version": "12.4.8",
+  "offsets": [
+    0,
+    1,
+    5,
+    12,
+    20,
+    25,
+    28,
+    30,
+    32,
+    35,
+    40
+  ],
+  "rounds": [
+    [
+      {
+        "subject": "Warm01",
+        "arm": "add_team",
+        "initial": {
+          "ms": 11.77,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 113.72,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 1019.9,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 5027.66,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 12025.78,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 20025.44,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 25028.91,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 28027.91,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 30029.45,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 32026.74,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35019.83,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40029.09,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40150.92,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm02",
+        "arm": "remove_team",
+        "initial": {
+          "ms": 8.95,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 112.75,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1023.69,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5033.26,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12032.19,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20029.85,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25034.63,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28032.55,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30034.95,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32032.39,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35022.92,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40034.45,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40157.48,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm03",
+        "arm": "add_direct",
+        "initial": {
+          "ms": 8.31,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 109.81,
+            "listed": false,
+            "get": 200
+          },
+          {
+            "ms": 1025.39,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5033.74,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12033.87,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20031.36,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25035.42,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28033.13,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30035.37,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32034.59,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35021.03,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40034.78,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40163.45,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm04",
+        "arm": "remove_direct",
+        "initial": {
+          "ms": 8.7,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 106.3,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1024.71,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5032.94,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12032.72,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20030.18,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25034.28,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28031.79,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30034.39,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32033.34,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35018.78,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40033.43,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40167.53,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm05",
+        "arm": "keep_team",
+        "initial": {
+          "ms": 8.79,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 103.23,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 1024.02,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5034.19,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12031.51,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20028.82,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25033.47,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28030.5,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30033.21,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32032.21,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35019.29,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40032.61,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40172.58,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm06",
+        "arm": "unchanged",
+        "initial": {
+          "ms": 8.14,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 104.69,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 1027.45,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 5038.38,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 12034.53,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 20031.64,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 25036.59,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 28033.38,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 30036.53,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32035.25,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35022.71,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40035.7,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40182.91,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm07",
+        "arm": "add_team",
+        "initial": {
+          "ms": 7.71,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 103.73,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 1027.86,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 5039.5,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 12034.55,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 20031.52,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 25036.6,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 28033.01,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 30036.59,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 32035.85,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35024.1,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40036.33,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40190.8,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm08",
+        "arm": "remove_team",
+        "initial": {
+          "ms": 9.02,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 102.97,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1027.36,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5038.86,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12033.58,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20030.43,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25035.68,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28032.15,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30035.66,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32034.87,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35023.78,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40035.35,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40197.17,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm09",
+        "arm": "add_direct",
+        "initial": {
+          "ms": 8.15,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 101.16,
+            "listed": false,
+            "get": 200
+          },
+          {
+            "ms": 1025.03,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5039.81,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12030.82,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20028.82,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25033.05,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28029.76,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30032.52,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32032.48,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35021.97,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40032.55,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40202.82,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm10",
+        "arm": "remove_direct",
+        "initial": {
+          "ms": 9.3,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 98.12,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1021.94,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5037.48,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12027.64,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20026.49,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25029.95,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28026.69,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30029.48,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32029.15,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35018.86,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40029.42,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40207.28,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm11",
+        "arm": "keep_team",
+        "initial": {
+          "ms": 9.17,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 96.24,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 1020.11,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5036.15,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12025.73,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20024.73,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25028.03,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28025.08,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30027.7,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32026.87,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35016.54,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40027.52,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40213.06,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm12",
+        "arm": "unchanged",
+        "initial": {
+          "ms": 8.61,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 98.21,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 1021.93,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 5037.82,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 12027.53,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 20026.29,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 25029.29,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 28027.89,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 30029.25,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32028.56,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35017.97,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40028.83,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40222.31,
+          "listed": false,
+          "get": 403
+        }
+      }
+    ],
+    [
+      {
+        "subject": "Warm01",
+        "arm": "add_team",
+        "initial": {
+          "ms": 11.4,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 98.03,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 1028.67,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 5026.31,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 12032.53,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 20010.16,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 25009.86,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 28010.85,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 30014.6,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 32011.28,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35014.59,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40009.82,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40034.26,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm02",
+        "arm": "remove_team",
+        "initial": {
+          "ms": 9.48,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 96.46,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1027.01,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5025.2,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12031.54,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20009.01,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25008.42,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28009.86,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30014.19,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32010.06,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35013.98,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40008.47,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40042.01,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm03",
+        "arm": "add_direct",
+        "initial": {
+          "ms": 8.39,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 112.78,
+            "listed": false,
+            "get": 200
+          },
+          {
+            "ms": 1028.35,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5028.09,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12028.03,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20014.81,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25014.3,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28012.97,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30016.64,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32015.57,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35014.72,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40012.31,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40162.83,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm04",
+        "arm": "remove_direct",
+        "initial": {
+          "ms": 8.88,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 108.02,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1029.34,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5029.49,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12029.17,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20009.92,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25009.47,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28008.36,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30012.41,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32010.9,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35009.78,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40007.79,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40166.18,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm05",
+        "arm": "keep_team",
+        "initial": {
+          "ms": 8.55,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 105.51,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 1030.5,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5030.0,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12030.03,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20008.95,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25008.62,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28010.28,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30010.69,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32009.21,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35008.72,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40009.51,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40171.85,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm06",
+        "arm": "unchanged",
+        "initial": {
+          "ms": 8.1,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 107.5,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 1036.25,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 5033.22,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 12034.22,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 20010.61,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 25010.18,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 28012.34,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 30013.11,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32011.16,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35010.49,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40011.02,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40181.57,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm07",
+        "arm": "add_team",
+        "initial": {
+          "ms": 8.35,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 106.52,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 1036.3,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 5033.25,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 12036.82,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 20008.99,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 25008.44,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 28011.65,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 30012.6,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 32010.74,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35009.66,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40009.91,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40188.19,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm08",
+        "arm": "remove_team",
+        "initial": {
+          "ms": 8.86,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 105.5,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1036.59,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5033.28,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12037.45,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20007.79,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25007.59,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28010.67,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30012.41,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32010.07,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35008.59,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40008.54,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40198.1,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm09",
+        "arm": "add_direct",
+        "initial": {
+          "ms": 8.19,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 103.1,
+            "listed": false,
+            "get": 200
+          },
+          {
+            "ms": 1034.22,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5031.23,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12035.55,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20010.45,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25011.71,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28008.69,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30009.91,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32009.83,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35009.0,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40008.97,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40203.53,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm10",
+        "arm": "remove_direct",
+        "initial": {
+          "ms": 9.08,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 99.87,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1031.24,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5028.2,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12033.04,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20008.16,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25008.38,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28008.99,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30008.36,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32008.04,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35008.06,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40008.18,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40208.38,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm11",
+        "arm": "keep_team",
+        "initial": {
+          "ms": 9.1,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 97.63,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 1028.79,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5025.78,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12031.23,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20009.4,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25008.85,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28009.57,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30012.18,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32009.28,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35009.21,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40008.58,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40215.15,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm12",
+        "arm": "unchanged",
+        "initial": {
+          "ms": 8.3,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 99.36,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 1030.25,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 5027.35,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 12033.2,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 20011.16,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 25010.95,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 28011.66,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 30014.87,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32011.35,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35011.57,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40010.22,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40225.8,
+          "listed": false,
+          "get": 403
+        }
+      }
+    ],
+    [
+      {
+        "subject": "Warm01",
+        "arm": "add_team",
+        "initial": {
+          "ms": 11.88,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 110.42,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 1012.2,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 5009.2,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 12012.5,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 20011.24,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 25016.04,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 28011.15,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 30014.35,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 32019.75,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35033.84,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40010.41,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40057.45,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm02",
+        "arm": "remove_team",
+        "initial": {
+          "ms": 9.24,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 108.35,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1009.89,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5007.62,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12010.77,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20009.98,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25016.0,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28009.92,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30012.63,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32017.64,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35031.74,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40008.19,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40063.66,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm03",
+        "arm": "add_direct",
+        "initial": {
+          "ms": 9.16,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 106.64,
+            "listed": false,
+            "get": 200
+          },
+          {
+            "ms": 1008.99,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5009.76,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12009.21,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20009.62,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25013.44,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28010.2,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30009.85,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32015.32,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35029.26,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40009.56,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40068.7,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm04",
+        "arm": "remove_direct",
+        "initial": {
+          "ms": 10.16,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 103.59,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1008.35,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5007.78,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12008.56,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20008.6,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25009.65,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28008.95,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30010.37,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32011.52,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35025.83,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40008.47,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40072.91,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm05",
+        "arm": "keep_team",
+        "initial": {
+          "ms": 9.36,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 118.86,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 1012.38,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5012.85,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12014.93,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20013.69,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25019.69,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28014.36,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30018.37,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32020.12,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35028.19,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40014.86,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40199.83,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm06",
+        "arm": "unchanged",
+        "initial": {
+          "ms": 8.68,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 120.73,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 1014.32,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 5014.62,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 12017.33,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 20015.94,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 25024.29,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 28017.94,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 30022.78,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32024.82,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35037.25,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40018.65,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40208.97,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm07",
+        "arm": "add_team",
+        "initial": {
+          "ms": 8.59,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 120.07,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 1013.21,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 5013.49,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 12016.43,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 20014.87,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 25025.26,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 28017.98,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 30023.44,
+            "listed": false,
+            "get": 404
+          },
+          {
+            "ms": 32026.89,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35040.73,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40018.24,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40215.5,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm08",
+        "arm": "remove_team",
+        "initial": {
+          "ms": 9.19,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 118.88,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1012.15,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5011.81,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12015.45,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20014.03,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25025.45,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28017.65,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30023.44,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32026.88,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35041.41,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40016.72,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40222.16,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm09",
+        "arm": "add_direct",
+        "initial": {
+          "ms": 8.22,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 116.55,
+            "listed": false,
+            "get": 200
+          },
+          {
+            "ms": 1008.97,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5008.32,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12012.1,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20010.69,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25023.09,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28015.36,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30020.44,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32025.57,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35039.3,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40013.54,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40227.61,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm10",
+        "arm": "remove_direct",
+        "initial": {
+          "ms": 9.45,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 111.57,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 1009.01,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 5009.36,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 12008.29,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 20008.58,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 25018.44,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 28012.26,
+            "listed": true,
+            "get": 403
+          },
+          {
+            "ms": 30016.12,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32020.78,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35034.69,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40007.82,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40230.12,
+          "listed": false,
+          "get": 403
+        }
+      },
+      {
+        "subject": "Warm11",
+        "arm": "keep_team",
+        "initial": {
+          "ms": 9.31,
+          "listed": true,
+          "get": 200
+        },
+        "series": [
+          {
+            "ms": 108.95,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 1011.73,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 5009.49,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 12012.05,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 20009.9,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 25015.76,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 28009.89,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 30013.63,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 32018.33,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 35032.38,
+            "listed": true,
+            "get": 200
+          },
+          {
+            "ms": 40009.73,
+            "listed": true,
+            "get": 200
+          }
+        ],
+        "terminal": {
+          "ms": 40235.81,
+          "listed": true,
+          "get": 200
+        }
+      },
+      {
+        "subject": "Warm12",
+        "arm": "unchanged",
+        "initial": {
+          "ms": 8.59,
+          "listed": false,
+          "get": 403
+        },
+        "series": [
+          {
+            "ms": 110.87,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 1013.69,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 5010.94,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 12013.63,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 20011.91,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 25017.38,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 28012.1,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 30015.6,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 32019.91,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 35034.5,
+            "listed": false,
+            "get": 403
+          },
+          {
+            "ms": 40011.06,
+            "listed": false,
+            "get": 403
+          }
+        ],
+        "terminal": {
+          "ms": 40245.28,
+          "listed": false,
+          "get": 403
+        }
+      }
+    ]
+  ]
+}

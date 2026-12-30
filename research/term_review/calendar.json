@@ -1,0 +1,32 @@
+{
+  "schedules": 3570,
+  "days": 24990,
+  "both_active": 5040,
+  "shared_right_days": 6804,
+  "policies": {
+    "remove_on_expiry": {
+      "schedules_with_gaps": 1372,
+      "days_with_gaps": 2646,
+      "missing_right_days": 4536,
+      "schedules_with_excess": 0,
+      "days_with_excess": 0,
+      "excess_right_days": 0
+    },
+    "wait_for_last": {
+      "schedules_with_gaps": 0,
+      "days_with_gaps": 0,
+      "missing_right_days": 0,
+      "schedules_with_excess": 1008,
+      "days_with_excess": 2016,
+      "excess_right_days": 3024
+    },
+    "review_active": {
+      "schedules_with_gaps": 0,
+      "days_with_gaps": 0,
+      "missing_right_days": 0,
+      "schedules_with_excess": 0,
+      "days_with_excess": 0,
+      "excess_right_days": 0
+    }
+  }
+}

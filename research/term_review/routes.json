@@ -1,0 +1,197 @@
+{
+  "states_per_profile": 192,
+  "profiles": 9,
+  "evaluations": 1728,
+  "company_fixed_evaluations": 192,
+  "plan": 1334,
+  "match": 10,
+  "blocked": 384,
+  "steps": 4640,
+  "suffixes": 4640,
+  "results": [
+    {
+      "example": "T01",
+      "date": "2026-12-30",
+      "required": [
+        "A.pool",
+        "A.self",
+        "A.view",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ],
+      "allowed": [
+        "A.pool",
+        "A.self",
+        "A.view",
+        "B.pool",
+        "B.self",
+        "B.view"
+      ],
+      "company_fixed": false,
+      "plan": 190,
+      "match": 2,
+      "blocked": 0,
+      "steps": 608,
+      "suffixes": 608
+    },
+    {
+      "example": "T01",
+      "date": "2026-12-31",
+      "required": [
+        "A.pool",
+        "A.self",
+        "A.view",
+        "B.view"
+      ],
+      "allowed": [
+        "A.pool",
+        "A.self",
+        "A.view",
+        "B.view"
+      ],
+      "company_fixed": false,
+      "plan": 190,
+      "match": 2,
+      "blocked": 0,
+      "steps": 608,
+      "suffixes": 608
+    },
+    {
+      "example": "T01",
+      "date": "2027-01-02",
+      "required": [
+        "A.pool",
+        "A.self",
+        "A.view"
+      ],
+      "allowed": [
+        "A.pool",
+        "A.self",
+        "A.view"
+      ],
+      "company_fixed": false,
+      "plan": 191,
+      "match": 1,
+      "blocked": 0,
+      "steps": 704,
+      "suffixes": 704
+    },
+    {
+      "example": "T08",
+      "date": "2026-12-30",
+      "required": [
+        "A.peer",
+        "A.pool",
+        "A.self",
+        "A.view"
+      ],
+      "allowed": [
+        "A.peer",
+        "A.pool",
+        "A.self",
+        "A.view"
+      ],
+      "company_fixed": false,
+      "plan": 191,
+      "match": 1,
+      "blocked": 0,
+      "steps": 704,
+      "suffixes": 704
+    },
+    {
+      "example": "T08",
+      "date": "2026-12-31",
+      "required": [
+        "A.edit",
+        "A.peer",
+        "A.pool",
+        "A.self",
+        "A.view"
+      ],
+      "allowed": [
+        "A.edit",
+        "A.peer",
+        "A.pool",
+        "A.self",
+        "A.view"
+      ],
+      "company_fixed": false,
+      "plan": 0,
+      "match": 0,
+      "blocked": 192,
+      "steps": 0,
+      "suffixes": 0
+    },
+    {
+      "example": "T11",
+      "date": "2026-12-30",
+      "required": [
+        "A.edit",
+        "A.view"
+      ],
+      "allowed": [
+        "A.edit",
+        "A.view"
+      ],
+      "company_fixed": true,
+      "plan": 190,
+      "match": 2,
+      "blocked": 0,
+      "steps": 608,
+      "suffixes": 608
+    },
+    {
+      "example": "T12",
+      "date": "2026-12-30",
+      "required": [
+        "A.self"
+      ],
+      "allowed": [
+        "A.self"
+      ],
+      "company_fixed": false,
+      "plan": 0,
+      "match": 0,
+      "blocked": 192,
+      "steps": 0,
+      "suffixes": 0
+    },
+    {
+      "example": "T14",
+      "date": "2026-12-30",
+      "required": [
+        "A.self",
+        "A.view"
+      ],
+      "allowed": [
+        "A.pool",
+        "A.self",
+        "A.view"
+      ],
+      "company_fixed": false,
+      "plan": 191,
+      "match": 1,
+      "blocked": 0,
+      "steps": 704,
+      "suffixes": 704
+    },
+    {
+      "example": "T14",
+      "date": "2027-01-01",
+      "required": [
+        "A.self"
+      ],
+      "allowed": [
+        "A.pool",
+        "A.self"
+      ],
+      "company_fixed": false,
+      "plan": 191,
+      "match": 1,
+      "blocked": 0,
+      "steps": 704,
+      "suffixes": 704
+    }
+  ]
+}

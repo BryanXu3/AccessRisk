@@ -2,7 +2,23 @@
 
 AccessRisk is a least-privilege workbench for reviewing access requests and existing grants. See who can read or export a field, find a smaller grant and test removals in a simulated organization. No live permissions change.
 
-[Audit Odoo and Grafana together](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [Audit an Odoo quotation](https://bryanxu3.github.io/AccessRisk/odoo.html#C05/observed/B.pool) · [Review a transfer](https://bryanxu3.github.io/AccessRisk/governance.html#transition/handover~plan~0) · [Replay a group change (Chinese UI)](https://bryanxu3.github.io/AccessRisk/governance.html#acceptance/team~group-first~1) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [简体中文](README.zh-CN.md) · [Run locally](#run-locally)
+[Review an expiry](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) · [Try a schedule](https://bryanxu3.github.io/AccessRisk/settle.html#days/0/3/both/1/6/view) · [Audit a transfer](https://bryanxu3.github.io/AccessRisk/pair.html#E01/0) · [Review a request](https://bryanxu3.github.io/AccessRisk/governance.html#request/wide) · [Run locally](#run-locally) · [中文](README.zh-CN.md)
+
+## One ticket expires. Which permissions should stay?
+
+An employee stops selling in the South on December 31. Their separate reporting duty ends on January 2. [Remove the quotation reads](https://bryanxu3.github.io/AccessRisk/term.html#T01/1) and the dashboard should still open. [Leave its team two days later](https://bryanxu3.github.io/AccessRisk/term.html#T01/2) and the search result can outlive the access.
+
+[![Ticket windows and an employee's remaining work after a partial expiry.](docs/images/term.png)](https://bryanxu3.github.io/AccessRisk/term.html#T01/1)
+
+- **Planning.** In [3,570 two-ticket schedules](research/term_review/calendar.json), removing every expiring permission caused gaps in 1,372. Keeping grants until the last duty ended left excess access in 1,008. Recomputing active duties matched the daily reference for this bounded model.
+- **Verification.** Two isolated Odoo Sales and Grafana runs agreed at [48 checkpoints](research/term_review/README.md) on synthetic accounts. In a [separate control](https://bryanxu3.github.io/AccessRisk/settle.html#probe/remove_team/0/0), 12 of 12 removals still listed the dashboard on the first search while opening it returned 403.
+- **Handoff.** When an approved change has partly landed, compare each receipt with the fresh inventory. [A renewal](https://bryanxu3.github.io/AccessRisk/term.html#T06/0) or [a different grant source](https://bryanxu3.github.io/AccessRisk/term.html#T07/0) can invalidate the remaining steps.
+
+```sh
+python3.12 -ISB research/term_review/run.py --case T01
+```
+
+[Try the four-file import](research/term_review/README.md#reproduce-without-any-services) with a separate control manifest. The tool proposes changes for review. Only the isolated experiment modifies its own fixtures.
 
 ## Can a reviewer keep working through a transfer?
 

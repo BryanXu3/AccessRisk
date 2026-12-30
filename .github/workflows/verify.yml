@@ -36,6 +36,10 @@ jobs:
           .venv/bin/python -I -S -B research/withdrawal_calendar/verify_web.py
           .venv/bin/python -I -S -B scripts/verify_calendar_options.py
           node --check web/governance-transition.js
+          node --check web/settle.js
+          node --check web/settle-data.js
+          node --check web/term.js
+          node --check web/term-evidence.js
           node --check web/governance-joint.js
           node --check web/joint-commit-data.js
           node --check web/governance-calendar.js

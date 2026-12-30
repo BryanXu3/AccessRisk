@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>到期复核 · 对照实验 · Access Risk</title>
+    <link rel="icon" href="access-risk.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="settle.css" />
+    <script defer src="settle-data.js"></script>
+    <script defer src="settle.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="governance.html#request/wide" aria-label="Access Risk 治理工作台">
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+            <path fill="#2159cf" d="M16 1 30 6v9c0 7-6 13-14 16C8 28 2 22 2 15V6Z" />
+            <path fill="#a6d7ff" d="m7 16 9-5 9 5v4l-9-5-9 5z" />
+            <path fill="#fff" d="m7 10 9-5 9 5v4l-9-5-9 5zm5 10 4-2 4 2-4 3z" />
+          </svg>
+          Access Risk
+        </a>
+        <strong>对照实验</strong>
+        <a class="back" href="term.html#T01/2">← <span>返回</span>到期复核</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav aria-label="实验视图">
+        <a id="to-probe" href="#probe/remove_team/0/0">看板回读</a>
+        <a id="to-days" href="#days/0/3/both/1/6/view">工单交叠</a>
+      </nav>
+      <section id="probe-view" hidden>
+        <div class="intro">
+          <div>
+            <h1><span>看板还在搜索结果里，</span><span>员工能打开吗？</span></h1>
+            <p>在同一进程里变更授权，随后用员工账号搜索并打开同一块看板。选择任意一格，查看当次响应。</p>
+          </div>
+          <div class="stamp">Grafana OSS <span id="version"></span><br />3 轮 · 每轮 12 个合成账号</div>
+        </div>
+        <article class="chart">
+          <div class="sub">
+            <h2>两种观察何时一致</h2>
+            <div class="legend">
+              <span class="c-ok">一致</span><span class="c-mix">有分歧</span
+              ><span class="c-unknown">无法确认</span>
+            </div>
+          </div>
+          <p class="caption" id="matrix-desc">
+            秒数为变更后的计划采样时间。每组共 6 个样本，数字为同时符合预期的样本数。末次指独立复读。
+          </p>
+          <div id="matrix" aria-label="逐项查看采样" aria-describedby="matrix-desc"></div>
+          <div class="sub info">
+            <b id="picked"></b
+            ><label
+              >单个样本
+              <select id="sample" aria-label="轮次和账号"></select
+            ></label>
+          </div>
+          <div id="readout" aria-live="polite"></div>
+          <div class="stepper">
+            <button id="prev">上一次</button><button id="follow">跳至首次连续两次一致</button
+            ><button id="next">下一次</button>
+          </div>
+        </article>
+        <div class="notes">
+          <article>
+            <h2>记录里发生了什么</h2>
+            <p id="observations"></p>
+            <p>
+              出现 404
+              时，当前证据无法区分看板不存在和暂时不可见。此时保留待核状态，不能把它当成已撤权的证明。
+            </p>
+          </article>
+          <article>
+            <h2>怎样决定下一步</h2>
+            <p>
+              先对照预期权限，再检查列表和按标识读取的结果是否连续两次一致。超时仍有分歧就停止，单次成功也不能证明之后一直有效。
+            </p>
+            <p>三个实例分别启动。每轮采样期间保持运行，时间来自本机，不能据此设定所有部署的固定等待秒数。</p>
+          </article>
+        </div>
+      </section>
+      <section id="days-view" hidden>
+        <div class="intro">
+          <div>
+            <h1>一张工单到期，哪些权限还得留？</h1>
+            <p>一名员工支援华南 7 天。调整两张工单，比较每天可用的三项权限。到期日当天工单已经失效。</p>
+          </div>
+          <div class="stamp">离线推演 · 两张工单<br />华东当班权限始终保留</div>
+        </div>
+        <article class="chart">
+          <div class="sub">
+            <h2>华南支援排期</h2>
+            <div class="presets">
+              <button data-case="split">短单先结束</button><button data-case="renew">同日续单</button
+              ><button data-case="cross">任务交错</button>
+            </div>
+          </div>
+          <div id="planning"></div>
+          <div id="week"></div>
+          <div id="day-info" aria-live="polite"></div>
+        </article>
+        <div class="notes">
+          <article>
+            <h2>这三种规则怎么算</h2>
+            <p>
+              到期即撤会移除到期单里的每一项权限，然后再授予当天新单的权限。等到最后会保留已授权限，直到当天没有任何华南工单。按在期工单复核每天只取有效任务的权限并集。
+            </p>
+            <p>
+              试着把第二张工单改成核数。如果第一张单曾同时负责接单和核数，到期时直接撤掉两项职责，会影响仍需要看板的核数工作。
+            </p>
+          </article>
+          <article>
+            <h2>同一个模型下的完整枚举</h2>
+            <div id="totals"></div>
+            <p>
+              每张单有 28 种非空日期区间和 3
+              种任务，允许两张单相同，交换顺序只计一次。穷举结果仅适用于这组可表达的权限。真实岗位还要看角色粒度、职责冲突和工单完整性。
+            </p>
+          </article>
+        </div>
+      </section>
+      <noscript>请打开 JavaScript 以使用本地实验。</noscript>
+      <footer>
+        <span>本页仅使用随附的合成数据</span><a href="term.html#T01/1">回到员工建议单</a
+        ><a
+          href="https://github.com/BryanXu3/AccessRisk/tree/main/research/term_review"
+          rel="noreferrer noopener"
+          >方法与原始记录 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

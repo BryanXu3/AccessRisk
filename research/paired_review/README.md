@@ -4,6 +4,8 @@
 
 An East sales operator needs two types of quotation and the East dashboard. Removing South from Odoo stops the quotation reads. The South dashboard still opens through a team and a personal grant. Removing just one of those paths changes the configuration without changing what the worker can see.
 
+For overlapping tickets and a date-by-date recheck without restarting Grafana, see the [expiry study](../term_review/README.md).
+
 ## Decisions on ten synthetic job assignments
 
 | Case | Observation | Recommendation |

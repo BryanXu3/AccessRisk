@@ -78,10 +78,19 @@ def verify(browser, width):
     expect(page.locator("#last")).to_be_visible()
     page.goto(BASE + "drift-lab.html#native")
     expect(page.locator("#scenario-title")).to_have_text("原始记录")
+    page.goto(BASE + "term.html#T01/2")
+    expect(page.locator("#title")).to_be_visible()
+    page.locator('#probe a[href="settle.html"]').click()
+    expect(page.locator("#readout")).to_contain_text("403")
+    page.locator("#to-days").click()
+    expect(page.locator("#day-info")).to_contain_text("误撤了查看看板")
     page.close()
     expected = {p.name for p in WEB.glob("*-data.js")}
     expected.update(
         {
+            "term-evidence.js",
+            "term.js",
+            "settle.js",
             "transition-activity.js",
             "transition-readback.js",
             "governance-transition.css",

@@ -1,0 +1,78 @@
+{
+  "schema": "accessrisk.handoff.v1",
+  "approval": {
+    "id": "T06",
+    "confirmed": true,
+    "revision": 1,
+    "on": "2026-12-30",
+    "route": [
+      [
+        "own",
+        "none",
+        "AB",
+        3
+      ],
+      [
+        "own",
+        "none",
+        "A",
+        3
+      ],
+      [
+        "own",
+        "none",
+        "A",
+        1
+      ]
+    ],
+    "erp": "S26",
+    "board": "G26",
+    "department": "销售运营部",
+    "job": "跨区接单员",
+    "tickets": [
+      {
+        "id": "W61",
+        "owner": "T06",
+        "task": "east",
+        "start": "2026-12-16",
+        "end": "2027-01-29",
+        "approved": true
+      },
+      {
+        "id": "W62",
+        "owner": "T06",
+        "task": "support",
+        "start": "2026-12-25",
+        "end": "2026-12-30",
+        "approved": true
+      }
+    ]
+  },
+  "history": [],
+  "current": {
+    "id": "T06",
+    "erp": "S26",
+    "board": "G26",
+    "on": "2026-12-30",
+    "revision": 2,
+    "step": 0,
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "east",
+      "south"
+    ],
+    "rights": [
+      "A.self",
+      "A.pool",
+      "B.self",
+      "B.pool",
+      "A.view",
+      "B.view"
+    ]
+  }
+}

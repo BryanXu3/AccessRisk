@@ -1,0 +1,708 @@
+{
+  "schema": "accessrisk.roster.v1",
+  "as_of": "2026-12-30",
+  "through": "2027-01-03",
+  "jobs": [
+    {
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "eligible": [
+        "east",
+        "south_sales",
+        "south_board",
+        "support",
+        "archive"
+      ],
+      "ceiling": [
+        "A.self",
+        "A.pool",
+        "A.view",
+        "B.self",
+        "B.pool",
+        "B.view"
+      ]
+    },
+    {
+      "department": "销售内控部",
+      "job": "报价复核员",
+      "eligible": [
+        "maintenance",
+        "review"
+      ],
+      "ceiling": [
+        "A.view",
+        "A.edit",
+        "A.self",
+        "A.pool",
+        "A.peer"
+      ]
+    },
+    {
+      "department": "渠道销售部",
+      "job": "客户代表",
+      "eligible": [
+        "personal"
+      ],
+      "ceiling": [
+        "A.self"
+      ]
+    },
+    {
+      "department": "渠道销售部",
+      "job": "小组接单员",
+      "eligible": [
+        "assigned",
+        "east_board"
+      ],
+      "ceiling": [
+        "A.view",
+        "A.self",
+        "A.pool"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "code": "east",
+      "label": "华东当班",
+      "rights": [
+        "A.self",
+        "A.pool",
+        "A.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "south_sales",
+      "label": "华南接单",
+      "rights": [
+        "B.self",
+        "B.pool"
+      ],
+      "optional": []
+    },
+    {
+      "code": "south_board",
+      "label": "华南看板核数",
+      "rights": [
+        "B.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "support",
+      "label": "华南支援",
+      "rights": [
+        "B.self",
+        "B.pool",
+        "B.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "archive",
+      "label": "华南月末复盘",
+      "rights": [
+        "B.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "maintenance",
+      "label": "维护华东看板",
+      "rights": [
+        "A.view",
+        "A.edit"
+      ],
+      "optional": []
+    },
+    {
+      "code": "review",
+      "label": "复核华东报价",
+      "rights": [
+        "A.self",
+        "A.pool",
+        "A.peer",
+        "A.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "personal",
+      "label": "只跟进本人",
+      "rights": [
+        "A.self"
+      ],
+      "optional": []
+    },
+    {
+      "code": "east_board",
+      "label": "华东看板核数",
+      "rights": [
+        "A.view"
+      ],
+      "optional": []
+    },
+    {
+      "code": "assigned",
+      "label": "跟进本组报价",
+      "rights": [
+        "A.self"
+      ],
+      "optional": [
+        "A.pool"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "T01",
+      "title": "支援分两次到期",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S21",
+      "board": "G21",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "tickets": [
+        {
+          "id": "W11",
+          "owner": "T01",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W12",
+          "owner": "T01",
+          "task": "south_sales",
+          "start": "2026-12-25",
+          "end": "2026-12-31",
+          "approved": true
+        },
+        {
+          "id": "W13",
+          "owner": "T01",
+          "task": "south_board",
+          "start": "2026-12-25",
+          "end": "2027-01-02",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "title": "原单与续单同日交接",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S22",
+      "board": "G22",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "tickets": [
+        {
+          "id": "W21",
+          "owner": "T02",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W22",
+          "owner": "T02",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-31",
+          "approved": true
+        },
+        {
+          "id": "W23",
+          "owner": "T02",
+          "task": "support",
+          "start": "2026-12-31",
+          "end": "2027-01-03",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "title": "两张单共用一块看板",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S23",
+      "board": "G23",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south",
+        "direct"
+      ],
+      "tickets": [
+        {
+          "id": "W31",
+          "owner": "T03",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W32",
+          "owner": "T03",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-31",
+          "approved": true
+        },
+        {
+          "id": "W33",
+          "owner": "T03",
+          "task": "archive",
+          "start": "2026-12-29",
+          "end": "2027-01-03",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "下一张任务还没开始",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S24",
+      "board": "G24",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "tickets": [
+        {
+          "id": "W41",
+          "owner": "T04",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W42",
+          "owner": "T04",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-31",
+          "approved": true
+        },
+        {
+          "id": "W43",
+          "owner": "T04",
+          "task": "support",
+          "start": "2027-01-02",
+          "end": "2027-01-08",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "报价已收，看板待收",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S25",
+      "board": "G25",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "tickets": [
+        {
+          "id": "W51",
+          "owner": "T05",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W52",
+          "owner": "T05",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-30",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "审批后补了一张续单",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S26",
+      "board": "G26",
+      "revision": 2,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "tickets": [
+        {
+          "id": "W61",
+          "owner": "T06",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W62",
+          "owner": "T06",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-30",
+          "approved": true
+        },
+        {
+          "id": "W63",
+          "owner": "T06",
+          "task": "south_board",
+          "start": "2026-12-30",
+          "end": "2027-01-08",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "团队授权改成了直授",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S27",
+      "board": "G27",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "direct"
+      ],
+      "tickets": [
+        {
+          "id": "W71",
+          "owner": "T07",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W72",
+          "owner": "T07",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-30",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "职责短暂重叠",
+      "department": "销售内控部",
+      "job": "报价复核员",
+      "erp": "S28",
+      "board": "G28",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "all",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ],
+      "tickets": [
+        {
+          "id": "W81",
+          "owner": "T08",
+          "task": "review",
+          "start": "2026-12-23",
+          "end": "2027-01-19",
+          "approved": true
+        },
+        {
+          "id": "W82",
+          "owner": "T08",
+          "task": "maintenance",
+          "start": "2026-12-31",
+          "end": "2027-01-02",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "title": "最后一张工单到期",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S29",
+      "board": "G29",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ],
+      "tickets": [
+        {
+          "id": "W91",
+          "owner": "T09",
+          "task": "east",
+          "start": "2026-12-23",
+          "end": "2027-01-01",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "title": "工单清单缺页",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S30",
+      "board": "G30",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": false,
+      "odoo": [
+        "own",
+        "none",
+        "AB"
+      ],
+      "grafana": [
+        "east",
+        "south"
+      ],
+      "tickets": [
+        {
+          "id": "W101",
+          "owner": "T10",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W102",
+          "owner": "T10",
+          "task": "support",
+          "start": "2026-12-25",
+          "end": "2026-12-30",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "title": "从维护转为复核",
+      "department": "销售内控部",
+      "job": "报价复核员",
+      "erp": "S31",
+      "board": "G31",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "none",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east_edit"
+      ],
+      "tickets": [
+        {
+          "id": "W111",
+          "owner": "T11",
+          "task": "maintenance",
+          "start": "2026-12-24",
+          "end": "2026-12-31",
+          "approved": true
+        },
+        {
+          "id": "W112",
+          "owner": "T11",
+          "task": "review",
+          "start": "2026-12-31",
+          "end": "2027-01-08",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "title": "现有角色粒度不足",
+      "department": "渠道销售部",
+      "job": "客户代表",
+      "erp": "S32",
+      "board": "G32",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [],
+      "tickets": [
+        {
+          "id": "W121",
+          "owner": "T12",
+          "task": "personal",
+          "start": "2026-12-23",
+          "end": "2027-01-03",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "title": "明天开始华南核数",
+      "department": "销售运营部",
+      "job": "跨区接单员",
+      "erp": "S33",
+      "board": "G33",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ],
+      "tickets": [
+        {
+          "id": "W131",
+          "owner": "T13",
+          "task": "east",
+          "start": "2026-12-16",
+          "end": "2027-01-29",
+          "approved": true
+        },
+        {
+          "id": "W132",
+          "owner": "T13",
+          "task": "south_board",
+          "start": "2026-12-31",
+          "end": "2027-01-06",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "title": "审批明确允许待分配",
+      "department": "渠道销售部",
+      "job": "小组接单员",
+      "erp": "S34",
+      "board": "G34",
+      "revision": 1,
+      "confirmed_on": "2026-12-30",
+      "complete": true,
+      "odoo": [
+        "own",
+        "none",
+        "A"
+      ],
+      "grafana": [
+        "east"
+      ],
+      "tickets": [
+        {
+          "id": "W141",
+          "owner": "T14",
+          "task": "assigned",
+          "start": "2026-12-22",
+          "end": "2027-01-17",
+          "approved": true
+        },
+        {
+          "id": "W142",
+          "owner": "T14",
+          "task": "east_board",
+          "start": "2026-12-22",
+          "end": "2027-01-01",
+          "approved": true
+        }
+      ]
+    }
+  ]
+}

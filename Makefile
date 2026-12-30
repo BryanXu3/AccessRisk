@@ -4,9 +4,14 @@ LAB_PYTHON ?= .venv/bin/python
 
 verify: verify-studies
 	"$(LAB_PYTHON)" -m pytest -q -rs
-	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation research/role_transition research/transition_review research/odoo_sales research/paired_review
+	"$(LAB_PYTHON)" -m ruff check src scripts tests research/review_transfer research/representation_check research/joint_withdrawal research/review_commit research/withdrawal_transfer research/withdrawal_calendar research/grant_reconciliation research/role_transition research/transition_review research/odoo_sales research/paired_review research/term_review
 
 verify-studies:
+	"$(LAB_PYTHON)" -I -S -B research/term_review/routes.py --check
+	"$(LAB_PYTHON)" -I -S -B research/term_review/controls.py --check
+	"$(LAB_PYTHON)" -I -S -B research/term_review/run.py --check
+	"$(LAB_PYTHON)" -I -S -B research/term_review/run.py --compare research/term_review/repeat.json
+	"$(LAB_PYTHON)" -I -S -B research/term_review/calendar_grid.py --check
 	"$(LAB_PYTHON)" -I -S -B research/paired_review/run.py --check
 	"$(LAB_PYTHON)" -I -S -B research/odoo_sales/audit.py --check
 	"$(LAB_PYTHON)" -I -S -B research/odoo_sales/order.py --all
@@ -66,6 +71,8 @@ verify-public:
 	"$(LAB_PYTHON)" -B scripts/study_iam_replay.py --check
 
 verify-browser:
+	"$(LAB_PYTHON)" -B research/term_review/verify_controls.py
+	"$(LAB_PYTHON)" -B research/term_review/verify_web.py
 	"$(LAB_PYTHON)" -B research/paired_review/verify_web.py
 	"$(LAB_PYTHON)" -B research/transition_review/verify_web.py
 	"$(LAB_PYTHON)" -B research/grant_reconciliation/audit/verify_web.py

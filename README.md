@@ -14,6 +14,8 @@ Two isolated reviewers from the same model family judged 48 fictional employees 
 
 **Would another signature help?** [Review the original proposal](https://bryanxu3.github.io/AccessRisk/blind.html#sign/LF77) before seeing the answers. In a [separate signing exercise](research/blind_review/signoff/README.md), two approvals on the same ticket export still admitted all five faulty proposals. When the desks saw the receipts, three proposals were returned and two were held. The 20 acceptable proposals remained approved.
 
+**Which approvals need another look?** Checking all 12 changes would miss three faulty confirmations. [Compare four queues](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9) or [remove one notification](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9/LF77) in a [post-hoc calculation](research/blind_review/signoff/QUEUE.md) on the same decisions.
+
 [Why 12 cases stayed open](https://bryanxu3.github.io/AccessRisk/blind.html#LY38P/limit/sales) · [Remove a receipt](https://bryanxu3.github.io/AccessRisk/blind.html#LF77/missing/XKF2M) · [Study, limitations and offline review forms](research/blind_review/README.md)
 
 ## One ticket expires. Which permissions should stay?

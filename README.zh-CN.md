@@ -14,6 +14,8 @@ AccessRisk 是一个最小权限审核工作台。开通前，按任务核对角
 
 **多一个人签字会更安全吗？** [先自己签一单](https://bryanxu3.github.io/AccessRisk/blind.html#sign/LF77)，再看[会签对照](research/blind_review/signoff/README.md)。另用四个隔离上下文模拟会签，固定 25 份原方案。只给原导出，即使要求两人同意，5 份不合格提案仍然都获签。补齐回执后，3 份退回修改，2 份暂停核实，另外 20 份均正常通过。
 
+**只补查变更单，会漏掉什么？** 12 份变更全查完，仍有 3 份原样保留的提案会被误签。[试算不同的补查顺序](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9)或[漏掉一条提示](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9/LF77)。这是对已封存答卷的事后计算，按补查份数计量。
+
 [追查 12 人为何待审](https://bryanxu3.github.io/AccessRisk/blind.html#LY38P/limit/sales) · [试着漏掉续期回执](https://bryanxu3.github.io/AccessRisk/blind.html#LF77/missing/XKF2M) · [实验方法、边界与离线评审表](research/blind_review/README.md)
 
 ## 接单任务到期，两天后还得核数，哪些权限可以收回？

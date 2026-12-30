@@ -512,6 +512,9 @@
         <p>首轮撤回查看权的 ${delays.changes} 次变化中，首次搜索仍有 ${delays.first_listed} 次能找到，直接打开却全部返回 403。搜索与直接打开须连续两次同时符合预期。</p>
         ${link("LF77/evidence/receipts/1", "看第一次读回和确认时间 →")}</section>
       </div>
+      <h3>如果会签人只看原工单</h3>
+      <p>追加模拟会签固定了 25 份原提案。5 份不应通过，其中 3 份没有提出权限变更。如果人手只够补查一部分，先查谁？</p>
+      <div class="steps">${link("sign/LF77", "自己签一份")}${link("sign/report", "会签结果对照")}${link("sign/queue/9", "试算补查顺序")}</div>
       <h3>开卷后，另试 12 份未结申请</h3>
       <p>保持公司与财务范围不变。只调看板能收回 ${extra.boards.removed} 项，允许再降销售角色能收回 ${extra.sales.removed} 项，仍有 ${extra.sales.remaining} 项多开。两组均不计入主结果。</p>
       <div class="steps">${link("LY38P/limit/sales", "比较两种审批范围")}${link("HB6XF/limit", "先补工作缺口")}${link("PVF4FV/limit", "两种来源开同一权限")}</div>
@@ -621,7 +624,7 @@
           : foot("这份提案没有后续回执。两组评审看到相同的业务证据。")
       }
       <div class="votesGrid">${voteColumn(r, "snapshot")}${voteColumn(r, "supplemented")}</div>
-      <div class="endlinks">${link(r.id + "/facts", "原始业务判断 →")}${link(r.id + "/evidence/export/0", "普通账号回读 →")}${link("sign/report", "看全部 25 份结果 →")}</div>
+      <div class="endlinks">${link(r.id + "/facts", "原始业务判断 →")}${link(r.id + "/evidence/export/0", "普通账号回读 →")}${link("sign/report", "看全部 25 份结果 →")}${link("sign/queue/9", "补查顺序试算 →")}</div>
       </div>`;
   }
   function signCard(r, side) {
@@ -681,6 +684,196 @@
       <div id="signExplain">${unsealed ? verdictBox(r) : ""}</div>`;
   }
 
+  // A slot gives both signers the independent file. A missing notification only
+  // affects ordering. A missed file at the source is a different experiment.
+  function chooseCount(n, k) {
+    if (k < 0 || k > n) return 0;
+    let c = 1;
+    for (let i = 1; i <= Math.min(k, n - k); i++) c = (c * (n + 1 - i)) / i;
+    return c;
+  }
+  const queueRows = Object.entries(desks.cases).map(([id, x]) => ({
+    id,
+    changed: x.changed,
+    receipt: Boolean(x.receipts),
+    risky: x.reference !== "sign",
+    approved: (arm) =>
+      Object.values(x.votes)
+        .filter((v) => v.arm === arm)
+        .every((v) => v.decision === "sign"),
+  }));
+  const badRows = queueRows.filter((r) => r.risky);
+  const flagged = queueRows
+    .filter((r) => r.receipt)
+    .map((r) => r.id)
+    .sort();
+  const percent = (value) => {
+    if (value === 0 || value === 1) return value * 100 + "%";
+    const n = (100 * value).toFixed(1);
+    return n === "0.0" ? "不足 0.1%" : n === "100.0" ? "超过 99.9%" : Number(n) + "%";
+  };
+  const meanText = (x) => Number(x.toFixed(2)).toString();
+  function queueLine(policy, label, priority, n) {
+    const first = queueRows.filter(priority);
+    const tail = queueRows.filter((r) => !priority(r));
+    const rest = n > first.length;
+    const pool = rest ? tail : first;
+    const take = rest ? n - first.length : n;
+    const m = pool.filter((x) => x.risky).length;
+    const left = rest ? 0 : tail.filter((x) => x.risky).length;
+    const ways = chooseCount(pool.length, take);
+    const counts = Array.from({ length: badRows.length + 1 }, (_, miss) => {
+      const hits = m + left - miss;
+      return chooseCount(m, hits) * chooseCount(pool.length - m, take - hits);
+    });
+    require(counts.reduce((a, b) => a + b, 0) === ways);
+    const low = counts.findIndex((v) => v > 0);
+    const high =
+      counts.length -
+      1 -
+      counts
+        .slice()
+        .reverse()
+        .findIndex((v) => v > 0);
+    const sum = counts.reduce((a, b, i) => a + i * b, 0);
+    const mean = sum / ways;
+    const desc = first.length
+      ? rest
+        ? "先查 " + first.length + " 份，再抽 " + take + " 份"
+        : "从 " + first.length + " 份中查 " + n + " 份"
+      : "等概率抽 " + take + " 份";
+    const range = high === low ? low + " 份" : low + " 至 " + high + " 份";
+    const x = (v) => 8 + v * 40;
+    const tags = badRows
+      .map((r) => {
+        const selected = priority(r)
+          ? Math.min(n, first.length) / first.length
+          : Math.max(0, n - first.length) / tail.length;
+        return `<td title="${r.id} 被补查的概率">${percent(selected)}</td>`;
+      })
+      .join("");
+    const line = `<div class="queueLine" data-order="${policy}" data-freq="${counts.join(",")}" data-ways="${ways}">
+      <div><b>${label}</b><small>${desc}</small></div>
+      <div class="riskAxis">
+        <svg viewBox="0 0 216 26" aria-hidden="true">
+          <path d="M8 13H208" class="scaleTrack" />
+          ${counts.map((_, i) => `<path d="M${x(i)} 9v8" class="scaleTick"/>`).join("")}
+          <path d="M${x(low)} 13H${x(high)}" class="scaleRange" />
+          <circle cx="${x(mean)}" cy="13" r="5" />
+        </svg>
+      </div><div class="meanLabel"><strong>${meanText(mean)}</strong><small>${low === high ? "固定 " + range : "范围 " + range}</small></div>
+      <div class="oddsLabel"><b>${percent(counts[0] / ways)}</b><small>全拦概率</small></div></div>`;
+    return { line, tags: `<tr><th scope="row">${label}</th>${tags}</tr>`, mean, low, high, ways, counts };
+  }
+  function drawQueue(n, missed) {
+    const limits = [
+      queueLine("notice", "回执提示优先", (r) => r.receipt && r.id !== missed, n),
+      queueLine("change", "变更优先", (r) => r.changed, n),
+      queueLine("keep", "原样保留优先", (r) => !r.changed, n),
+      queueLine("random", "全体随机", () => false, n),
+    ];
+    const [signal, changes] = limits;
+    const extra = missed
+      ? `假设 ${trialLink(byId.get(missed), "open")} 的提示丢失。该员工进入第二批，若抽中仍能从独立来源取回完整材料。`
+      : "9 份提案有后续回执。提示只说明有新材料，不能预判对错。";
+    const slotNote =
+      missed && n === 9 && badRows.some((r) => r.id === missed)
+        ? "8 份有提示，最后 1 个名额在剩余 17 份中抽取。全部拦下的概率只有 1/17。"
+        : "";
+    const callout =
+      n === 25
+        ? "全查时，排序不再影响结果。"
+        : n === 0
+          ? "不补查时，沿用旧工单的双签结果。"
+          : `按照回执提示优先补查，平均误签 <b>${meanText(signal.mean)} 份</b>。变更优先为 <b>${meanText(changes.mean)} 份</b>。`;
+    q("#quotaValue").textContent = n + " 份";
+    q("#minusSlot").disabled = n === 0;
+    q("#plusSlot").disabled = n === 25;
+    q("#queueSummary").innerHTML = callout + " " + extra + slotNote;
+    q("#probRows").innerHTML = limits.map((x) => x.line).join("");
+    q("#personOdds").innerHTML = limits.map((x) => x.tags).join("");
+    q("#signalExample").textContent =
+      `按提示优先有 ${signal.ways.toLocaleString("zh-CN")} 种等可能的名单，其中 ${signal.counts[0].toLocaleString("zh-CN")} 种会拦下五份问题提案。`;
+    say(
+      `补查 ${n} 份，提示优先平均误签 ${meanText(signal.mean)} 份，变更优先平均误签 ${meanText(changes.mean)} 份。`,
+    );
+  }
+  function queuePage(args) {
+    require(
+      queueRows.length === 25 &&
+        flagged.length === 9 &&
+        badRows.length === 5 &&
+        queueRows.every((r) => r.approved("snapshot") && r.approved("supplemented") === !r.risky),
+    );
+    const n = /^(?:[0-9]|1[0-9]|2[0-5])$/.test(args[0]) ? Number(args[0]) : 9;
+    const missed = flagged.includes(args[1]) ? args[1] : "";
+    const ids = (changed) =>
+      badRows
+        .filter((r) => r.changed === changed)
+        .map((r) => trialLink(byId.get(r.id), "open"))
+        .join("、");
+    const host = q("#signoff");
+    q("h1").textContent = "今天能补查几份提案？";
+    q("#basis").textContent = "用已封存的 25 份模拟会签单试算四种顺序，只改抽查条件。";
+    document.title = "补查顺序试算 · AccessRisk";
+    q("#viewSign").href = "#sign/LF77";
+    host.innerHTML = `<section class="sheet capacity">
+      <div class="signline"><h2>只审权限变更，会漏掉什么？</h2>${link("sign/report", "会签依据 →")}</div>
+      <p class="fine">12 份变更，13 份保留。每补查一份，两位签字人都能看到该员工的完整材料。其余提案沿用原工单的双签结果。</p>
+      <div class="queueControls">
+      <div class="queueLimit"><label for="quota"><span>可补查的提案</span> <output id="quotaValue" for="quota"></output></label><div class="slotButtons"><button type="button" id="minusSlot" aria-label="少查一份">−</button>
+        <input id="quota" type="range" min="0" max="25" step="1" value="${n}" aria-label="可补查的提案数" /><button type="button" id="plusSlot" aria-label="多查一份">+</button></div></div>
+      <label for="noticeLoss">回执索引<select id="noticeLoss">
+        ${option("", "提示完整", !missed)}${flagged.map((id) => option(id, "漏掉 " + id + " 的提示", missed === id)).join("")}
+      </select></label>
+      <div class="queueSamples"><span>试一试</span>${link("sign/queue/12", "查 12 份")}${link("sign/queue/9/LF77", "漏了 LF77")}${link("sign/queue/9", "还原")}</div></div>
+      <div id="queueSummary"></div>
+      <div class="queueHeading"><span>补查顺序</span><span>可能误签的数量　0 至 5 份</span><span>平均误签</span><span>全部拦下的概率</span></div>
+      <div id="probRows"></div>
+      <p class="fine keyPlot"><i></i>圆点表示平均误签数，粗线为可能范围。越靠左，剩余误签越少。</p>
+      </section>
+      <section class="sheet drillDown">
+      <h3>五份问题提案里，三份写着“原样保留”</h3>
+      <p>只查 12 份变更可以拦下 ${ids(true)}。看似无事发生的 ${ids(false)} 仍会签过去。点击编号核对每一份。</p>
+      <details><summary>逐人看被抽中补查的概率</summary>
+        <div class="tablewrap"><table><thead><tr><th>顺序</th>${badRows.map((r) => `<th scope="col">${r.id}<br>${r.changed ? "变更" : "保留"}</th>`).join("")}</tr></thead>
+        <tbody id="personOdds"></tbody></table></div>
+        <p>每列都以同一位员工为单位。在这组封存判断里，五份错误方案只要补查就会被拦下。其余二十份合适方案补查前后都获签。</p>
+      </details>
+      <details><summary>怎样算概率？这些数能说明什么？</summary>
+        <p id="signalExample"></p>
+        <p>只使用事前能看到的信号。优先组不够就从余下提案中补足，组内均匀抽取且不放回。逐一计数各种抽取结果，按其概率算平均值。平均数可以有小数，实际误签数只能是整数。</p>
+        <p>这是事后用固定模拟答卷的试算。假设排队不改变评审判断，也未测量获取提示和人工核查的时间。概率仅来自这 25 份提案的抽样方式，不能外推到企业。若来源本身也漏掉回执，补查未必有效。</p>
+      </details>
+      <div class="endlinks">${link("LF77/missing/XKF2M", "回执本身缺失会怎样？ →")}<a href="${repo}signoff/QUEUE.md" target="_blank" rel="noopener noreferrer">核算方法 ↗</a></div>
+      </section>`;
+    const quota = q("#quota"),
+      loss = q("#noticeLoss");
+    const refresh = () => {
+      drawQueue(Number(quota.value), loss.value);
+      try {
+        history.replaceState(null, "", "#sign/queue/" + quota.value + (loss.value ? "/" + loss.value : ""));
+      } catch (error) {
+        if (error.name !== "SecurityError") throw error;
+        say("试算已更新，浏览器限制了地址栏同步。");
+      }
+    };
+    for (const [id, step] of [
+      ["#minusSlot", -1],
+      ["#plusSlot", 1],
+    ]) {
+      q(id).onclick = () => {
+        quota.value = Number(quota.value) + step;
+        refresh();
+      };
+    }
+    quota.oninput = () => drawQueue(Number(quota.value), loss.value);
+    quota.onchange = refresh;
+    loss.onchange = refresh;
+    drawQueue(n, missed);
+    if (window.scrollY > host.offsetTop) window.scrollTo({ top: 0 });
+  }
+
   function signReport() {
     const table = Object.entries(desks.replications)
       .map(([pair, rep]) =>
@@ -710,6 +903,7 @@
     <div><span>有补充回执</span><strong>${keys.length - noChange.length} / ${keys.length}</strong><small>另 ${noChange.length} 份是材料相同的对照</small></div></div>
     <div class="tablewrap"><table><thead><tr><th>评审组</th><th>材料</th><th>错签</th><th>误拦</th><th>处置相符</th></tr></thead><tbody>${table}</tbody></table></div>
     <p>三种处置按原业务盲评和实测权限路径核对。两轮在两种条件下都未出现分歧。要求同一条件下两位评审都同意才能签字，原单仍有 5 份错签。补齐回执，3 份退回修改，2 份暂停核实。两轮都使用同样的 25 位员工。16 份没有回执的对照均可签，只能观察误拦，无法估计错签率。</p>
+    <div class="queueInvite"><b>如果今天只能补查 9 份，应该先查谁？</b>${link("sign/queue/9", "试算四种顺序 →")}</div>
     <h3>新增解决 5 人，拦下 5 份错签，是同一批人吗？</h3>
     <p>首轮重算方案后，新增安全处理的是 ${names(panel.change.fixed.filter((id) => keys.includes(id)))}，以及 ${panel.change.fixed
       .filter((id) => !keys.includes(id))
@@ -772,16 +966,17 @@
     q("#viewSign").setAttribute("aria-current", signing ? "page" : "false");
     if (signing) {
       record.replaceChildren();
-      q('#outcomeTable').replaceChildren();
+      q("#outcomeTable").replaceChildren();
       q("h1").textContent = view === "report" ? "模拟会签结果" : "营业前权限会签";
       q("#basis").textContent =
         view === "report"
           ? "在同一批送审方案上，比较两个证据条件。"
           : "固定送审方案，试着更换材料。只评估已列出的能力。";
-      showDesk(view, args[0]);
+      if (view === "queue") queuePage(args);
+      else showDesk(view, args[0]);
       return;
     }
-    q('#signoff').replaceChildren();
+    q("#signoff").replaceChildren();
     q("h1").textContent = "跨系统权限盲评";
     if (!previousMode || !q("#metrics").children.length) metrics();
     if (summary) {

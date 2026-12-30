@@ -39,6 +39,10 @@ Among the nine people with later evidence, the four acceptable proposals remaine
 
 These results motivate checking whether a second desk has additional evidence. They provide no estimate of human performance, production effectiveness or a universal advantage for any approval process. The first panel can share mistakes with the simulated approvers.
 
+## If there is time for only a few checks
+
+[Allocate nine checks](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9) or [hide a single notification](https://bryanxu3.github.io/AccessRisk/blind.html#sign/queue/9/LF77). In a [post-hoc analysis](QUEUE.md), three of five faulty approvals were confirmations. We hold these 25 decisions fixed and vary which proposals receive both signatures with full evidence. The calculation separates a missing routing hint from a missing source document.
+
 ## Reproduce or run a separate round
 
 From the project root with Python 3.12, verify the archived simulation without services.

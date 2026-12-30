@@ -210,6 +210,88 @@ def interact(page, url, width):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
 
 
+def verify_queue(page, url, *, grid=True):
+    """Compare every displayed lottery with the standard-library report."""
+    import sys
+    from fractions import Fraction
+
+    sys.path.insert(0, str(WEB.parent))
+    from research.blind_review.signoff.queue_study import settings
+
+    page.goto(url + "#sign/report")
+    page.locator(".queueInvite a").click()
+    expect(page.locator("#quota")).to_have_value("9")
+    page.locator("#plusSlot").click()
+    expect(page).to_have_url(url + "#sign/queue/10")
+    page.locator("#quota").press("ArrowLeft")
+    expect(page.locator("#quotaValue")).to_have_text("9 份")
+    page.locator("#noticeLoss").select_option("LF77")
+    expect(page).to_have_url(url + "#sign/queue/9/LF77")
+    expect(page.locator(".queueLine strong").first).to_have_text("0.94")
+    expect(page.locator(".queueLine .oddsLabel b").first).to_have_text("5.9%")
+    page.locator(".drillDown summary").first.click()
+    page.locator(".drillDown summary").last.click()
+    expect(page.locator("#signalExample")).to_contain_text("17 种")
+    expect(page.locator("#personOdds tr").first).to_contain_text("5.9%")
+    for w in (1440, 1024, 940, 839, 721, 720, 620, 570, 430, 390, 383, 360, 320):
+        page.set_viewport_size({"width": w, "height": 840})
+        assert page.evaluate(
+            """() => [...document.querySelectorAll(
+            'html, .queueControls, .sheet, .queueLine, .queueSamples, .drillDown details'
+            )].every(e=>e.scrollWidth<=e.clientWidth+1)"""
+        ), w
+    if grid:
+        actual = page.evaluate("""() => {
+          const result=[], pick=document.querySelector('#noticeLoss'),
+            range=document.querySelector('#quota');
+          for (const o of pick.options) {
+            pick.value=o.value;
+            for (let i=0;i<=25;i++) {
+              range.value=i;
+              range.dispatchEvent(new Event("input"));
+              const orders={};
+              for(const row of document.querySelectorAll(".queueLine")){
+                orders[row.dataset.order]=[Number(row.dataset.ways),
+                  row.dataset.freq.split(",").map(Number),
+                  Number(row.querySelector("strong").textContent),
+                  row.querySelector(".oddsLabel b").textContent];
+              }
+              result.push([i,pick.value||null,orders]);
+            }
+          }
+          return result;
+        }""")
+        count = 0
+        for computed, (slots, missed, expected) in zip(actual, settings(), strict=True):
+            assert computed[:2] == [slots, missed]
+            assert list(computed[2]) == list(expected)
+            for key, item in expected.items():
+                draws, counts, mean, text = computed[2][key]
+                assert draws == item["draws"]
+                assert [str(Fraction(i, draws)) for i in counts] == item["pmf"]
+                assert abs(mean - float(Fraction(item["mean"]))) <= 0.00501
+                chance = 100 * float(Fraction(item["all"]))
+                if text.startswith("不足"):
+                    assert 0 < chance < 0.1
+                elif text.startswith("超过"):
+                    assert 99.9 < chance < 100
+                else:
+                    assert abs(float(text.removesuffix("%")) - chance) <= 0.05001
+                count += 1
+        assert count == 1040
+        print(count, "displayed policies match exact distributions", flush=True)
+    page.locator(".queueSamples a").first.click()
+    expect(page).to_have_url(url + "#sign/queue/12")
+    expect(page.locator('[data-order="change"] strong')).to_have_text("3")
+    page.locator(".drillDown a[href='#sign/T6S9F8/open']").click()
+    expect(page.locator(".signed")).to_be_visible()
+    page.go_back()
+    expect(page.locator("#quota")).to_have_value("12")
+    page.goto(url + "#sign/queue/999/UNKNOWN")
+    expect(page.locator("#quota")).to_have_value("9")
+    expect(page.locator("#noticeLoss")).to_have_value("")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--browser", choices=("chromium", "webkit", "chrome"), default="chromium")
@@ -239,6 +321,7 @@ def main():
             .removesuffix(";\n")
         )
         assert actual == expected
+        verify_queue(page, url)
         for w in (1440, 390, 320):
             print(args.browser, w, validate_all(page, w), flush=True)
             print(args.browser, w, check_signing(page, w), flush=True)

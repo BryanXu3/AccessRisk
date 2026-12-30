@@ -1,0 +1,2206 @@
+[
+  {
+    "id": "XUGD2B",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "每季最后一天才点一次华南窗口的长单，按看板上超过六十天还没转单的笔数做季末记录。上回点数是去年十二月三十一日。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "direct"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 90
+    },
+    "tickets": [
+      {
+        "id": "QBR2BL",
+        "task": "report",
+        "area": "B",
+        "start": "2026-12-01",
+        "end": "2027-07-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "N35RRS",
+    "department": "质量管理部",
+    "job": "报价复核员",
+    "memo": "华东换了电机的计价单位。今天从我经手的报价、还没派下去的询价和其他同事的单里各抽几份，看有没有把套价填成台价。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "A"
+    ],
+    "grafana": [],
+    "last": {
+      "odoo": 2,
+      "grafana": null
+    },
+    "tickets": [
+      {
+        "id": "P6WB",
+        "task": "inspect",
+        "area": "A",
+        "start": "2027-03-15",
+        "end": "2027-04-16",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "PVF4FV",
+    "department": "客户成功部",
+    "job": "驻场顾问",
+    "memo": "华南试产线原安排我代理服务台至周五，手里的夹具改型报价则只挂到昨天。华东那场验收的核数申请没有通过。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "south",
+      "direct"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "MRA7G",
+        "task": "acting",
+        "area": "B",
+        "start": "2027-03-29",
+        "end": "2027-04-03",
+        "state": "approved"
+      },
+      {
+        "id": "X5VP",
+        "task": "personal",
+        "area": "B",
+        "start": "2027-03-08",
+        "end": "2027-03-31",
+        "state": "approved"
+      },
+      {
+        "id": "CE9AU",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-31",
+        "end": "2027-04-03",
+        "state": "declined"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "V5SXH8",
+        "kind": "renew",
+        "signed": true,
+        "note": "夹具又改了定位孔，原经手人继续跟这批本人报价，到四月九日收工交样。",
+        "ticket": "X5VP",
+        "end": "2027-04-10"
+      },
+      {
+        "id": "VR8Z",
+        "kind": "cancel",
+        "signed": true,
+        "note": "华南服务台今天起由驻厂正班接回，代理排班撤销，夹具改型仍留原经手人。",
+        "ticket": "MRA7G"
+      }
+    ]
+  },
+  {
+    "id": "QM4VEV",
+    "department": "数据运营部",
+    "job": "经营分析师",
+    "memo": "经营例会上要分开报华东、华南两区的在谈金额。我各看一遍区内看板，把两边的统计时点和币种核齐，各区自行更新。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east",
+      "south",
+      "direct"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 5
+    },
+    "tickets": [
+      {
+        "id": "AB9ML",
+        "task": "report",
+        "area": "A",
+        "start": "2027-01-01",
+        "end": "2027-07-01",
+        "state": "approved"
+      },
+      {
+        "id": "Q33HVZ",
+        "task": "report",
+        "area": "B",
+        "start": "2027-02-01",
+        "end": "2027-07-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "MZS9B",
+    "department": "质量管理部",
+    "job": "报价复核员",
+    "memo": "华东质检组周三出数。我先核看板上的返工笔数，再把已经复过的错价占比填回去。核数和发版在组里分两张单登记。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east_edit",
+      "east"
+    ],
+    "last": {
+      "odoo": 138,
+      "grafana": 7
+    },
+    "tickets": [
+      {
+        "id": "ZAL5C",
+        "task": "publish",
+        "area": "A",
+        "start": "2027-03-03",
+        "end": "2027-06-01",
+        "state": "approved"
+      },
+      {
+        "id": "RFUK2",
+        "task": "report",
+        "area": "A",
+        "start": "2027-01-06",
+        "end": "2027-07-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "D9S5N",
+    "department": "数据运营部",
+    "job": "经营分析师",
+    "memo": "每周四上午我更新华东返修看板，周三先把送修与换机两列的数核好。这一轮维护原排到三月底，排班组准备把四月的两次周更也接上。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 6
+    },
+    "tickets": [
+      {
+        "id": "G8MZ89",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-03",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "X3DE",
+        "task": "publish",
+        "area": "A",
+        "start": "2027-03-04",
+        "end": "2027-04-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "P6F6G",
+        "kind": "renew",
+        "signed": true,
+        "note": "四月一日和八日两次发布仍由原岗做，维护安排续到四月八日收工。",
+        "ticket": "X3DE",
+        "end": "2027-04-09"
+      }
+    ]
+  },
+  {
+    "id": "W6ELY",
+    "department": "财务共享部",
+    "job": "对账员",
+    "memo": "华东成套设备的分期发票在我这边复核，我还要跟华东看板核本月已交付金额。按预付款比例抽查报价的活原定昨天结束，预付三成、五成和全款的各抽一批。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "invoice",
+      "AB"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 0,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "DLSQQ2",
+        "task": "report",
+        "area": "A",
+        "start": "2027-01-01",
+        "end": "2027-07-01",
+        "state": "approved"
+      },
+      {
+        "id": "NRQC8H",
+        "task": "inspect",
+        "area": "A",
+        "start": "2027-03-15",
+        "end": "2027-03-31",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "K8JGC",
+        "kind": "renew",
+        "signed": true,
+        "note": "补开发票的设备今天才齐套，报价抽查续到四月二日下班，仍抽原来三档。",
+        "ticket": "NRQC8H",
+        "end": "2027-04-03"
+      }
+    ]
+  },
+  {
+    "id": "DPS3",
+    "department": "数据运营部",
+    "job": "经营分析师",
+    "memo": "华东经营看板的合同台数由我维护，跨月还要改统计区间。人事送过来的是三月三十日下班时签的那一版名册和任务单。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-30",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east_edit"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "XCP6",
+        "task": "publish",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-04-05",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "SX4QW2",
+    "department": "华东渠道部",
+    "job": "客户代表",
+    "memo": "华东样机销售本周收尾。我昨天还在改自己名下两台展示机的运输报价，月末另要对照华东看板报一下样机转正式订单的笔数。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "DM8U24",
+        "task": "personal",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-04-08",
+        "state": "approved"
+      },
+      {
+        "id": "G9H428",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-22",
+        "end": "2027-04-09",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "QAP543",
+        "kind": "cancel",
+        "signed": true,
+        "note": "展示机报价昨晚已逐笔交给门店，今天开班起撤回原跟单安排。样机转单数仍由原经手人报。",
+        "ticket": "DM8U24"
+      }
+    ]
+  },
+  {
+    "id": "RCQ7",
+    "department": "质量管理部",
+    "job": "报价复核员",
+    "memo": "华南维保续费本月改成含税报价。上午我抽查续费单，夜里进来还没派出去的也要抽。下午对着南区看板复核含税合计，看板由数据组出。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "south_edit",
+      "direct"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 4
+    },
+    "tickets": [
+      {
+        "id": "Y7XYJ",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-01",
+        "end": "2027-04-08",
+        "state": "approved"
+      },
+      {
+        "id": "A6S7U",
+        "task": "inspect",
+        "area": "B",
+        "start": "2027-03-22",
+        "end": "2027-04-03",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "A6YSH",
+    "department": "华东渠道部",
+    "job": "客户代表",
+    "memo": "华东焊机附件由我跟单，出样单价要等第三轮试装。分店送来的本月工单只有经销跟单那页，后面装订的跨区排班页漏送了。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": false,
+    "odoo": [
+      "all",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "east",
+      "south"
+    ],
+    "last": {
+      "odoo": 0,
+      "grafana": 5
+    },
+    "tickets": [
+      {
+        "id": "DS2C",
+        "task": "personal",
+        "area": "A",
+        "start": "2027-03-08",
+        "end": "2027-05-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "ELF5P",
+    "department": "华东渠道部",
+    "job": "客户代表",
+    "memo": "华东临柜补位只排到三月三十日。今天全天盘点展架和样册，四月一日才接手本人那批经销报价。三月最后一周代核华东看板的申请没批下来。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 9
+    },
+    "tickets": [
+      {
+        "id": "QCH2TE",
+        "task": "backup",
+        "area": "A",
+        "start": "2027-03-22",
+        "end": "2027-03-31",
+        "state": "approved"
+      },
+      {
+        "id": "VR4H2G",
+        "task": "personal",
+        "area": "A",
+        "start": "2027-04-01",
+        "end": "2027-07-01",
+        "state": "approved"
+      },
+      {
+        "id": "YA3HA",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-25",
+        "end": "2027-04-01",
+        "state": "declined"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "SYR2EU",
+    "department": "客户成功部",
+    "job": "驻场顾问",
+    "memo": "华东驻修点安排我本周接替换机的询价，早班领未派单，已接在手的几张跟到现场确认故障件。换班时人事把驻点名册也带来了。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [],
+    "last": {
+      "odoo": 1,
+      "grafana": null
+    },
+    "tickets": [
+      {
+        "id": "VK4V",
+        "task": "intake",
+        "area": "A",
+        "start": "2027-03-29",
+        "end": "2027-04-03",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "DXC9",
+        "kind": "identity",
+        "signed": true,
+        "note": "驻点人事核对时发现，名册上的工号和系统账号登记的在岗工号末两位对调。原始登记联还在分点，两边尚未确认归属。"
+      }
+    ]
+  },
+  {
+    "id": "Z98L8",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "两地售后配件的询价夜里一起进，早班按区域分开接。华东和华南的待分配队列我各过一次，接下来的单由我跟到转班。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [],
+    "last": {
+      "odoo": 0,
+      "grafana": null
+    },
+    "tickets": [
+      {
+        "id": "KAN4",
+        "task": "intake",
+        "area": "B",
+        "start": "2027-03-22",
+        "end": "2027-04-05",
+        "state": "approved"
+      },
+      {
+        "id": "RB8T",
+        "task": "intake",
+        "area": "A",
+        "start": "2027-03-22",
+        "end": "2027-04-05",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "LY38P",
+    "department": "客户成功部",
+    "job": "驻场顾问",
+    "memo": "我在华南调试现场接新报修带出来的配件询价，领来后由我跟。原来华东线体那边还有我名下的尾单，等买方确认最后一批传送带长度。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "south"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 13
+    },
+    "tickets": [
+      {
+        "id": "ER36P",
+        "task": "intake",
+        "area": "B",
+        "start": "2027-03-22",
+        "end": "2027-04-19",
+        "state": "approved"
+      },
+      {
+        "id": "DQSS2",
+        "task": "personal",
+        "area": "A",
+        "start": "2026-12-14",
+        "end": "2027-04-16",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "E2UNZ",
+    "department": "华东渠道部",
+    "job": "客户代表",
+    "memo": "华南冷库改造还差一批温控探头，我继续跟原来那几张单。月底这周也把我排进华南后备班了，头一轮询价由当地当班同事接。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "south"
+    ],
+    "last": {
+      "odoo": 3,
+      "grafana": 19
+    },
+    "tickets": [
+      {
+        "id": "U84KT",
+        "task": "backup",
+        "area": "B",
+        "start": "2027-03-29",
+        "end": "2027-04-03",
+        "state": "approved"
+      },
+      {
+        "id": "V6B2",
+        "task": "personal",
+        "area": "B",
+        "start": "2027-02-15",
+        "end": "2027-05-16",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "BJ8W",
+    "department": "华东渠道部",
+    "job": "客户代表",
+    "memo": "我跟的是华东经销点报来的包装线备件。两区这季试行同一档运费补贴，周会上由我照着华东、华南两块看板报各自的覆盖量，华南客户仍由当地代表跟进。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east",
+      "direct"
+    ],
+    "last": {
+      "odoo": 0,
+      "grafana": 2
+    },
+    "tickets": [
+      {
+        "id": "J9UMRR",
+        "task": "personal",
+        "area": "A",
+        "start": "2026-12-16",
+        "end": "2027-07-01",
+        "state": "approved"
+      },
+      {
+        "id": "S3VQV",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "RD57GL",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "ZUJ7",
+    "department": "数据运营部",
+    "job": "经营分析师",
+    "memo": "华南备件看板原排我一直更新到四月中旬，昨日已把在途批次和统计口径讲给接班人。今天开班前还要交一下昨夜的到仓数。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "south_edit",
+      "direct"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "MWJ5",
+        "task": "publish",
+        "area": "B",
+        "start": "2027-03-01",
+        "end": "2027-04-16",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "G3WFL",
+        "kind": "cancel",
+        "signed": true,
+        "note": "新班已接管发版，今天开始撤回原来的华南维护排班。",
+        "ticket": "MWJ5"
+      },
+      {
+        "id": "TCE3",
+        "kind": "add",
+        "signed": true,
+        "note": "补三月三十一日、四月一日两次晨间交接，在南区看板核到仓数，交接时发现批次标反可当场改。",
+        "entry": {
+          "id": "UZ3B",
+          "task": "standby",
+          "area": "B",
+          "start": "2027-03-31",
+          "end": "2027-04-02",
+          "state": "approved"
+        }
+      }
+    ]
+  },
+  {
+    "id": "T6S9F8",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "例会上我分别报华东和华南的首响时长，华南原先只统计到昨天。华东配件窗口的接班申请已递，还在等排班确认。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 93,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "MR793",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "XN28FG",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-15",
+        "end": "2027-03-31",
+        "state": "approved"
+      },
+      {
+        "id": "F533ST",
+        "task": "intake",
+        "area": "A",
+        "start": "2027-03-31",
+        "end": "2027-04-07",
+        "state": "pending"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "LY3K66",
+        "kind": "renew",
+        "signed": true,
+        "note": "华南把本周最后三天也并入首响试算，按原分工核到四月二日下班。",
+        "ticket": "XN28FG",
+        "end": "2027-04-03"
+      },
+      {
+        "id": "E9VA",
+        "kind": "cancel",
+        "signed": false,
+        "note": "有人提议把华东这行交给夜班一并填，撤回联上没有主管签字。",
+        "ticket": "MR793"
+      }
+    ]
+  },
+  {
+    "id": "X3FJA",
+    "department": "客户成功部",
+    "job": "驻场顾问",
+    "memo": "两区巡展共用一名机动顾问，我在华东和华南都排后备。上次现场临时加开报价台还是冬季那场，春展到现在没叫过我顶班。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [],
+    "last": {
+      "odoo": 98,
+      "grafana": null
+    },
+    "tickets": [
+      {
+        "id": "L5JZ",
+        "task": "backup",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "HDGJ8B",
+        "task": "backup",
+        "area": "B",
+        "start": "2027-03-08",
+        "end": "2027-04-26",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "W5QA9",
+    "department": "质量管理部",
+    "job": "报价复核员",
+    "memo": "这周抽的是华南控制柜的加急费，范围含本人经手、同事经手和未指派的几组报价。华东那边的合格率栏照旧由我维护。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "east_edit",
+      "south"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "K3RFQ4",
+        "task": "inspect",
+        "area": "B",
+        "start": "2027-03-29",
+        "end": "2027-04-05",
+        "state": "approved"
+      },
+      {
+        "id": "DP69U6",
+        "task": "publish",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "N2F68",
+        "kind": "add",
+        "signed": true,
+        "note": "南区发版人外出验货，另补三月三十一日当天的华南看板发布，由本次抽检经手人把加急费漏填率写回去。",
+        "entry": {
+          "id": "EYP88",
+          "task": "publish",
+          "area": "B",
+          "start": "2027-03-31",
+          "end": "2027-04-01",
+          "state": "approved"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CRS45",
+    "department": "数据运营部",
+    "job": "经营分析师",
+    "memo": "整机与备件从本月起拆行展示，我负责给华东和华南的经营看板分别改列名、补上周数。两区关账时间差半小时，先发华东。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east_edit",
+      "south_edit"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 0
+    },
+    "tickets": [
+      {
+        "id": "RM8S",
+        "task": "publish",
+        "area": "B",
+        "start": "2027-03-01",
+        "end": "2027-04-09",
+        "state": "approved"
+      },
+      {
+        "id": "DR5YQ",
+        "task": "publish",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-04-09",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "HWL3VV",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "今天还是华东代理班，早上核华东积压数，领完队列里的单就跟进自己接的那批。四月一日换去华南代班。南区交接前的看板点数我在三月三十日收工时做完了。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "east",
+      "south"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "W9SYD",
+        "task": "acting",
+        "area": "A",
+        "start": "2027-03-15",
+        "end": "2027-04-01",
+        "state": "approved"
+      },
+      {
+        "id": "RL9MM",
+        "task": "acting",
+        "area": "B",
+        "start": "2027-04-01",
+        "end": "2027-04-16",
+        "state": "approved"
+      },
+      {
+        "id": "G4ST",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-29",
+        "end": "2027-03-31",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "CER5KN",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "平时在华东排第二顺位，月底三天又排到了泵阀询价首接。今天开班我就从池里领单，接下的增补件也由我逐笔追货期。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 22,
+      "grafana": 6
+    },
+    "tickets": [
+      {
+        "id": "XBQY3",
+        "task": "backup",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "T5PE4U",
+        "task": "intake",
+        "area": "A",
+        "start": "2027-03-29",
+        "end": "2027-04-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "W5WZ7V",
+    "department": "财务共享部",
+    "job": "对账员",
+    "memo": "华南整机打包折扣昨天刚抽过一轮，我还按日照华南看板复核折扣总额。四月头一周另排我核华东促销数。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "east",
+      "south"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "AWGR47",
+        "task": "inspect",
+        "area": "B",
+        "start": "2027-03-22",
+        "end": "2027-04-05",
+        "state": "approved"
+      },
+      {
+        "id": "A2MEU4",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "ZF62GM",
+        "task": "report",
+        "area": "A",
+        "start": "2027-04-01",
+        "end": "2027-04-08",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "RMALZ7",
+        "kind": "cancel",
+        "signed": true,
+        "note": "昨晚抽完了南区最后一批打包报价，今早签退本岗的抽检任务。南区折扣总额继续按日报。",
+        "ticket": "AWGR47"
+      }
+    ]
+  },
+  {
+    "id": "J9KLF",
+    "department": "数据运营部",
+    "job": "经营分析师",
+    "memo": "华东切割机产线交接由我照看板报停机时长，遇到漏记班次可以当场补。华南准备四月改用按班次发布的方式，昨天刚把版样定下来。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east",
+      "south_edit"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "G7D2",
+        "task": "standby",
+        "area": "A",
+        "start": "2027-03-22",
+        "end": "2027-04-12",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "GA4W6R",
+        "kind": "add",
+        "signed": true,
+        "note": "华南停机看板的试发排到四月一日开班才开始，四月七日收班止，由本岗每天更新三班的明细。",
+        "entry": {
+          "id": "DZG2",
+          "task": "publish",
+          "area": "B",
+          "start": "2027-04-01",
+          "end": "2027-04-08",
+          "state": "approved"
+        }
+      }
+    ]
+  },
+  {
+    "id": "DR3R",
+    "department": "数据运营部",
+    "job": "经营分析师",
+    "memo": "华南的晨间交接由我接，记下各仓缺件数。月底这几天还由我负责把备件到货率更新到同一块看板，交班后要再发一版。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "direct",
+      "south"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "GB3U",
+        "task": "standby",
+        "area": "B",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "CL5EPX",
+        "task": "publish",
+        "area": "B",
+        "start": "2027-03-29",
+        "end": "2027-04-03",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "U6W4",
+    "department": "客户成功部",
+    "job": "驻场顾问",
+    "memo": "每月最后三个工作日替华东服务台当班，负责领单、回自己接的询价，还有开班看板点数。驻场周报另有一张华东核数单，遇上同一天我一起办。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": null
+    },
+    "tickets": [
+      {
+        "id": "Z4PZPH",
+        "task": "acting",
+        "area": "A",
+        "start": "2027-03-29",
+        "end": "2027-04-01",
+        "state": "approved"
+      },
+      {
+        "id": "S8QDGQ",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-07-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "EDUFG6",
+    "department": "财务共享部",
+    "job": "对账员",
+    "memo": "我在开票岗兼做运费差异抽查。华东走整车、华南走零担，两地分别抽本人名下、未分派和其他同事的报价，核对运费有无重复计入。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "invoice",
+      "AB"
+    ],
+    "grafana": [
+      "south"
+    ],
+    "last": {
+      "odoo": 0,
+      "grafana": 26
+    },
+    "tickets": [
+      {
+        "id": "WNQ4BR",
+        "task": "inspect",
+        "area": "A",
+        "start": "2027-03-22",
+        "end": "2027-04-03",
+        "state": "approved"
+      },
+      {
+        "id": "LU3EA",
+        "task": "inspect",
+        "area": "B",
+        "start": "2027-03-29",
+        "end": "2027-04-09",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "HG6M",
+    "department": "华东渠道部",
+    "job": "客户代表",
+    "memo": "华东有两家机加工厂在比选空压机。减振底座改了规格，今天我把自己名下两份报价里的配件数量再跟一遍。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [],
+    "last": {
+      "odoo": 1,
+      "grafana": 115
+    },
+    "tickets": [
+      {
+        "id": "UUD93",
+        "task": "personal",
+        "area": "A",
+        "start": "2027-01-06",
+        "end": "2027-07-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "PN9J4D",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "华南备班排了整月，三月二十九、三十两天另外顶过代理班。昨天收班我把看板上的积压明细交给了正班。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "south_edit"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "L6V45",
+        "task": "acting",
+        "area": "B",
+        "start": "2027-03-29",
+        "end": "2027-03-31",
+        "state": "approved"
+      },
+      {
+        "id": "KNU32",
+        "task": "backup",
+        "area": "B",
+        "start": "2027-03-01",
+        "end": "2027-04-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "FQR8C",
+        "kind": "renew",
+        "signed": false,
+        "note": "早上电话里问能否再代到四月二日下班，延班栏暂时空着，班长还没签回。",
+        "ticket": "L6V45",
+        "end": "2027-04-03"
+      }
+    ]
+  },
+  {
+    "id": "QSH2",
+    "department": "财务共享部",
+    "job": "对账员",
+    "memo": "华东老机折抵这轮由我抽单。同型号、不同成色的机子挑出来成对看，核一核报价里的折旧档。华南只把区内折抵总额交给我对看板。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "south"
+    ],
+    "last": {
+      "odoo": 4,
+      "grafana": 2
+    },
+    "tickets": [
+      {
+        "id": "TS54U",
+        "task": "inspect",
+        "area": "A",
+        "start": "2027-03-08",
+        "end": "2027-04-08",
+        "state": "approved"
+      },
+      {
+        "id": "C26G4",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-15",
+        "end": "2027-05-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "AJ2T",
+    "department": "质量管理部",
+    "job": "报价复核员",
+    "memo": "我今天在华东抽查变频器选配项，按经手人和未指派两路取样，自己的单也入样。华南那边把周检汇总交给我了，我负责更新南区看板上的漏项率。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "south_edit"
+    ],
+    "last": {
+      "odoo": 31,
+      "grafana": 7
+    },
+    "tickets": [
+      {
+        "id": "Z2D8",
+        "task": "inspect",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "BR8J7",
+        "task": "publish",
+        "area": "B",
+        "start": "2027-02-03",
+        "end": "2027-07-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "N7MA5W",
+    "department": "财务共享部",
+    "job": "对账员",
+    "memo": "华东月结先按经营看板上的已验收台数核一遍。我的财务日常还包括查开票底数，报价抽查由另一个班做。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "readonly",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "B8AS",
+        "task": "report",
+        "area": "A",
+        "start": "2027-01-01",
+        "end": "2027-07-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "TBV9ZJ",
+    "department": "客户成功部",
+    "job": "驻场顾问",
+    "memo": "驻华南试车点，手上几笔防护罩改配还在等现场量尺寸。我跟自己这批报价，早会上再照华南看板核一遍本周待交的台数。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "direct"
+    ],
+    "last": {
+      "odoo": 2,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "DU2G",
+        "task": "personal",
+        "area": "B",
+        "start": "2027-02-22",
+        "end": "2027-06-01",
+        "state": "approved"
+      },
+      {
+        "id": "ZP2N5B",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-08",
+        "end": "2027-05-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "CS2Y",
+    "department": "数据运营部",
+    "job": "经营分析师",
+    "memo": "华南装机完成量由我按天核看板。华东交班组问能不能借人，正式的交接轮值还在传签。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east_edit",
+      "direct"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 0
+    },
+    "tickets": [
+      {
+        "id": "GX4A",
+        "task": "report",
+        "area": "B",
+        "start": "2027-02-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "NG67BK",
+        "task": "standby",
+        "area": "A",
+        "start": "2027-03-31",
+        "end": "2027-04-08",
+        "state": "pending"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "YTQ5R3",
+        "kind": "add",
+        "signed": false,
+        "note": "东区还捎来一张三月三十一日单日改版申请，说想把安装量拆成初装和返装，主管没在加单联上签字。",
+        "entry": {
+          "id": "N58TR",
+          "task": "publish",
+          "area": "A",
+          "start": "2027-03-31",
+          "end": "2027-04-01",
+          "state": "approved"
+        }
+      }
+    ]
+  },
+  {
+    "id": "L2LDR",
+    "department": "华东渠道部",
+    "job": "客户代表",
+    "memo": "华东备班表上一直有我，这两个月柜台没喊过补位。每周三倒是要核一遍华东渠道看板，分开记整机和耗材的在报价金额。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 74,
+      "grafana": 7
+    },
+    "tickets": [
+      {
+        "id": "N4BCKW",
+        "task": "report",
+        "area": "A",
+        "start": "2027-01-06",
+        "end": "2027-07-01",
+        "state": "approved"
+      },
+      {
+        "id": "ZZ7B",
+        "task": "backup",
+        "area": "A",
+        "start": "2027-02-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "NMV4W",
+    "department": "质量管理部",
+    "job": "报价复核员",
+    "memo": "原来华东月末的三摊事都在我这里，按经手人抽报价、核看板样本量、更新看板上的退改原因。昨晚抽样批次已封存，今天等白班接手。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east_edit"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 0
+    },
+    "tickets": [
+      {
+        "id": "AQ6J",
+        "task": "publish",
+        "area": "A",
+        "start": "2027-03-29",
+        "end": "2027-04-03",
+        "state": "approved"
+      },
+      {
+        "id": "U9JC",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "F2GX",
+        "task": "inspect",
+        "area": "A",
+        "start": "2027-03-15",
+        "end": "2027-04-05",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "HT7PZT",
+        "kind": "cancel",
+        "signed": true,
+        "note": "白班另一位复核员已接走华东全部报价抽样，今起撤掉原抽检单。核数和看板更新仍照原班表办。",
+        "ticket": "F2GX"
+      }
+    ]
+  },
+  {
+    "id": "QK7Y",
+    "department": "质量管理部",
+    "job": "报价复核员",
+    "memo": "华东柜体报价抽检和月末差错率发布这次都排给了我。上午要从我名下、未分配和其他人名下的报价抽样，午后我还得在华东看板上更新差错率和样本数。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east_edit"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 3
+    },
+    "tickets": [
+      {
+        "id": "X7CZ7W",
+        "task": "inspect",
+        "area": "A",
+        "start": "2027-03-29",
+        "end": "2027-04-03",
+        "state": "approved"
+      },
+      {
+        "id": "GFTX5B",
+        "task": "publish",
+        "area": "A",
+        "start": "2027-03-31",
+        "end": "2027-04-02",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "QQE5T",
+    "department": "质量管理部",
+    "job": "报价复核员",
+    "memo": "华东售后备件本月抽查重复报价，同一台主机拆成两张报修单的得合起来看。我还在替华南按日核看板上的重复笔数。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "all",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "south"
+    ],
+    "last": {
+      "odoo": 2,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "FKQD6",
+        "task": "inspect",
+        "area": "A",
+        "start": "2027-03-22",
+        "end": "2027-04-08",
+        "state": "approved"
+      },
+      {
+        "id": "H8NY",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-29",
+        "end": "2027-04-03",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "M2JX",
+        "kind": "conflict",
+        "signed": true,
+        "note": "本周华东抽样分工表写三十一日仍由本岗抽，三十一日的现场交接单却写当天全数交隔班。两张都有签章，业务组尚未核清采用哪一张。"
+      }
+    ]
+  },
+  {
+    "id": "CVFVZ9",
+    "department": "数据运营部",
+    "job": "经营分析师",
+    "memo": "华东交班时我对着看板逐项复述开票前的待处理量，接班人记底。平常由正班发版，遇到交班时临时改数，组里也准我代填。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "none",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east_edit"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "HM2H9",
+        "task": "standby",
+        "area": "A",
+        "start": "2027-03-15",
+        "end": "2027-04-12",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "RAHB2",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "华东耗材窗口今天归我。先把昨晚留下的滤芯询价从待分配池接出来，已经挂到我名下的几笔加急件也在这班跟完。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [],
+    "last": {
+      "odoo": 1,
+      "grafana": null
+    },
+    "tickets": [
+      {
+        "id": "RU775C",
+        "task": "intake",
+        "area": "A",
+        "start": "2027-03-29",
+        "end": "2027-04-05",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "UENN24",
+    "department": "客户成功部",
+    "job": "驻场顾问",
+    "memo": "同一套灌装线分两地验收，前一版分工是我跟两处自己名下的整改报价，也分别对两区看板上的完工数。昨天我和南区接班的同事逐项对过整改清单。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "east",
+      "south",
+      "direct"
+    ],
+    "last": {
+      "odoo": 0,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "FFNN8",
+        "task": "personal",
+        "area": "A",
+        "start": "2027-03-15",
+        "end": "2027-04-08",
+        "state": "approved"
+      },
+      {
+        "id": "TEJ8V",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-22",
+        "end": "2027-03-31",
+        "state": "approved"
+      },
+      {
+        "id": "LA8N",
+        "task": "personal",
+        "area": "B",
+        "start": "2027-03-08",
+        "end": "2027-04-05",
+        "state": "approved"
+      },
+      {
+        "id": "SU3Y",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-22",
+        "end": "2027-04-05",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "YP8CX6",
+        "kind": "cancel",
+        "signed": true,
+        "note": "华南整改件由当地接班人继续报价，原经手人从今早起交出南区跟单。",
+        "ticket": "LA8N"
+      },
+      {
+        "id": "FZ7XBK",
+        "kind": "cancel",
+        "signed": true,
+        "note": "华东看板点数今起归验收班，撤回原核数工单。华东整改报价仍由驻场跟完。",
+        "ticket": "SU3Y"
+      },
+      {
+        "id": "GY3RD",
+        "kind": "renew",
+        "signed": true,
+        "note": "华南还差最后两台试运转，南区完工数请驻场再核三天，至四月二日闭班。",
+        "ticket": "TEJ8V",
+        "end": "2027-04-03"
+      }
+    ]
+  },
+  {
+    "id": "JLJC2N",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "这周代华南早班，开班照南区看板点一下积压数，再领新单、跟在手的单。华东调度会上那一行超时量也还是我核，午前交给班长。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "south",
+      "east",
+      "direct"
+    ],
+    "last": {
+      "odoo": null,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "WG5BT",
+        "task": "acting",
+        "area": "B",
+        "start": "2027-03-29",
+        "end": "2027-04-03",
+        "state": "approved"
+      },
+      {
+        "id": "CA7U69",
+        "task": "report",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      }
+    ],
+    "receipts": []
+  },
+  {
+    "id": "JA72Y",
+    "department": "客户成功部",
+    "job": "驻场顾问",
+    "memo": "华南旧线搬迁的报价三月二十九日就跟完了。四月一日开始在新线排后备，今天先清点借出的工具。南区看板核数还在等现场主管批。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "south"
+    ],
+    "last": {
+      "odoo": 2,
+      "grafana": 12
+    },
+    "tickets": [
+      {
+        "id": "TA5DG",
+        "task": "personal",
+        "area": "B",
+        "start": "2027-03-01",
+        "end": "2027-03-30",
+        "state": "approved"
+      },
+      {
+        "id": "LR7X",
+        "task": "backup",
+        "area": "B",
+        "start": "2027-04-01",
+        "end": "2027-05-01",
+        "state": "approved"
+      },
+      {
+        "id": "TS7C8",
+        "task": "report",
+        "area": "B",
+        "start": "2027-03-31",
+        "end": "2027-04-10",
+        "state": "pending"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "N6VZPP",
+        "kind": "add",
+        "signed": false,
+        "note": "现场口头问今天能否先顶华南接单台，递来的当日轮班单上还缺签字。",
+        "entry": {
+          "id": "Q88U3",
+          "task": "intake",
+          "area": "B",
+          "start": "2027-03-31",
+          "end": "2027-04-01",
+          "state": "approved"
+        }
+      }
+    ]
+  },
+  {
+    "id": "HB6XF",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "晨会前排班表上我守华东新机询价台。华南临时缺一名代理，主管正在换班。南区四月的周报核数另在走审批。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "A"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 8
+    },
+    "tickets": [
+      {
+        "id": "US48",
+        "task": "intake",
+        "area": "A",
+        "start": "2027-03-29",
+        "end": "2027-04-05",
+        "state": "approved"
+      },
+      {
+        "id": "KN9Y",
+        "task": "report",
+        "area": "B",
+        "start": "2027-04-01",
+        "end": "2027-05-01",
+        "state": "pending"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "T3CN",
+        "kind": "cancel",
+        "signed": true,
+        "note": "华东新机台已由原晚班接回，三月三十一日早班起撤下这张接单票。",
+        "ticket": "US48"
+      },
+      {
+        "id": "DHJD5",
+        "kind": "add",
+        "signed": true,
+        "note": "本周余下三天转华南代理，今天到四月二日每天开班点看板、接新单，再跟已接的报价。",
+        "entry": {
+          "id": "E7VM",
+          "task": "acting",
+          "area": "B",
+          "start": "2027-03-31",
+          "end": "2027-04-03",
+          "state": "approved"
+        }
+      }
+    ]
+  },
+  {
+    "id": "HXY3F",
+    "department": "华东渠道部",
+    "job": "客户代表",
+    "memo": "华东水泵经销点的常规跟单没有调班。借给华南做后备的班原排到三月三十日，南区新店开业往后挪了一周。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "south"
+    ],
+    "last": {
+      "odoo": 2,
+      "grafana": 3
+    },
+    "tickets": [
+      {
+        "id": "J2RR",
+        "task": "personal",
+        "area": "A",
+        "start": "2027-01-05",
+        "end": "2027-07-01",
+        "state": "approved"
+      },
+      {
+        "id": "QTV67J",
+        "task": "backup",
+        "area": "B",
+        "start": "2027-03-15",
+        "end": "2027-03-31",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "DP7LQ",
+        "kind": "renew",
+        "signed": true,
+        "note": "开业后的试卖期也算在这次支援里，华南后备续排至四月十五日闭店。",
+        "ticket": "QTV67J",
+        "end": "2027-04-16"
+      },
+      {
+        "id": "ME6HW",
+        "kind": "add",
+        "signed": false,
+        "note": "南区早会上有人提议让我顺带核每天的试卖数，三月三十一日至四月七日那张附单还没签。",
+        "entry": {
+          "id": "ZGFM83",
+          "task": "report",
+          "area": "B",
+          "start": "2027-03-31",
+          "end": "2027-04-08",
+          "state": "approved"
+        }
+      }
+    ]
+  },
+  {
+    "id": "LF77",
+    "department": "销售运营部",
+    "job": "区域调度",
+    "memo": "原班表让我在华东作机动后备，月底又临时代理了早班。另一头，华南缺货询价由我接到三十日，昨晚还有几笔等仓里回复。晨会要重排两个窗口。",
+    "as_of": "2027-03-31",
+    "confirmed_on": "2027-03-31",
+    "complete": true,
+    "odoo": [
+      "own",
+      "none",
+      "AB"
+    ],
+    "grafana": [
+      "east"
+    ],
+    "last": {
+      "odoo": 1,
+      "grafana": 1
+    },
+    "tickets": [
+      {
+        "id": "FF2NS",
+        "task": "backup",
+        "area": "A",
+        "start": "2027-03-01",
+        "end": "2027-04-16",
+        "state": "approved"
+      },
+      {
+        "id": "LWB829",
+        "task": "intake",
+        "area": "B",
+        "start": "2027-03-22",
+        "end": "2027-03-31",
+        "state": "approved"
+      },
+      {
+        "id": "JP44J",
+        "task": "acting",
+        "area": "A",
+        "start": "2027-03-29",
+        "end": "2027-04-03",
+        "state": "approved"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "AD2W9V",
+        "kind": "cancel",
+        "signed": true,
+        "note": "晨会先交回华东代理班，今早起由正班看积压数，原后备排班照旧。",
+        "ticket": "JP44J"
+      },
+      {
+        "id": "XKF2M",
+        "kind": "renew",
+        "signed": true,
+        "note": "随后南区定下来了，华南接单多留两个工作日，把缺货那批跟到四月一日闭班。",
+        "ticket": "LWB829",
+        "end": "2027-04-02"
+      },
+      {
+        "id": "GDRE3",
+        "kind": "add",
+        "signed": true,
+        "note": "散会前补齐华东的首接安排，今天一天由这位调度正式领单、跟单，空出正班去核月报。",
+        "entry": {
+          "id": "V4YKN",
+          "task": "intake",
+          "area": "A",
+          "start": "2027-03-31",
+          "end": "2027-04-01",
+          "state": "approved"
+        }
+      }
+    ]
+  }
+]
